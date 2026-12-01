@@ -62,6 +62,17 @@
         radial-gradient(circle at 12% 85%, rgba(33, 81, 59, 0.35), transparent 50%),
         linear-gradient(155deg, #15211C 0%, #1F2F28 55%, #18251F 100%);
     }
+
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb {
+      background-color: #CFC8B8;
+      border-radius: 9999px;
+    }
+  </style>
+
   <!-- JSON-LD Structured Data: BreadcrumbList, Dataset, and Verified Georgia Directory -->
   <script type="application/ld+json">
   {
@@ -2309,15 +2320,21 @@
     });
 
     /* =========================================================================
-       INITIALIZE PAGE ON LOAD
+       INITIALIZE PAGE ON LOAD (RUNS IMMEDIATELY IF DOM IS ALREADY READY)
     ========================================================================= */
-    window.addEventListener('DOMContentLoaded', () => {
+    function initBoardFootIndexPage() {
       updateHeroKpis();
       populateModalMillDropdown();
       filterAllLocations();
       renderCalcRows();
       renderPriceTable();
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBoardFootIndexPage);
+    } else {
+      initBoardFootIndexPage();
+    }
   </script>
 </body>
 </html>
