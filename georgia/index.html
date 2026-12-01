@@ -1,363 +1,17 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Georgia Lumber Prices &amp; Sawmill Directory | BoardFootIndex.com</title>
-  <meta name="description" content="Compare Georgia board-foot prices for White Oak, Yellow Poplar, Walnut, Red Oak, and Southern Yellow Pine. Calculate project lumber takeoffs and find public sawmills across Middle GA, Metro Atlanta, North GA, and South GA." />
-  <link rel="canonical" href="https://boardfootindex.com/georgia/" />
-
-  <!-- Open Graph / Social Sharing -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="BoardFootIndex.com" />
-  <meta property="og:title" content="Georgia Lumber Prices &amp; Sawmill Directory | BoardFootIndex.com" />
-  <meta property="og:description" content="Live Georgia board-foot calculator, regional hardwood &amp; pine price index, and verified sawmill directory for woodworkers, builders, and sawyers." />
-  <meta property="og:url" content="https://boardfootindex.com/georgia/" />
-
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            charcoal: '#1E242B',
-            charcoalLight: '#2A323C',
-            pine: '#1B4332',
-            pineHover: '#143326',
-            pineLight: '#E8F1EC',
-            amberOak: '#D97706',
-            amberOakHover: '#B45309',
-            stoneBg: '#F8F7F4',
-            stoneCard: '#FFFFFF',
-            stoneBorder: '#E5E2DC'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- JSON-LD Structured Data (BreadcrumbList, Dataset, and LumberStore ItemList) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://boardfootindex.com/#organization",
-        "name": "BoardFootIndex.com",
-        "url": "https://boardfootindex.com/",
-        "email": "boardfootindex@gmail.com"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://boardfootindex.com/georgia/#webpage",
-        "url": "https://boardfootindex.com/georgia/",
-        "name": "Georgia Lumber Prices & Sawmill Directory | BoardFootIndex.com",
-        "description": "Compare Georgia board-foot prices for White Oak, Yellow Poplar, Walnut, Red Oak, and Southern Yellow Pine. Calculate project lumber takeoffs and find public sawmills across GA.",
-        "isPartOf": {
-          "@id": "https://boardfootindex.com/#website"
-        },
-        "about": {
-          "@id": "https://boardfootindex.com/georgia/#dataset"
-        },
-        "breadcrumb": {
-          "@id": "https://boardfootindex.com/georgia/#breadcrumb"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://boardfootindex.com/georgia/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://boardfootindex.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Georgia Lumber Index",
-            "item": "https://boardfootindex.com/georgia/"
-          }
-        ]
-      },
-      {
-        "@type": "Dataset",
-        "@id": "https://boardfootindex.com/georgia/#dataset",
-        "name": "Georgia Retail & Rough-Sawn Lumber Price Index (USD per Board Foot)",
-        "alternateName": "Georgia Board Foot Price Index",
-        "description": "Regional and statewide retail lumber pricing benchmarks across Middle Georgia, Metro Atlanta, North Georgia, and South Georgia. Tracks rough-sawn and surfaced (S2S/S4S) prices per board foot for White Oak, Red Oak, Yellow Poplar, Black Walnut, Southern Yellow Pine, Hard Maple, Black Cherry, and Cypress.",
-        "url": "https://boardfootindex.com/georgia/",
-        "keywords": [
-          "Georgia lumber prices",
-          "board foot price index",
-          "rough sawn hardwood prices Georgia",
-          "Georgia sawmill directory",
-          "Middle Georgia hardwood lumber",
-          "white oak price per board foot"
-        ],
-        "creator": {
-          "@id": "https://boardfootindex.com/#organization"
-        },
-        "publisher": {
-          "@id": "https://boardfootindex.com/#organization"
-        },
-        "isAccessibleForFree": true,
-        "spatialCoverage": {
-          "@type": "Place",
-          "name": "Georgia, United States",
-          "geo": {
-            "@type": "GeoShape",
-            "box": "30.3557 -85.6052 35.0007 -80.8397"
-          }
-        },
-        "temporalCoverage": "2026-01-01/..",
-        "variableMeasured": [
-          {
-            "@type": "PropertyValue",
-            "name": "Rough-Sawn Lumber Price per Board Foot",
-            "unitCode": "USD",
-            "unitText": "USD per board foot"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Surfaced (S2S/S4S) Lumber Price per Board Foot",
-            "unitCode": "USD",
-            "unitText": "USD per board foot"
-          }
-        ]
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://boardfootindex.com/georgia/#sawmill-directory",
-        "name": "Verified Georgia Sawmills and Hardwood Lumber Yards",
-        "description": "Directory of sawmills and hardwood lumber suppliers serving woodworkers, contractors, and builders across Georgia.",
-        "numberOfItems": 8,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "The Wood Yard",
-              "telephone": "+1-770-468-8588",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "122 Main St",
-                "addressLocality": "Concord",
-                "addressRegion": "GA",
-                "postalCode": "30206",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "Peach State Lumber Products Inc.",
-              "telephone": "+1-770-428-3622",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "4000 Moon Station Rd NW",
-                "addressLocality": "Kennesaw",
-                "addressRegion": "GA",
-                "postalCode": "30144",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "Jasper County Lumber Co.",
-              "telephone": "+1-706-468-2999",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "262 Southern Ave",
-                "addressLocality": "Monticello",
-                "addressRegion": "GA",
-                "postalCode": "31064",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "Macon Hardwood LLC",
-              "telephone": "+1-478-405-2299",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Macon",
-                "addressRegion": "GA",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "Adam's Woodworks",
-              "telephone": "+1-706-445-0100",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "2414 Pates Mill Rd",
-                "addressLocality": "Warrenton",
-                "addressRegion": "GA",
-                "postalCode": "30828",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "AA Farms, Inc. Sawmill",
-              "telephone": "+1-706-376-8968",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "4227 Royston Hwy",
-                "addressLocality": "Canon",
-                "addressRegion": "GA",
-                "postalCode": "30520",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 7,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "151 Hoyt Sawmill",
-              "telephone": "+1-706-260-8682",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "5930 Highway 151",
-                "addressLocality": "LaFayette",
-                "addressRegion": "GA",
-                "postalCode": "30728",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 8,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "American Southern Forest Products",
-              "telephone": "+1-229-782-7157",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "6789 N. Hwy 133",
-                "addressLocality": "Doerun",
-                "addressRegion": "GA",
-                "postalCode": "31744",
-                "addressCountry": "US"
-              }
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <style>
-    /* Subtle woodgrain / architectural grid texture for hero header */
-    .timber-header-bg {
-      background-color: #1E242B;
-      background-image:
-        radial-gradient(circle at 85% 15%, rgba(27, 67, 50, 0.55) 0%, transparent 50%),
-        radial-gradient(circle at 15% 85%, rgba(217, 119, 6, 0.14) 0%, transparent 45%);
-    }
-    /* Custom scrollbar for horizontal tables on mobile */
-    .table-scroll::-webkit-scrollbar {
-      height: 6px;
-    }
-    .table-scroll::-webkit-scrollbar-track {
-      background: #F8F7F4;
-    }
-    .table-scroll::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-  </style>
-</head>
-<body class="bg-stoneBg text-charcoal font-sans antialiased selection:bg-amberOak selection:text-white">
-
-  <!-- =====================================================================
-       1. TOP NAVIGATION BAR
-  ====================================================================== -->
-  <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur border-b border-white/10 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-4">
-        <!-- Brand Logo & State Badge -->
-        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
-          <div class="w-9 h-9 rounded-lg bg-pine border border-emerald-500/30 flex items-center justify-center shadow-sm group-hover:bg-pineHover transition">
-            <!-- Lumber Stack / Board Icon -->
-            <svg class="w-5 h-5 text-amberOak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9-4 9 4-9 4-9-4z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9 4 9-4" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l9 4 9-4" />
-            </svg>
-          </div>
-          <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2">
-            <span class="font-extrabold tracking-tight text-base sm:text-lg text-white">
-              BoardFoot<span class="text-amberOak">Index</span><span class="text-slate-400 font-normal text-sm">.com</span>
-            </span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase bg-pine text-emerald-200 border border-emerald-500/30 w-fit">
-              Georgia Edition
-            </span>
-          </div>
-        </a>
-
+<!-- ... existing code ... -->
         <!-- Desktop Navigation Links -->
         <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
           <a href="#calculator" class="hover:text-white transition">Board Foot Calculator</a>
-          <a href="#price-index" class="hover:text-white transition">Georgia Price Index</a>
-          <a href="#directory" class="hover:text-white transition">Sawmill Directory</a>
-          <a href="#sponsors" class="hover:text-amberOak transition">Sponsor / Claim Yard</a>
+          <a href="#directory" class="hover:text-white transition">Sawmills &amp; Yard Prices</a>
+          <a href="#price-index" class="hover:text-white transition">Statewide Averages</a>
         </nav>
 
-        <!-- Right Status Pill & Quick Action -->
+        <!-- Right Status Pill -->
         <div class="flex items-center gap-2.5">
-          <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10">
             <span class="w-1.5 h-1.5 rounded-full bg-amberOak"></span>
             Expanding Soon: AL &middot; TN &middot; NC &middot; SC
           </span>
-          <button
-            type="button"
-            onclick="openSubmissionModal('price')"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amberOak hover:bg-amberOakHover text-white shadow-sm transition cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span>Submit Mill Rates</span>
-          </button>
         </div>
       </div>
     </div>
@@ -367,415 +21,112 @@
        2. HERO & INTERACTIVE MULTI-ROW BOARD FOOT CALCULATOR
   ====================================================================== -->
   <section id="top" class="timber-header-bg text-white pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-stoneBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Breadcrumb & Live Status -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 font-medium">
-          <a href="#top" class="hover:text-white transition">Home</a>
-          <span>/</span>
-          <span class="text-emerald-300 font-semibold">Georgia Lumber Index</span>
-        </nav>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine/70 border border-emerald-500/30 text-xs text-emerald-100">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-          </span>
-          <span>2026 Georgia Sawmill Onboarding Active &bull; Middle GA, Metro ATL, North &amp; South GA</span>
-        </div>
-      </div>
-
+<!-- ... existing code ... -->
       <!-- Hero Copy -->
       <div class="max-w-3xl mb-8">
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3">
           Georgia Lumber Prices &amp; <span class="text-amberOak">Sawmill Directory</span>
         </h1>
         <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-          Calculate exact board-foot project takeoffs and compare local rough-sawn &amp; surfaced hardwood and pine rates directly from Georgia sawmills and lumber yards.
+          Calculate exact board-foot project takeoffs and browse wood species, milling services, and board-foot pricing listed directly under each Georgia sawmill and lumber yard.
         </p>
       </div>
 
       <!-- INTERACTIVE BOARD FOOT & PROJECT TAKEOFF CALCULATOR -->
-      <div id="calculator" class="bg-stoneCard text-charcoal rounded-2xl shadow-2xl border border-stoneBorder overflow-hidden">
-        <!-- Calculator Header Bar -->
-        <div class="bg-stoneBg px-5 py-4 sm:px-6 border-b border-stoneBorder flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-pine text-white flex items-center justify-center font-mono font-bold text-sm">
-              BF
-            </div>
-            <div>
-              <h2 class="font-bold text-base sm:text-lg text-charcoal leading-tight">Project Board-Foot &amp; Cost Takeoff Calculator</h2>
-              <p class="text-xs text-slate-500">Formula: <span class="font-mono">(Thickness&Prime; &times; Width&Prime; &times; Length&prime; &times; Qty) &divide; 12</span></p>
-            </div>
-          </div>
+<!-- ... existing code ... -->
+        const totalCost = grossBf * customRate;
+        costDisplay.textContent = `$${totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        costSub.textContent = `${grossBf.toFixed(2)} gross BF @ $${customRate.toFixed(2)}/BF`;
+        rateBadge.textContent = 'Custom Quote Applied';
+        rateBadge.className = 'text-[11px] font-semibold text-pine';
+      } else {
+        // Check if primary species in row 1 has a verified average rate computed from GA_MILLS
+        const primarySpecies = calcRows[0]?.species;
+        const avgObj = computeStatewideAverages(activePriceRegion).find(s => s.species === primarySpecies);
+        const verifiedRate = avgObj?.roughAvg;
 
-          <!-- Waste / Kerf Allowance Toggle -->
-          <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-stoneBorder">
-            <span class="text-xs font-semibold text-slate-600">Waste / Kerf:</span>
-            <div id="wasteToggleGroup" class="inline-flex rounded-lg bg-stoneBg p-0.5" role="group" aria-label="Waste Allowance">
-              <button type="button" data-waste="0" class="waste-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-charcoal text-white transition cursor-pointer">0%</button>
-              <button type="button" data-waste="0.10" class="waste-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-slate-600 hover:text-charcoal transition cursor-pointer">+10%</button>
-              <button type="button" data-waste="0.15" class="waste-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-slate-600 hover:text-charcoal transition cursor-pointer">+15%</button>
-              <button type="button" data-waste="0.20" class="waste-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-slate-600 hover:text-charcoal transition cursor-pointer">+20%</button>
-            </div>
-          </div>
-        </div>
+        if (verifiedRate !== null && verifiedRate !== undefined) {
+          const totalCost = grossBf * verifiedRate;
+          costDisplay.textContent = `$${totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          costSub.textContent = `Based on ${primarySpecies} GA Avg ($${verifiedRate.toFixed(2)}/BF)`;
+          rateBadge.textContent = 'Verified GA Index Rate';
+          rateBadge.className = 'text-[11px] font-semibold text-pine';
+        } else {
+          costDisplay.textContent = '—';
+          costSub.textContent = 'Enter $/BF quote above or check yard listings below';
+          rateBadge.textContent = 'Awaiting Verified GA Rate';
+          rateBadge.className = 'text-[11px] font-medium text-amberOak';
+        }
+      }
+    }
 
-        <!-- Calculator Body: Cut-List Rows + Live Summary -->
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left 8 Cols: Multi-Row Cut List -->
-          <div class="lg:col-span-8 p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-stoneBorder">
-            <div class="hidden sm:grid sm:grid-cols-12 gap-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-stoneBorder mb-3">
-              <div class="col-span-2">Qty</div>
-              <div class="col-span-2">Thickness</div>
-              <div class="col-span-2">Width (in)</div>
-              <div class="col-span-2">Length (ft)</div>
-              <div class="col-span-3">Species</div>
-              <div class="col-span-1 text-right">BF</div>
-            </div>
-
-            <!-- Dynamic Rows Container -->
-            <div id="calcRowsContainer" class="space-y-3"></div>
-
-            <!-- Row Action Buttons -->
-            <div class="mt-5 pt-4 border-t border-stoneBorder flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                id="addRowBtn"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pineLight hover:bg-emerald-100 text-pine font-semibold text-sm border border-pine/20 transition cursor-pointer"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-                Add Lumber Row
-              </button>
-
-              <button
-                type="button"
-                id="resetCalcBtn"
-                class="text-xs font-semibold text-slate-500 hover:text-charcoal underline underline-offset-2 px-2 py-1 cursor-pointer"
-              >
-                Reset Cut List
-              </button>
-            </div>
-          </div>
-
-          <!-- Right 4 Cols: Live Takeoff Summary & $/BF Quote Override -->
-          <div class="lg:col-span-4 bg-stoneBg/70 p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Takeoff Summary</span>
-                <span id="activeWasteLabel" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-white border border-stoneBorder text-charcoal">
-                  0% Waste
-                </span>
-              </div>
-
-              <!-- Net vs Gross BF Boxes -->
-              <div class="grid grid-cols-2 gap-3 mb-4">
-                <div class="bg-white p-3.5 rounded-xl border border-stoneBorder">
-                  <div class="text-xs text-slate-500 font-medium mb-1">Net Board Feet</div>
-                  <div id="netBfDisplay" class="font-mono text-2xl font-extrabold text-charcoal">0.00</div>
-                  <div class="text-[11px] text-slate-400">Exact cut list</div>
-                </div>
-                <div class="bg-white p-3.5 rounded-xl border-2 border-pine/30">
-                  <div class="text-xs text-pine font-semibold mb-1">Gross Order BF</div>
-                  <div id="grossBfDisplay" class="font-mono text-2xl font-extrabold text-pine">0.00</div>
-                  <div class="text-[11px] text-slate-500">Recommended buy</div>
-                </div>
-              </div>
-
-              <!-- Custom $/BF Input Override -->
-              <div class="bg-white p-4 rounded-xl border border-stoneBorder mb-4">
-                <div class="flex items-center justify-between mb-1.5">
-                  <label for="customBfRateInput" class="text-xs font-bold text-charcoal">
-                    Mill Quote Override ($ / BF)
-                  </label>
-                  <span id="rateSourceBadge" class="text-[11px] font-medium text-amberOak">
-                    Awaiting Verified GA Rate
-                  </span>
-                </div>
-                <div class="relative">
-                  <span class="absolute inset-y-0 left-3 flex items-center font-mono text-slate-400 font-bold">$</span>
-                  <input
-                    id="customBfRateInput"
-                    type="number"
-                    step="0.05"
-                    min="0"
-                    placeholder="Enter mill quote (e.g. 6.50)"
-                    class="w-full pl-7 pr-14 py-2.5 rounded-lg border border-stoneBorder font-mono text-sm font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-pine focus:border-pine"
-                  />
-                  <span class="absolute inset-y-0 right-3 flex items-center font-mono text-xs text-slate-400">/ BF</span>
-                </div>
-                <p class="text-[11px] text-slate-500 mt-1.5">
-                  Leave blank while regional averages are onboarding, or enter a yard quote to calculate project cost.
-                </p>
-              </div>
-
-              <!-- Estimated Cost Output -->
-              <div class="bg-charcoal text-white p-4 rounded-xl mb-4 flex items-center justify-between">
-                <div>
-                  <div class="text-xs text-slate-400 font-medium">Estimated Lumber Total</div>
-                  <div id="estimatedCostSub" class="text-[11px] text-slate-400">Enter $/BF above or select verified index rate</div>
-                </div>
-                <div id="estimatedCostDisplay" class="font-mono text-xl sm:text-2xl font-extrabold text-amberOak">
-                  &mdash;
-                </div>
-              </div>
-            </div>
-
-            <!-- Action CTA: Filter Directory by Selected Species -->
-            <button
-              type="button"
-              id="findYardsBtn"
-              class="w-full py-3 px-4 rounded-xl bg-pine hover:bg-pineHover text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer"
-            >
-              <span>Find Georgia Yards Stocking These Species</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+    // Waste toggle buttons
+<!-- ... existing code ... -->
   <!-- =====================================================================
-       3. GEORGIA REGIONAL LUMBER PRICE INDEX TABLE
+       3. SINGLE CONSOLIDATED ACTION BAR (ONLY TWO SUBMISSION BUTTONS ON PAGE)
   ====================================================================== -->
-  <section id="price-index" class="py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header & Region Tabs -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
-        <div>
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pine mb-1.5">
-            <span>Statewide &amp; Regional Benchmarks</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">
-            Georgia Board-Foot Price Index
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
-            Tracking rough-sawn (kiln/air-dried) and surfaced (S2S/S4S) retail pricing per board foot across Georgia sawmills.
-          </p>
-        </div>
-
-        <!-- Region Filter Tabs -->
-        <div id="priceRegionTabs" class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-stoneBorder shadow-sm" role="tablist">
-          <button type="button" data-region="all" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-charcoal text-white transition cursor-pointer">All Georgia</button>
-          <button type="button" data-region="Middle Georgia" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer">Middle Georgia</button>
-          <button type="button" data-region="Metro Atlanta" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer">Metro Atlanta</button>
-          <button type="button" data-region="North Georgia" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer">North Georgia</button>
-          <button type="button" data-region="South Georgia" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer">South Georgia</button>
-        </div>
+  <section aria-label="Contribute to Georgia Lumber Index" class="bg-white border-b border-stoneBorder py-5 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-sm sm:text-base font-extrabold text-charcoal">
+          Keep the Georgia Board-Foot Index Current
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Have a recent sawmill quote or operate a Georgia yard? Submit a price update or add your mill listing below.
+        </p>
       </div>
-
-      <!-- Onboarding Transparency Banner -->
-      <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start sm:items-center gap-3">
-          <div class="w-8 h-8 rounded-lg bg-amber-100 text-amberOak flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div class="text-xs sm:text-sm text-amber-950">
-            <span class="font-bold">Live Mill Onboarding in Progress:</span> We only publish verified rates from Georgia sawmills or stamped customer receipts—never guesses. Sawmill operators can submit current price sheets to populate their region immediately.
-          </div>
-        </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
         <button
           type="button"
           onclick="openSubmissionModal('price')"
-          class="shrink-0 px-3.5 py-2 rounded-lg bg-amberOak hover:bg-amberOakHover text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amberOak hover:bg-amberOakHover text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
         >
-          Submit Mill Price Sheet
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+          </svg>
+          Submit a Price Update
         </button>
-      </div>
-
-      <!-- Responsive Price Table Card -->
-      <div class="bg-white rounded-2xl border border-stoneBorder shadow-sm overflow-hidden">
-        <div class="overflow-x-auto table-scroll">
-          <table class="w-full text-left border-collapse min-w-[760px]">
-            <thead>
-              <tr class="bg-stoneBg border-b border-stoneBorder text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                <th class="py-3.5 px-5">Lumber Species</th>
-                <th class="py-3.5 px-4">Thickness / Grade</th>
-                <th class="py-3.5 px-4">Rough-Sawn ($/BF)</th>
-                <th class="py-3.5 px-4">Surfaced S2S/S4S ($/BF)</th>
-                <th class="py-3.5 px-4">Reporting Yards</th>
-                <th class="py-3.5 px-5 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="priceTableBody" class="divide-y divide-stoneBorder text-sm">
-              <!-- Populated dynamically via GA_PRICE_DATA -->
-            </tbody>
-          </table>
-        </div>
-        <div class="bg-stoneBg/60 px-5 py-3 border-t border-stoneBorder flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Active Region View: <strong id="activeRegionFooterLabel" class="text-charcoal">All Georgia</strong></span>
-          <span>Click any verified price to load it directly into the Project Calculator above.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       4. FEATURED GEORGIA YARD SPONSORSHIP STRIP (SALES PITCH SHOWCASE)
-  ====================================================================== -->
-  <section id="sponsors" class="py-10 bg-charcoal text-white border-y border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-amberOak mb-1">
-            Featured Regional Partner Placements
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white">
-            Featured Georgia Sawmills &amp; Hardwood Suppliers
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">
-            High-visibility placement for regional yards receiving direct project quote requests from local Georgia woodworkers and builders.
-          </p>
-        </div>
         <button
           type="button"
-          onclick="openSubmissionModal('sponsor', 'General Georgia Sponsorship')"
-          class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          onclick="openSubmissionModal('new_mill')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pine hover:bg-pineHover text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
         >
-          Inquire About Yard Sponsorship &rarr;
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          Submit a Mill Listing
         </button>
-      </div>
-
-      <!-- 2 Featured Partner Showcase Slots -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Slot 1: Middle Georgia Featured Partner -->
-        <div class="rounded-2xl bg-charcoalLight border-2 border-dashed border-amberOak/50 p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amberOak/20 text-amberOak border border-amberOak/40 text-xs font-bold">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-                Middle Georgia Featured Partner &mdash; Available
-              </span>
-              <span class="text-xs font-mono text-slate-400">Macon &middot; Monticello &middot; Concord &middot; Warrenton</span>
-            </div>
-
-            <div class="flex items-start gap-4 mb-4">
-              <div class="w-14 h-14 rounded-xl bg-charcoal border border-white/15 flex items-center justify-center text-xs font-mono text-slate-400 text-center shrink-0">
-                YOUR<br/>LOGO
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-white">Your Middle Georgia Sawmill or Lumber Yard</h3>
-                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                  Pin your yard at the top of the Middle Georgia index, display live featured species rates (e.g., 4/4 White Oak &amp; Yellow Poplar), and receive direct quote inquiries.
-                </p>
-              </div>
-            </div>
-
-            <!-- Sample Preview Strip -->
-            <div class="bg-charcoal/80 rounded-xl p-3 border border-white/10 mb-5 flex items-center justify-between text-xs">
-              <span class="text-slate-400">Preview Featured Rate Badge:</span>
-              <span class="font-mono font-semibold text-emerald-300">4/4 Kiln-Dried White Oak &bull; Live Mill Rate</span>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onclick="openSubmissionModal('sponsor', 'Middle Georgia Featured Partner')"
-              class="flex-1 py-2.5 px-4 rounded-xl bg-amberOak hover:bg-amberOakHover text-white font-semibold text-xs sm:text-sm text-center shadow-sm transition cursor-pointer"
-            >
-              Claim This Featured Slot
-            </button>
-            <button
-              type="button"
-              onclick="openSubmissionModal('quote', 'Middle Georgia Featured Partner')"
-              class="py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-medium transition cursor-pointer"
-            >
-              Preview Quote CTA
-            </button>
-          </div>
-        </div>
-
-        <!-- Slot 2: Metro Atlanta Featured Partner -->
-        <div class="rounded-2xl bg-charcoalLight border-2 border-dashed border-emerald-500/40 p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-pine text-emerald-200 border border-emerald-500/40 text-xs font-bold">
-                <svg class="w-3.5 h-3.5 text-amberOak" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-                Metro Atlanta Featured Partner &mdash; Available
-              </span>
-              <span class="text-xs font-mono text-slate-400">Kennesaw &middot; Marietta &middot; Conyers &middot; Newnan</span>
-            </div>
-
-            <div class="flex items-start gap-4 mb-4">
-              <div class="w-14 h-14 rounded-xl bg-charcoal border border-white/15 flex items-center justify-center text-xs font-mono text-slate-400 text-center shrink-0">
-                YOUR<br/>LOGO
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-white">Your Metro Atlanta Hardwood Supplier</h3>
-                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                  Reach Metro Atlanta cabinetmakers, custom furniture builders, and contractors calculating board-foot orders before they visit a retail yard.
-                </p>
-              </div>
-            </div>
-
-            <!-- Sample Preview Strip -->
-            <div class="bg-charcoal/80 rounded-xl p-3 border border-white/10 mb-5 flex items-center justify-between text-xs">
-              <span class="text-slate-400">Preview Featured Rate Badge:</span>
-              <span class="font-mono font-semibold text-emerald-300">S2S/S4S Domestic &amp; Exotic Stock &bull; Verified</span>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onclick="openSubmissionModal('sponsor', 'Metro Atlanta Featured Partner')"
-              class="flex-1 py-2.5 px-4 rounded-xl bg-pine hover:bg-pineHover text-white border border-emerald-500/40 font-semibold text-xs sm:text-sm text-center shadow-sm transition cursor-pointer"
-            >
-              Claim This Featured Slot
-            </button>
-            <button
-              type="button"
-              onclick="openSubmissionModal('quote', 'Metro Atlanta Featured Partner')"
-              class="py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-medium transition cursor-pointer"
-            >
-              Preview Quote CTA
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       5. VERIFIED GEORGIA SAWMILL & HARDWOOD DIRECTORY
+       4. VERIFIED GEORGIA SAWMILL & HARDWOOD DIRECTORY (WITH COMPANY WOOD TABLES)
   ====================================================================== -->
   <section id="directory" class="py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Directory Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
         <div>
           <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pine mb-1.5">
-            <span>Public-Friendly Yards &amp; Local Mills</span>
+            <span>Public-Friendly Yards &amp; Local Sawmills</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">
-            Georgia Sawmill &amp; Hardwood Yard Directory
+            Georgia Sawmills &amp; Company Lumber Price Sheets
           </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
-            Verified Georgia sawmills and lumber yards serving hobbyists, woodworkers, and builders. Filter by region, species stocked, or milling services.
+          <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-3xl">
+            Each Georgia yard below lists the specific wood species, thicknesses, and milling grades it stocks and promotes. Click any verified <span class="font-mono text-xs font-semibold text-pine">$/BF</span> price to load it directly into the calculator.
           </p>
         </div>
+      </div>
 
-        <button
-          type="button"
-          onclick="openSubmissionModal('new_mill')"
-          class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-stoneBg text-charcoal font-semibold text-sm border border-stoneBorder shadow-sm transition cursor-pointer"
-        >
-          <svg class="w-4 h-4 text-pine" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-          Add / Claim a Georgia Yard
-        </button>
+      <!-- Region Quick-Filter Tabs -->
+      <div id="dirRegionTabs" class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-stoneBorder shadow-sm mb-5 w-fit" role="tablist">
+        <button type="button" data-dir-region="all" class="dir-region-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-charcoal text-white transition cursor-pointer">All Georgia</button>
+        <button type="button" data-dir-region="Middle Georgia" class="dir-region-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer">Middle Georgia</button>
+        <button type="button" data-dir-region="Metro Atlanta" class="dir-region-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer">Metro Atlanta</button>
+        <button type="button" data-dir-region="North Georgia" class="dir-region-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer">North Georgia</button>
+        <button type="button" data-dir-region="South Georgia" class="dir-region-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer">South Georgia</button>
       </div>
 
       <!-- Filter Controls Bar -->
@@ -783,16 +134,16 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- Search Input -->
           <div>
-            <label for="dirSearchInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Search Mill or City</label>
+            <label for="dirSearchInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Search Company or City</label>
             <input
               id="dirSearchInput"
               type="text"
-              placeholder="e.g. Concord, Macon, Monticello..."
+              placeholder="e.g. Monticello, Kennesaw, Macon..."
               class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-pine"
             />
           </div>
 
-          <!-- Region Dropdown -->
+          <!-- Region Dropdown (Synced with tabs) -->
           <div>
             <label for="dirRegionSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Georgia Region</label>
             <select
@@ -809,7 +160,7 @@
 
           <!-- Species Dropdown -->
           <div>
-            <label for="dirSpeciesSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Species Stocked</label>
+            <label for="dirSpeciesSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Wood Species Stocked</label>
             <select
               id="dirSpeciesSelect"
               class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm text-charcoal bg-white focus:outline-none focus:ring-2 focus:ring-pine"
@@ -822,13 +173,14 @@
               <option value="Southern Yellow Pine">Southern Yellow Pine</option>
               <option value="Hard Maple">Hard Maple</option>
               <option value="Black Cherry">Black Cherry</option>
-              <option value="Live Edge">Live Edge / Specialty</option>
+              <option value="Cypress">Cypress</option>
+              <option value="Live Edge Slabs">Live Edge Slabs</option>
             </select>
           </div>
 
           <!-- Service Filter Dropdown -->
           <div>
-            <label for="dirServiceSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Yard Service</label>
+            <label for="dirServiceSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Milling / Yard Service</label>
             <select
               id="dirServiceSelect"
               class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm text-charcoal bg-white focus:outline-none focus:ring-2 focus:ring-pine"
@@ -836,8 +188,10 @@
               <option value="all">All Services</option>
               <option value="Public Walk-Ins">Public Walk-Ins Welcome</option>
               <option value="Kiln Dried">Kiln Dried Stock</option>
-              <option value="Surfaced / Dressed">Surfaced / Dressed (S2S/S4S)</option>
+              <option value="S2S/S4S">Surfaced (S2S/S4S)</option>
               <option value="Rough-Sawn">Rough-Sawn Lumber</option>
+              <option value="Custom Milling">Custom Milling</option>
+              <option value="Live Edge Slabs">Live Edge Slabs</option>
             </select>
           </div>
         </div>
@@ -845,27 +199,81 @@
         <!-- Active Filter Summary & Reset -->
         <div class="mt-4 pt-3 border-t border-stoneBorder flex flex-wrap items-center justify-between gap-2 text-xs">
           <span class="text-slate-600">
-            Showing <strong id="dirResultCount" class="text-charcoal font-bold">8</strong> verified Georgia yards
+            Showing <strong id="dirResultCount" class="text-charcoal font-bold">8</strong> verified Georgia sawmills &amp; yards
           </span>
           <button
             type="button"
             id="resetDirFiltersBtn"
             class="text-pine hover:text-pineHover font-semibold underline underline-offset-2 cursor-pointer"
           >
-            Reset Directory Filters
+            Reset Filters
           </button>
         </div>
       </div>
 
-      <!-- Directory Cards Grid -->
-      <div id="directoryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Directory Cards Grid (Each card includes the company's own wood & pricing table underneath) -->
+      <div id="directoryGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Populated dynamically from GA_MILLS -->
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       6. REGIONAL EXPANSION & FOOTER
+       5. COMPACT STATEWIDE SPECIES BENCHMARK SUMMARY (DERIVED FROM GA_MILLS)
+  ====================================================================== -->
+  <section id="price-index" class="py-12 bg-white border-t border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header & Region Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pine mb-1.5">
+            <span>Auto-Aggregated From Verified Yard Sheets</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">
+            Statewide Species Benchmark Summary
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
+            Automatically calculates average rough-sawn and surfaced <span class="font-mono text-xs font-semibold">$/BF</span> rates across Georgia yards as company price sheets are entered.
+          </p>
+        </div>
+
+        <!-- Region Filter Tabs -->
+        <div id="priceRegionTabs" class="flex flex-wrap gap-1.5 bg-stoneBg p-1.5 rounded-xl border border-stoneBorder" role="tablist">
+          <button type="button" data-region="all" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-charcoal text-white transition cursor-pointer">All Georgia</button>
+          <button type="button" data-region="Middle Georgia" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-white transition cursor-pointer">Middle Georgia</button>
+          <button type="button" data-region="Metro Atlanta" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-white transition cursor-pointer">Metro Atlanta</button>
+          <button type="button" data-region="North Georgia" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-white transition cursor-pointer">North Georgia</button>
+          <button type="button" data-region="South Georgia" class="price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-white transition cursor-pointer">South Georgia</button>
+        </div>
+      </div>
+
+      <!-- Compact Benchmark Table -->
+      <div class="bg-stoneBg/50 rounded-2xl border border-stoneBorder shadow-sm overflow-hidden">
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-stoneBg border-b border-stoneBorder text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-5">Lumber Species</th>
+                <th class="py-3.5 px-4">Rough-Sawn Avg ($/BF)</th>
+                <th class="py-3.5 px-4">Surfaced S2S/S4S Avg ($/BF)</th>
+                <th class="py-3.5 px-5 text-right">Reporting Georgia Yards</th>
+              </tr>
+            </thead>
+            <tbody id="priceTableBody" class="divide-y divide-stoneBorder bg-white text-sm">
+              <!-- Populated dynamically from GA_MILLS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-stoneBg px-5 py-3 border-t border-stoneBorder flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>Active Benchmark Scope: <strong id="activeRegionFooterLabel" class="text-charcoal">All Georgia</strong></span>
+          <span>Click any active average rate to apply it to the Board-Foot Calculator above.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. REGIONAL EXPANSION & FOOTER (NO EXTRA EMAIL BUTTONS)
   ====================================================================== -->
   <footer class="bg-charcoal text-slate-300 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -881,7 +289,7 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Transparent board-foot pricing benchmarks, takeoff tools, and local sawmill discovery for Georgia woodworkers, cabinetmakers, and builders.
+            Transparent board-foot pricing benchmarks, takeoff tools, and company-specific wood inventories for Georgia woodworkers, cabinetmakers, and builders.
           </p>
         </div>
 
@@ -889,55 +297,39 @@
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Georgia Coverage Regions</h3>
           <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
-            <li><button type="button" onclick="jumpToRegion('Middle Georgia')" class="hover:text-amberOak transition cursor-pointer">Middle Georgia (Macon, Monticello, Concord, Warrenton)</button></li>
-            <li><button type="button" onclick="jumpToRegion('Metro Atlanta')" class="hover:text-amberOak transition cursor-pointer">Metro Atlanta (Kennesaw, Marietta, Conyers)</button></li>
+            <li><button type="button" onclick="jumpToRegion('Middle Georgia')" class="hover:text-amberOak transition cursor-pointer">Middle Georgia (Monticello, Macon, Concord, Covington, Warrenton)</button></li>
+            <li><button type="button" onclick="jumpToRegion('Metro Atlanta')" class="hover:text-amberOak transition cursor-pointer">Metro Atlanta (Kennesaw, Atlanta, Marietta, Conyers)</button></li>
             <li><button type="button" onclick="jumpToRegion('North Georgia')" class="hover:text-amberOak transition cursor-pointer">North Georgia (Canon, LaFayette, Ellijay)</button></li>
             <li><button type="button" onclick="jumpToRegion('South Georgia')" class="hover:text-amberOak transition cursor-pointer">South Georgia (Doerun, Valdosta, Tifton)</button></li>
           </ul>
         </div>
 
-        <!-- Sawmill Owner & Expansion Column -->
+        <!-- Multi-State Roadmap Column -->
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">For Georgia Sawmills &amp; Yards</h3>
-          <p class="text-xs sm:text-sm text-slate-400 mb-3">
-            Operate a sawmill or hardwood yard in Georgia? Submit your current price sheet for free listing verification or inquire about regional sponsorship.
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Southeast Expansion Roadmap</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Currently focused exclusively on building Georgia's most accurate sawmill directory and board-foot index before expanding to Alabama, Tennessee, North Carolina, and South Carolina.
           </p>
-          <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onclick="openSubmissionModal('price')"
-              class="px-3.5 py-2 rounded-lg bg-pine hover:bg-pineHover text-white text-xs font-semibold transition cursor-pointer"
-            >
-              Submit Yard Prices
-            </button>
-            <button
-              type="button"
-              onclick="openSubmissionModal('sponsor', 'Regional Sponsorship')"
-              class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition cursor-pointer"
-            >
-              Sponsor a Region
-            </button>
-          </div>
         </div>
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <div>&copy; 2026 BoardFootIndex.com &bull; Built for Georgia Woodworkers &amp; Sawyers.</div>
-        <div>Contact: <a href="mailto:boardfootindex@gmail.com" class="text-slate-300 hover:text-amberOak underline">boardfootindex@gmail.com</a></div>
+        <div>Direct Inquiries: <span class="text-slate-300 font-mono">boardfootindex@gmail.com</span></div>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       7. INTERACTIVE PRICE SUBMISSION / CLAIM / QUOTE MODAL
+       7. TWO-MODE SUBMISSION MODAL (SUBMIT A PRICE UPDATE / SUBMIT A MILL LISTING)
   ====================================================================== -->
   <div id="submissionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-white rounded-2xl max-w-lg w-full border border-stoneBorder shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <!-- Modal Header -->
       <div class="bg-charcoal text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <span id="modalBadge" class="text-[10px] font-mono uppercase tracking-wider text-amberOak font-bold">Georgia Sawmill Onboarding</span>
-          <h3 id="modalTitle" class="text-lg font-bold text-white leading-tight">Submit Lumber Price Sheet</h3>
+          <span id="modalBadge" class="text-[10px] font-mono uppercase tracking-wider text-amberOak font-bold">Georgia Lumber Index</span>
+          <h3 id="modalTitle" class="text-lg font-bold text-white leading-tight">Submit a Price Update</h3>
         </div>
         <button type="button" onclick="closeSubmissionModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer" aria-label="Close modal">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -947,10 +339,9 @@
       </div>
 
       <!-- Modal Mode Switcher Tabs -->
-      <div class="bg-stoneBg px-5 pt-3 border-b border-stoneBorder flex gap-2">
-        <button type="button" data-modal-tab="price" class="modal-tab-btn px-3 py-2 text-xs font-bold border-b-2 border-pine text-pine cursor-pointer">Submit $/BF Price</button>
-        <button type="button" data-modal-tab="sponsor" class="modal-tab-btn px-3 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-charcoal cursor-pointer">Claim Featured Slot</button>
-        <button type="button" data-modal-tab="new_mill" class="modal-tab-btn px-3 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-charcoal cursor-pointer">Add / Claim Yard</button>
+      <div class="bg-stoneBg px-5 pt-3 border-b border-stoneBorder flex gap-4">
+        <button type="button" data-modal-tab="price" class="modal-tab-btn px-3 py-2 text-xs font-bold border-b-2 border-pine text-pine cursor-pointer">Submit a Price Update</button>
+        <button type="button" data-modal-tab="new_mill" class="modal-tab-btn px-3 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-charcoal cursor-pointer">Submit a Mill Listing</button>
       </div>
 
       <!-- Modal Body Form -->
@@ -958,32 +349,23 @@
         <form id="submissionForm" class="space-y-4">
           <input type="hidden" id="modalModeInput" value="price" />
 
-          <div>
-            <label for="subMillName" class="block text-xs font-bold text-charcoal mb-1">Sawmill or Lumber Yard Name *</label>
-            <input id="subMillName" type="text" required placeholder="e.g. The Wood Yard, Jasper County Lumber Co., or Your Mill" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- MODE A: SUBMIT A PRICE UPDATE FIELDS -->
+          <div id="priceFieldsGroup" class="space-y-3.5">
             <div>
-              <label for="subRegion" class="block text-xs font-bold text-charcoal mb-1">Georgia Region *</label>
-              <select id="subRegion" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pine">
-                <option value="Middle Georgia">Middle Georgia</option>
-                <option value="Metro Atlanta">Metro Atlanta</option>
-                <option value="North Georgia">North Georgia</option>
-                <option value="South Georgia">South Georgia</option>
+              <label for="priceMillSelect" class="block text-xs font-bold text-charcoal mb-1">Mill / Company Name *</label>
+              <select id="priceMillSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pine">
+                <!-- Populated dynamically from GA_MILLS + Other -->
               </select>
             </div>
-            <div>
-              <label for="subDate" class="block text-xs font-bold text-charcoal mb-1">Quote / Observation Date *</label>
-              <input id="subDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
-            </div>
-          </div>
 
-          <!-- Fields shown when submitting a $/BF Price -->
-          <div id="priceFieldsGroup" class="space-y-3 pt-1">
+            <div id="priceOtherMillWrap" class="hidden">
+              <label for="priceOtherMillInput" class="block text-xs font-bold text-charcoal mb-1">Other Sawmill / Yard Name &amp; City *</label>
+              <input id="priceOtherMillInput" type="text" placeholder="e.g. Custom Sawmill in Forsyth, GA" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="subSpecies" class="block text-xs font-bold text-charcoal mb-1">Species *</label>
+                <label for="subSpecies" class="block text-xs font-bold text-charcoal mb-1">Wood Species *</label>
                 <select id="subSpecies" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pine">
                   <option value="White Oak">White Oak</option>
                   <option value="Red Oak">Red Oak</option>
@@ -993,49 +375,98 @@
                   <option value="Hard Maple">Hard Maple</option>
                   <option value="Black Cherry">Black Cherry</option>
                   <option value="Cypress">Cypress</option>
+                  <option value="Live Edge Slabs">Live Edge Slabs</option>
                 </select>
               </div>
               <div>
-                <label for="subThickness" class="block text-xs font-bold text-charcoal mb-1">Thickness</label>
+                <label for="subThickness" class="block text-xs font-bold text-charcoal mb-1">Thickness *</label>
                 <select id="subThickness" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pine">
                   <option value="4/4">4/4 (1&Prime;)</option>
                   <option value="5/4">5/4 (1.25&Prime;)</option>
                   <option value="6/4">6/4 (1.5&Prime;)</option>
                   <option value="8/4">8/4 (2&Prime;)</option>
                   <option value="12/4">12/4 (3&Prime;)</option>
-                  <option value="Live Edge Slab">Live Edge Slab</option>
+                  <option value="Slab">Slab</option>
                 </select>
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="subMilling" class="block text-xs font-bold text-charcoal mb-1">Milling Condition</label>
+                <label for="subMilling" class="block text-xs font-bold text-charcoal mb-1">Milling / Grade *</label>
                 <select id="subMilling" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pine">
-                  <option value="Rough-Sawn (Kiln Dried)">Rough-Sawn (Kiln Dried)</option>
-                  <option value="Rough-Sawn (Air Dried / Green)">Rough-Sawn (Air Dried / Green)</option>
-                  <option value="Surfaced (S2S / S4S)">Surfaced (S2S / S4S)</option>
+                  <option value="Rough-Sawn (Kiln-Dried)">Rough-Sawn (Kiln-Dried)</option>
+                  <option value="Rough-Sawn (Air-Dried / Green)">Rough-Sawn (Air-Dried / Green)</option>
+                  <option value="S2S (Surfaced 2 Sides)">S2S (Surfaced 2 Sides)</option>
+                  <option value="S4S (Surfaced 4 Sides)">S4S (Surfaced 4 Sides)</option>
+                  <option value="FAS / Select Grade">FAS / Select Grade</option>
                 </select>
               </div>
               <div>
-                <label for="subPriceBf" class="block text-xs font-bold text-charcoal mb-1">Price ($ / Board Foot)</label>
+                <label for="subPriceBf" class="block text-xs font-bold text-charcoal mb-1">Price per Board Foot ($/BF) *</label>
                 <div class="relative">
                   <span class="absolute inset-y-0 left-3 flex items-center font-mono text-slate-400 font-bold">$</span>
                   <input id="subPriceBf" type="number" step="0.01" min="0" placeholder="6.50" class="w-full pl-7 pr-3 py-2.5 rounded-xl border border-stoneBorder font-mono text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
                 </div>
               </div>
             </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="subDate" class="block text-xs font-bold text-charcoal mb-1">Date Observed *</label>
+                <input id="subDate" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
+              </div>
+              <div>
+                <label for="subPriceNotes" class="block text-xs font-bold text-charcoal mb-1">Extra Species / Notes</label>
+                <input id="subPriceNotes" type="text" placeholder="Optional additional rates or min BF" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
+              </div>
+            </div>
           </div>
 
-          <!-- Contact & Notes -->
-          <div>
-            <label for="subContact" class="block text-xs font-bold text-charcoal mb-1">Your Name &amp; Contact (Email or Phone)</label>
-            <input id="subContact" type="text" placeholder="Optional for woodworkers; required for mill owners claiming a yard" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
-          </div>
+          <!-- MODE B: SUBMIT A MILL LISTING FIELDS -->
+          <div id="millListingFieldsGroup" class="hidden space-y-3.5">
+            <div>
+              <label for="millBusinessName" class="block text-xs font-bold text-charcoal mb-1">Business Name *</label>
+              <input id="millBusinessName" type="text" placeholder="e.g. Ocmulgee Hardwood Sawmill" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
+            </div>
 
-          <div>
-            <label for="subNotes" class="block text-xs font-bold text-charcoal mb-1">Additional Species Rates or Notes</label>
-            <textarea id="subNotes" rows="2" placeholder="Paste multiple species rates, minimum order notes, or sponsorship questions..." class="w-full px-3.5 py-2 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="millCityInput" class="block text-xs font-bold text-charcoal mb-1">City &amp; County *</label>
+                <input id="millCityInput" type="text" placeholder="e.g. Monticello, Jasper County" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
+              </div>
+              <div>
+                <label for="millRegionSelect" class="block text-xs font-bold text-charcoal mb-1">Georgia Region *</label>
+                <select id="millRegionSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pine">
+                  <option value="Middle Georgia">Middle Georgia</option>
+                  <option value="Metro Atlanta">Metro Atlanta</option>
+                  <option value="North Georgia">North Georgia</option>
+                  <option value="South Georgia">South Georgia</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="millContactInput" class="block text-xs font-bold text-charcoal mb-1">Phone &amp; Website *</label>
+              <input id="millContactInput" type="text" placeholder="e.g. (706) 555-0199 • https://examplemill.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
+            </div>
+
+            <div>
+              <label for="millWoodsInput" class="block text-xs font-bold text-charcoal mb-1">Primary Woods Stocked &amp; Prices (if available) *</label>
+              <textarea id="millWoodsInput" rows="2" placeholder="e.g. 4/4 White Oak, 4/4 Yellow Poplar, 8/4 Black Walnut, Live Edge Slabs" class="w-full px-3.5 py-2 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine"></textarea>
+            </div>
+
+            <div>
+              <label for="millServicesInput" class="block text-xs font-bold text-charcoal mb-1">Services Offered</label>
+              <input id="millServicesInput" type="text" placeholder="e.g. Public Walk-Ins, Kiln Dried, S2S/S4S, Custom Milling" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder text-sm focus:outline-none focus:ring-2 focus:ring-pine" />
+            </div>
+
+            <div class="flex items-center gap-2.5 bg-stoneBg p-3 rounded-xl border border-stoneBorder">
+              <input id="millFeaturedCheckbox" type="checkbox" class="w-4 h-4 rounded text-pine focus:ring-pine cursor-pointer" />
+              <label for="millFeaturedCheckbox" class="text-xs font-semibold text-charcoal cursor-pointer">
+                Interested in Featured Georgia Partner placement for this yard
+              </label>
+            </div>
           </div>
 
           <!-- Generated Summary Output Box (Shown after submit) -->
@@ -1047,7 +478,7 @@
             <pre id="submissionSummaryText" class="text-xs font-mono bg-white p-3 rounded-lg border border-stoneBorder whitespace-pre-wrap text-charcoal"></pre>
             <div class="flex flex-wrap gap-2">
               <a id="mailtoSubmitLink" href="mailto:boardfootindex@gmail.com" class="flex-1 py-2.5 px-3 rounded-xl bg-pine hover:bg-pineHover text-white font-semibold text-xs text-center transition">
-                Open in Email App &rarr;
+                Send via Email App &rarr;
               </a>
               <button type="button" id="copySubmissionBtn" class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-stoneBg text-charcoal border border-stoneBorder font-semibold text-xs transition cursor-pointer">
                 Copy Summary
@@ -1060,7 +491,7 @@
               Cancel
             </button>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-amberOak hover:bg-amberOakHover text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer">
-              Generate Submission
+              Format Submission
             </button>
           </div>
         </form>
@@ -1069,258 +500,225 @@
   </div>
 
   <!-- =====================================================================
-       8. YARD DETAILS DRAWER / MODAL
-  ====================================================================== -->
-  <div id="yardDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/80 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl max-w-lg w-full border border-stoneBorder shadow-2xl overflow-hidden">
-      <div class="bg-pine text-white px-5 py-4 flex items-center justify-between">
-        <div>
-          <span id="detailRegionBadge" class="text-[10px] font-mono uppercase tracking-wider text-emerald-200 font-bold">Georgia Sawmill</span>
-          <h3 id="detailMillName" class="text-lg font-bold text-white">Mill Name</h3>
-        </div>
-        <button type="button" onclick="closeYardDetailModal()" class="p-1.5 rounded-lg text-emerald-200 hover:text-white hover:bg-white/10 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div id="yardDetailBody" class="p-5 space-y-4 text-sm">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       9. VANILLA JAVASCRIPT APPLICATION LOGIC & DATA CONFIGURATION
+       8. VANILLA JAVASCRIPT APPLICATION LOGIC & COMPANY-FIRST DATA MODEL
   ====================================================================== -->
   <script>
     /**
      * =========================================================================
-     * OWNER CONFIGURATION: GEORGIA LUMBER PRICE DATA (GA_PRICE_DATA)
+     * OWNER CONFIGURATION: GEORGIA SAWMILLS & COMPANY WOOD LISTINGS (GA_MILLS)
      * -------------------------------------------------------------------------
-     * HOW TO UPDATE PRICES AS MILLS ONBOARD:
-     * Replace `null` with a numeric $/BF price (e.g., 6.75) for `rough` or `s4s`,
-     * and increment `yardsReporting` (e.g., 2). Both the Price Index Table and
-     * the Project Takeoff Calculator will update automatically!
-     * =========================================================================
-     */
-    const GA_PRICE_DATA = [
-      {
-        id: 'white-oak',
-        species: 'White Oak',
-        grade: '4/4 FAS & #1 Common',
-        regions: {
-          'all':            { rough: null, s4s: null, yardsReporting: 0 },
-          'Middle Georgia': { rough: null, s4s: null, yardsReporting: 0 },
-          'Metro Atlanta':  { rough: null, s4s: null, yardsReporting: 0 },
-          'North Georgia':  { rough: null, s4s: null, yardsReporting: 0 },
-          'South Georgia':  { rough: null, s4s: null, yardsReporting: 0 }
-        }
-      },
-      {
-        id: 'red-oak',
-        species: 'Red Oak',
-        grade: '4/4 FAS',
-        regions: {
-          'all':            { rough: null, s4s: null, yardsReporting: 0 },
-          'Middle Georgia': { rough: null, s4s: null, yardsReporting: 0 },
-          'Metro Atlanta':  { rough: null, s4s: null, yardsReporting: 0 },
-          'North Georgia':  { rough: null, s4s: null, yardsReporting: 0 },
-          'South Georgia':  { rough: null, s4s: null, yardsReporting: 0 }
-        }
-      },
-      {
-        id: 'yellow-poplar',
-        species: 'Yellow Poplar',
-        grade: '4/4 FAS',
-        regions: {
-          'all':            { rough: null, s4s: null, yardsReporting: 0 },
-          'Middle Georgia': { rough: null, s4s: null, yardsReporting: 0 },
-          'Metro Atlanta':  { rough: null, s4s: null, yardsReporting: 0 },
-          'North Georgia':  { rough: null, s4s: null, yardsReporting: 0 },
-          'South Georgia':  { rough: null, s4s: null, yardsReporting: 0 }
-        }
-      },
-      {
-        id: 'black-walnut',
-        species: 'Black Walnut',
-        grade: '4/4 FAS',
-        regions: {
-          'all':            { rough: null, s4s: null, yardsReporting: 0 },
-          'Middle Georgia': { rough: null, s4s: null, yardsReporting: 0 },
-          'Metro Atlanta':  { rough: null, s4s: null, yardsReporting: 0 },
-          'North Georgia':  { rough: null, s4s: null, yardsReporting: 0 },
-          'South Georgia':  { rough: null, s4s: null, yardsReporting: 0 }
-        }
-      },
-      {
-        id: 'southern-yellow-pine',
-        species: 'Southern Yellow Pine',
-        grade: 'Dimensional / Clear',
-        regions: {
-          'all':            { rough: null, s4s: null, yardsReporting: 0 },
-          'Middle Georgia': { rough: null, s4s: null, yardsReporting: 0 },
-          'Metro Atlanta':  { rough: null, s4s: null, yardsReporting: 0 },
-          'North Georgia':  { rough: null, s4s: null, yardsReporting: 0 },
-          'South Georgia':  { rough: null, s4s: null, yardsReporting: 0 }
-        }
-      },
-      {
-        id: 'hard-maple',
-        species: 'Hard Maple',
-        grade: '4/4 FAS',
-        regions: {
-          'all':            { rough: null, s4s: null, yardsReporting: 0 },
-          'Middle Georgia': { rough: null, s4s: null, yardsReporting: 0 },
-          'Metro Atlanta':  { rough: null, s4s: null, yardsReporting: 0 },
-          'North Georgia':  { rough: null, s4s: null, yardsReporting: 0 },
-          'South Georgia':  { rough: null, s4s: null, yardsReporting: 0 }
-        }
-      },
-      {
-        id: 'black-cherry',
-        species: 'Black Cherry',
-        grade: '4/4 FAS',
-        regions: {
-          'all':            { rough: null, s4s: null, yardsReporting: 0 },
-          'Middle Georgia': { rough: null, s4s: null, yardsReporting: 0 },
-          'Metro Atlanta':  { rough: null, s4s: null, yardsReporting: 0 },
-          'North Georgia':  { rough: null, s4s: null, yardsReporting: 0 },
-          'South Georgia':  { rough: null, s4s: null, yardsReporting: 0 }
-        }
-      },
-      {
-        id: 'cypress',
-        species: 'Cypress',
-        grade: '4/4 Select / Pecky',
-        regions: {
-          'all':            { rough: null, s4s: null, yardsReporting: 0 },
-          'Middle Georgia': { rough: null, s4s: null, yardsReporting: 0 },
-          'Metro Atlanta':  { rough: null, s4s: null, yardsReporting: 0 },
-          'North Georgia':  { rough: null, s4s: null, yardsReporting: 0 },
-          'South Georgia':  { rough: null, s4s: null, yardsReporting: 0 }
-        }
-      }
-    ];
-
-    /**
-     * =========================================================================
-     * VERIFIED GEORGIA SAWMILLS & HARDWOOD YARDS DIRECTORY (GA_MILLS)
+     * Each company card displays its own `woodListings` array directly beneath
+     * the company's header and contact details.
+     *
+     * HOW TO UPDATE A COMPANY'S PRICES:
+     * Find the company below, locate the wood entry inside `woodListings`, and
+     * replace `pricePerBf: null` with a number (e.g., `pricePerBf: 6.75`).
+     * Both the company's card table AND the Statewide Benchmark table will
+     * update automatically!
      * =========================================================================
      */
     const GA_MILLS = [
       {
-        id: 'the-wood-yard',
-        name: 'The Wood Yard',
-        city: 'Concord',
-        state: 'GA',
-        region: 'Middle Georgia',
-        address: '122 Main St, Concord, GA 30206',
-        phone: '(770) 468-8588',
-        phoneRaw: '+17704688588',
-        priceStatus: 'Price Sheet: Pending Onboarding',
-        species: ['White Oak', 'Red Oak', 'Yellow Poplar', 'Black Walnut', 'Hard Maple', 'Black Cherry', 'Cypress', 'Live Edge'],
-        services: ['Public Walk-Ins', 'Kiln Dried', 'Surfaced / Dressed', 'Rough-Sawn'],
-        highlights: 'Hardwood & Specialty Lumber, Kiln Dried, Live Edge Slabs, Marine Lumber. Public Walk-Ins Welcome.'
-      },
-      {
-        id: 'peach-state-lumber',
-        name: 'Peach State Lumber Products Inc.',
-        city: 'Kennesaw',
-        state: 'GA',
-        region: 'Metro Atlanta',
-        address: '4000 Moon Station Rd NW, Kennesaw, GA 30144',
-        phone: '(770) 428-3622',
-        phoneRaw: '+17704283622',
-        priceStatus: 'Price Sheet: Pending Onboarding',
-        species: ['White Oak', 'Red Oak', 'Yellow Poplar', 'Black Walnut', 'Hard Maple', 'Black Cherry', 'Cypress', 'Live Edge'],
-        services: ['Public Walk-Ins', 'Kiln Dried', 'Surfaced / Dressed', 'Rough-Sawn'],
-        highlights: 'Domestic & Exotic Hardwoods, Air/Kiln Dried, Live Edge Slabs, Local Delivery. Public Walk-Ins Welcome.'
-      },
-      {
         id: 'jasper-county-lumber',
         name: 'Jasper County Lumber Co.',
+        featured: true,
         city: 'Monticello',
+        county: 'Jasper County',
         state: 'GA',
         region: 'Middle Georgia',
         address: '262 Southern Ave, Monticello, GA 31064',
         phone: '(706) 468-2999',
         phoneRaw: '+17064682999',
-        priceStatus: 'Price Sheet: Pending Onboarding',
-        species: ['Southern Yellow Pine'],
-        services: ['Kiln Dried', 'Surfaced / Dressed', 'Rough-Sawn'],
-        highlights: 'Southern Yellow Pine & Structural Lumber production located in the heart of Middle Georgia.'
+        website: '',
+        services: ['Kiln Dried', 'S2S/S4S', 'Rough-Sawn'],
+        highlights: 'Southern Yellow Pine & structural lumber production located in Monticello, serving Middle Georgia builders and yards.',
+        woodListings: [
+          { species: 'Southern Yellow Pine', thickness: '4/4 & Dimensional', condition: 'Kiln-Dried / S4S', pricePerBf: null },
+          { species: 'Southern Yellow Pine', thickness: '8/4 Timbers', condition: 'Rough-Sawn', pricePerBf: null }
+        ]
+      },
+      {
+        id: 'the-wood-yard',
+        name: 'The Wood Yard',
+        featured: true,
+        city: 'Concord',
+        county: 'Pike County',
+        state: 'GA',
+        region: 'Middle Georgia',
+        address: '122 Main St, Concord, GA 30206',
+        phone: '(770) 468-8588',
+        phoneRaw: '+17704688588',
+        website: '',
+        services: ['Public Walk-Ins', 'Kiln Dried', 'S2S/S4S', 'Rough-Sawn', 'Live Edge Slabs'],
+        highlights: 'Retail hardwood & specialty lumber yard welcoming walk-in woodworkers with kiln-dried boards, marine lumber, and live edge slabs.',
+        woodListings: [
+          { species: 'White Oak', thickness: '4/4', condition: 'Kiln-Dried / Rough', pricePerBf: null },
+          { species: 'Red Oak', thickness: '4/4', condition: 'Kiln-Dried / S2S', pricePerBf: null },
+          { species: 'Yellow Poplar', thickness: '4/4', condition: 'Kiln-Dried / S2S', pricePerBf: null },
+          { species: 'Black Walnut', thickness: '8/4', condition: 'Kiln-Dried / Rough', pricePerBf: null },
+          { species: 'Live Edge Slabs', thickness: '8/4 – 12/4', condition: 'Kiln-Dried Slab', pricePerBf: null }
+        ]
+      },
+      {
+        id: 'woodpecker-sawmill',
+        name: 'Woodpecker Sawmill',
+        featured: false,
+        city: 'Covington',
+        county: 'Newton County',
+        state: 'GA',
+        region: 'Middle Georgia',
+        address: 'Covington, GA 30014',
+        phone: 'Contact via Directory',
+        phoneRaw: '',
+        website: '',
+        services: ['Public Walk-Ins', 'Custom Milling', 'Rough-Sawn', 'Live Edge Slabs'],
+        highlights: 'Local custom sawmill in Covington offering rough-sawn Georgia hardwoods, pine, and live edge slabs milled to order.',
+        woodListings: [
+          { species: 'White Oak', thickness: '4/4 & 8/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Yellow Poplar', thickness: '4/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Southern Yellow Pine', thickness: '4/4 & 8/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Live Edge Slabs', thickness: '8/4', condition: 'Air-Dried Slab', pricePerBf: null }
+        ]
       },
       {
         id: 'macon-hardwood',
         name: 'Macon Hardwood LLC',
+        featured: false,
         city: 'Macon',
+        county: 'Bibb County',
         state: 'GA',
         region: 'Middle Georgia',
         address: 'Macon, GA',
         phone: '(478) 405-2299',
         phoneRaw: '+14784052299',
-        priceStatus: 'Price Sheet: Pending Onboarding',
-        species: ['White Oak', 'Red Oak', 'Yellow Poplar', 'Hard Maple', 'Black Cherry'],
-        services: ['Public Walk-Ins', 'Kiln Dried', 'Surfaced / Dressed'],
-        highlights: 'Hardwood Lumber & Flooring Supply serving Macon and Central Georgia contractors and woodworkers.'
+        website: '',
+        services: ['Public Walk-Ins', 'Kiln Dried', 'S2S/S4S'],
+        highlights: 'Hardwood lumber and flooring supplier serving Macon and Central Georgia cabinetmakers, remodelers, and hobbyists.',
+        woodListings: [
+          { species: 'White Oak', thickness: '4/4', condition: 'Kiln-Dried / S4S', pricePerBf: null },
+          { species: 'Red Oak', thickness: '4/4', condition: 'Kiln-Dried / S4S', pricePerBf: null },
+          { species: 'Hard Maple', thickness: '4/4', condition: 'Kiln-Dried / S2S', pricePerBf: null },
+          { species: 'Black Cherry', thickness: '4/4', condition: 'Kiln-Dried / S2S', pricePerBf: null }
+        ]
       },
       {
-        id: 'adams-woodworks',
-        name: "Adam's Woodworks",
-        city: 'Warrenton',
+        id: 'peach-state-lumber',
+        name: 'Peach State Lumber Products Inc.',
+        featured: true,
+        city: 'Kennesaw',
+        county: 'Cobb County',
         state: 'GA',
-        region: 'Middle Georgia',
-        address: '2414 Pates Mill Rd, Warrenton, GA 30828',
-        phone: '(706) 445-0100',
-        phoneRaw: '+17064450100',
-        priceStatus: 'Price Sheet: Pending Onboarding',
-        species: ['White Oak', 'Red Oak', 'Yellow Poplar', 'Southern Yellow Pine'],
-        services: ['Public Walk-Ins', 'Rough-Sawn'],
-        highlights: 'Rough-Sawn White Oak, Red Oak, Yellow Poplar, and Southern Yellow Pine milled locally in East/Middle Georgia.'
+        region: 'Metro Atlanta',
+        address: '4000 Moon Station Rd NW, Kennesaw, GA 30144',
+        phone: '(770) 428-3622',
+        phoneRaw: '+17704283622',
+        website: 'https://peachstatelumber.com',
+        services: ['Public Walk-Ins', 'Kiln Dried', 'S2S/S4S', 'Rough-Sawn', 'Live Edge Slabs'],
+        highlights: 'Full-service Metro Atlanta hardwood lumber yard stocking domestic & exotic hardwoods, surfaced S2S/S4S stock, and live edge slabs.',
+        woodListings: [
+          { species: 'White Oak', thickness: '4/4 & 8/4', condition: 'Kiln-Dried / S2S', pricePerBf: null },
+          { species: 'Black Walnut', thickness: '4/4 & 8/4', condition: 'Kiln-Dried / S2S', pricePerBf: null },
+          { species: 'Yellow Poplar', thickness: '4/4', condition: 'Kiln-Dried / S2S', pricePerBf: null },
+          { species: 'Hard Maple', thickness: '4/4', condition: 'Kiln-Dried / S2S', pricePerBf: null },
+          { species: 'Black Cherry', thickness: '4/4', condition: 'Kiln-Dried / S2S', pricePerBf: null }
+        ]
+      },
+      {
+        id: 'carltons-rare-woods',
+        name: "Carlton's Rare Woods & Veneers",
+        featured: false,
+        city: 'Atlanta',
+        county: 'Fulton County',
+        state: 'GA',
+        region: 'Metro Atlanta',
+        address: 'Atlanta, GA',
+        phone: '(404) 355-4343',
+        phoneRaw: '+14043554343',
+        website: '',
+        services: ['Public Walk-Ins', 'Kiln Dried', 'S2S/S4S', 'Live Edge Slabs'],
+        highlights: 'Atlanta specialty hardwood and veneer supplier catering to fine furniture makers, luthiers, and architectural woodworkers.',
+        woodListings: [
+          { species: 'Black Walnut', thickness: '4/4 & 8/4', condition: 'Kiln-Dried / Rough', pricePerBf: null },
+          { species: 'White Oak', thickness: '4/4', condition: 'Kiln-Dried / Quarter-Sawn', pricePerBf: null },
+          { species: 'Hard Maple', thickness: '4/4 & 8/4', condition: 'Kiln-Dried / Figured', pricePerBf: null },
+          { species: 'Black Cherry', thickness: '4/4', condition: 'Kiln-Dried / FAS', pricePerBf: null }
+        ]
       },
       {
         id: 'aa-farms-sawmill',
         name: 'AA Farms, Inc. Sawmill',
+        featured: false,
         city: 'Canon',
+        county: 'Franklin County',
         state: 'GA',
         region: 'North Georgia',
         address: '4227 Royston Hwy, Canon, GA 30520',
         phone: '(706) 376-8968',
         phoneRaw: '+17063768968',
-        priceStatus: 'Price Sheet: Pending Onboarding',
-        species: ['White Oak', 'Red Oak', 'Yellow Poplar', 'Southern Yellow Pine'],
-        services: ['Public Walk-Ins', 'Surfaced / Dressed', 'Rough-Sawn'],
-        highlights: 'Rough & Dressed Hardwood/Softwood, Custom Siding, and Tongue-and-Groove Flooring in Northeast Georgia.'
+        website: '',
+        services: ['Public Walk-Ins', 'S2S/S4S', 'Rough-Sawn', 'Custom Milling'],
+        highlights: 'Northeast Georgia sawmill producing rough and dressed hardwoods, pine siding, and tongue-and-groove flooring.',
+        woodListings: [
+          { species: 'White Oak', thickness: '4/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Red Oak', thickness: '4/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Yellow Poplar', thickness: '4/4', condition: 'Rough & Dressed', pricePerBf: null },
+          { species: 'Southern Yellow Pine', thickness: '4/4', condition: 'Dressed / T&G', pricePerBf: null }
+        ]
       },
       {
         id: '151-hoyt-sawmill',
         name: '151 Hoyt Sawmill',
+        featured: false,
         city: 'LaFayette',
+        county: 'Walker County',
         state: 'GA',
         region: 'North Georgia',
         address: '5930 Highway 151, LaFayette, GA 30728',
         phone: '(706) 260-8682',
         phoneRaw: '+17062608682',
-        priceStatus: 'Price Sheet: Pending Onboarding',
-        species: ['White Oak', 'Red Oak', 'Black Walnut', 'Black Cherry', 'Hard Maple', 'Southern Yellow Pine'],
-        services: ['Public Walk-Ins', 'Rough-Sawn'],
-        highlights: 'Rough-Sawn White Oak, Red Oak, Black Walnut, Black Cherry, Hickory, Maple, and Pine in Northwest Georgia.'
+        website: '',
+        services: ['Public Walk-Ins', 'Rough-Sawn', 'Custom Milling'],
+        highlights: 'Northwest Georgia sawmill cutting rough-sawn White Oak, Red Oak, Black Walnut, Cherry, Maple, and Southern Yellow Pine.',
+        woodListings: [
+          { species: 'White Oak', thickness: '4/4 & 8/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Black Walnut', thickness: '4/4 & 8/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Black Cherry', thickness: '4/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Hard Maple', thickness: '4/4', condition: 'Rough-Sawn', pricePerBf: null }
+        ]
       },
       {
         id: 'american-southern-forest',
         name: 'American Southern Forest Products',
+        featured: false,
         city: 'Doerun',
+        county: 'Colquitt County',
         state: 'GA',
         region: 'South Georgia',
         address: '6789 N. Hwy 133, Doerun, GA 31744',
         phone: '(229) 782-7157',
         phoneRaw: '+12297827157',
-        priceStatus: 'Price Sheet: Pending Onboarding',
-        species: ['Southern Yellow Pine', 'Yellow Poplar', 'Red Oak', 'White Oak'],
-        services: ['Rough-Sawn', 'Surfaced / Dressed'],
-        highlights: 'Southern Yellow Pine, Yellow Poplar, Red Oak, and White Oak lumber production serving South Georgia.'
+        website: '',
+        services: ['Rough-Sawn', 'S2S/S4S'],
+        highlights: 'South Georgia lumber producer supplying Southern Yellow Pine, Yellow Poplar, Red Oak, and White Oak.',
+        woodListings: [
+          { species: 'Southern Yellow Pine', thickness: '4/4 & 8/4', condition: 'Rough & Dressed', pricePerBf: null },
+          { species: 'Yellow Poplar', thickness: '4/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Red Oak', thickness: '4/4', condition: 'Rough-Sawn', pricePerBf: null },
+          { species: 'Cypress', thickness: '4/4', condition: 'Rough-Sawn', pricePerBf: null }
+        ]
       }
+    ];
+
+    const BENCHMARK_SPECIES = [
+      'White Oak',
+      'Red Oak',
+      'Yellow Poplar',
+      'Black Walnut',
+      'Southern Yellow Pine',
+      'Hard Maple',
+      'Black Cherry',
+      'Cypress',
+      'Live Edge Slabs'
     ];
 
     /* =========================================================================
@@ -1335,22 +733,52 @@
     let nextRowId = 3;
 
     /* =========================================================================
-       1. BOARD FOOT CALCULATOR LOGIC
+       1. DERIVE STATEWIDE / REGIONAL AVERAGES FROM GA_MILLS
+    ========================================================================= */
+    function computeStatewideAverages(regionFilter = 'all') {
+      return BENCHMARK_SPECIES.map(speciesName => {
+        const roughPrices = [];
+        const surfacedPrices = [];
+        const reportingMillIds = new Set();
+
+        GA_MILLS.forEach(mill => {
+          if (regionFilter !== 'all' && mill.region !== regionFilter) return;
+
+          mill.woodListings.forEach(item => {
+            if (item.species === speciesName && typeof item.pricePerBf === 'number' && !isNaN(item.pricePerBf)) {
+              reportingMillIds.add(mill.id);
+              const condLower = item.condition.toLowerCase();
+              if (condLower.includes('s2s') || condLower.includes('s4s') || condLower.includes('dressed')) {
+                surfacedPrices.push(item.pricePerBf);
+              } else {
+                roughPrices.push(item.pricePerBf);
+              }
+            }
+          });
+        });
+
+        const roughAvg = roughPrices.length > 0
+          ? roughPrices.reduce((sum, p) => sum + p, 0) / roughPrices.length
+          : null;
+        const s4sAvg = surfacedPrices.length > 0
+          ? surfacedPrices.reduce((sum, p) => sum + p, 0) / surfacedPrices.length
+          : null;
+
+        return {
+          species: speciesName,
+          roughAvg,
+          s4sAvg,
+          yardsReporting: reportingMillIds.size
+        };
+      });
+    }
+
+    /* =========================================================================
+       2. BOARD FOOT CALCULATOR LOGIC
     ========================================================================= */
     function renderCalcRows() {
       const container = document.getElementById('calcRowsContainer');
       container.innerHTML = '';
-
-      const speciesOptions = [
-        'White Oak',
-        'Red Oak',
-        'Yellow Poplar',
-        'Black Walnut',
-        'Southern Yellow Pine',
-        'Hard Maple',
-        'Black Cherry',
-        'Cypress'
-      ];
 
       calcRows.forEach((row) => {
         const rowBf = ((row.quarters / 4) * row.width * row.length * row.qty) / 12;
@@ -1392,7 +820,7 @@
             <label class="block sm:hidden text-[10px] font-bold uppercase text-slate-500 mb-0.5">Species</label>
             <select data-field="species" data-id="${row.id}"
               class="calc-input w-full px-2.5 py-2 rounded-lg border border-stoneBorder bg-white text-xs sm:text-sm font-medium text-charcoal focus:outline-none focus:ring-2 focus:ring-pine">
-              ${speciesOptions.map(sp => `<option value="${sp}" ${row.species === sp ? 'selected' : ''}>${sp}</option>`).join('')}
+              ${BENCHMARK_SPECIES.map(sp => `<option value="${sp}" ${row.species === sp ? 'selected' : ''}>${sp}</option>`).join('')}
             </select>
           </div>
 
@@ -1411,7 +839,6 @@
         container.appendChild(rowEl);
       });
 
-      // Attach listeners
       document.querySelectorAll('.calc-input').forEach(el => {
         el.addEventListener('input', handleCalcInputChange);
       });
@@ -1466,13 +893,12 @@
         const totalCost = grossBf * customRate;
         costDisplay.textContent = `$${totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         costSub.textContent = `${grossBf.toFixed(2)} gross BF @ $${customRate.toFixed(2)}/BF`;
-        rateBadge.textContent = 'Custom Quote Applied';
+        rateBadge.textContent = 'Quote Rate Applied';
         rateBadge.className = 'text-[11px] font-semibold text-pine';
       } else {
-        // Check if primary species in row 1 has a verified rate in GA_PRICE_DATA
         const primarySpecies = calcRows[0]?.species;
-        const speciesObj = GA_PRICE_DATA.find(s => s.species === primarySpecies);
-        const verifiedRate = speciesObj?.regions?.[activePriceRegion]?.rough;
+        const avgObj = computeStatewideAverages(activePriceRegion).find(s => s.species === primarySpecies);
+        const verifiedRate = avgObj?.roughAvg ?? avgObj?.s4sAvg;
 
         if (verifiedRate !== null && verifiedRate !== undefined) {
           const totalCost = grossBf * verifiedRate;
@@ -1482,14 +908,13 @@
           rateBadge.className = 'text-[11px] font-semibold text-pine';
         } else {
           costDisplay.textContent = '—';
-          costSub.textContent = 'Enter $/BF quote above or submit mill sheet';
+          costSub.textContent = 'Enter $/BF quote above or check yard listings below';
           rateBadge.textContent = 'Awaiting Verified GA Rate';
           rateBadge.className = 'text-[11px] font-medium text-amberOak';
         }
       }
     }
 
-    // Waste toggle buttons
     document.querySelectorAll('.waste-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeWastePct = parseFloat(btn.dataset.waste);
@@ -1524,50 +949,242 @@
     });
 
     /* =========================================================================
-       2. GEORGIA PRICE INDEX TABLE LOGIC
+       3. COMPANY-FIRST DIRECTORY RENDERING (EACH CARD HAS ITS OWN WOOD TABLE)
+    ========================================================================= */
+    function renderDirectory(millsList) {
+      const grid = document.getElementById('directoryGrid');
+      const countEl = document.getElementById('dirResultCount');
+      countEl.textContent = millsList.length;
+      grid.innerHTML = '';
+
+      if (millsList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-stoneBorder p-8 text-center">
+            <p class="font-bold text-charcoal mb-1">No Georgia sawmills match those exact filters.</p>
+            <p class="text-sm text-slate-500 mb-4">Try clearing a service or species filter, or submit a new Georgia mill listing using the button above.</p>
+            <button type="button" onclick="resetDirectoryFilters()" class="px-4 py-2 rounded-xl bg-pine text-white text-xs font-semibold cursor-pointer">
+              Show All Georgia Yards
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      millsList.forEach(mill => {
+        const card = document.createElement('article');
+        card.className = mill.featured
+          ? 'bg-white rounded-2xl border-2 border-amberOak/60 shadow-md overflow-hidden flex flex-col justify-between'
+          : 'bg-white rounded-2xl border border-stoneBorder shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between';
+
+        const mapsQuery = encodeURIComponent(`${mill.name} ${mill.address}`);
+
+        const woodRowsHtml = mill.woodListings.map(wood => {
+          const priceCell = (typeof wood.pricePerBf === 'number' && !isNaN(wood.pricePerBf))
+            ? `<button type="button" onclick="applyIndexRateToCalc(${wood.pricePerBf}, '${wood.species}')" class="font-mono font-bold text-pine hover:underline cursor-pointer" title="Load rate into calculator">$${wood.pricePerBf.toFixed(2)} / BF</button>`
+            : `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-stoneBg border border-stoneBorder text-[11px] font-medium text-slate-600">
+                 <span class="w-1.5 h-1.5 rounded-full bg-amberOak"></span>
+                 Price Sheet Pending
+               </span>`;
+
+          return `
+            <tr class="border-t border-stoneBorder/70 hover:bg-stoneBg/50 transition">
+              <td class="py-2.5 px-3.5 font-semibold text-charcoal text-xs sm:text-sm">${wood.species}</td>
+              <td class="py-2.5 px-2.5 font-mono text-xs text-slate-600">${wood.thickness}</td>
+              <td class="py-2.5 px-2.5 text-xs text-slate-600">${wood.condition}</td>
+              <td class="py-2.5 px-3.5 text-right whitespace-nowrap">${priceCell}</td>
+            </tr>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <!-- Company Header Block -->
+            <div class="p-5 sm:p-6 pb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-pineLight text-pine">
+                    ${mill.region} &bull; ${mill.city}, ${mill.state}
+                  </span>
+                  ${mill.featured ? `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                      <svg class="w-3 h-3 text-amberOak" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                      Featured Georgia Partner
+                    </span>
+                  ` : ''}
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">${mill.county}</span>
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-extrabold text-charcoal mb-1.5">${mill.name}</h3>
+
+              <!-- Address, Phone & Website Row -->
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-600 mb-3">
+                <a href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-pine transition">
+                  <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>${mill.address}</span>
+                </a>
+                ${mill.phoneRaw ? `
+                  <a href="tel:${mill.phoneRaw}" class="inline-flex items-center gap-1.5 font-mono font-semibold text-charcoal hover:text-pine transition">
+                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span>${mill.phone}</span>
+                  </a>
+                ` : ''}
+                ${mill.website ? `
+                  <a href="${mill.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-pine hover:underline">
+                    <span>Website &nearr;</span>
+                  </a>
+                ` : ''}
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3.5">
+                ${mill.highlights}
+              </p>
+
+              <!-- Yard Services Tags -->
+              <div class="flex flex-wrap gap-1.5">
+                ${mill.services.map(srv => `
+                  <span class="px-2.5 py-0.5 rounded-md bg-charcoal text-white text-[11px] font-medium">${srv}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- DEDICATED COMPANY WOOD & PRICING TABLE DIRECTLY UNDERNEATH -->
+            <div class="bg-stoneBg/60 border-t border-stoneBorder">
+              <div class="px-4 py-2 bg-stoneBg border-b border-stoneBorder flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                  Stocked &amp; Promoted Woods (${mill.woodListings.length})
+                </span>
+                <span class="text-[11px] text-slate-500">Rate ($/BF)</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-white/60">
+                      <th class="py-1.5 px-3.5">Species</th>
+                      <th class="py-1.5 px-2.5">Thickness</th>
+                      <th class="py-1.5 px-2.5">Grade / Milling</th>
+                      <th class="py-1.5 px-3.5 text-right">Price ($/BF)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white">
+                    ${woodRowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterDirectory() {
+      const searchVal = document.getElementById('dirSearchInput').value.trim().toLowerCase();
+      const regionVal = document.getElementById('dirRegionSelect').value;
+      const speciesVal = document.getElementById('dirSpeciesSelect').value;
+      const serviceVal = document.getElementById('dirServiceSelect').value;
+
+      // Keep region tabs synced with dropdown
+      document.querySelectorAll('.dir-region-tab').forEach(tab => {
+        if (tab.dataset.dirRegion === regionVal) {
+          tab.className = 'dir-region-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-charcoal text-white transition cursor-pointer';
+        } else {
+          tab.className = 'dir-region-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer';
+        }
+      });
+
+      const filtered = GA_MILLS.filter(mill => {
+        const millSpeciesList = mill.woodListings.map(w => w.species);
+
+        const matchesSearch =
+          !searchVal ||
+          mill.name.toLowerCase().includes(searchVal) ||
+          mill.city.toLowerCase().includes(searchVal) ||
+          mill.county.toLowerCase().includes(searchVal) ||
+          mill.address.toLowerCase().includes(searchVal) ||
+          millSpeciesList.some(sp => sp.toLowerCase().includes(searchVal));
+
+        const matchesRegion = regionVal === 'all' || mill.region === regionVal;
+        const matchesSpecies = speciesVal === 'all' || millSpeciesList.includes(speciesVal);
+        const matchesService = serviceVal === 'all' || mill.services.includes(serviceVal);
+
+        return matchesSearch && matchesRegion && matchesSpecies && matchesService;
+      });
+
+      // Sort featured partners to the top
+      filtered.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+      renderDirectory(filtered);
+    }
+
+    function resetDirectoryFilters() {
+      document.getElementById('dirSearchInput').value = '';
+      document.getElementById('dirRegionSelect').value = 'all';
+      document.getElementById('dirSpeciesSelect').value = 'all';
+      document.getElementById('dirServiceSelect').value = 'all';
+      filterDirectory();
+    }
+
+    function jumpToRegion(regionName) {
+      document.getElementById('dirRegionSelect').value = regionName;
+      filterDirectory();
+      document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.dir-region-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.getElementById('dirRegionSelect').value = tab.dataset.dirRegion;
+        filterDirectory();
+      });
+    });
+
+    document.getElementById('dirSearchInput').addEventListener('input', filterDirectory);
+    document.getElementById('dirRegionSelect').addEventListener('change', filterDirectory);
+    document.getElementById('dirSpeciesSelect').addEventListener('change', filterDirectory);
+    document.getElementById('dirServiceSelect').addEventListener('change', filterDirectory);
+    document.getElementById('resetDirFiltersBtn').addEventListener('click', resetDirectoryFilters);
+
+    /* =========================================================================
+       4. COMPACT STATEWIDE BENCHMARK TABLE (AUTO-CALCULATED FROM GA_MILLS)
     ========================================================================= */
     function renderPriceTable() {
       const tbody = document.getElementById('priceTableBody');
       tbody.innerHTML = '';
 
-      GA_PRICE_DATA.forEach(item => {
-        const data = item.regions[activePriceRegion] || item.regions['all'];
+      const averages = computeStatewideAverages(activePriceRegion);
+
+      averages.forEach(item => {
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-stoneBg/60 transition';
 
-        const roughCell = data.rough !== null
-          ? `<button type="button" onclick="applyIndexRateToCalc(${data.rough}, '${item.species}')" class="font-mono font-bold text-pine hover:underline cursor-pointer" title="Use this rate in calculator">$${data.rough.toFixed(2)} / BF</button>`
-          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-stoneBg border border-stoneBorder text-xs font-medium text-slate-600">
-               <span class="w-1.5 h-1.5 rounded-full bg-amberOak"></span>
-               Price Sheet Pending
+        const roughCell = item.roughAvg !== null
+          ? `<button type="button" onclick="applyIndexRateToCalc(${item.roughAvg}, '${item.species}')" class="font-mono font-bold text-pine hover:underline cursor-pointer" title="Load rate into calculator">$${item.roughAvg.toFixed(2)} / BF</button>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-stoneBg border border-stoneBorder text-xs font-medium text-slate-500">
+               Awaiting Mill Sheets
              </span>`;
 
-        const s4sCell = data.s4s !== null
-          ? `<button type="button" onclick="applyIndexRateToCalc(${data.s4s}, '${item.species}')" class="font-mono font-bold text-pine hover:underline cursor-pointer" title="Use this rate in calculator">$${data.s4s.toFixed(2)} / BF</button>`
-          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-stoneBg border border-stoneBorder text-xs font-medium text-slate-600">
-               <span class="w-1.5 h-1.5 rounded-full bg-amberOak"></span>
-               Price Sheet Pending
+        const s4sCell = item.s4sAvg !== null
+          ? `<button type="button" onclick="applyIndexRateToCalc(${item.s4sAvg}, '${item.species}')" class="font-mono font-bold text-pine hover:underline cursor-pointer" title="Load rate into calculator">$${item.s4sAvg.toFixed(2)} / BF</button>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-stoneBg border border-stoneBorder text-xs font-medium text-slate-500">
+               Awaiting Mill Sheets
              </span>`;
 
-        const yardsLabel = data.yardsReporting > 0
-          ? `<span class="font-mono font-semibold text-pine">${data.yardsReporting} Verified Yard${data.yardsReporting > 1 ? 's' : ''}</span>`
-          : `<span class="text-xs text-slate-400">Onboarding Yards</span>`;
+        const yardsLabel = item.yardsReporting > 0
+          ? `<span class="font-mono font-semibold text-pine">${item.yardsReporting} Reporting Yard${item.yardsReporting > 1 ? 's' : ''}</span>`
+          : `<span class="text-xs text-slate-400">0 Priced Sheets Yet</span>`;
 
         tr.innerHTML = `
-          <td class="py-3.5 px-5 font-bold text-charcoal">${item.species}</td>
-          <td class="py-3.5 px-4 font-mono text-xs text-slate-600">${item.grade}</td>
-          <td class="py-3.5 px-4">${roughCell}</td>
-          <td class="py-3.5 px-4">${s4sCell}</td>
-          <td class="py-3.5 px-4">${yardsLabel}</td>
-          <td class="py-3.5 px-5 text-right">
-            <button
-              type="button"
-              onclick="openSubmissionModal('price', '', '${item.species}')"
-              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-pineLight hover:bg-emerald-100 text-pine font-semibold text-xs border border-pine/20 transition cursor-pointer"
-            >
-              + Submit Rate
-            </button>
-          </td>
+          <td class="py-3 px-5 font-bold text-charcoal">${item.species}</td>
+          <td class="py-3 px-4">${roughCell}</td>
+          <td class="py-3 px-4">${s4sCell}</td>
+          <td class="py-3 px-5 text-right">${yardsLabel}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1585,12 +1202,11 @@
       document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Price region tab switching
     document.querySelectorAll('.price-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         activePriceRegion = tab.dataset.region;
         document.querySelectorAll('.price-tab').forEach(t => {
-          t.className = 'price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-stoneBg transition cursor-pointer';
+          t.className = 'price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-charcoal hover:bg-white transition cursor-pointer';
         });
         tab.className = 'price-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-charcoal text-white transition cursor-pointer';
         document.getElementById('activeRegionFooterLabel').textContent =
@@ -1601,212 +1217,28 @@
     });
 
     /* =========================================================================
-       3. SAWMILL & HARDWOOD DIRECTORY LOGIC
+       5. TWO-BUTTON SUBMISSION MODAL LOGIC
     ========================================================================= */
-    function renderDirectory(millsList) {
-      const grid = document.getElementById('directoryGrid');
-      const countEl = document.getElementById('dirResultCount');
-      countEl.textContent = millsList.length;
-      grid.innerHTML = '';
+    function populateModalMillDropdown() {
+      const select = document.getElementById('priceMillSelect');
+      select.innerHTML = GA_MILLS.map(m =>
+        `<option value="${m.name} (${m.city}, GA)">${m.name} — ${m.city}, GA (${m.region})</option>`
+      ).join('') + `<option value="OTHER">Other Georgia Sawmill / Yard...</option>`;
+    }
 
-      if (millsList.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-stoneBorder p-8 text-center">
-            <p class="font-bold text-charcoal mb-1">No Georgia yards match those exact filters.</p>
-            <p class="text-sm text-slate-500 mb-4">Try clearing a service or species filter, or submit a local Georgia sawmill to add it to the directory.</p>
-            <button type="button" onclick="resetDirectoryFilters()" class="px-4 py-2 rounded-xl bg-pine text-white text-xs font-semibold cursor-pointer">
-              Show All Georgia Yards
-            </button>
-          </div>
-        `;
-        return;
+    document.getElementById('priceMillSelect').addEventListener('change', (e) => {
+      const otherWrap = document.getElementById('priceOtherMillWrap');
+      if (e.target.value === 'OTHER') {
+        otherWrap.classList.remove('hidden');
+      } else {
+        otherWrap.classList.add('hidden');
       }
+    });
 
-      millsList.forEach(mill => {
-        const card = document.createElement('article');
-        card.className = 'bg-white rounded-2xl border border-stoneBorder p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between';
-
-        card.innerHTML = `
-          <div>
-            <!-- Top Region & Onboarding Badges -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-pineLight text-pine">
-                ${mill.region} &bull; ${mill.city}, ${mill.state}
-              </span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-amber-50 text-amber-900 border border-amber-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-amberOak"></span>
-                ${mill.priceStatus}
-              </span>
-            </div>
-
-            <!-- Mill Title & Contact Info -->
-            <h3 class="text-lg sm:text-xl font-extrabold text-charcoal mb-1">${mill.name}</h3>
-            <div class="text-xs sm:text-sm text-slate-600 space-y-1 mb-3">
-              <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>${mill.address}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                <a href="tel:${mill.phoneRaw}" class="font-mono font-semibold text-charcoal hover:text-pine transition">${mill.phone}</a>
-              </div>
-            </div>
-
-            <!-- Highlights -->
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              ${mill.highlights}
-            </p>
-
-            <!-- Service & Species Tags -->
-            <div class="flex flex-wrap gap-1.5 mb-5">
-              ${mill.services.map(srv => `
-                <span class="px-2 py-0.5 rounded bg-charcoal text-white text-[11px] font-medium">${srv}</span>
-              `).join('')}
-              ${mill.species.slice(0, 4).map(sp => `
-                <span class="px-2 py-0.5 rounded bg-stoneBg border border-stoneBorder text-slate-700 text-[11px] font-medium">${sp}</span>
-              `).join('')}
-              ${mill.species.length > 4 ? `<span class="px-2 py-0.5 rounded bg-stoneBg text-slate-500 text-[11px]">+${mill.species.length - 4} more</span>` : ''}
-            </div>
-          </div>
-
-          <!-- Card Footer Buttons -->
-          <div class="pt-4 border-t border-stoneBorder flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onclick="openSubmissionModal('price', '${mill.name.replace(/'/g, "\\'")}')"
-              class="flex-1 py-2.5 px-3.5 rounded-xl bg-pine hover:bg-pineHover text-white font-semibold text-xs text-center transition cursor-pointer"
-            >
-              Submit / Update Price Sheet
-            </button>
-            <button
-              type="button"
-              onclick="openYardDetailModal('${mill.id}')"
-              class="py-2.5 px-3.5 rounded-xl bg-stoneBg hover:bg-stoneBorder/70 text-charcoal font-semibold text-xs border border-stoneBorder transition cursor-pointer"
-            >
-              View Yard Details
-            </button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function filterDirectory() {
-      const searchVal = document.getElementById('dirSearchInput').value.trim().toLowerCase();
-      const regionVal = document.getElementById('dirRegionSelect').value;
-      const speciesVal = document.getElementById('dirSpeciesSelect').value;
-      const serviceVal = document.getElementById('dirServiceSelect').value;
-
-      const filtered = GA_MILLS.filter(mill => {
-        const matchesSearch =
-          !searchVal ||
-          mill.name.toLowerCase().includes(searchVal) ||
-          mill.city.toLowerCase().includes(searchVal) ||
-          mill.address.toLowerCase().includes(searchVal) ||
-          mill.highlights.toLowerCase().includes(searchVal);
-
-        const matchesRegion = regionVal === 'all' || mill.region === regionVal;
-        const matchesSpecies = speciesVal === 'all' || mill.species.includes(speciesVal);
-        const matchesService = serviceVal === 'all' || mill.services.includes(serviceVal);
-
-        return matchesSearch && matchesRegion && matchesSpecies && matchesService;
-      });
-
-      renderDirectory(filtered);
-    }
-
-    function resetDirectoryFilters() {
-      document.getElementById('dirSearchInput').value = '';
-      document.getElementById('dirRegionSelect').value = 'all';
-      document.getElementById('dirSpeciesSelect').value = 'all';
-      document.getElementById('dirServiceSelect').value = 'all';
-      renderDirectory(GA_MILLS);
-    }
-
-    function jumpToRegion(regionName) {
-      document.getElementById('dirRegionSelect').value = regionName;
-      filterDirectory();
-      document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    document.getElementById('dirSearchInput').addEventListener('input', filterDirectory);
-    document.getElementById('dirRegionSelect').addEventListener('change', filterDirectory);
-    document.getElementById('dirSpeciesSelect').addEventListener('change', filterDirectory);
-    document.getElementById('dirServiceSelect').addEventListener('change', filterDirectory);
-    document.getElementById('resetDirFiltersBtn').addEventListener('click', resetDirectoryFilters);
-
-    /* =========================================================================
-       4. YARD DETAILS MODAL LOGIC
-    ========================================================================= */
-    function openYardDetailModal(millId) {
-      const mill = GA_MILLS.find(m => m.id === millId);
-      if (!mill) return;
-
-      document.getElementById('detailRegionBadge').textContent = `${mill.region} • ${mill.city}, GA`;
-      document.getElementById('detailMillName').textContent = mill.name;
-
-      const mapsQuery = encodeURIComponent(`${mill.name} ${mill.address}`);
-
-      document.getElementById('yardDetailBody').innerHTML = `
-        <div class="bg-stoneBg p-3.5 rounded-xl border border-stoneBorder space-y-2 text-xs sm:text-sm">
-          <div><span class="font-bold text-charcoal">Address:</span> ${mill.address}</div>
-          <div><span class="font-bold text-charcoal">Phone:</span> <a href="tel:${mill.phoneRaw}" class="font-mono font-semibold text-pine underline">${mill.phone}</a></div>
-          <div><span class="font-bold text-charcoal">Index Status:</span> <span class="text-amberOak font-semibold">${mill.priceStatus}</span></div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Overview &amp; Capabilities</h4>
-          <p class="text-slate-700 leading-relaxed">${mill.highlights}</p>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Species Stocked</h4>
-          <div class="flex flex-wrap gap-1.5">
-            ${mill.species.map(sp => `<span class="px-2.5 py-1 rounded-lg bg-pineLight text-pine text-xs font-semibold">${sp}</span>`).join('')}
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-stoneBorder flex flex-wrap gap-2.5">
-          <button
-            type="button"
-            onclick="closeYardDetailModal(); openSubmissionModal('price', '${mill.name.replace(/'/g, "\\'")}')"
-            class="flex-1 py-2.5 px-4 rounded-xl bg-amberOak hover:bg-amberOakHover text-white font-semibold text-xs text-center transition cursor-pointer"
-          >
-            Submit Price Sheet for This Yard
-          </button>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="py-2.5 px-4 rounded-xl bg-charcoal hover:bg-charcoalLight text-white font-semibold text-xs text-center transition"
-          >
-            Open in Google Maps &nearr;
-          </a>
-        </div>
-      `;
-
-      const modal = document.getElementById('yardDetailModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeYardDetailModal() {
-      const modal = document.getElementById('yardDetailModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    /* =========================================================================
-       5. SUBMISSION & SPONSORSHIP MODAL LOGIC
-    ========================================================================= */
     function setModalMode(mode) {
       document.getElementById('modalModeInput').value = mode;
       const priceFields = document.getElementById('priceFieldsGroup');
+      const millFields = document.getElementById('millListingFieldsGroup');
       const titleEl = document.getElementById('modalTitle');
       const badgeEl = document.getElementById('modalBadge');
 
@@ -1818,35 +1250,25 @@
         }
       });
 
-      if (mode === 'sponsor') {
+      if (mode === 'new_mill') {
         priceFields.classList.add('hidden');
-        badgeEl.textContent = 'Regional Yard Sponsorship';
-        titleEl.textContent = 'Claim a Featured Georgia Partner Slot';
-      } else if (mode === 'new_mill') {
-        priceFields.classList.add('hidden');
-        badgeEl.textContent = 'Directory Verification';
-        titleEl.textContent = 'Add or Claim a Georgia Lumber Yard';
+        millFields.classList.remove('hidden');
+        badgeEl.textContent = 'Georgia Sawmill Directory';
+        titleEl.textContent = 'Submit a Mill Listing';
       } else {
         priceFields.classList.remove('hidden');
-        badgeEl.textContent = 'Georgia Sawmill Onboarding';
-        titleEl.textContent = 'Submit Lumber Price Sheet ($/BF)';
+        millFields.classList.add('hidden');
+        badgeEl.textContent = 'Georgia Price Sheet Update';
+        titleEl.textContent = 'Submit a Price Update';
       }
     }
 
-    function openSubmissionModal(mode = 'price', prefillMill = '', prefillSpecies = '') {
+    function openSubmissionModal(mode = 'price') {
       setModalMode(mode);
       document.getElementById('submissionResultBox').classList.add('hidden');
 
-      // Set today's date
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('subDate').value = today;
-
-      if (prefillMill) {
-        document.getElementById('subMillName').value = prefillMill;
-      }
-      if (prefillSpecies) {
-        document.getElementById('subSpecies').value = prefillSpecies;
-      }
 
       const modal = document.getElementById('submissionModal');
       modal.classList.remove('hidden');
@@ -1866,44 +1288,55 @@
     document.getElementById('submissionForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const mode = document.getElementById('modalModeInput').value;
-      const millName = document.getElementById('subMillName').value.trim();
-      const region = document.getElementById('subRegion').value;
-      const date = document.getElementById('subDate').value;
-      const contact = document.getElementById('subContact').value.trim() || 'Not provided';
-      const notes = document.getElementById('subNotes').value.trim() || 'None';
-
-      let summaryLines = [
-        `BOARD FOOT INDEX — GEORGIA SUBMISSION (${mode.toUpperCase()})`,
-        `--------------------------------------------------`,
-        `Yard / Mill: ${millName}`,
-        `Region:      ${region}`,
-        `Date:        ${date}`
-      ];
-
-      let emailSubject = `Georgia Lumber Price Submission - ${millName}`;
+      let summaryLines = [];
+      let emailSubject = '';
 
       if (mode === 'price') {
+        const selectedMill = document.getElementById('priceMillSelect').value;
+        const millName = selectedMill === 'OTHER'
+          ? (document.getElementById('priceOtherMillInput').value.trim() || 'Unspecified Georgia Yard')
+          : selectedMill;
         const species = document.getElementById('subSpecies').value;
         const thickness = document.getElementById('subThickness').value;
         const milling = document.getElementById('subMilling').value;
         const priceBf = document.getElementById('subPriceBf').value;
-        summaryLines.push(
-          `Species:     ${species} (${thickness})`,
-          `Condition:   ${milling}`,
-          `Rate ($/BF): ${priceBf ? '$' + parseFloat(priceBf).toFixed(2) + '/BF' : 'See notes / attached sheet'}`
-        );
-      } else if (mode === 'sponsor') {
-        emailSubject = `Featured Georgia Partner Inquiry - ${millName}`;
-        summaryLines.push(`Inquiry:     Featured Regional Partner Sponsorship Slot`);
-      } else {
-        emailSubject = `Add / Claim Georgia Yard Listing - ${millName}`;
-        summaryLines.push(`Inquiry:     Add or Verify Georgia Sawmill Directory Listing`);
-      }
+        const date = document.getElementById('subDate').value;
+        const notes = document.getElementById('subPriceNotes').value.trim() || 'None';
 
-      summaryLines.push(
-        `Contact:     ${contact}`,
-        `Notes:       ${notes}`
-      );
+        emailSubject = `Georgia Price Update - ${millName}`;
+        summaryLines = [
+          `BOARDFOOTINDEX.COM — GEORGIA PRICE UPDATE`,
+          `--------------------------------------------------`,
+          `Mill / Company:  ${millName}`,
+          `Wood Species:    ${species}`,
+          `Thickness:       ${thickness}`,
+          `Milling / Grade: ${milling}`,
+          `Price ($/BF):    ${priceBf ? '$' + parseFloat(priceBf).toFixed(2) + '/BF' : 'Pending / See Notes'}`,
+          `Date Observed:   ${date}`,
+          `Notes:           ${notes}`
+        ];
+      } else {
+        const businessName = document.getElementById('millBusinessName').value.trim() || 'Unspecified Business';
+        const cityCounty = document.getElementById('millCityInput').value.trim() || 'Georgia';
+        const region = document.getElementById('millRegionSelect').value;
+        const contact = document.getElementById('millContactInput').value.trim() || 'Not provided';
+        const woods = document.getElementById('millWoodsInput').value.trim() || 'Not specified';
+        const services = document.getElementById('millServicesInput').value.trim() || 'Not specified';
+        const featured = document.getElementById('millFeaturedCheckbox').checked ? 'Yes — Send Featured Partner details' : 'No — Standard Directory Listing';
+
+        emailSubject = `New Georgia Mill Listing - ${businessName}`;
+        summaryLines = [
+          `BOARDFOOTINDEX.COM — NEW GEORGIA MILL LISTING`,
+          `--------------------------------------------------`,
+          `Business Name:      ${businessName}`,
+          `City & County:      ${cityCounty}`,
+          `Georgia Region:     ${region}`,
+          `Phone & Website:    ${contact}`,
+          `Woods & Prices:     ${woods}`,
+          `Services Offered:   ${services}`,
+          `Featured Interest:  ${featured}`
+        ];
+      }
 
       const formattedText = summaryLines.join('\n');
       document.getElementById('submissionSummaryText').textContent = formattedText;
@@ -1928,21 +1361,18 @@
       setTimeout(() => { btn.textContent = 'Copy Summary'; }, 2000);
     });
 
-    // Close modals when clicking backdrop
     document.getElementById('submissionModal').addEventListener('click', (e) => {
       if (e.target.id === 'submissionModal') closeSubmissionModal();
-    });
-    document.getElementById('yardDetailModal').addEventListener('click', (e) => {
-      if (e.target.id === 'yardDetailModal') closeYardDetailModal();
     });
 
     /* =========================================================================
        INITIALIZE PAGE ON LOAD
     ========================================================================= */
     window.addEventListener('DOMContentLoaded', () => {
+      populateModalMillDropdown();
       renderCalcRows();
+      filterDirectory();
       renderPriceTable();
-      renderDirectory(GA_MILLS);
     });
   </script>
 </body>
