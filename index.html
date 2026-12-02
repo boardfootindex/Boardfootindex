@@ -1,1040 +1,1294 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-B761GN92RN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-B761GN92RN');
-</script>
- <meta name='impact-site-verification' value='03966db2-e8b7-4357-9125-db53930af402'>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BoardfootIndex | Regional Lumber Prices & Project Takeoff Estimator</title>
-<meta name="description" content="Track live regional lumber and sheet-good prices across the US, calculate board feet, and build instant project material takeoffs." />
-<meta property="og:title" content="BoardfootIndex | Regional Lumber Prices & Project Takeoff Estimator" />
-<meta property="og:description" content="Live regional lumber & sheet-good prices, board-foot calculator, and instant project takeoff estimator." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://boardfootindex.com" />
-<link rel="icon" type="image/png" href="/logo-icon.png" />
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-<style>
-* {
-  box-sizing: border-box;
-}
-body {
-  font-family: sans-serif;
-  max-width: 980px;
-  margin: 0 auto;
-  text-align: center;
-  padding: 44px 20px 60px;
-  color: #333;
-}
-.brand-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 28px;
-}
-.brand-logo {
-  max-height: clamp(72px, 11vw, 112px);
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin-bottom: 12px;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-p.subtitle {
-  font-size: 1.12rem;
-  color: #555;
-  margin: 0;
-  max-width: 680px;
-  line-height: 1.45;
-}
-.freshness-bar {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  font-size: 0.82rem;
-  color: #475569;
-}
-.freshness-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #16a34a;
-  display: inline-block;
-}
-.print-meta {
-  display: none;
-}
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B761GN92RN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B761GN92RN');
+  </script>
+  <meta name="impact-site-verification" value="03966db2-e8b7-4357-9125-db53930af402" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoardfootIndex | Regional Lumber Prices & Project Takeoff Estimator</title>
+  <meta name="description" content="Track live regional lumber and sheet-good prices across the US, calculate board feet, and build instant project material takeoffs." />
+  <meta property="og:title" content="BoardfootIndex | Regional Lumber Prices & Project Takeoff Estimator" />
+  <meta property="og:description" content="Live regional lumber & sheet-good prices, board-foot calculator, and instant project takeoff estimator." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boardfootindex.com" />
+  <link rel="icon" type="image/png" href="/logo-icon.png" />
 
-/* State Directory Callout Banner */
-.georgia-callout {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  background: linear-gradient(135deg, #15211C 0%, #1F322A 100%);
-  color: #F7F4EE;
-  border: 1px solid #15211C;
-  border-left: 5px solid #ea580c;
-  border-radius: 10px;
-  padding: 16px 20px;
-  margin-bottom: 20px;
-  text-align: left;
-}
-.georgia-callout-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  background: rgba(234, 88, 12, 0.22);
-  color: #fdba74;
-  border: 1px solid rgba(253, 186, 116, 0.4);
-  padding: 2px 8px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
-.georgia-callout h2 {
-  font-size: 1.12rem;
-  margin: 0 0 4px;
-  color: #ffffff;
-}
-.georgia-callout p {
-  font-size: 0.88rem;
-  margin: 0;
-  color: #d1d5db;
-  max-width: 620px;
-}
-.georgia-callout-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.georgia-cta-btn {
-  display: inline-block;
-  padding: 10px 16px;
-  background: #ea580c;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.9rem;
-  border-radius: 6px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.15s ease;
-}
-.georgia-cta-btn:hover {
-  background: #c2410c;
-}
-.georgia-soon-pill {
-  font-size: 0.78rem;
-  color: #9ca3af;
-  border: 1px dashed #4b5563;
-  padding: 6px 10px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
-/* Regional Map & Region Bar */
-.regional-card {
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 16px 20px;
-  margin-bottom: 24px;
-  text-align: left;
-}
-.regional-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-.regional-title-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.regional-title-group h2 {
-  font-size: 1.1rem;
-  margin: 0;
-  color: #111;
-}
-.region-pill {
-  display: inline-block;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #fff3e6;
-  color: #c2410c;
-  border: 1px solid #fdba74;
-}
-.regional-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.region-select {
-  padding: 7px 11px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 0.92rem;
-  background: #fff;
-  color: #222;
-  font-weight: 500;
-}
-.region-quick-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-}
-.region-chip {
-  padding: 5px 10px;
-  border: 1px solid #d1d5db;
-  background: #f9fafb;
-  color: #222;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.region-chip:hover {
-  background: #ffedd5;
-  border-color: #fb923c;
-}
-.region-chip.active {
-  background: #ea580c;
-  color: #fff;
-  border-color: #ea580c;
-  font-weight: 600;
-}
-.map-wrapper {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid #eee;
-  position: relative;
-}
-.map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.82rem;
-  color: #666;
-  margin-bottom: 8px;
-}
-.legend-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: center;
-}
-.legend-swatch {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  margin-right: 5px;
-  vertical-align: middle;
-  border: 1px solid #cbd5e1;
-}
-#us-map-container {
-  width: 100%;
-  max-width: 780px;
-  margin: 0 auto;
-}
-#us-map-container svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.state-path {
-  fill: #e5e7eb;
-  stroke: #ffffff;
-  stroke-width: 0.9;
-  cursor: pointer;
-  transition: fill 0.15s ease;
-}
-.state-path.has-data {
-  fill: #fed7aa;
-}
-.state-path.region-hover {
-  fill: #fb923c;
-}
-.state-path.selected {
-  fill: #ea580c;
-  stroke: #111;
-  stroke-width: 1.6;
-}
-.region-boundary {
-  fill: none;
-  stroke: #374151;
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  pointer-events: none;
-}
-.map-tooltip {
-  position: fixed;
-  pointer-events: none;
-  background: #111;
-  color: #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  z-index: 1000;
-  opacity: 0;
-  transition: opacity 0.1s ease;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-}
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 
-/* Estimator Card */
-.estimator-card {
-  background-color: #f9fafb;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 32px;
-  text-align: left;
-}
-.estimator-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.estimator-header h2 {
-  font-size: 1.25rem;
-  margin: 0;
-  color: #111;
-}
-.estimator-tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.tab-btn {
-  padding: 6px 12px;
-  border: 1px solid #ccc;
-  background: #fff;
-  color: #222;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.9rem;
-}
-.tab-btn.active {
-  background: #111;
-  color: #fff;
-  border-color: #111;
-  font-weight: 600;
-}
-.estimator-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: flex-end;
-}
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.field-group label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #555;
-}
-.field-group select,
-.field-group input {
-  padding: 9px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  background: #fff;
-  color: #222;
-}
-.field-group.grow {
-  flex: 1;
-  min-width: 220px;
-}
-.field-group.med {
-  width: 185px;
-}
-.field-group.small {
-  width: 98px;
-}
-.primary-btn {
-  padding: 9px 16px;
-  background: #111;
-  color: #fff;
-  border: 1px solid #111;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.primary-btn:hover {
-  background: #2b2b2b;
-}
-.secondary-btn {
-  padding: 7px 11px;
-  background: #fff;
-  color: #222;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.secondary-btn:hover {
-  background: #f0f0f0;
-}
-.bf-result-box {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: #fff;
-  border: 1px solid #e2e5e9;
-  border-radius: 6px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.96rem;
-}
-.bf-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-.estimate-list {
-  margin-top: 18px;
-  border-top: 1px solid #e2e5e9;
-  padding-top: 14px;
-}
-.estimate-list-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-.estimate-list-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #555;
-}
-.export-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.estimate-item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 0;
-  border-bottom: 1px solid #eceef1;
-  font-size: 0.95rem;
-}
-.estimate-item-info {
-  flex: 1;
-  min-width: 210px;
-}
-.badge-custom {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  background: #eef2ff;
-  color: #1e40af;
-  padding: 2px 6px;
-  border-radius: 4px;
-  margin-left: 6px;
-  vertical-align: middle;
-}
-.badge-region {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: #fff3e6;
-  color: #c2410c;
-  border: 1px solid #fdba74;
-  padding: 1px 6px;
-  border-radius: 4px;
-  margin-left: 6px;
-  vertical-align: middle;
-}
-.badge-baseline {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  background: #f3f4f6;
-  color: #4b5563;
-  padding: 1px 6px;
-  border-radius: 4px;
-  margin-left: 6px;
-  vertical-align: middle;
-}
-.badge-oos {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fcd34d;
-  padding: 2px 6px;
-  border-radius: 4px;
-  vertical-align: middle;
-}
-.takeoff-alt-link {
-  margin-left: 8px;
-  color: #047857;
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.takeoff-alt-link:hover {
-  text-decoration: underline;
-}
-.estimate-item-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.estimate-item-actions input {
-  width: 65px;
-  padding: 4px 8px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  text-align: center;
-}
-.remove-btn {
-  background: none;
-  border: none;
-  color: #b00020;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 1.1rem;
-  padding: 2px 6px;
-}
-.estimate-summary {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 14px;
-  padding-top: 10px;
-}
-.total-box {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #111;
-}
+  <style>
+    :root {
+      --bg-page: #F7F4EE;
+      --bg-surface: #FCFBF8;
+      --bg-subtle: #EFECE4;
+      --ink-primary: #1B2420;
+      --ink-secondary: #4D5953;
+      --ink-muted: #707C76;
+      --forest-dark: #15211C;
+      --forest-mid: #1F322A;
+      --pine-accent: #245740;
+      --pine-hover: #1B4331;
+      --brand-orange: #EA580C;
+      --brand-orange-hover: #C2410C;
+      --brand-orange-bg: #FFF3E6;
+      --brand-orange-border: #FDBA74;
+      --border-light: #DFD8CA;
+      --border-strong: #C6BCAE;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(21, 33, 28, 0.06);
+      --shadow-md: 0 6px 20px rgba(21, 33, 28, 0.08);
+    }
 
-/* Filter & Search Controls */
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-  text-align: left;
-}
-.filter-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.filter-btn {
-  padding: 8px 14px;
-  border: 1px solid #ccc;
-  background-color: #fff;
-  color: #222;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  transition: all 0.15s ease;
-}
-.filter-btn:hover {
-  background-color: #f3f4f6;
-}
-.filter-btn.active {
-  background-color: #111;
-  color: #fff;
-  border-color: #111;
-  font-weight: 600;
-}
-.search-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  margin-bottom: 14px;
-}
-.search-box {
-  padding: 9px 14px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  flex: 1;
-  min-width: 240px;
-  color: #222;
-}
-.search-box:focus {
-  outline: none;
-  border-color: #111;
-}
-.fallback-toggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.88rem;
-  color: #444;
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-/* Table */
-#prices-container {
-  overflow-x: auto;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-  text-align: left;
-}
-th, td {
-  padding: 12px 14px;
-  border-bottom: 1px solid #ddd;
-  vertical-align: top;
-}
-th {
-  background-color: #f5f5f5;
-  font-weight: 600;
-  color: #111;
-}
-th.sortable {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-}
-th.sortable:hover {
-  background-color: #eaeaea;
-}
-.sort-indicator {
-  margin-left: 6px;
-  font-size: 0.75rem;
-  color: #666;
-}
-th.sorted .sort-indicator {
-  color: #111;
-}
-tr:hover {
-  background-color: #fafafa;
-}
-tr.row-oos {
-  background-color: #fffbeb;
-}
-tr.row-oos:hover {
-  background-color: #fef3c7;
-}
-.source-cell-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 5px;
-}
-a.source-link {
-  color: #0b57d0;
-  text-decoration: none;
-  font-weight: 500;
-  white-space: nowrap;
-}
-a.source-link:hover {
-  text-decoration: underline;
-}
-a.source-link.oos-strike {
-  color: #888;
-  text-decoration: line-through;
-}
-a.backup-link {
-  color: #047857;
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-a.backup-link:hover {
-  text-decoration: underline;
-}
-.stock-note-text {
-  font-size: 0.76rem;
-  color: #92400e;
-  line-height: 1.25;
-}
-.status {
-  color: #666;
-  font-style: italic;
-  margin-top: 24px;
-}
-.result-count {
-  font-size: 0.9rem;
-  color: #666;
-  text-align: left;
-  margin-bottom: 8px;
-}
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      margin: 0;
+      padding: 0 0 64px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* Site Footer & Info Panels */
-.site-footer {
-  margin-top: 48px;
-  padding-top: 22px;
-  border-top: 1px solid #e5e7eb;
-  text-align: left;
-  font-size: 0.85rem;
-  color: #666;
-}
-.footer-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.footer-link-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  color: #374151;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: underline;
-}
-.footer-link-btn:hover {
-  color: #ea580c;
-}
-.footer-drawer {
-  display: none;
-  margin-top: 14px;
-  padding: 14px 16px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  color: #374151;
-  line-height: 1.5;
-}
-.footer-drawer.open {
-  display: block;
-}
-.footer-drawer h3 {
-  margin: 0 0 6px;
-  font-size: 0.95rem;
-  color: #111;
-}
-.footer-drawer p {
-  margin: 0;
-}
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-/* Clean Print / Save PDF Layout */
-@media print {
-  body {
-    padding: 0;
-    text-align: left;
-    color: #000;
-  }
-  .brand-header {
-    align-items: flex-start;
-    margin-bottom: 12px;
-  }
-  .brand-logo {
-    max-height: 54px;
-    margin-bottom: 6px;
-  }
-  p.subtitle,
-  .freshness-bar,
-  .georgia-callout,
-  .regional-card,
-  .estimator-tabs,
-  #panel-catalog,
-  #panel-bf,
-  .export-actions,
-  .remove-btn,
-  #clear-estimate-btn,
-  .controls,
-  .search-row,
-  #result-count,
-  #prices-container,
-  .site-footer {
-    display: none !important;
-  }
-  .print-meta {
-    display: block;
-    font-size: 0.9rem;
-    color: #555;
-    margin-bottom: 16px;
-  }
-  .estimator-card {
-    background: #fff;
-    border: none;
-    padding: 0;
-    margin: 0;
-  }
-  .estimate-list {
-    border-top: 2px solid #111;
-    margin-top: 8px;
-  }
-  .estimate-item-actions input,
-  #waste-select {
-    border: none;
-    background: transparent;
-    font-weight: 600;
-    padding: 0;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-}
-</style>
+    /* Top Brand Bar */
+    .top-bar {
+      background-color: var(--forest-dark);
+      color: #F7F4EE;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .top-nav a {
+      color: #D5DDD9;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--brand-orange);
+      color: #FFFFFF !important;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-state-pill:hover {
+      background-color: var(--brand-orange-hover);
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 20px 28px;
+    }
+
+    .brand-logo {
+      max-height: clamp(72px, 11vw, 108px);
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    p.subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 660px;
+      line-height: 1.45;
+    }
+
+    .freshness-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .freshness-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+    }
+
+    .print-meta {
+      display: none;
+    }
+
+    /* State Directory Callout Banner */
+    .georgia-callout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+      color: #F7F4EE;
+      border: 1px solid var(--forest-dark);
+      border-left: 5px solid var(--brand-orange);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      text-align: left;
+      box-shadow: var(--shadow-md);
+    }
+
+    .georgia-callout-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(234, 88, 12, 0.22);
+      color: #FDBA74;
+      border: 1px solid rgba(253, 186, 116, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .georgia-callout h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      margin: 0 0 4px;
+      color: #FFFFFF;
+    }
+
+    .georgia-callout p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: #D5DDD9;
+      max-width: 620px;
+    }
+
+    .georgia-callout-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .georgia-cta-btn {
+      display: inline-block;
+      padding: 11px 18px;
+      background: var(--brand-orange);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .georgia-cta-btn:hover {
+      background: var(--brand-orange-hover);
+    }
+
+    .georgia-soon-pill {
+      font-size: 0.78rem;
+      color: #B6C2BC;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    /* Regional Map & Region Bar */
+    .regional-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .regional-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .regional-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .regional-title-group h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .region-pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--brand-orange-bg);
+      color: var(--brand-orange-hover);
+      border: 1px solid var(--brand-orange-border);
+    }
+
+    .regional-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .region-select {
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .region-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .region-chip {
+      padding: 5px 12px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .region-chip:hover {
+      background: var(--brand-orange-bg);
+      border-color: var(--brand-orange);
+    }
+
+    .region-chip.active {
+      background: var(--brand-orange);
+      color: #FFFFFF;
+      border-color: var(--brand-orange);
+      font-weight: 600;
+    }
+
+    .map-wrapper {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+      border: 1px solid var(--border-strong);
+    }
+
+    #us-map-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    #us-map-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .state-path {
+      fill: #E4DFD5;
+      stroke: #FFFFFF;
+      stroke-width: 0.9;
+      cursor: pointer;
+      transition: fill 0.15s ease;
+    }
+
+    .state-path.has-data {
+      fill: #FED7AA;
+    }
+
+    .state-path.region-hover {
+      fill: #FB923C;
+    }
+
+    .state-path.selected {
+      fill: var(--brand-orange);
+      stroke: var(--forest-dark);
+      stroke-width: 1.6;
+    }
+
+    .region-boundary {
+      fill: none;
+      stroke: var(--forest-mid);
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .map-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Estimator Card */
+    .estimator-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 32px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .estimator-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .estimator-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .estimator-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .tab-btn.active {
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
+      font-weight: 600;
+    }
+
+    .estimator-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field-group select,
+    .field-group input {
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+    }
+
+    .field-group.grow {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .field-group.med {
+      width: 185px;
+    }
+
+    .field-group.small {
+      width: 98px;
+    }
+
+    .primary-btn {
+      padding: 9px 16px;
+      background: var(--pine-accent);
+      color: #FFFFFF;
+      border: 1px solid var(--pine-accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--pine-hover);
+    }
+
+    .secondary-btn {
+      padding: 7px 12px;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .secondary-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .bf-result-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.95rem;
+    }
+
+    .bf-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+    }
+
+    .estimate-list {
+      margin-top: 18px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+    }
+
+    .estimate-list-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .estimate-list-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .estimate-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bg-subtle);
+      font-size: 0.95rem;
+    }
+
+    .estimate-item-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .badge-custom {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #E7F3ED;
+      color: var(--pine-accent);
+      border: 1px solid #B9DEC9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-region {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--brand-orange-bg);
+      color: var(--brand-orange-hover);
+      border: 1px solid var(--brand-orange-border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-baseline {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-light);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-oos {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      padding: 2px 6px;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+
+    .takeoff-alt-link {
+      margin-left: 8px;
+      color: var(--pine-accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .takeoff-alt-link:hover {
+      text-decoration: underline;
+    }
+
+    .estimate-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .estimate-item-actions input {
+      width: 65px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #A63A2B;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.15rem;
+      padding: 2px 6px;
+    }
+
+    .estimate-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+
+    .total-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--pine-accent);
+    }
+
+    /* Filter & Search Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--ink-primary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .filter-btn.active {
+      background-color: var(--forest-dark);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
+      font-weight: 600;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      padding: 9px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      flex: 1;
+      min-width: 240px;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--forest-dark);
+    }
+
+    .fallback-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Table */
+    #prices-container {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background-color: var(--bg-subtle);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    th.sortable {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    th.sortable:hover {
+      background-color: #E5E0D5;
+    }
+
+    .sort-indicator {
+      margin-left: 6px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    th.sorted .sort-indicator {
+      color: var(--ink-primary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #F4F1EA;
+    }
+
+    tr.row-oos {
+      background-color: #FFFBEB;
+    }
+
+    tr.row-oos:hover {
+      background-color: #FEF3C7;
+    }
+
+    .mono-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    .source-cell-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    a.source-link {
+      color: var(--pine-accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    a.source-link:hover {
+      text-decoration: underline;
+    }
+
+    a.source-link.oos-strike {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    a.backup-link {
+      color: var(--brand-orange-hover);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    a.backup-link:hover {
+      text-decoration: underline;
+    }
+
+    .stock-note-text {
+      font-size: 0.76rem;
+      color: #92400E;
+      line-height: 1.25;
+    }
+
+    .status {
+      color: var(--ink-secondary);
+      font-style: italic;
+      padding: 24px;
+      margin: 0;
+    }
+
+    .result-count {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      background: var(--forest-dark);
+      color: #B6C2BC;
+      margin-top: 56px;
+      padding: 28px 0;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--brand-orange);
+      text-align: left;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #D5DDD9;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .footer-link-btn:hover {
+      color: #FDBA74;
+    }
+
+    .footer-drawer {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      color: #E5EAE7;
+      line-height: 1.55;
+    }
+
+    .footer-drawer.open {
+      display: block;
+    }
+
+    .footer-drawer h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+    }
+
+    .footer-drawer p {
+      margin: 0;
+    }
+
+    /* Clean Print / Save PDF Layout */
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        text-align: left;
+        color: #000;
+      }
+      .top-bar,
+      p.subtitle,
+      .freshness-bar,
+      .georgia-callout,
+      .regional-card,
+      .estimator-tabs,
+      #panel-catalog,
+      #panel-bf,
+      .export-actions,
+      .remove-btn,
+      #clear-estimate-btn,
+      .controls,
+      .search-row,
+      #result-count,
+      #prices-container,
+      .site-footer {
+        display: none !important;
+      }
+      .brand-header {
+        align-items: flex-start;
+        padding: 0 0 12px;
+      }
+      .brand-logo {
+        max-height: 54px;
+        margin-bottom: 6px;
+      }
+      .print-meta {
+        display: block;
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 16px;
+      }
+      .estimator-card {
+        background: #FFF;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+      .estimate-list {
+        border-top: 2px solid #111;
+        margin-top: 8px;
+      }
+      .estimate-item-actions input,
+      #waste-select {
+        border: none;
+        background: transparent;
+        font-weight: 600;
+        padding: 0;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+    }
+  </style>
 </head>
 <body>
 <div class="map-tooltip" id="map-tooltip"></div>
 
-<header class="brand-header">
-  <h1 class="sr-only">BoardfootIndex</h1>
-  <img src="/logo-horizontal.png" alt="Boardfootindex.com" class="brand-logo" />
-  <p class="subtitle">Live regional lumber & sheet-good prices, board-foot calculator, and instant project takeoff estimator.</p>
-  <div class="freshness-bar" id="freshness-bar">
-    <span class="freshness-dot"></span>
-    <span id="last-updated-text">Checking latest retail price index...</span>
-  </div>
-</header>
-<p class="print-meta" id="print-meta"></p>
-
-<!-- State Sawmill Directory Callout -->
-<section class="georgia-callout" aria-label="State Sawmill Directories">
-  <div>
-    <span class="georgia-callout-tag">Live State Directory</span>
-    <h2>Georgia Sawmills, Hardwood Yards & Local Lumber Index</h2>
-    <p>Browse verified Georgia sawmills, company-by-company stocked wood lists, and regional Lowe's & Home Depot construction lumber benchmarks.</p>
-  </div>
-  <div class="georgia-callout-actions">
-    <a href="/georgia/" class="georgia-cta-btn">Open Georgia Directory →</a>
-    <span class="georgia-soon-pill">More states coming soon</span>
-  </div>
-</section>
-
-<!-- Regional Selector & Interactive US Region Map -->
-<section class="regional-card" aria-label="Regional Lumber Pricing Map">
-  <div class="regional-header">
-    <div class="regional-title-group">
-      <h2>Regional Pricing</h2>
-      <span class="region-pill" id="active-region-badge">US — National Baseline</span>
-    </div>
-    <div class="regional-controls">
-      <label for="global-region-select" class="sr-only">Select Region</label>
-      <select id="global-region-select" class="region-select"></select>
-      <button type="button" class="secondary-btn" id="reset-region-btn" style="display: none;">Reset to US</button>
-      <button type="button" class="secondary-btn" id="toggle-map-btn">Hide Map</button>
-    </div>
-  </div>
-
-  <div class="region-quick-pills" id="region-quick-pills"></div>
-
-  <div class="map-wrapper" id="map-wrapper">
-    <div class="map-legend">
-      <span>Click any region on the map to load regional lumber prices into the estimator & table:</span>
-      <div class="legend-items">
-        <span><span class="legend-swatch" style="background: #ea580c; border-color: #111;"></span>Selected Region</span>
-        <span><span class="legend-swatch" style="background: #fed7aa;"></span>Regional Data Live</span>
-        <span><span class="legend-swatch" style="background: #e5e7eb;"></span>US Baseline</span>
-      </div>
-    </div>
-    <div id="us-map-container">
-      <p class="status" style="margin: 12px 0; text-align: center;">Loading interactive US regional map...</p>
-    </div>
-  </div>
-</section>
-
-<!-- Unified Project & Board-Foot Estimator -->
-<section class="estimator-card" aria-label="Project and Board-Foot Estimator">
-  <div class="estimator-header">
-    <h2>Project & Board-Foot Estimator</h2>
-    <div class="estimator-tabs">
-      <button type="button" class="tab-btn active" id="tab-catalog">Index Materials (Per Piece / Sheet)</button>
-      <button type="button" class="tab-btn" id="tab-bf">Custom / Rough Lumber (BF)</button>
-    </div>
-  </div>
-
-  <!-- Mode 1: Add Standard Material from Index -->
-  <div id="panel-catalog">
-    <div class="estimator-row">
-      <div class="field-group med">
-        <label for="estimator-region-select">Pricing Region</label>
-        <select id="estimator-region-select"></select>
-      </div>
-      <div class="field-group grow">
-        <label for="material-select">Select Material from Index</label>
-        <select id="material-select">
-          <option value="">Loading materials...</option>
-        </select>
-      </div>
-      <div class="field-group small">
-        <label for="material-qty">Quantity</label>
-        <input type="number" id="material-qty" min="1" step="1" value="1" />
-      </div>
-      <button type="button" class="primary-btn" id="add-to-estimate-btn">+ Add to Takeoff</button>
-    </div>
-  </div>
-
-  <!-- Mode 2: Custom Board-Foot Calculator -> Adds into Same Takeoff -->
-  <div id="panel-bf" style="display: none;">
-    <div class="estimator-row">
-      <div class="field-group med">
-        <label for="bf-label">Species / Label</label>
-        <input type="text" id="bf-label" placeholder="e.g. Rough White Oak" value="Custom Hardwood" />
-      </div>
-      <div class="field-group small">
-        <label for="bf-thickness">Thickness (in)</label>
-        <input type="number" id="bf-thickness" min="0.25" step="0.25" value="1" />
-      </div>
-      <div class="field-group small">
-        <label for="bf-width">Width (in)</label>
-        <input type="number" id="bf-width" min="0.5" step="0.5" value="6" />
-      </div>
-      <div class="field-group small">
-        <label for="bf-length">Length (ft)</label>
-        <input type="number" id="bf-length" min="1" step="1" value="8" />
-      </div>
-      <div class="field-group small">
-        <label for="bf-qty">Pieces</label>
-        <input type="number" id="bf-qty" min="1" step="1" value="1" />
-      </div>
-      <div class="field-group small">
-        <label for="bf-rate">$/BF</label>
-        <input type="number" id="bf-rate" min="0" step="0.01" value="5.34" />
-      </div>
-    </div>
-
-    <div class="bf-result-box">
-      <div class="bf-metrics" id="bf-metrics"></div>
-      <button type="button" class="primary-btn" id="add-bf-to-estimate-btn">+ Add Custom Lumber to Takeoff</button>
-    </div>
-  </div>
-
-  <!-- Shared Project Takeoff List -->
-  <div id="estimate-list-wrapper"></div>
-</section>
-
-<!-- Filter & Search Controls -->
-<div class="controls">
-  <div class="filter-buttons" id="filter-buttons">
-    <button type="button" class="filter-btn active" data-category="All">All</button>
-    <button type="button" class="filter-btn" data-category="Framing & Posts">Framing & Posts</button>
-    <button type="button" class="filter-btn" data-category="Headers & Beams">Headers & Beams</button>
-    <button type="button" class="filter-btn" data-category="Sheathing & Subfloor">Sheathing & Subfloor</button>
-    <button type="button" class="filter-btn" data-category="Trim & Paneling">Trim & Paneling</button>
-    <button type="button" class="filter-btn" data-category="Cabinet Plywood & Sheet">Cabinet Plywood & Sheet</button>
-    <button type="button" class="filter-btn" data-category="Hardwood Lumber">Hardwood Lumber</button>
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span style="font-size: 13px; color: #D5DDD9; font-weight: 500;">Regional Lumber & Sawmill Price Index</span>
+    <nav class="top-nav">
+      <a href="#regional-map">US Regional Map</a>
+      <a href="#takeoff-estimator">Takeoff Calculator</a>
+      <a href="/georgia/" class="nav-state-pill">Georgia Directory →</a>
+    </nav>
   </div>
 </div>
 
-<div class="search-row">
-  <select id="table-region-select" class="region-select" aria-label="Filter table by region"></select>
-  <input
-    type="search"
-    id="search-input"
-    class="search-box"
-    placeholder="Search material, size, region (e.g. Northeast, SE, PC), or store..."
-    aria-label="Search lumber prices"
-  />
-  <label class="fallback-toggle" id="fallback-toggle-wrapper" style="display: none;">
-    <input type="checkbox" id="include-baseline-checkbox" checked />
-    Include US baseline for unlocalized items
-  </label>
-</div>
+<div class="container">
+  <header class="brand-header">
+    <h1 class="sr-only">BoardfootIndex</h1>
+    <img src="/logo-horizontal.png" alt="BoardfootIndex.com" class="brand-logo" />
+    <p class="subtitle">Live regional lumber & sheet-good prices, board-foot calculator, and instant project takeoff estimator.</p>
+    <div class="freshness-bar" id="freshness-bar">
+      <span class="freshness-dot"></span>
+      <span id="last-updated-text">Checking latest retail price index...</span>
+    </div>
+  </header>
+  <p class="print-meta" id="print-meta"></p>
 
-<div id="result-count" class="result-count"></div>
+  <!-- State Sawmill Directory Callout -->
+  <section class="georgia-callout" aria-label="State Sawmill Directories">
+    <div>
+      <span class="georgia-callout-tag">Live State Directory</span>
+      <h2>Georgia Sawmills, Hardwood Yards & Local Lumber Index</h2>
+      <p>Browse verified Georgia sawmills, company-by-company stocked wood lists, and regional Lowe's & Home Depot construction lumber benchmarks.</p>
+    </div>
+    <div class="georgia-callout-actions">
+      <a href="/georgia/" class="georgia-cta-btn">Open Georgia Directory →</a>
+      <span class="georgia-soon-pill">More states coming soon</span>
+    </div>
+  </section>
 
-<div id="prices-container">
-  <p class="status">Loading lumber prices...</p>
+  <!-- Regional Selector & Interactive US Region Map -->
+  <section id="regional-map" class="regional-card" aria-label="Regional Lumber Pricing Map">
+    <div class="regional-header">
+      <div class="regional-title-group">
+        <h2>Regional Pricing</h2>
+        <span class="region-pill" id="active-region-badge">US — National Baseline</span>
+      </div>
+      <div class="regional-controls">
+        <label for="global-region-select" class="sr-only">Select Region</label>
+        <select id="global-region-select" class="region-select"></select>
+        <button type="button" class="secondary-btn" id="reset-region-btn" style="display: none;">Reset to US</button>
+        <button type="button" class="secondary-btn" id="toggle-map-btn">Hide Map</button>
+      </div>
+    </div>
+
+    <div class="region-quick-pills" id="region-quick-pills"></div>
+
+    <div class="map-wrapper" id="map-wrapper">
+      <div class="map-legend">
+        <span>Click any region on the map to load regional lumber prices into the estimator & table:</span>
+        <div class="legend-items">
+          <span><span class="legend-swatch" style="background: #ea580c; border-color: #15211c;"></span>Selected Region</span>
+          <span><span class="legend-swatch" style="background: #fed7aa;"></span>Regional Data Live</span>
+          <span><span class="legend-swatch" style="background: #e4dfd5;"></span>US Baseline</span>
+        </div>
+      </div>
+      <div id="us-map-container">
+        <p class="status" style="margin: 12px 0; text-align: center;">Loading interactive US regional map...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Project & Board-Foot Estimator -->
+  <section id="takeoff-estimator" class="estimator-card" aria-label="Project and Board-Foot Estimator">
+    <div class="estimator-header">
+      <h2>Project & Board-Foot Estimator</h2>
+      <div class="estimator-tabs">
+        <button type="button" class="tab-btn active" id="tab-catalog">Index Materials (Per Piece / Sheet)</button>
+        <button type="button" class="tab-btn" id="tab-bf">Custom / Rough Lumber (BF)</button>
+      </div>
+    </div>
+
+    <!-- Mode 1: Add Standard Material from Index -->
+    <div id="panel-catalog">
+      <div class="estimator-row">
+        <div class="field-group med">
+          <label for="estimator-region-select">Pricing Region</label>
+          <select id="estimator-region-select"></select>
+        </div>
+        <div class="field-group grow">
+          <label for="material-select">Select Material from Index</label>
+          <select id="material-select">
+            <option value="">Loading materials...</option>
+          </select>
+        </div>
+        <div class="field-group small">
+          <label for="material-qty">Quantity</label>
+          <input type="number" id="material-qty" min="1" step="1" value="1" />
+        </div>
+        <button type="button" class="primary-btn" id="add-to-estimate-btn">+ Add to Takeoff</button>
+      </div>
+    </div>
+
+    <!-- Mode 2: Custom Board-Foot Calculator -> Adds into Same Takeoff -->
+    <div id="panel-bf" style="display: none;">
+      <div class="estimator-row">
+        <div class="field-group med">
+          <label for="bf-label">Species / Label</label>
+          <input type="text" id="bf-label" placeholder="e.g. Rough White Oak" value="Custom Hardwood" />
+        </div>
+        <div class="field-group small">
+          <label for="bf-thickness">Thickness (in)</label>
+          <input type="number" id="bf-thickness" min="0.25" step="0.25" value="1" />
+        </div>
+        <div class="field-group small">
+          <label for="bf-width">Width (in)</label>
+          <input type="number" id="bf-width" min="0.5" step="0.5" value="6" />
+        </div>
+        <div class="field-group small">
+          <label for="bf-length">Length (ft)</label>
+          <input type="number" id="bf-length" min="1" step="1" value="8" />
+        </div>
+        <div class="field-group small">
+          <label for="bf-qty">Pieces</label>
+          <input type="number" id="bf-qty" min="1" step="1" value="1" />
+        </div>
+        <div class="field-group small">
+          <label for="bf-rate">$/BF</label>
+          <input type="number" id="bf-rate" min="0" step="0.01" value="5.34" />
+        </div>
+      </div>
+
+      <div class="bf-result-box">
+        <div class="bf-metrics" id="bf-metrics"></div>
+        <button type="button" class="primary-btn" id="add-bf-to-estimate-btn">+ Add Custom Lumber to Takeoff</button>
+      </div>
+    </div>
+
+    <!-- Shared Project Takeoff List -->
+    <div id="estimate-list-wrapper"></div>
+  </section>
+
+  <!-- Filter & Search Controls -->
+  <div class="controls">
+    <div class="filter-buttons" id="filter-buttons">
+      <button type="button" class="filter-btn active" data-category="All">All</button>
+      <button type="button" class="filter-btn" data-category="Framing & Posts">Framing & Posts</button>
+      <button type="button" class="filter-btn" data-category="Headers & Beams">Headers & Beams</button>
+      <button type="button" class="filter-btn" data-category="Sheathing & Subfloor">Sheathing & Subfloor</button>
+      <button type="button" class="filter-btn" data-category="Trim & Paneling">Trim & Paneling</button>
+      <button type="button" class="filter-btn" data-category="Cabinet Plywood & Sheet">Cabinet Plywood & Sheet</button>
+      <button type="button" class="filter-btn" data-category="Hardwood Lumber">Hardwood Lumber</button>
+    </div>
+  </div>
+
+  <div class="search-row">
+    <select id="table-region-select" class="region-select" aria-label="Filter table by region"></select>
+    <input
+      type="search"
+      id="search-input"
+      class="search-box"
+      placeholder="Search material, size, region (e.g. Northeast, SE, PC), or store..."
+      aria-label="Search lumber prices"
+    />
+    <label class="fallback-toggle" id="fallback-toggle-wrapper" style="display: none;">
+      <input type="checkbox" id="include-baseline-checkbox" checked />
+      Include US baseline for unlocalized items
+    </label>
+  </div>
+
+  <div id="result-count" class="result-count"></div>
+
+  <div id="prices-container">
+    <p class="status">Loading lumber prices...</p>
+  </div>
 </div>
 
 <!-- Footer with Methodology, Affiliate Disclosure & Disclaimer -->
 <footer class="site-footer">
-  <div class="footer-top">
-    <span>© <span id="footer-year"></span> BoardfootIndex.com · Regional Lumber & Workshop Cost Index</span>
-    <div class="footer-links">
-      <a href="/georgia/" style="color: #ea580c; font-weight: 600; text-decoration: underline;">Georgia Sawmill Directory</a>
-      <button type="button" class="footer-link-btn" data-drawer="methodology">Pricing Methodology</button>
-      <button type="button" class="footer-link-btn" data-drawer="affiliate">Affiliate Disclosure</button>
-      <button type="button" class="footer-link-btn" data-drawer="disclaimer">Estimate Disclaimer</button>
+  <div class="container">
+    <div class="footer-top">
+      <span>© <span id="footer-year"></span> BoardfootIndex.com · Regional Lumber & Workshop Cost Index</span>
+      <div class="footer-links">
+        <a href="/georgia/" style="color: #FDBA74; font-weight: 600; text-decoration: underline;">Georgia Sawmill Directory</a>
+        <button type="button" class="footer-link-btn" data-drawer="methodology">Pricing Methodology</button>
+        <button type="button" class="footer-link-btn" data-drawer="affiliate">Affiliate Disclosure</button>
+        <button type="button" class="footer-link-btn" data-drawer="disclaimer">Estimate Disclaimer</button>
+      </div>
     </div>
-  </div>
 
-  <div class="footer-drawer" id="drawer-methodology">
-    <h3>How BoardfootIndex Tracks Prices</h3>
-    <p>BoardfootIndex monitors public retail listings across major national home improvement retailers on an automated schedule. When a primary product listing goes out of stock, the index flags the item and surfaces verified backup retail listings where available. Board-foot ($/BF) rates are calculated from nominal or listed dimensions.</p>
-  </div>
+    <div class="footer-drawer" id="drawer-methodology">
+      <h3>How BoardfootIndex Tracks Prices</h3>
+      <p>BoardfootIndex monitors public retail listings across major national home improvement retailers on an automated schedule. When a primary product listing goes out of stock, the index flags the item and surfaces verified backup retail listings where available. Board-foot ($/BF) rates are calculated from nominal or listed dimensions.</p>
+    </div>
 
-  <div class="footer-drawer" id="drawer-affiliate">
-    <h3>Affiliate & Retail Link Disclosure</h3>
-    <p>Some outbound retailer links on BoardfootIndex.com (such as links to The Home Depot or Lowe's) may participate in retail affiliate programs. Clicking a store link and making a qualifying purchase may earn a small commission at no additional cost to you, which helps keep this price index and takeoff calculator free.</p>
-  </div>
+    <div class="footer-drawer" id="drawer-affiliate">
+      <h3>Affiliate & Retail Link Disclosure</h3>
+      <p>Some outbound retailer links on BoardfootIndex.com (such as links to The Home Depot or Lowe's) may participate in retail affiliate programs. Clicking a store link and making a qualifying purchase may earn a small commission at no additional cost to you, which helps keep this price index and takeoff calculator free.</p>
+    </div>
 
-  <div class="footer-drawer" id="drawer-disclaimer">
-    <h3>Project Estimate Disclaimer</h3>
-    <p>Retail lumber prices and local store inventory fluctuate frequently by ZIP code and store location. Always verify final pricing, stock availability, and structural span requirements with your local retailer or building supplier before purchasing materials.</p>
+    <div class="footer-drawer" id="drawer-disclaimer">
+      <h3>Project Estimate Disclaimer</h3>
+      <p>Retail lumber prices and local store inventory fluctuate frequently by ZIP code and store location. Always verify final pricing, stock availability, and structural span requirements with your local retailer or building supplier before purchasing materials.</p>
+    </div>
   </div>
 </footer>
 
@@ -1044,48 +1298,13 @@ const SUPABASE_ANON_KEY = 'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const US_REGIONS = [
-  {
-    code: 'US',
-    name: 'National Baseline',
-    statesLabel: 'All Regions',
-    fips: []
-  },
-  {
-    code: 'NE',
-    name: 'Northeast',
-    statesLabel: 'CT, DE, MA, MD, ME, NH, NJ, NY, PA, RI, VT',
-    fips: ['09', '10', '11', '23', '24', '25', '33', '34', '36', '42', '44', '50']
-  },
-  {
-    code: 'SE',
-    name: 'Southeast',
-    statesLabel: 'AL, FL, GA, KY, MS, NC, SC, TN, VA, WV',
-    fips: ['01', '12', '13', '21', '28', '37', '45', '47', '51', '54']
-  },
-  {
-    code: 'MW',
-    name: 'Midwest',
-    statesLabel: 'IA, IL, IN, MI, MN, MO, ND, NE, OH, SD, WI',
-    fips: ['17', '18', '19', '26', '27', '29', '31', '38', '39', '46', '55']
-  },
-  {
-    code: 'SC',
-    name: 'South Central',
-    statesLabel: 'AR, LA, OK, TX',
-    fips: ['05', '22', '40', '48']
-  },
-  {
-    code: 'MT',
-    name: 'Mountain',
-    statesLabel: 'AZ, CO, ID, MT, NM, NV, UT, WY',
-    fips: ['04', '08', '16', '30', '32', '35', '49', '56']
-  },
-  {
-    code: 'PC',
-    name: 'Pacific',
-    statesLabel: 'AK, CA, HI, OR, WA',
-    fips: ['02', '06', '15', '41', '53']
-  }
+  { code: 'US', name: 'National Baseline', statesLabel: 'All Regions', fips: [] },
+  { code: 'NE', name: 'Northeast', statesLabel: 'CT, DE, MA, MD, ME, NH, NJ, NY, PA, RI, VT', fips: ['09', '10', '11', '23', '24', '25', '33', '34', '36', '42', '44', '50'] },
+  { code: 'SE', name: 'Southeast', statesLabel: 'AL, FL, GA, KY, MS, NC, SC, TN, VA, WV', fips: ['01', '12', '13', '21', '28', '37', '45', '47', '51', '54'] },
+  { code: 'MW', name: 'Midwest', statesLabel: 'IA, IL, IN, MI, MN, MO, ND, NE, OH, SD, WI', fips: ['17', '18', '19', '26', '27', '29', '31', '38', '39', '46', '55'] },
+  { code: 'SC', name: 'South Central', statesLabel: 'AR, LA, OK, TX', fips: ['05', '22', '40', '48'] },
+  { code: 'MT', name: 'Mountain', statesLabel: 'AZ, CO, ID, MT, NM, NV, UT, WY', fips: ['04', '08', '16', '30', '32', '35', '49', '56'] },
+  { code: 'PC', name: 'Pacific', statesLabel: 'AK, CA, HI, OR, WA', fips: ['02', '06', '15', '41', '53'] }
 ];
 
 const FIPS_TO_REGION = {};
@@ -1112,8 +1331,6 @@ let activeCategory = 'All';
 let searchQuery = '';
 let sortKey = null;
 let sortDirection = 'asc';
-
-// Shared Takeoff List State
 let estimateItems = [];
 let wastePercent = 0;
 
@@ -1135,9 +1352,7 @@ function escapeHtml(val) {
 
 function isItemOutOfStock(item) {
   const status = String(item.stock_status || '').trim().toLowerCase();
-  if (status === 'out_of_stock' || status === 'out-of-stock' || status === 'oos') {
-    return true;
-  }
+  if (status === 'out_of_stock' || status === 'out-of-stock' || status === 'oos') return true;
   const note = String(item.stock_note || '').toLowerCase();
   return note.includes('out of stock') || note.includes('unavailable');
 }
@@ -1165,24 +1380,17 @@ function updateFreshnessBanner(rows) {
     const raw = row.updated_at || row.last_checked || row.created_at;
     if (!raw) return;
     const parsed = Date.parse(raw);
-    if (!Number.isNaN(parsed) && parsed > latestTs) {
-      latestTs = parsed;
-    }
+    if (!Number.isNaN(parsed) && parsed > latestTs) latestTs = parsed;
   });
 
   if (latestTs > 0) {
-    const formatted = new Date(latestTs).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    });
+    const formatted = new Date(latestTs).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     labelEl.textContent = `Index synced ${formatted} · Automated retail price & stock tracking`;
   } else {
     labelEl.textContent = 'Automated retail price & stock tracking active';
   }
 }
 
-/* Resolve items for a given region */
 function getResolvedItemsForRegion(regionCode, withFallback = true) {
   const code = (regionCode || 'US').toUpperCase();
   if (code === 'US') {
@@ -1191,9 +1399,7 @@ function getResolvedItemsForRegion(regionCode, withFallback = true) {
   }
 
   const regionRows = allPrices.filter(i => (i.state || 'US').toUpperCase() === code);
-  if (!withFallback) {
-    return regionRows;
-  }
+  if (!withFallback) return regionRows;
 
   const regionMaterialKeys = new Set(regionRows.map(normalizeMaterialKey));
   const baselineFallbackRows = allPrices.filter(i => {
@@ -1208,9 +1414,7 @@ function getRegionsWithData() {
   const counts = {};
   allPrices.forEach(item => {
     const reg = (item.state || 'US').toUpperCase();
-    if (reg !== 'US') {
-      counts[reg] = (counts[reg] || 0) + 1;
-    }
+    if (reg !== 'US') counts[reg] = (counts[reg] || 0) + 1;
   });
   return counts;
 }
@@ -1220,11 +1424,7 @@ function populateRegionControls() {
 
   const optionsHtml = US_REGIONS.map(r => {
     const count = dataCounts[r.code];
-    const tag = r.code === 'US'
-      ? ''
-      : count
-        ? ` (${count} regional)`
-        : ' (US baseline)';
+    const tag = r.code === 'US' ? '' : count ? ` (${count} regional)` : ' (US baseline)';
     return `<option value="${r.code}">${r.code === 'US' ? r.name : `${r.name} (${r.code})${tag}`}</option>`;
   }).join('');
 
@@ -1243,9 +1443,7 @@ function populateRegionControls() {
   }).join('');
 
   pillsContainer.querySelectorAll('.region-chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      setActiveRegion(btn.dataset.regionCode);
-    });
+    btn.addEventListener('click', () => setActiveRegion(btn.dataset.regionCode));
   });
 }
 
@@ -1284,7 +1482,6 @@ function setActiveRegion(newCode) {
   });
 
   repriceTakeoffForRegion(selectedRegion);
-
   populateEstimatorDropdown();
   renderEstimateList();
   renderTable();
@@ -1307,7 +1504,6 @@ function repriceTakeoffForRegion(regionCode) {
   });
 }
 
-/* ---------------- Interactive US Regional Map (D3 + TopoJSON) ---------------- */
 async function renderUSMap() {
   const container = document.getElementById('us-map-container');
   const tooltip = document.getElementById('map-tooltip');
@@ -1349,11 +1545,10 @@ async function renderUSMap() {
         const reg = FIPS_TO_REGION[id];
         if (!reg) return;
 
-        svg.selectAll('.state-path')
-          .classed('region-hover', p => {
-            const pid = String(p.id).padStart(2, '0');
-            return FIPS_TO_REGION[pid]?.code === reg.code;
-          });
+        svg.selectAll('.state-path').classed('region-hover', p => {
+          const pid = String(p.id).padStart(2, '0');
+          return FIPS_TO_REGION[pid]?.code === reg.code;
+        });
 
         const count = dataCounts[reg.code] || 0;
         tooltip.textContent = count > 0
@@ -1373,11 +1568,7 @@ async function renderUSMap() {
         const id = String(d.id).padStart(2, '0');
         const reg = FIPS_TO_REGION[id];
         if (!reg) return;
-        if (selectedRegion === reg.code) {
-          setActiveRegion('US');
-        } else {
-          setActiveRegion(reg.code);
-        }
+        setActiveRegion(selectedRegion === reg.code ? 'US' : reg.code);
       });
 
     US_REGIONS.filter(r => r.code !== 'US').forEach(reg => {
@@ -1388,10 +1579,7 @@ async function renderUSMap() {
         return aIn !== bIn;
       });
 
-      svg.append('path')
-        .datum(regBoundary)
-        .attr('class', 'region-boundary')
-        .attr('d', pathGen);
+      svg.append('path').datum(regBoundary).attr('class', 'region-boundary').attr('d', pathGen);
     });
   } catch (err) {
     console.error('Map load error:', err);
@@ -1425,13 +1613,8 @@ function renderSourceCell(item) {
     primaryHtml = `<a class="source-link${strikeClass}" href="${safeHref}" target="_blank" rel="noopener noreferrer">${primaryLabel} ↗</a>`;
   }
 
-  const oosBadgeHtml = outOfStock
-    ? `<span class="badge-oos">Out of Stock</span>`
-    : '';
-
-  const noteHtml = outOfStock && item.stock_note
-    ? `<span class="stock-note-text">${escapeHtml(item.stock_note)}</span>`
-    : '';
+  const oosBadgeHtml = outOfStock ? `<span class="badge-oos">Out of Stock</span>` : '';
+  const noteHtml = outOfStock && item.stock_note ? `<span class="stock-note-text">${escapeHtml(item.stock_note)}</span>` : '';
 
   let backupHtml = '';
   if (hasDistinctBackupUrl(item)) {
@@ -1444,12 +1627,9 @@ function renderSourceCell(item) {
   return `<div class="source-cell-stack">${primaryHtml}${oosBadgeHtml}${noteHtml}${backupHtml}</div>`;
 }
 
-/* ---------------- Unified Estimator Logic ---------------- */
 function getSortedDropdownItems() {
   const resolvedItems = getResolvedItemsForRegion(selectedRegion, true);
-  return [...resolvedItems].sort((a, b) =>
-    (a.material_name || '').localeCompare(b.material_name || '')
-  );
+  return [...resolvedItems].sort((a, b) => (a.material_name || '').localeCompare(b.material_name || ''));
 }
 
 function populateEstimatorDropdown() {
@@ -1465,9 +1645,7 @@ function populateEstimatorDropdown() {
     const matKey = normalizeMaterialKey(item);
     const priceText = item.unit_price != null ? `$${Number(item.unit_price).toFixed(2)}` : 'N/A';
     const rowReg = (item.state || 'US').toUpperCase();
-    const regionTag = selectedRegion !== 'US' && rowReg === selectedRegion
-      ? ` [${rowReg}]`
-      : '';
+    const regionTag = selectedRegion !== 'US' && rowReg === selectedRegion ? ` [${rowReg}]` : '';
     const oosTag = isItemOutOfStock(item) ? ' [OUT OF STOCK]' : '';
     return `<option value="${escapeHtml(matKey)}">${escapeHtml(item.material_name)} (${escapeHtml(item.dimensions || '')}) — ${priceText}${regionTag}${oosTag}</option>`;
   }).join('');
@@ -1507,22 +1685,15 @@ function updateBoardFootCalc() {
 }
 
 function buildTakeoffPlainText() {
-  const dateStr = new Date().toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  });
+  const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
   const regionInfo = getRegionInfo(selectedRegion);
-
   let subtotal = 0;
   let totalCustomBf = 0;
 
   const lines = estimateItems.map((entry, idx) => {
     const lineTotal = entry.unitPrice * entry.qty;
     subtotal += lineTotal;
-    if (entry.bfPerPiece) {
-      totalCustomBf += entry.bfPerPiece * entry.qty;
-    }
+    if (entry.bfPerPiece) totalCustomBf += entry.bfPerPiece * entry.qty;
     const regionPart = entry.appliedRegion ? ` (${entry.appliedRegion})` : '';
     const storePart = entry.sourceName ? ` [${entry.sourceName}]` : '';
     const oosPart = entry.outOfStock ? ' [OUT OF STOCK]' : '';
@@ -1530,8 +1701,7 @@ function buildTakeoffPlainText() {
   });
 
   const totalWithWaste = subtotal * (1 + wastePercent / 100);
-
-  const summaryLines = [
+  return [
     `BoardfootIndex — Project Material Takeoff (${regionInfo.name} · ${dateStr})`,
     `--------------------------------------------------`,
     ...lines,
@@ -1541,46 +1711,35 @@ function buildTakeoffPlainText() {
     ...(totalCustomBf > 0 ? [`Custom Lumber Volume: ${totalCustomBf.toFixed(2)} BF`] : []),
     `Estimated Total: ${formatPrice(totalWithWaste)}`,
     `Generated at https://boardfootindex.com`
-  ];
-
-  return summaryLines.join('\n');
+  ].join('\n');
 }
 
 async function copyTakeoffToClipboard(btnEl) {
   const text = buildTakeoffPlainText();
   try {
     await navigator.clipboard.writeText(text);
-    const originalText = btnEl.textContent;
-    btnEl.textContent = 'Copied! ✓';
-    setTimeout(() => {
-      btnEl.textContent = originalText;
-    }, 2000);
+    const orig = btnEl.textContent;
+    btnEl.textContent = 'Copied!';
+    setTimeout(() => { btnEl.textContent = orig; }, 2000);
   } catch {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
     document.execCommand('copy');
-    document.body.removeChild(textarea);
-
-    const originalText = btnEl.textContent;
-    btnEl.textContent = 'Copied! ✓';
-    setTimeout(() => {
-      btnEl.textContent = originalText;
-    }, 2000);
+    document.body.removeChild(ta);
+    const orig = btnEl.textContent;
+    btnEl.textContent = 'Copied!';
+    setTimeout(() => { btnEl.textContent = orig; }, 2000);
   }
 }
 
 function printTakeoff() {
   const metaEl = document.getElementById('print-meta');
   const regionInfo = getRegionInfo(selectedRegion);
-  const dateStr = new Date().toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
+  const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   metaEl.textContent = `Project Material Takeoff · Region: ${regionInfo.name} (${selectedRegion}) · Printed ${dateStr} · boardfootindex.com`;
   window.print();
 }
@@ -1588,7 +1747,7 @@ function printTakeoff() {
 function renderEstimateList() {
   const wrapper = document.getElementById('estimate-list-wrapper');
   if (estimateItems.length === 0) {
-    wrapper.innerHTML = '<p style="font-size: 0.9rem; color: #666; margin: 14px 0 0;">Select your region above and add standard catalog items or custom rough-sawn lumber by board foot to build a combined project takeoff.</p>';
+    wrapper.innerHTML = '<p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 14px 0 0;">Select your region above and add standard catalog items or custom rough-sawn lumber by board foot to build a combined project takeoff.</p>';
     return;
   }
 
@@ -1598,39 +1757,31 @@ function renderEstimateList() {
   const itemsHtml = estimateItems.map((entry, idx) => {
     const lineTotal = entry.unitPrice * entry.qty;
     subtotal += lineTotal;
-    if (entry.bfPerPiece) {
-      totalCustomBf += entry.bfPerPiece * entry.qty;
-    }
+    if (entry.bfPerPiece) totalCustomBf += entry.bfPerPiece * entry.qty;
 
     const customBadge = entry.isCustom ? '<span class="badge-custom">BF Calc</span>' : '';
     const regionBadge = !entry.isCustom && entry.appliedRegion
-      ? (entry.appliedRegion !== 'US'
-          ? `<span class="badge-region">${entry.appliedRegion}</span>`
-          : `<span class="badge-baseline">US</span>`)
+      ? (entry.appliedRegion !== 'US' ? `<span class="badge-region">${entry.appliedRegion}</span>` : `<span class="badge-baseline">US</span>`)
       : '';
-    const oosBadge = entry.outOfStock
-      ? `<span class="badge-oos" style="margin-left: 6px;">Out of Stock</span>`
-      : '';
+    const oosBadge = entry.outOfStock ? `<span class="badge-oos" style="margin-left: 6px;">Out of Stock</span>` : '';
     const altLinkHtml = entry.outOfStock && isSafeUrl(entry.backupUrl)
       ? `<a class="takeoff-alt-link" href="${escapeHtml(entry.backupUrl)}" target="_blank" rel="noopener noreferrer">Alternative: ${escapeHtml(inferStoreLabel(entry.backupUrl, 'Backup Store'))} ↗</a>`
       : '';
-    const bfNote = entry.bfPerPiece
-      ? ` · ${(entry.bfPerPiece * entry.qty).toFixed(2)} BF`
-      : '';
+    const bfNote = entry.bfPerPiece ? ` · ${(entry.bfPerPiece * entry.qty).toFixed(2)} BF` : '';
     const storeNote = entry.sourceName ? ` · ${escapeHtml(entry.sourceName)}` : '';
 
     return `
       <div class="estimate-item">
         <div class="estimate-item-info">
           <strong>${escapeHtml(entry.name)}</strong>${customBadge}${regionBadge}${oosBadge}${altLinkHtml}
-          <div style="color: #666; font-size: 0.88rem; margin-top: 2px;">
+          <div style="color: var(--ink-secondary); font-size: 0.88rem; margin-top: 2px;">
             ${escapeHtml(entry.dimensions || '—')} · ${formatPrice(entry.unitPrice)} ${escapeHtml(entry.unitLabel || '')}${bfNote}${storeNote}
           </div>
         </div>
         <div class="estimate-item-actions">
-          <label style="font-size: 0.85rem; color: #555;">Qty:</label>
+          <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
           <input type="number" min="1" step="1" value="${entry.qty}" data-est-idx="${idx}" class="est-qty-input" />
-          <strong style="min-width: 78px; text-align: right;">${formatPrice(lineTotal)}</strong>
+          <strong class="mono-price" style="min-width: 78px; text-align: right;">${formatPrice(lineTotal)}</strong>
           <button type="button" class="remove-btn" data-remove-idx="${idx}" title="Remove item">×</button>
         </div>
       </div>
@@ -1651,8 +1802,8 @@ function renderEstimateList() {
       ${itemsHtml}
       <div class="estimate-summary">
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <label for="waste-select" style="font-size: 0.9rem; color: #555;">Waste Factor:</label>
-          <select id="waste-select" style="padding: 5px 8px; border: 1px solid #ccc; border-radius: 5px;">
+          <label for="waste-select" style="font-size: 0.9rem; color: var(--ink-secondary);">Waste Factor:</label>
+          <select id="waste-select" style="padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 5px;">
             <option value="0" ${wastePercent === 0 ? 'selected' : ''}>0% (Exact)</option>
             <option value="10" ${wastePercent === 10 ? 'selected' : ''}>+10% (Standard)</option>
             <option value="15" ${wastePercent === 15 ? 'selected' : ''}>+15% (Complex cuts)</option>
@@ -1661,8 +1812,8 @@ function renderEstimateList() {
         </div>
         <div class="total-box">
           Project Total (${selectedRegion}): ${formatPrice(totalWithWaste)}
-          ${wastePercent > 0 ? `<small style="font-weight: 400; color: #666; font-size: 0.85rem;">(Subtotal ${formatPrice(subtotal)})</small>` : ''}
-          ${totalCustomBf > 0 ? `<div style="font-size: 0.82rem; font-weight: 500; color: #555; text-align: right;">Includes ${totalCustomBf.toFixed(2)} BF custom lumber</div>` : ''}
+          ${wastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Subtotal ${formatPrice(subtotal)})</small>` : ''}
+          ${totalCustomBf > 0 ? `<div style="font-size: 0.82rem; font-weight: 500; color: var(--ink-secondary); text-align: right;">Includes ${totalCustomBf.toFixed(2)} BF custom lumber</div>` : ''}
         </div>
       </div>
     </div>
@@ -1671,33 +1822,24 @@ function renderEstimateList() {
   wrapper.querySelectorAll('.est-qty-input').forEach(input => {
     input.addEventListener('change', e => {
       const i = Number(e.target.dataset.estIdx);
-      const val = Math.max(1, parseInt(e.target.value, 10) || 1);
-      estimateItems[i].qty = val;
+      estimateItems[i].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
       renderEstimateList();
     });
   });
 
   wrapper.querySelectorAll('.remove-btn').forEach(btn => {
     btn.addEventListener('click', e => {
-      const i = Number(e.target.dataset.removeIdx);
-      estimateItems.splice(i, 1);
+      estimateItems.splice(Number(e.target.dataset.removeIdx), 1);
       renderEstimateList();
     });
   });
 
-  document.getElementById('copy-takeoff-btn').addEventListener('click', e => {
-    copyTakeoffToClipboard(e.currentTarget);
-  });
-
-  document.getElementById('print-takeoff-btn').addEventListener('click', () => {
-    printTakeoff();
-  });
-
+  document.getElementById('copy-takeoff-btn').addEventListener('click', e => copyTakeoffToClipboard(e.currentTarget));
+  document.getElementById('print-takeoff-btn').addEventListener('click', printTakeoff);
   document.getElementById('waste-select').addEventListener('change', e => {
     wastePercent = Number(e.target.value);
     renderEstimateList();
   });
-
   document.getElementById('clear-estimate-btn').addEventListener('click', () => {
     estimateItems = [];
     renderEstimateList();
@@ -1731,8 +1873,7 @@ function setupEstimator() {
     const selectedVal = select.value;
     const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
 
-    const dropdownPool = getSortedDropdownItems();
-    const matchedItem = dropdownPool.find(item => normalizeMaterialKey(item) === selectedVal);
+    const matchedItem = getSortedDropdownItems().find(item => normalizeMaterialKey(item) === selectedVal);
     if (!matchedItem) return;
 
     const matKey = normalizeMaterialKey(matchedItem);
@@ -1805,10 +1946,8 @@ function setupEstimator() {
   updateBoardFootCalc();
 }
 
-/* ---------------- Table Sorting & Filtering ---------------- */
 function compareItems(a, b) {
   if (!sortKey) return 0;
-
   const col = COLUMNS.find(c => c.key === sortKey);
   const valA = a[sortKey];
   const valB = b[sortKey];
@@ -1816,21 +1955,17 @@ function compareItems(a, b) {
   if (col && col.type === 'number') {
     const numA = valA === null || valA === undefined || valA === '' ? null : Number(valA);
     const numB = valB === null || valB === undefined || valB === '' ? null : Number(valB);
-
     if (numA === null && numB === null) return 0;
     if (numA === null) return 1;
     if (numB === null) return -1;
-
     return sortDirection === 'asc' ? numA - numB : numB - numA;
   }
 
   const strA = (valA ?? '').toString().trim().toLowerCase();
   const strB = (valB ?? '').toString().trim().toLowerCase();
-
   if (!strA && !strB) return 0;
   if (!strA) return 1;
   if (!strB) return -1;
-
   const cmp = strA.localeCompare(strB, undefined, { numeric: true, sensitivity: 'base' });
   return sortDirection === 'asc' ? cmp : -cmp;
 }
@@ -1848,42 +1983,34 @@ function handleSortClick(key) {
 function renderTable() {
   const container = document.getElementById('prices-container');
   const countEl = document.getElementById('result-count');
-
   const regionPool = getResolvedItemsForRegion(selectedRegion, includeBaselineFallback);
 
   const filtered = regionPool.filter(item => {
-    const matchesCategory =
-      activeCategory === 'All' || (item.category || '').trim() === activeCategory;
-
+    const matchesCategory = activeCategory === 'All' || (item.category || '').trim() === activeCategory;
     const q = searchQuery.trim().toLowerCase();
     const rowRegCode = (item.state || 'US').toUpperCase();
     const rowRegInfo = getRegionInfo(rowRegCode);
 
-    const matchesSearch =
-      !q ||
-      [
-        item.material_name,
-        item.category,
-        item.dimensions,
-        item.source_name,
-        item.source_url,
-        item.backup_url,
-        item.stock_status,
-        item.stock_note,
-        item.notes,
-        item.unit_label,
-        rowRegCode,
-        rowRegInfo.name,
-        rowRegInfo.statesLabel
-      ]
-        .filter(Boolean)
-        .some(field => String(field).toLowerCase().includes(q));
+    const matchesSearch = !q || [
+      item.material_name,
+      item.category,
+      item.dimensions,
+      item.source_name,
+      item.source_url,
+      item.backup_url,
+      item.stock_status,
+      item.stock_note,
+      item.notes,
+      item.unit_label,
+      rowRegCode,
+      rowRegInfo.name,
+      rowRegInfo.statesLabel
+    ].filter(Boolean).some(field => String(field).toLowerCase().includes(q));
 
     return matchesCategory && matchesSearch;
   });
 
   const sorted = sortKey ? [...filtered].sort(compareItems) : filtered;
-
   const regionInfo = getRegionInfo(selectedRegion);
   countEl.textContent = `Showing ${sorted.length} items for ${regionInfo.name} (${selectedRegion})`;
 
@@ -1894,14 +2021,8 @@ function renderTable() {
 
   const headersHtml = COLUMNS.map(col => {
     const isSorted = sortKey === col.key;
-    const indicator = isSorted
-      ? (sortDirection === 'asc' ? '▲' : '▼')
-      : '⇅';
-    return `
-      <th class="sortable ${isSorted ? 'sorted' : ''}" data-sort-key="${col.key}">
-        ${col.label}<span class="sort-indicator">${indicator}</span>
-      </th>
-    `;
+    const indicator = isSorted ? (sortDirection === 'asc' ? '▲' : '▼') : '⇵';
+    return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-sort-key="${col.key}">${col.label}<span class="sort-indicator">${indicator}</span></th>`;
   }).join('');
 
   const rowsHtml = sorted.map(item => {
@@ -1917,26 +2038,14 @@ function renderTable() {
         <td>${regPill}</td>
         <td>${escapeHtml(item.category ?? '—')}</td>
         <td>${escapeHtml(item.dimensions ?? '—')}</td>
-        <td>${formatPrice(item.price_per_board_foot)}</td>
-        <td>${formatPrice(item.unit_price)} ${item.unit_label ? `<small>(${escapeHtml(item.unit_label)})</small>` : ''}</td>
+        <td class="mono-price">${formatPrice(item.price_per_board_foot)}</td>
+        <td class="mono-price">${formatPrice(item.unit_price)} ${item.unit_label ? `<small style="font-family: 'Inter', sans-serif; font-weight: 400;">(${escapeHtml(item.unit_label)})</small>` : ''}</td>
         <td>${renderSourceCell(item)}</td>
       </tr>
     `;
   }).join('');
 
-  container.innerHTML = `
-    <table>
-      <thead>
-        <tr>
-          ${headersHtml}
-        </tr>
-      </thead>
-      <tbody>
-        ${rowsHtml}
-      </tbody>
-    </table>
-  `;
-
+  container.innerHTML = `<table><thead><tr>${headersHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
   container.querySelectorAll('th.sortable').forEach(th => {
     th.addEventListener('click', () => handleSortClick(th.dataset.sortKey));
   });
@@ -1953,21 +2062,16 @@ function setupControls() {
     });
   });
 
-  const searchInput = document.getElementById('search-input');
-  searchInput.addEventListener('input', e => {
+  document.getElementById('search-input').addEventListener('input', e => {
     searchQuery = e.target.value;
     renderTable();
   });
 
   ['global-region-select', 'estimator-region-select', 'table-region-select'].forEach(id => {
-    document.getElementById(id).addEventListener('change', e => {
-      setActiveRegion(e.target.value);
-    });
+    document.getElementById(id).addEventListener('change', e => setActiveRegion(e.target.value));
   });
 
-  document.getElementById('reset-region-btn').addEventListener('click', () => {
-    setActiveRegion('US');
-  });
+  document.getElementById('reset-region-btn').addEventListener('click', () => setActiveRegion('US'));
 
   document.getElementById('include-baseline-checkbox').addEventListener('change', e => {
     includeBaselineFallback = e.target.checked;
@@ -1982,17 +2086,13 @@ function setupControls() {
     toggleMapBtn.textContent = isHidden ? 'Hide Map' : 'Show Map';
   });
 
-  // Footer info drawers
   document.getElementById('footer-year').textContent = new Date().getFullYear();
   document.querySelectorAll('.footer-link-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = `drawer-${btn.dataset.drawer}`;
       document.querySelectorAll('.footer-drawer').forEach(drawer => {
-        if (drawer.id === targetId) {
-          drawer.classList.toggle('open');
-        } else {
-          drawer.classList.remove('open');
-        }
+        if (drawer.id === targetId) drawer.classList.toggle('open');
+        else drawer.classList.remove('open');
       });
     });
   });
@@ -2007,7 +2107,7 @@ async function loadPrices() {
 
   if (error) {
     console.error('Error:', error);
-    container.innerHTML = `<p style="color: #b00020;">Could not load prices: ${error.message}</p>`;
+    container.innerHTML = `<p style="color: #A63A2B; padding: 20px;">Could not load prices: ${error.message}</p>`;
     return;
   }
 
