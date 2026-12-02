@@ -8,16 +8,50 @@ const SUPABASE_KEY =
   process.env.SUPABASE_ANON_KEY ||
   'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
 
+const SCRAPER_API_KEY = process.env.SCRAPER_API_KEY || '';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-async function checkListingAvailability(url) {
-  if (!url || !url.startsWith('http')) return null;
+function extractPriceFromHtml(html) {
+  if (!html) return null;
+
+  // 1. Check JSON-LD / embedded structured product pricing
+  const jsonPriceMatches = [
+    /"price"\s*:\s*"?(\d+\.\d{2})"?/i,
+    /"sellingPrice"\s*:\s*"?(\d+\.\d{2})"?/i,
+    /"currentPrice"\s*:\s*"?(\d+\.\d{2})"?/i,
+    /"finalPrice"\s*:\s*"?(\d+\.\d{2})"?/i,
+    /itemprop="price"\s+content="(\d+\.\d{2})"/i
+  ];
+
+  for (const regex of jsonPriceMatches) {
+    const match = html.match(regex);
+    if (match && match[1]) {
+      const parsed = parseFloat(match[1]);
+      if (!Number.isNaN(parsed) && parsed > 0.5 && parsed < 5000) {
+        return parsed;
+      }
+    }
+  }
+
+  return null;
+}
+
+async function fetchStoreLocalizedPage(targetUrl, zipCode = '') {
+  if (!targetUrl || !targetUrl.startsWith('http')) return null;
+
+  const urlWithZip = zipCode
+    ? `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}zip=${encodeURIComponent(zipCode)}`
+    : targetUrl;
+
+  const fetchUrl = SCRAPER_API_KEY
+    ? `https://api.scraperapi.com?api_key=${encodeURIComponent(SCRAPER_API_KEY)}&country_code=us&url=${encodeURIComponent(urlWithZip)}`
+    : urlWithZip;
 
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), 25000);
 
-    const res = await fetch(url, {
+    const res = await fetch(fetchUrl, {
       method: 'GET',
       signal: controller.signal,
       headers: {
@@ -30,75 +64,111 @@ async function checkListingAvailability(url) {
     clearTimeout(timeout);
 
     if (res.status === 404 || res.status === 410) {
-      return { stock_status: 'out_of_stock', stock_note: 'Listing unavailable (404)' };
+      return { status: 404, html: '' };
     }
-
-    // Retail sites often return 403/429 to datacenter IPs; keep existing price/status intact
     if (!res.ok) {
       return null;
     }
 
     const html = await res.text();
-    const lower = html.toLowerCase();
-
-    if (
-      lower.includes('out of stock online') ||
-      lower.includes('currently unavailable') ||
-      lower.includes('item is no longer available')
-    ) {
-      return { stock_status: 'out_of_stock', stock_note: 'Out of stock online' };
-    }
-
-    return { stock_status: 'in_stock', stock_note: null };
+    return { status: 200, html };
   } catch {
-    // Network timeout or retail block — preserve existing row data without failing the job
     return null;
   }
 }
 
-async function run() {
-  console.log('Connecting to Supabase lumber_prices table...');
-
-  const { data: rows, error } = await supabase
-    .from('lumber_prices')
-    .select('*');
-
+async function syncMainLumberPrices(nowIso) {
+  const { data: rows, error } = await supabase.from('lumber_prices').select('*');
   if (error) {
-    console.error('Supabase fetch error:', error.message);
-    process.exit(1);
+    console.warn('Skipping lumber_prices sync:', error.message);
+    return;
   }
 
-  console.log(`Loaded ${rows.length} rows from lumber_prices.`);
-  const nowIso = new Date().toISOString();
-  let updatedCount = 0;
-
+  let verified = 0;
   for (const row of rows) {
-    const check = await checkListingAvailability(row.source_url);
-    const patch = {
-      updated_at: nowIso
-    };
+    const page = await fetchStoreLocalizedPage(row.source_url);
+    const patch = { updated_at: nowIso };
 
-    if (check) {
-      patch.stock_status = check.stock_status;
-      patch.stock_note = check.stock_note;
+    if (page) {
+      if (page.status === 404) {
+        patch.stock_status = 'out_of_stock';
+        patch.stock_note = 'Listing unavailable (404)';
+      } else {
+        const lower = page.html.toLowerCase();
+        if (
+          lower.includes('out of stock online') ||
+          lower.includes('currently unavailable') ||
+          lower.includes('item is no longer available')
+        ) {
+          patch.stock_status = 'out_of_stock';
+          patch.stock_note = 'Out of stock online';
+        } else {
+          patch.stock_status = 'in_stock';
+          patch.stock_note = null;
+        }
+
+        const livePrice = extractPriceFromHtml(page.html);
+        if (livePrice !== null) {
+          patch.unit_price = livePrice;
+        }
+      }
     }
 
-    const { error: updateErr } = await supabase
+    const { error: upErr } = await supabase
       .from('lumber_prices')
       .update(patch)
       .eq('id', row.id);
 
-    if (updateErr) {
-      console.warn(`Skipped update for row ${row.id}: ${updateErr.message}`);
-    } else {
-      updatedCount++;
-    }
+    if (!upErr) verified++;
   }
 
-  console.log(`Sync complete. Verified ${updatedCount}/${rows.length} rows.`);
+  console.log(`Main index synced: ${verified}/${rows.length} rows.`);
+}
+
+async function syncRetailStorePrices(nowIso) {
+  const { data: storeRows, error } = await supabase
+    .from('retail_store_prices')
+    .select('*');
+
+  if (error) {
+    console.warn('Skipping retail_store_prices sync (table not created yet?):', error.message);
+    return;
+  }
+
+  let updatedStores = 0;
+  for (const row of storeRows) {
+    const page = await fetchStoreLocalizedPage(row.product_url, row.zip_code);
+    const patch = { updated_at: nowIso };
+
+    if (page && page.status === 200) {
+      const livePrice = extractPriceFromHtml(page.html);
+      if (livePrice !== null) {
+        patch.price = livePrice;
+      }
+    }
+
+    const { error: upErr } = await supabase
+      .from('retail_store_prices')
+      .update(patch)
+      .eq('id', row.id);
+
+    if (!upErr) updatedStores++;
+  }
+
+  console.log(`Store-level retail prices synced: ${updatedStores}/${storeRows.length} store items.`);
+}
+
+async function run() {
+  console.log('Starting BoardfootIndex automated price sync...');
+  const nowIso = new Date().toISOString();
+
+  await syncMainLumberPrices(nowIso);
+  await syncRetailStorePrices(nowIso);
+
+  console.log('Sync finished cleanly.');
 }
 
 run().catch((err) => {
-  console.error('Unexpected error:', err);
+  console.error('Fatal sync error:', err);
   process.exit(1);
 });
