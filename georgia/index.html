@@ -1,15 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B761GN92RN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B761GN92RN');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Georgia Lumber Prices & Sawmill Directory | Board Foot Index</title>
+  <title>Georgia Lumber Prices & Sawmill Directory | BoardfootIndex</title>
   <meta name="description" content="Compare Georgia board-foot prices for White Oak, Red Oak, Yellow Poplar, Walnut, and Southern Yellow Pine. Calculate project lumber costs and browse verified Georgia sawmills and big-box construction lumber." />
   <link rel="canonical" href="https://boardfootindex.com/georgia/" />
+  <link rel="icon" type="image/png" href="/logo-icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://boardfootindex.com/georgia/" />
-  <meta property="og:title" content="Georgia Lumber Prices & Sawmill Directory | Board Foot Index" />
+  <meta property="og:title" content="Georgia Lumber Prices & Sawmill Directory | BoardfootIndex" />
   <meta property="og:description" content="Calculate board-foot project costs and compare verified Georgia sawmills, hardwood lumber yards, and regional big-box construction lumber." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,9 +37,10 @@
       --forest-mid: #1F322A;
       --pine-accent: #245740;
       --pine-hover: #1B4331;
-      --brass-accent: #B47B2B;
-      --brass-bg: #FBF4E6;
-      --brass-border: #E5CD9F;
+      --brand-orange: #EA580C;
+      --brand-orange-hover: #C2410C;
+      --brand-orange-bg: #FFF3E6;
+      --brand-orange-border: #FDBA74;
       --border-light: #DFD8CA;
       --border-strong: #C6BCAE;
       --radius-sm: 6px;
@@ -55,20 +65,20 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Header */
-    .site-header {
+    /* Top Bar */
+    .top-bar {
       background-color: var(--forest-dark);
       color: #F7F4EE;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 16px 0;
+      padding: 12px 0;
     }
 
-    .header-inner {
+    .top-bar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -76,50 +86,24 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #F7F4EE;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, var(--brass-accent), #8F5E1B);
-      display: grid;
-      place-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 14px;
-      color: #FFF;
-      letter-spacing: -0.5px;
-    }
-
-    .brand-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
     .brand-tag {
       font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #D2C3A3;
-      background: rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.9px;
+      color: #FDBA74;
+      background: rgba(234, 88, 12, 0.22);
+      border: 1px solid rgba(253, 186, 116, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 20px;
       font-size: 14px;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -133,23 +117,44 @@
       color: #FFFFFF;
     }
 
+    /* On-Brand Logo Banner */
+    .brand-showcase {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 22px 0 18px;
+      text-align: center;
+    }
+
+    .brand-logo {
+      max-height: clamp(64px, 9vw, 94px);
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+    }
+
     /* Hero */
     .hero {
-      background: linear-gradient(180deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
       color: #F7F4EE;
-      padding: 44px 0 48px;
-      border-bottom: 3px solid var(--brass-accent);
+      padding: 38px 0 42px;
+      border-bottom: 3px solid var(--brand-orange);
     }
 
     .breadcrumb {
       font-size: 13px;
       color: #B6C2BC;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .breadcrumb a {
-      color: #D9C398;
+      color: #FDBA74;
       text-decoration: none;
+      font-weight: 500;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
     }
 
     .hero-grid {
@@ -161,15 +166,15 @@
 
     .hero h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(28px, 4vw, 40px);
+      font-size: clamp(28px, 4vw, 38px);
       line-height: 1.18;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: #FFFFFF;
     }
 
     .hero p {
       color: #D5DDD9;
-      font-size: 16px;
+      font-size: 15.5px;
       max-width: 620px;
     }
 
@@ -198,7 +203,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 22px;
       font-weight: 600;
-      color: #F5DFB3;
+      color: #FDBA74;
     }
 
     .kpi-sub {
@@ -222,7 +227,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-header h2 {
@@ -253,7 +258,7 @@
 
     .calc-table th {
       text-align: left;
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--ink-secondary);
@@ -315,13 +320,13 @@
       background-color: var(--pine-hover);
     }
 
-    .btn-brass {
-      background-color: var(--brass-accent);
+    .btn-brand {
+      background-color: var(--brand-orange);
       color: #FFFFFF;
     }
 
-    .btn-brass:hover {
-      background-color: #9A6620;
+    .btn-brand:hover {
+      background-color: var(--brand-orange-hover);
     }
 
     .btn-outline {
@@ -375,8 +380,9 @@
 
     /* Two-Button Global Action Bar */
     .submission-bar {
-      background: var(--brass-bg);
-      border: 1px solid var(--brass-border);
+      background: var(--brand-orange-bg);
+      border: 1px solid var(--brand-orange-border);
+      border-left: 5px solid var(--brand-orange);
       border-radius: var(--radius-lg);
       padding: 20px 24px;
       display: flex;
@@ -393,7 +399,7 @@
     }
 
     .submission-bar-text p {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--ink-secondary);
     }
 
@@ -498,9 +504,9 @@
     }
 
     .badge-retail {
-      background: var(--brass-bg);
-      color: #8A5A16;
-      border: 1px solid var(--brass-border);
+      background: var(--brand-orange-bg);
+      color: var(--brand-orange-hover);
+      border: 1px solid var(--brand-orange-border);
     }
 
     .mill-meta {
@@ -514,7 +520,7 @@
     .mill-meta a {
       color: var(--pine-accent);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .mill-meta a:hover {
@@ -588,9 +594,9 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
       font-weight: 600;
-      color: #8A5A16;
-      background: var(--brass-bg);
-      border: 1px solid var(--brass-border);
+      color: var(--brand-orange-hover);
+      background: var(--brand-orange-bg);
+      border: 1px solid var(--brand-orange-border);
       padding: 2px 9px;
       border-radius: 4px;
     }
@@ -603,7 +609,7 @@
     /* Big-Box Grid */
     .bigbox-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(490px, 1fr));
       gap: 20px;
     }
 
@@ -613,6 +619,7 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
 
     /* Modal */
@@ -689,7 +696,7 @@
       color: #B6C2BC;
       padding: 32px 0;
       font-size: 13px;
-      border-top: 3px solid var(--brass-accent);
+      border-top: 3px solid var(--brand-orange);
     }
 
     .footer-inner {
@@ -720,7 +727,7 @@
         "@type": "WebPage",
         "@id": "https://boardfootindex.com/georgia/#webpage",
         "url": "https://boardfootindex.com/georgia/",
-        "name": "Georgia Lumber Prices & Sawmill Directory | Board Foot Index",
+        "name": "Georgia Lumber Prices & Sawmill Directory | BoardfootIndex",
         "description": "Compare Georgia board-foot prices for White Oak, Red Oak, Yellow Poplar, Walnut, and Southern Yellow Pine, plus regional construction lumber benchmarks.",
         "breadcrumb": {
           "@id": "https://boardfootindex.com/georgia/#breadcrumb"
@@ -869,26 +876,31 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="https://boardfootindex.com/" class="brand">
-        <span class="brand-mark">BFI</span>
-        <span class="brand-name">Board Foot Index</span>
-        <span class="brand-tag">Georgia Edition</span>
-      </a>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="brand-tag">Georgia State Directory</span>
       <nav class="nav-links">
+        <a href="/">← Main US Index</a>
         <a href="#calculator">Calculator</a>
         <a href="#sawmills">Georgia Sawmills</a>
         <a href="#construction-lumber">Construction Lumber</a>
         <a href="#statewide-index">Statewide Index</a>
       </nav>
     </div>
-  </header>
+  </div>
+
+  <div class="brand-showcase">
+    <div class="container">
+      <a href="/" title="Back to BoardfootIndex Home">
+        <img src="/logo-horizontal.png" alt="BoardfootIndex.com" class="brand-logo" />
+      </a>
+    </div>
+  </div>
 
   <section class="hero">
     <div class="container">
       <div class="breadcrumb">
-        <a href="https://boardfootindex.com/">Home</a> › Georgia Lumber Index
+        <a href="/">Home</a> › Georgia Lumber Index
       </div>
       <div class="hero-grid">
         <div>
@@ -987,7 +999,7 @@
         </div>
         <div class="submission-bar-actions">
           <button type="button" class="btn btn-primary" onclick="openSubmissionModal('price')">Submit a Price Update</button>
-          <button type="button" class="btn btn-brass" onclick="openSubmissionModal('mill')">Submit a Mill Listing</button>
+          <button type="button" class="btn btn-brand" onclick="openSubmissionModal('mill')">Submit a Mill Listing</button>
         </div>
       </div>
     </section>
@@ -1075,10 +1087,10 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong style="color: #F7F4EE;">BoardFootIndex.com</strong> — Georgia Lumber Price Index & Sawmill Directory
+        <strong style="color: #F7F4EE;">BoardfootIndex.com</strong> — Georgia Lumber Price Index & Sawmill Directory
       </div>
       <div>
-        All business addresses and phone numbers verified against public directories. Retail store prices reflect online/regional benchmarks; confirm current in-store stock before hauling.
+        All business addresses and phone numbers verified against public directories. Retail store prices reflect regional benchmarks; confirm current in-store stock before hauling.
       </div>
     </div>
   </footer>
@@ -1117,7 +1129,6 @@
   </div>
 
   <script>
-    // Verified Georgia Sawmills & Hardwood Yards (Anchored in Monticello, Covington, Newborn, Forsyth, Milledgeville)
     const GA_MILLS = [
       {
         id: "jasper-county-lumber",
@@ -1281,7 +1292,6 @@
       }
     ];
 
-    // Closest 2 Lowe's & Closest 2 Home Depots (City Names Only)
     const BIG_BOX_STORES = [
       {
         name: "Lowe's Home Improvement — Madison (#1958)",
@@ -1354,13 +1364,7 @@
         if (regionVal !== "all" && mill.region !== regionVal) return false;
         if (speciesVal !== "all" && !mill.woods.some(w => w.species === speciesVal)) return false;
         if (searchVal) {
-          const haystack = [
-            mill.name,
-            mill.city,
-            mill.address,
-            mill.region,
-            ...mill.woods.map(w => w.species)
-          ].join(" ").toLowerCase();
+          const haystack = [mill.name, mill.city, mill.address, mill.region, ...mill.woods.map(w => w.species)].join(" ").toLowerCase();
           if (!haystack.includes(searchVal)) return false;
         }
         return true;
@@ -1373,12 +1377,10 @@
 
       container.innerHTML = filtered.map(mill => {
         const websiteHtml = mill.website
-          ? `<span>• <a href="${mill.website}" target="_blank" rel="noopener noreferrer">Website</a></span>`
+          ? `<span>• <a href="${mill.website}" target="_blank" rel="noopener noreferrer">Website ↗</a></span>`
           : "";
 
-        const servicesHtml = mill.services
-          .map(s => `<span class="service-tag">${s}</span>`)
-          .join("");
+        const servicesHtml = mill.services.map(s => `<span class="service-tag">${s}</span>`).join("");
 
         const woodRowsHtml = mill.woods.map(w => {
           const priceHtml = typeof w.pricePerBf === "number"
@@ -1422,9 +1424,7 @@
                     <th style="width: 22%;">Rate ($/BF)</th>
                   </tr>
                 </thead>
-                <tbody>
-                  ${woodRowsHtml}
-                </tbody>
+                <tbody>${woodRowsHtml}</tbody>
               </table>
             </div>
           </article>
@@ -1485,9 +1485,7 @@
           if (matchingWoods.length > 0) {
             yardCount++;
             matchingWoods.forEach(w => {
-              if (typeof w.pricePerBf === "number") {
-                prices.push(w.pricePerBf);
-              }
+              if (typeof w.pricePerBf === "number") prices.push(w.pricePerBf);
             });
           }
         });
@@ -1507,11 +1505,7 @@
       }).join("");
     }
 
-    // Board-Foot Calculator Logic
-    let calcRowCounter = 0;
-
     function addCalcRow(defaults = {}) {
-      calcRowCounter++;
       const tbody = document.getElementById("calc-rows");
       const tr = document.createElement("tr");
 
@@ -1520,9 +1514,7 @@
       ).join("");
 
       tr.innerHTML = `
-        <td>
-          <select class="calc-select row-species">${speciesOptions}</select>
-        </td>
+        <td><select class="calc-select row-species">${speciesOptions}</select></td>
         <td>
           <select class="calc-select row-thickness" onchange="recalculateTotals()">
             <option value="1" ${defaults.thickness === 1 ? "selected" : ""}>4/4 (1")</option>
@@ -1572,14 +1564,10 @@
         totalCost += rowBf * rate;
       });
 
-      const finalBf = totalBf * wasteMultiplier;
-      const finalCost = totalCost * wasteMultiplier;
-
-      document.getElementById("total-bf").textContent = `${finalBf.toFixed(2)} BF`;
-      document.getElementById("total-cost").textContent = `$${finalCost.toFixed(2)}`;
+      document.getElementById("total-bf").textContent = `${(totalBf * wasteMultiplier).toFixed(2)} BF`;
+      document.getElementById("total-cost").textContent = `$${(totalCost * wasteMultiplier).toFixed(2)}`;
     }
 
-    // Modal Controls
     function openSubmissionModal(type) {
       const modal = document.getElementById("submission-modal");
       document.getElementById("submission-type").value = type;
@@ -1611,8 +1599,8 @@
 
       const subject = encodeURIComponent(
         type === "price"
-          ? `[BoardFootIndex GA] Price Update: ${company} (${city})`
-          : `[BoardFootIndex GA] New Mill Listing: ${company} (${city})`
+          ? `[BoardfootIndex GA] Price Update: ${company} (${city})`
+          : `[BoardfootIndex GA] New Mill Listing: ${company} (${city})`
       );
 
       const body = encodeURIComponent(
