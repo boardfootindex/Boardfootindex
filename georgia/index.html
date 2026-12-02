@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
@@ -718,161 +719,6 @@
       }
     }
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://boardfootindex.com/georgia/#webpage",
-        "url": "https://boardfootindex.com/georgia/",
-        "name": "Georgia Lumber Prices & Sawmill Directory | BoardfootIndex",
-        "description": "Compare Georgia board-foot prices for White Oak, Red Oak, Yellow Poplar, Walnut, and Southern Yellow Pine, plus regional construction lumber benchmarks.",
-        "breadcrumb": {
-          "@id": "https://boardfootindex.com/georgia/#breadcrumb"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://boardfootindex.com/georgia/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://boardfootindex.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Georgia Lumber Index",
-            "item": "https://boardfootindex.com/georgia/"
-          }
-        ]
-      },
-      {
-        "@type": "Dataset",
-        "@id": "https://boardfootindex.com/georgia/#dataset",
-        "name": "Georgia Sawmill & Construction Lumber Price Index",
-        "description": "Company-level hardwood, softwood, and construction lumber directory and board-foot pricing index for Georgia.",
-        "spatialCoverage": {
-          "@type": "Place",
-          "name": "Georgia, United States"
-        },
-        "variableMeasured": "Price per board foot (USD) and retail sheet/stud unit pricing"
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://boardfootindex.com/georgia/#directory",
-        "name": "Georgia Sawmills, Hardwood Yards & Retail Lumber Stores",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "Jasper County Lumber Company",
-              "telephone": "+1-706-468-6444",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "262 Southern Ave",
-                "addressLocality": "Monticello",
-                "addressRegion": "GA",
-                "postalCode": "31064",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "T&F Lumber Company LLC",
-              "telephone": "+1-706-476-3244",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "11484 GA-83",
-                "addressLocality": "Monticello",
-                "addressRegion": "GA",
-                "postalCode": "31064",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "Woodpecker Sawmill",
-              "telephone": "+1-404-414-2041",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "55 Potts Ln",
-                "addressLocality": "Covington",
-                "addressRegion": "GA",
-                "postalCode": "30016",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "Farrar Log & Lumber Inc.",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "9252 Highway 142",
-                "addressLocality": "Newborn",
-                "addressRegion": "GA",
-                "postalCode": "30056",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "Griffin Lumber & Hardware",
-              "telephone": "+1-478-994-6403",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "63 Harold G. Clarke Pkwy",
-                "addressLocality": "Forsyth",
-                "addressRegion": "GA",
-                "postalCode": "31029",
-                "addressCountry": "US"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "item": {
-              "@type": ["LumberStore", "LocalBusiness"],
-              "name": "T&S Hardwoods Inc.",
-              "telephone": "+1-478-454-3400",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Milledgeville, GA",
-                "addressLocality": "Milledgeville",
-                "addressRegion": "GA",
-                "postalCode": "31059",
-                "addressCountry": "US"
-              }
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
 
@@ -915,8 +761,8 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Retail Stores Tracked</div>
-            <div class="kpi-value">4</div>
-            <div class="kpi-sub">Lowe's & Home Depot Benchmarks</div>
+            <div class="kpi-value" id="kpi-stores-count">4</div>
+            <div class="kpi-sub">Live Store-Level Sync</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Species Tracked</div>
@@ -1045,12 +891,12 @@
       <div class="mills-grid" id="mills-container"></div>
     </section>
 
-    <!-- 3. Regional Construction Lumber (Closest 2 Lowe's & 2 Home Depots) -->
+    <!-- 3. Regional Construction Lumber (Self-Updating via Supabase) -->
     <section id="construction-lumber" class="section-block">
       <div class="section-header">
         <div>
           <h2>Regional Construction Lumber (Lowe's & Home Depot)</h2>
-          <p>Framing studs, OSB sheathing, sanded plywood, and pressure-treated dimensional lumber benchmarks.</p>
+          <p id="bigbox-sync-subtitle">Framing studs, OSB sheathing, sanded plywood, and pressure-treated dimensional lumber benchmarks.</p>
         </div>
       </div>
 
@@ -1090,7 +936,7 @@
         <strong style="color: #F7F4EE;">BoardfootIndex.com</strong> — Georgia Lumber Price Index & Sawmill Directory
       </div>
       <div>
-        All business addresses and phone numbers verified against public directories. Retail store prices reflect regional benchmarks; confirm current in-store stock before hauling.
+        All business addresses and phone numbers verified against public directories. Retail store prices sync automatically; confirm current in-store stock before hauling.
       </div>
     </div>
   </footer>
@@ -1129,6 +975,12 @@
   </div>
 
   <script>
+    const SUPABASE_URL = 'https://atfzmiysioscncztytvu.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
+    const supabaseClient = typeof supabase !== 'undefined'
+      ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
     const GA_MILLS = [
       {
         id: "jasper-county-lumber",
@@ -1292,8 +1144,10 @@
       }
     ];
 
-    const BIG_BOX_STORES = [
+    // Verified Fallback Stores (Automatically replaced by live Supabase `retail_store_prices` rows when loaded)
+    const FALLBACK_BIG_BOX_STORES = [
       {
+        storeCode: "LOWES-1958",
         name: "Lowe's Home Improvement — Madison (#1958)",
         cityLabel: "Madison, GA",
         address: "1821 Eatonton Hwy, Madison, GA 30650",
@@ -1306,6 +1160,7 @@
         ]
       },
       {
+        storeCode: "HD-0165",
         name: "The Home Depot — Covington (#0165)",
         cityLabel: "Covington, GA",
         address: "13171 Highway 142 NW, Covington, GA 30014",
@@ -1318,6 +1173,7 @@
         ]
       },
       {
+        storeCode: "LOWES-1153",
         name: "Lowe's Home Improvement — McDonough (#1153)",
         cityLabel: "McDonough, GA",
         address: "101 Willow Ln, McDonough, GA 30253",
@@ -1330,6 +1186,7 @@
         ]
       },
       {
+        storeCode: "HD-0157",
         name: "The Home Depot — McDonough (#0157)",
         cityLabel: "McDonough, GA",
         address: "1750 Jonesboro Rd, McDonough, GA 30253",
@@ -1432,9 +1289,11 @@
       }).join("");
     }
 
-    function renderBigBoxStores() {
+    function renderBigBoxCards(stores) {
       const container = document.getElementById("bigbox-container");
-      container.innerHTML = BIG_BOX_STORES.map(store => {
+      document.getElementById("kpi-stores-count").textContent = stores.length;
+
+      container.innerHTML = stores.map(store => {
         const rows = store.items.map(i => `
           <tr>
             <td><strong>${i.item}</strong></td>
@@ -1453,7 +1312,7 @@
                 </div>
                 <div class="mill-meta">
                   <span>${store.address}</span>
-                  <span>• ${store.phone}</span>
+                  ${store.phone ? `<span>• ${store.phone}</span>` : ""}
                 </div>
               </div>
             </div>
@@ -1463,7 +1322,7 @@
                   <tr>
                     <th style="width: 56%;">Construction Lumber / Panel</th>
                     <th style="width: 20%;">Unit</th>
-                    <th style="width: 24%;">Benchmark</th>
+                    <th style="width: 24%;">Store Price</th>
                   </tr>
                 </thead>
                 <tbody>${rows}</tbody>
@@ -1472,6 +1331,67 @@
           </article>
         `;
       }).join("");
+    }
+
+    async function loadBigBoxStoresFromSupabase() {
+      // Render immediate benchmarks first so there is zero layout shift
+      renderBigBoxCards(FALLBACK_BIG_BOX_STORES);
+
+      if (!supabaseClient) return;
+
+      try {
+        const { data, error } = await supabaseClient
+          .from("retail_store_prices")
+          .select("*")
+          .eq("state", "GA")
+          .order("id", { ascending: true });
+
+        if (error || !data || data.length === 0) {
+          return;
+        }
+
+        // Group rows dynamically by store_code so any new store added in Supabase renders automatically
+        const groupedMap = new Map();
+        let latestSync = 0;
+
+        data.forEach(row => {
+          if (row.updated_at) {
+            const ts = Date.parse(row.updated_at);
+            if (!Number.isNaN(ts) && ts > latestSync) latestSync = ts;
+          }
+
+          if (!groupedMap.has(row.store_code)) {
+            groupedMap.set(row.store_code, {
+              storeCode: row.store_code,
+              name: row.store_name,
+              cityLabel: `${row.city}, ${row.state}`,
+              address: row.address,
+              phone: row.phone || "",
+              items: []
+            });
+          }
+
+          groupedMap.get(row.store_code).items.push({
+            item: row.item_name,
+            unit: row.unit,
+            price: row.price != null ? `$${Number(row.price).toFixed(2)}` : "Syncing"
+          });
+        });
+
+        renderBigBoxCards(Array.from(groupedMap.values()));
+
+        if (latestSync > 0) {
+          const dateLabel = new Date(latestSync).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+          document.getElementById("bigbox-sync-subtitle").textContent =
+            `Framing studs, OSB sheathing, sanded plywood, and pressure-treated dimensional lumber (Live store sync: ${dateLabel}).`;
+        }
+      } catch (err) {
+        console.warn("Using local store benchmarks:", err);
+      }
     }
 
     function renderStatewideBenchmarks() {
@@ -1620,7 +1540,7 @@
       document.getElementById("kpi-species-count").textContent = TRACKED_SPECIES.length;
 
       renderMills();
-      renderBigBoxStores();
+      loadBigBoxStoresFromSupabase();
       renderStatewideBenchmarks();
 
       addCalcRow({ species: "White Oak", thickness: 1, width: 6, length: 8, qty: 6 });
