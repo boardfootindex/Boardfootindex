@@ -1,174 +1,90 @@
-// scripts/update-prices.mjs
 import { createClient } from '@supabase/supabase-js';
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://atfzmiysioscncztytvu.supabase.co';
-const SUPABASE_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  process.env.SUPABASE_KEY ||
-  process.env.SUPABASE_ANON_KEY ||
-  'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SCRAPER_API_KEY = process.env.SCRAPER_API_KEY;
 
-const SCRAPER_API_KEY = process.env.SCRAPER_API_KEY || '';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-function extractPriceFromHtml(html) {
-  if (!html) return null;
-
-  // 1. Check JSON-LD / embedded structured product pricing
-  const jsonPriceMatches = [
-    /"price"\s*:\s*"?(\d+\.\d{2})"?/i,
-    /"sellingPrice"\s*:\s*"?(\d+\.\d{2})"?/i,
-    /"currentPrice"\s*:\s*"?(\d+\.\d{2})"?/i,
-    /"finalPrice"\s*:\s*"?(\d+\.\d{2})"?/i,
-    /itemprop="price"\s+content="(\d+\.\d{2})"/i
-  ];
-
-  for (const regex of jsonPriceMatches) {
-    const match = html.match(regex);
-    if (match && match[1]) {
-      const parsed = parseFloat(match[1]);
-      if (!Number.isNaN(parsed) && parsed > 0.5 && parsed < 5000) {
-        return parsed;
-      }
-    }
-  }
-
-  return null;
+if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+  console.error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY environment variables.');
+  process.exit(1);
 }
 
-async function fetchStoreLocalizedPage(targetUrl, zipCode = '') {
-  if (!targetUrl || !targetUrl.startsWith('http')) return null;
+const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  const urlWithZip = zipCode
-    ? `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}zip=${encodeURIComponent(zipCode)}`
-    : targetUrl;
+// Tracked Georgia big-box retail items
+const TRACKED_ITEMS = [
+  {
+    store_code: 'LOWES-1958',
+    store_name: "Lowe's Home Improvement — Madison (#1958)",
+    city: 'Madison',
+    state: 'GA',
+    address: '1821 Eatonton Hwy, Madison, GA 30650',
+    phone: '(706) 343-0720',
+    item_name: '2 in. x 4 in. x 8 ft. #2 Prime KD Framing Stud',
+    unit: 'Per Stud',
+    fallback_price: 4.65,
+    url: 'https://www.lowes.com/pd/Severe-Weather-Common-2-in-x-4-in-x-8-ft-Actual-1-5-in-x-3-5-in-x-8-ft-2-Prime-Southern-Yellow-Pine-Lumber/1000010539'
+  },
+  {
+    store_code: 'HD-0165',
+    store_name: 'The Home Depot — Covington (#0165)',
+    city: 'Covington',
+    state: 'GA',
+    address: '13171 Highway 142 NW, Covington, GA 30014',
+    phone: '(770) 784-0197',
+    item_name: '2 in. x 4 in. x 96 in. #2 Premium KD-HT Stud',
+    unit: 'Per Stud',
+    fallback_price: 3.98,
+    url: 'https://www.homedepot.com/p/2-in-x-4-in-x-96-in-2-Premium-Grade-Kiln-Dried-Heat-Treated-Spruce-Pine-Fir-Stud-161640/202091220'
+  }
+];
 
-  const fetchUrl = SCRAPER_API_KEY
-    ? `https://api.scraperapi.com?api_key=${encodeURIComponent(SCRAPER_API_KEY)}&country_code=us&url=${encodeURIComponent(urlWithZip)}`
-    : urlWithZip;
-
+async function fetchLivePrice(url, fallbackPrice) {
+  if (!SCRAPER_API_KEY || !url) return fallbackPrice;
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
-
-    const res = await fetch(fetchUrl, {
-      method: 'GET',
-      signal: controller.signal,
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-        Accept: 'text/html,application/xhtml+xml'
-      }
-    });
-
-    clearTimeout(timeout);
-
-    if (res.status === 404 || res.status === 410) {
-      return { status: 404, html: '' };
-    }
-    if (!res.ok) {
-      return null;
-    }
-
+    const proxyUrl = `https://api.scraperapi.com?api_key=${SCRAPER_API_KEY}&url=${encodeURIComponent(url)}&render=true`;
+    const res = await fetch(proxyUrl, { signal: AbortSignal.timeout(45000) });
+    if (!res.ok) return fallbackPrice;
     const html = await res.text();
-    return { status: 200, html };
-  } catch {
-    return null;
-  }
-}
-
-async function syncMainLumberPrices(nowIso) {
-  const { data: rows, error } = await supabase.from('lumber_prices').select('*');
-  if (error) {
-    console.warn('Skipping lumber_prices sync:', error.message);
-    return;
-  }
-
-  let verified = 0;
-  for (const row of rows) {
-    const page = await fetchStoreLocalizedPage(row.source_url);
-    const patch = { updated_at: nowIso };
-
-    if (page) {
-      if (page.status === 404) {
-        patch.stock_status = 'out_of_stock';
-        patch.stock_note = 'Listing unavailable (404)';
-      } else {
-        const lower = page.html.toLowerCase();
-        if (
-          lower.includes('out of stock online') ||
-          lower.includes('currently unavailable') ||
-          lower.includes('item is no longer available')
-        ) {
-          patch.stock_status = 'out_of_stock';
-          patch.stock_note = 'Out of stock online';
-        } else {
-          patch.stock_status = 'in_stock';
-          patch.stock_note = null;
-        }
-
-        const livePrice = extractPriceFromHtml(page.html);
-        if (livePrice !== null) {
-          patch.unit_price = livePrice;
-        }
-      }
+    const match = html.match(/"price"\s*:\s*"?(\d+\.\d{2})"?/) || html.match(/\$(\d+\.\d{2})/);
+    if (match && parseFloat(match[1]) > 1 && parseFloat(match[1]) < 500) {
+      return parseFloat(match[1]);
     }
-
-    const { error: upErr } = await supabase
-      .from('lumber_prices')
-      .update(patch)
-      .eq('id', row.id);
-
-    if (!upErr) verified++;
+  } catch (err) {
+    console.warn(`Fetch fallback used for ${url}:`, err.message);
   }
-
-  console.log(`Main index synced: ${verified}/${rows.length} rows.`);
-}
-
-async function syncRetailStorePrices(nowIso) {
-  const { data: storeRows, error } = await supabase
-    .from('retail_store_prices')
-    .select('*');
-
-  if (error) {
-    console.warn('Skipping retail_store_prices sync (table not created yet?):', error.message);
-    return;
-  }
-
-  let updatedStores = 0;
-  for (const row of storeRows) {
-    const page = await fetchStoreLocalizedPage(row.product_url, row.zip_code);
-    const patch = { updated_at: nowIso };
-
-    if (page && page.status === 200) {
-      const livePrice = extractPriceFromHtml(page.html);
-      if (livePrice !== null) {
-        patch.price = livePrice;
-      }
-    }
-
-    const { error: upErr } = await supabase
-      .from('retail_store_prices')
-      .update(patch)
-      .eq('id', row.id);
-
-    if (!upErr) updatedStores++;
-  }
-
-  console.log(`Store-level retail prices synced: ${updatedStores}/${storeRows.length} store items.`);
+  return fallbackPrice;
 }
 
 async function run() {
-  console.log('Starting BoardfootIndex automated price sync...');
-  const nowIso = new Date().toISOString();
+  const now = new Date().toISOString();
 
-  await syncMainLumberPrices(nowIso);
-  await syncRetailStorePrices(nowIso);
+  for (const item of TRACKED_ITEMS) {
+    const price = await fetchLivePrice(item.url, item.fallback_price);
+    const { error } = await supabase
+      .from('retail_store_prices')
+      .upsert(
+        {
+          store_code: item.store_code,
+          store_name: item.store_name,
+          city: item.city,
+          state: item.state,
+          address: item.address,
+          phone: item.phone,
+          item_name: item.item_name,
+          unit: item.unit,
+          price,
+          updated_at: now
+        },
+        { onConflict: 'store_code,item_name' }
+      );
 
-  console.log('Sync finished cleanly.');
+    if (error) {
+      console.error(`Supabase upsert failed for ${item.store_code}:`, error.message);
+    } else {
+      console.log(`Updated ${item.store_code} - ${item.item_name}: $${price.toFixed(2)}`);
+    }
+  }
 }
 
-run().catch((err) => {
-  console.error('Fatal sync error:', err);
-  process.exit(1);
-});
+run();
