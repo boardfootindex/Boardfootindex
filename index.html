@@ -54,7 +54,7 @@
       --shadow-md: 0 6px 20px rgba(21, 33, 28, 0.08);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -1400,7 +1400,13 @@ function inferStoreLabel(url, fallbackName = 'View Store') {
 function hasDistinctBackupUrl(item) {
   const cleanSource = String(item.source_url || '').trim();
   const cleanBackup = String(item.backup_url || '').trim();
-  return isSafeUrl(cleanBackup) && cleanBackup !== cleanSource;
+  if (!isSafeUrl(cleanBackup) || cleanBackup === cleanSource) return false;
+
+  const primaryStore = (item.source_name || inferStoreLabel(cleanSource, '')).trim().toLowerCase();
+  const backupStore = inferStoreLabel(cleanBackup, '').trim().toLowerCase();
+  if (primaryStore && backupStore && primaryStore === backupStore) return false;
+
+  return true;
 }
 
 function formatPricingUnit(item) {
