@@ -93,8 +93,9 @@
     .top-nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       font-size: 14px;
+      flex-wrap: wrap;
     }
 
     .top-nav a {
@@ -105,6 +106,23 @@
     }
 
     .top-nav a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-alert-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FDBA74;
+      border: 1px solid rgba(253, 186, 116, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-alert-btn:hover {
+      background: rgba(234, 88, 12, 0.25);
       color: #FFFFFF;
     }
 
@@ -186,10 +204,6 @@
       border-radius: 50%;
       background: #16a34a;
       display: inline-block;
-    }
-
-    .print-meta {
-      display: none;
     }
 
     /* State Directory Callout Banner */
@@ -568,6 +582,23 @@
       background: var(--pine-hover);
     }
 
+    .brand-btn {
+      padding: 9px 16px;
+      background: var(--brand-orange);
+      color: #FFFFFF;
+      border: 1px solid var(--brand-orange);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .brand-btn:hover {
+      background: var(--brand-orange-hover);
+    }
+
     .secondary-btn {
       padding: 7px 12px;
       background: #FFFFFF;
@@ -633,6 +664,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     .estimate-item {
@@ -983,6 +1015,157 @@
       margin-bottom: 8px;
     }
 
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 33, 28, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+      text-align: left;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      line-height: 1;
+    }
+
+    .modal-field {
+      margin-bottom: 14px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .modal-field input,
+    .modal-field select,
+    .modal-field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+    }
+
+    .modal-field textarea {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      min-height: 105px;
+    }
+
+    .optin-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .modal-status {
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      display: none;
+    }
+
+    .modal-status.success {
+      display: block;
+      background: #E7F3ED;
+      color: var(--pine-accent);
+      border: 1px solid #B9DEC9;
+    }
+
+    .modal-status.error {
+      display: block;
+      background: #FDECEA;
+      color: #A63A2B;
+      border: 1px solid #E5B4AE;
+    }
+
+    /* Yard-Ready Print Sheet */
+    .print-cutlist-sheet {
+      display: none;
+    }
+
+    .print-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+
+    .print-table th,
+    .print-table td {
+      border: 1px solid #C6BCAE;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .print-table th {
+      background: #EFECE4;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .print-totals-box {
+      border: 1px solid #15211C;
+      background: #F7F4EE;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
     /* Site Footer */
     .site-footer {
       background: var(--forest-dark);
@@ -1049,66 +1232,24 @@
       margin: 0;
     }
 
-    /* Clean Print / Save PDF Layout */
     @media print {
+      body > *:not(.print-cutlist-sheet) {
+        display: none !important;
+      }
       body {
         background: #FFFFFF;
         padding: 0;
-        text-align: left;
-        color: #000;
+        color: #000000;
       }
-      .top-bar,
-      p.subtitle,
-      .freshness-bar,
-      .georgia-callout,
-      .regional-card,
-      .estimator-tabs,
-      #panel-catalog,
-      #panel-bf,
-      .export-actions,
-      .remove-btn,
-      #clear-estimate-btn,
-      .controls,
-      .search-row,
-      .math-note-bar,
-      #result-count,
-      #prices-container,
-      .site-footer {
-        display: none !important;
+      .print-cutlist-sheet {
+        display: block !important;
+        padding: 20px;
+        font-family: 'Inter', sans-serif;
       }
-      .brand-header {
-        align-items: flex-start;
-        padding: 0 0 12px;
-      }
-      .brand-logo {
-        max-height: 54px;
-        margin-bottom: 6px;
-      }
-      .print-meta {
-        display: block;
-        font-size: 0.9rem;
-        color: #555;
-        margin-bottom: 16px;
-      }
-      .estimator-card {
-        background: #FFF;
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        margin: 0;
-      }
-      .estimate-list {
-        border-top: 2px solid #111;
-        margin-top: 8px;
-      }
-      .estimate-item-actions input,
-      #waste-select {
-        border: none;
-        background: transparent;
-        font-weight: 600;
-        padding: 0;
-        appearance: none;
-        -webkit-appearance: none;
+      .print-cutlist-sheet h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 22px;
+        margin-bottom: 4px;
       }
     }
   </style>
@@ -1122,6 +1263,7 @@
     <nav class="top-nav">
       <a href="#regional-map">US Regional Map</a>
       <a href="#takeoff-estimator">Takeoff Calculator</a>
+      <button type="button" class="nav-alert-btn" id="open-price-alerts-btn">Price Alerts</button>
       <a href="/georgia/" class="nav-state-pill">Georgia Directory &rarr;</a>
     </nav>
   </div>
@@ -1137,7 +1279,6 @@
       <span id="last-updated-text">Checking latest retail price index...</span>
     </div>
   </header>
-  <p class="print-meta" id="print-meta"></p>
 
   <!-- State Sawmill Directory Callout -->
   <section class="georgia-callout" aria-label="State Sawmill Directories">
@@ -1293,6 +1434,122 @@
   </div>
 </div>
 
+<!-- Print / Email Cut List Modal -->
+<div class="modal-backdrop" id="cutlist-modal" role="dialog" aria-modal="true" aria-labelledby="cutlist-modal-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="cutlist-modal-title">Print / Email Cut List</h3>
+      <button type="button" class="modal-close" id="close-cutlist-modal" aria-label="Close">&times;</button>
+    </div>
+    <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0 0 14px;">
+      Enter your email to send a copy to yourself and open a clean, yard-ready print sheet.
+    </p>
+    <form id="cutlist-form">
+      <div class="modal-field">
+        <label for="cutlist-email">Email</label>
+        <input type="email" id="cutlist-email" required placeholder="you@example.com" />
+      </div>
+      <div class="modal-field">
+        <label for="cutlist-region">Region</label>
+        <select id="cutlist-region">
+          <option value="Middle Georgia">Middle Georgia</option>
+          <option value="Metro Atlanta">Metro Atlanta</option>
+          <option value="North Georgia">North Georgia</option>
+          <option value="US">Broader US</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label for="cutlist-preview">Cut-List Preview</label>
+        <textarea id="cutlist-preview" readonly></textarea>
+      </div>
+      <label class="optin-row">
+        <input type="checkbox" id="cutlist-alert-optin" />
+        <span>Also send me price-drop or new mill sheet alerts for this region (optional, one-click unsubscribe anytime).</span>
+      </label>
+      <div class="modal-status" id="cutlist-status"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+        <button type="button" class="secondary-btn" id="cancel-cutlist-btn">Close</button>
+        <button type="button" class="primary-btn" id="unlock-print-btn" style="display: none;">Print Yard-Ready Sheet</button>
+        <button type="submit" class="brand-btn" id="submit-cutlist-btn">Email Cut List &amp; Open Print Sheet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Price Alerts Modal -->
+<div class="modal-backdrop" id="alerts-modal" role="dialog" aria-modal="true" aria-labelledby="alerts-modal-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="alerts-modal-title">Lumber Price &amp; Mill Alerts</h3>
+      <button type="button" class="modal-close" id="close-alerts-modal" aria-label="Close">&times;</button>
+    </div>
+    <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0 0 14px;">
+      Get notified when tracked species, thicknesses, or local Georgia mill sheets update. Always confirm live stock and grading at the yard before hauling.
+    </p>
+    <form id="alerts-form">
+      <div class="modal-field">
+        <label for="alert-email">Email</label>
+        <input type="email" id="alert-email" required placeholder="you@example.com" />
+      </div>
+      <div class="modal-field">
+        <label for="alert-region">Region</label>
+        <select id="alert-region">
+          <option value="Middle Georgia">Middle Georgia</option>
+          <option value="Metro Atlanta">Metro Atlanta</option>
+          <option value="North Georgia">North Georgia</option>
+          <option value="US">Broader US</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label for="alert-species">Species / Material</label>
+        <select id="alert-species">
+          <option value="White Oak">White Oak</option>
+          <option value="Black Walnut">Black Walnut</option>
+          <option value="Red Oak">Red Oak</option>
+          <option value="Yellow Poplar">Yellow Poplar</option>
+          <option value="Southern Yellow Pine">Southern Yellow Pine</option>
+          <option value="Hard Maple">Hard Maple</option>
+          <option value="Cherry">Cherry</option>
+          <option value="Hickory">Hickory</option>
+          <option value="Plywood & Sheet Goods">Plywood &amp; Sheet Goods</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label for="alert-target-price">Target Max $/BF (Optional)</label>
+        <input type="number" id="alert-target-price" min="0" step="0.05" placeholder="e.g. 8.50" />
+      </div>
+      <div class="modal-status" id="alerts-status"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+        <button type="button" class="secondary-btn" id="cancel-alerts-btn">Cancel</button>
+        <button type="submit" class="brand-btn" id="submit-alert-btn">Save Price Alert</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Yard-Ready Print View -->
+<div class="print-cutlist-sheet" id="print-cutlist-sheet">
+  <h1>BoardfootIndex — Yard-Ready Project Cut List</h1>
+  <p id="print-sheet-meta" style="font-size: 13px; color: #4D5953; margin-bottom: 8px;"></p>
+  <table class="print-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Material / Species</th>
+        <th>Dimensions</th>
+        <th>Qty</th>
+        <th>Unit / BF Rate</th>
+        <th>Line Est.</th>
+      </tr>
+    </thead>
+    <tbody id="print-sheet-rows"></tbody>
+  </table>
+  <div class="print-totals-box" id="print-sheet-totals"></div>
+  <p style="font-size: 12px; color: #4D5953;">
+    Reminder: Mill and retail prices vary with live stock, moisture state (rough vs. surfaced/kiln-dried), and grade. Confirm availability and dimensions at the yard or mill before hauling.
+  </p>
+</div>
+
 <!-- Footer with Methodology, Affiliate Disclosure & Disclaimer -->
 <footer class="site-footer">
   <div class="container">
@@ -1300,6 +1557,7 @@
       <span>&copy; <span id="footer-year"></span> BoardfootIndex.com &middot; Regional Lumber &amp; Workshop Cost Index</span>
       <div class="footer-links">
         <a href="/georgia/" style="color: #FDBA74; font-weight: 600; text-decoration: underline;">Georgia Sawmill Directory</a>
+        <button type="button" class="footer-link-btn" id="footer-open-alerts-btn">Price Alerts</button>
         <button type="button" class="footer-link-btn" data-drawer="methodology">Pricing Methodology</button>
         <button type="button" class="footer-link-btn" data-drawer="affiliate">Affiliate Disclosure</button>
         <button type="button" class="footer-link-btn" data-drawer="disclaimer">Estimate Disclaimer</button>
@@ -1750,64 +2008,216 @@ function updateBoardFootCalc() {
   `;
 }
 
-function buildTakeoffPlainText() {
-  const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-  const regionInfo = getRegionInfo(selectedRegion);
+function getTakeoffSnapshot() {
   let subtotal = 0;
-  let totalCustomBf = 0;
+  let totalBf = 0;
 
   const lines = estimateItems.map((entry, idx) => {
     const lineTotal = entry.unitPrice * entry.qty;
     subtotal += lineTotal;
-    if (entry.bfPerPiece) totalCustomBf += entry.bfPerPiece * entry.qty;
-    const regionPart = entry.appliedRegion ? ` (${entry.appliedRegion})` : '';
-    const storePart = entry.sourceName ? ` [${entry.sourceName}]` : '';
-    const oosPart = entry.outOfStock ? ' [OUT OF STOCK]' : '';
-    return `${idx + 1}. ${entry.name} (${entry.dimensions || '—'}) — Qty: ${entry.qty} × ${formatPrice(entry.unitPrice)} = ${formatPrice(lineTotal)}${regionPart}${storePart}${oosPart}`;
+    if (entry.bfPerPiece) totalBf += entry.bfPerPiece * entry.qty;
+    return `${idx + 1}. ${entry.name} (${entry.dimensions || '—'}) — Qty ${entry.qty} × ${formatPrice(entry.unitPrice)} = ${formatPrice(lineTotal)}`;
   });
 
-  const totalWithWaste = subtotal * (1 + wastePercent / 100);
-  return [
-    `BoardfootIndex — Project Material Takeoff (${regionInfo.name} · ${dateStr})`,
-    `--------------------------------------------------`,
+  const totalCost = Number((subtotal * (1 + wastePercent / 100)).toFixed(2));
+  const summary = [
     ...lines,
-    `--------------------------------------------------`,
-    `Subtotal: ${formatPrice(subtotal)}`,
-    ...(wastePercent > 0 ? [`Waste Factor (+${wastePercent}%): ${formatPrice(totalWithWaste - subtotal)}`] : []),
-    ...(totalCustomBf > 0 ? [`Custom Lumber Volume: ${totalCustomBf.toFixed(2)} BF`] : []),
-    `Estimated Total: ${formatPrice(totalWithWaste)}`,
-    `Generated at https://boardfootindex.com`
+    `Waste Factor: +${wastePercent}%`,
+    `Estimated Total: ${formatPrice(totalCost)}`
   ].join('\n');
+
+  return {
+    summary,
+    totalBf: Number(totalBf.toFixed(2)),
+    estimatedCost: totalCost
+  };
 }
 
-async function copyTakeoffToClipboard(btnEl) {
-  const text = buildTakeoffPlainText();
-  try {
-    await navigator.clipboard.writeText(text);
-    const orig = btnEl.textContent;
-    btnEl.textContent = 'Copied!';
-    setTimeout(() => { btnEl.textContent = orig; }, 2000);
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    const orig = btnEl.textContent;
-    btnEl.textContent = 'Copied!';
-    setTimeout(() => { btnEl.textContent = orig; }, 2000);
+function openCutlistModal() {
+  if (estimateItems.length === 0) {
+    alert('Add at least one item to your takeoff list before printing or emailing a cut list.');
+    return;
   }
+
+  const { summary } = getTakeoffSnapshot();
+  document.getElementById('cutlist-preview').value = summary;
+
+  const defaultRegion = selectedRegion === 'SE' ? 'Middle Georgia' : selectedRegion;
+  const regionSelect = document.getElementById('cutlist-region');
+  if ([...regionSelect.options].some(o => o.value === defaultRegion)) {
+    regionSelect.value = defaultRegion;
+  }
+
+  const statusEl = document.getElementById('cutlist-status');
+  statusEl.className = 'modal-status';
+  statusEl.textContent = '';
+  document.getElementById('unlock-print-btn').style.display = 'none';
+  document.getElementById('cutlist-modal').classList.add('open');
 }
 
-function printTakeoff() {
-  const metaEl = document.getElementById('print-meta');
-  const regionInfo = getRegionInfo(selectedRegion);
-  const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  metaEl.textContent = `Project Material Takeoff · Region: ${regionInfo.name} (${selectedRegion}) · Printed ${dateStr} · boardfootindex.com`;
-  window.print();
+function closeCutlistModal() {
+  document.getElementById('cutlist-modal').classList.remove('open');
+}
+
+function populateYardReadyPrintSheet(email, region) {
+  let subtotal = 0;
+  let totalBf = 0;
+
+  document.getElementById('print-sheet-meta').textContent =
+    `Region: ${region} · Prepared for: ${email} · Date: ${new Date().toLocaleDateString('en-US')}`;
+
+  document.getElementById('print-sheet-rows').innerHTML = estimateItems.map((entry, idx) => {
+    const lineTotal = entry.unitPrice * entry.qty;
+    subtotal += lineTotal;
+    if (entry.bfPerPiece) totalBf += entry.bfPerPiece * entry.qty;
+
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${escapeHtml(entry.name)}</strong></td>
+        <td>${escapeHtml(entry.dimensions || '—')}</td>
+        <td>${entry.qty}</td>
+        <td>${formatPrice(entry.unitPrice)} ${escapeHtml(entry.unitLabel || '')}</td>
+        <td>${formatPrice(lineTotal)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const totalWithWaste = subtotal * (1 + wastePercent / 100);
+  document.getElementById('print-sheet-totals').textContent =
+    `Subtotal: ${formatPrice(subtotal)}  |  Waste Factor: +${wastePercent}%  |  Estimated Total: ${formatPrice(totalWithWaste)}` +
+    (totalBf > 0 ? `  |  Custom Lumber Volume: ${totalBf.toFixed(2)} BF` : '');
+}
+
+async function handleCutlistSubmit(event) {
+  event.preventDefault();
+  const email = document.getElementById('cutlist-email').value.trim().toLowerCase();
+  const region = document.getElementById('cutlist-region').value;
+  const optInAlerts = document.getElementById('cutlist-alert-optin').checked;
+  const { summary, totalBf, estimatedCost } = getTakeoffSnapshot();
+  const statusEl = document.getElementById('cutlist-status');
+  const submitBtn = document.getElementById('submit-cutlist-btn');
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving...';
+
+  let saved = false;
+  if (supabaseClient) {
+    try {
+      const { error } = await supabaseClient
+        .from('cutlist_leads')
+        .insert({
+          email,
+          region,
+          source_page: '/',
+          takeoff_summary: summary,
+          total_bf: totalBf > 0 ? totalBf : null,
+          estimated_cost: estimatedCost,
+          waste_percent: wastePercent,
+          delivery_status: 'captured'
+        });
+      if (!error) saved = true;
+
+      if (optInAlerts && estimateItems.length > 0) {
+        await supabaseClient
+          .from('price_alerts')
+          .insert({
+            email,
+            region,
+            species: estimateItems[0].name,
+            source_page: '/',
+            is_active: true
+          });
+      }
+    } catch (err) {
+      console.warn('Cutlist lead insert warning:', err);
+    }
+  }
+
+  populateYardReadyPrintSheet(email, region);
+
+  const subject = encodeURIComponent(`Your BoardfootIndex Cut List (${region})`);
+  const body = encodeURIComponent(
+    `Here is your project cut list from BoardfootIndex.com (${region}):\n\n` +
+    `${summary}\n\n` +
+    `Reminder: Mill and retail prices can change with stock and grading—confirm live stock and dimensions at the yard or mill before hauling.\n` +
+    `https://boardfootindex.com/`
+  );
+  window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+
+  if (typeof gtag === 'function') {
+    gtag('event', 'cutlist_email_submitted', { region, opt_in_alerts: optInAlerts });
+  }
+
+  statusEl.className = 'modal-status success';
+  statusEl.textContent = saved
+    ? 'Cut list saved and your mail app opened with a copy. Your yard-ready print sheet is unlocked below.'
+    : 'Your mail app opened with your cut list. Your yard-ready print sheet is unlocked below.';
+
+  document.getElementById('unlock-print-btn').style.display = 'inline-block';
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Email Cut List & Open Print Sheet';
+}
+
+function openAlertsModal() {
+  const statusEl = document.getElementById('alerts-status');
+  statusEl.className = 'modal-status';
+  statusEl.textContent = '';
+  document.getElementById('alerts-modal').classList.add('open');
+}
+
+function closeAlertsModal() {
+  document.getElementById('alerts-modal').classList.remove('open');
+}
+
+async function handleAlertsSubmit(event) {
+  event.preventDefault();
+  const email = document.getElementById('alert-email').value.trim().toLowerCase();
+  const region = document.getElementById('alert-region').value;
+  const species = document.getElementById('alert-species').value;
+  const rawTarget = document.getElementById('alert-target-price').value;
+  const targetMaxPrice = rawTarget !== '' ? Number(rawTarget) : null;
+  const statusEl = document.getElementById('alerts-status');
+  const submitBtn = document.getElementById('submit-alert-btn');
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving Alert...';
+
+  if (!supabaseClient) {
+    statusEl.className = 'modal-status error';
+    statusEl.textContent = 'Database client is unavailable right now. Please try again shortly.';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Save Price Alert';
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('price_alerts')
+    .insert({
+      email,
+      region,
+      species,
+      target_max_price: targetMaxPrice,
+      source_page: '/',
+      is_active: true
+    });
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Save Price Alert';
+
+  if (error) {
+    statusEl.className = 'modal-status error';
+    statusEl.textContent = `Could not save alert: ${error.message}`;
+    return;
+  }
+
+  if (typeof gtag === 'function') {
+    gtag('event', 'price_alert_created', { region, species });
+  }
+
+  statusEl.className = 'modal-status success';
+  statusEl.textContent = `Alert saved for ${species} (${region}). Always confirm live stock and grading at the yard before hauling.`;
+  document.getElementById('alerts-form').reset();
 }
 
 function renderEstimateList() {
@@ -1861,8 +2271,7 @@ function renderEstimateList() {
       <div class="estimate-list-header">
         <div class="estimate-list-title">Project Takeoff List — ${selectedRegion} (${estimateItems.length} ${estimateItems.length === 1 ? 'line' : 'lines'})</div>
         <div class="export-actions">
-          <button type="button" class="secondary-btn" id="copy-takeoff-btn">Copy Takeoff</button>
-          <button type="button" class="secondary-btn" id="print-takeoff-btn">Print / Save PDF</button>
+          <button type="button" class="primary-btn" id="print-email-cutlist-btn">Print / Email Cut List</button>
         </div>
       </div>
       ${itemsHtml}
@@ -1900,8 +2309,7 @@ function renderEstimateList() {
     });
   });
 
-  document.getElementById('copy-takeoff-btn').addEventListener('click', e => copyTakeoffToClipboard(e.currentTarget));
-  document.getElementById('print-takeoff-btn').addEventListener('click', printTakeoff);
+  document.getElementById('print-email-cutlist-btn').addEventListener('click', openCutlistModal);
   document.getElementById('waste-select').addEventListener('change', e => {
     wastePercent = Number(e.target.value);
     renderEstimateList();
@@ -2166,6 +2574,25 @@ function setupControls() {
     toggleMapBtn.textContent = isHidden ? 'Hide Map' : 'Show Map';
   });
 
+  // Cut-list modal wiring
+  document.getElementById('close-cutlist-modal').addEventListener('click', closeCutlistModal);
+  document.getElementById('cancel-cutlist-btn').addEventListener('click', closeCutlistModal);
+  document.getElementById('cutlist-form').addEventListener('submit', handleCutlistSubmit);
+  document.getElementById('unlock-print-btn').addEventListener('click', () => window.print());
+  document.getElementById('cutlist-modal').addEventListener('click', e => {
+    if (e.target.id === 'cutlist-modal') closeCutlistModal();
+  });
+
+  // Price alerts modal wiring
+  document.getElementById('open-price-alerts-btn').addEventListener('click', openAlertsModal);
+  document.getElementById('footer-open-alerts-btn').addEventListener('click', openAlertsModal);
+  document.getElementById('close-alerts-modal').addEventListener('click', closeAlertsModal);
+  document.getElementById('cancel-alerts-btn').addEventListener('click', closeAlertsModal);
+  document.getElementById('alerts-form').addEventListener('submit', handleAlertsSubmit);
+  document.getElementById('alerts-modal').addEventListener('click', e => {
+    if (e.target.id === 'alerts-modal') closeAlertsModal();
+  });
+
   // GA4 outbound retail link tracking
   document.getElementById('prices-container').addEventListener('click', e => {
     const link = e.target.closest('a[data-track-store]');
@@ -2180,7 +2607,7 @@ function setupControls() {
   });
 
   document.getElementById('footer-year').textContent = new Date().getFullYear();
-  document.querySelectorAll('.footer-link-btn').forEach(btn => {
+  document.querySelectorAll('.footer-link-btn[data-drawer]').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = `drawer-${btn.dataset.drawer}`;
       document.querySelectorAll('.footer-drawer').forEach(drawer => {
