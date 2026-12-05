@@ -1584,6 +1584,8 @@
 <script>
 const SUPABASE_URL = 'https://atfzmiysioscncztytvu.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
+// Optional: set to your Supabase Edge Function or Brevo relay URL once Brevo is connected
+const CUTLIST_DELIVERY_ENDPOINT = '';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const US_REGIONS = [
@@ -2089,6 +2091,21 @@ function populateYardReadyPrintSheet(email, region) {
     (totalBf > 0 ? `  |  Custom Lumber Volume: ${totalBf.toFixed(2)} BF` : '');
 }
 
+async function sendCutlistInBackground(payload) {
+  if (!CUTLIST_DELIVERY_ENDPOINT) return false;
+  try {
+    const res = await fetch(CUTLIST_DELIVERY_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.ok;
+  } catch (err) {
+    console.warn('Background cutlist delivery warning:', err);
+    return false;
+  }
+}
+
 async function handleCutlistSubmit(event) {
   event.preventDefault();
   const email = document.getElementById('cutlist-email').value.trim().toLowerCase();
@@ -2134,25 +2151,30 @@ async function handleCutlistSubmit(event) {
     }
   }
 
-  populateYardReadyPrintSheet(email, region);
+  const deliveredInBackground = await sendCutlistInBackground({
+    email,
+    region,
+    source_page: '/',
+    takeoff_summary: summary,
+    total_bf: totalBf > 0 ? totalBf : null,
+    estimated_cost: estimatedCost,
+    waste_percent: wastePercent
+  });
 
-  const subject = encodeURIComponent(`Your BoardfootIndex Cut List (${region})`);
-  const body = encodeURIComponent(
-    `Here is your project cut list from BoardfootIndex.com (${region}):\n\n` +
-    `${summary}\n\n` +
-    `Reminder: Mill and retail prices can change with stock and grading—confirm live stock and dimensions at the yard or mill before hauling.\n` +
-    `https://boardfootindex.com/`
-  );
-  window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+  populateYardReadyPrintSheet(email, region);
 
   if (typeof gtag === 'function') {
     gtag('event', 'cutlist_email_submitted', { region, opt_in_alerts: optInAlerts });
   }
 
   statusEl.className = 'modal-status success';
-  statusEl.textContent = saved
-    ? 'Cut list saved and your mail app opened with a copy. Your yard-ready print sheet is unlocked below.'
-    : 'Your mail app opened with your cut list. Your yard-ready print sheet is unlocked below.';
+  if (deliveredInBackground) {
+    statusEl.textContent = `Cut list sent to ${email} and saved. Your yard-ready print sheet is unlocked below.`;
+  } else {
+    statusEl.textContent = saved
+      ? `Cut list saved for ${email} (automated email sends once Brevo is connected—no mail app opened). Your yard-ready print sheet is unlocked below.`
+      : 'Your yard-ready print sheet is unlocked below.';
+  }
 
   document.getElementById('unlock-print-btn').style.display = 'inline-block';
   submitBtn.disabled = false;
@@ -2574,7 +2596,6 @@ function setupControls() {
     toggleMapBtn.textContent = isHidden ? 'Hide Map' : 'Show Map';
   });
 
-  // Cut-list modal wiring
   document.getElementById('close-cutlist-modal').addEventListener('click', closeCutlistModal);
   document.getElementById('cancel-cutlist-btn').addEventListener('click', closeCutlistModal);
   document.getElementById('cutlist-form').addEventListener('submit', handleCutlistSubmit);
@@ -2583,7 +2604,6 @@ function setupControls() {
     if (e.target.id === 'cutlist-modal') closeCutlistModal();
   });
 
-  // Price alerts modal wiring
   document.getElementById('open-price-alerts-btn').addEventListener('click', openAlertsModal);
   document.getElementById('footer-open-alerts-btn').addEventListener('click', openAlertsModal);
   document.getElementById('close-alerts-modal').addEventListener('click', closeAlertsModal);
@@ -2593,7 +2613,6 @@ function setupControls() {
     if (e.target.id === 'alerts-modal') closeAlertsModal();
   });
 
-  // GA4 outbound retail link tracking
   document.getElementById('prices-container').addEventListener('click', e => {
     const link = e.target.closest('a[data-track-store]');
     if (link && typeof gtag === 'function') {
