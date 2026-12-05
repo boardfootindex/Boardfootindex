@@ -665,7 +665,7 @@
       font-weight: 600;
     }
 
-    /* Company-First Mill Cards */
+    /* Company-First Mill & Store Cards */
     .mills-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -862,7 +862,7 @@
       font-size: 15px;
     }
 
-    /* Big-Box Grid */
+    /* 2-Column Store Grids (Plywood & Big-Box) */
     .bigbox-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(490px, 1fr));
@@ -984,7 +984,7 @@
         <a href="/">← Main US Index</a>
         <a href="#calculator">Calculator</a>
         <a href="#sawmills">Georgia Sawmills</a>
-        <a href="#plywood-sheets">Plywood Sheets</a>
+        <a href="#plywood-sheets">Plywood Cards</a>
         <a href="#construction-lumber">Construction Lumber</a>
         <a href="#statewide-index">Statewide Index</a>
       </nav>
@@ -1007,7 +1007,7 @@
       <div class="hero-grid">
         <div>
           <h1>Georgia Lumber Prices & Sawmill Directory</h1>
-          <p>Calculate board-foot project totals and browse verified Georgia sawmills, hardwood lumber yards, plywood sheets, and regional big-box construction lumber benchmarks.</p>
+          <p>Calculate board-foot project totals and browse verified Georgia sawmills, hardwood lumber yards, store plywood cards, and regional big-box construction lumber benchmarks.</p>
         </div>
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -1016,9 +1016,9 @@
             <div class="kpi-sub">Middle GA, Metro ATL & North GA</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Retail Stores Tracked</div>
-            <div class="kpi-value" id="kpi-stores-count">4</div>
-            <div class="kpi-sub">Live Store-Level Sync</div>
+            <div class="kpi-label">Plywood Store Cards</div>
+            <div class="kpi-value">4</div>
+            <div class="kpi-sub">Specialty Yards & Big-Box</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Species Tracked</div>
@@ -1425,7 +1425,7 @@
           </div>
           <div class="mill-card-footer">
             <span><strong>Source Note:</strong> Mill price list last updated <strong>December 2026</strong> (in-store purchases) · Checked by BoardfootIndex Dec 4, 2026.</span>
-            <span><a href="#plywood-sheets">Jump to Plywood Sheet Prices ↓</a></span>
+            <span><a href="#plywood-sheets">Jump to Plywood Store Cards ↓</a></span>
           </div>
         </article>
 
@@ -1538,7 +1538,7 @@
           </div>
           <div class="mill-card-footer">
             <span><strong>Source Note:</strong> Lumber sheet dated <strong>9/9/2026</strong> · Plywood sheet dated <strong>6/3/2026</strong> · Checked by BoardfootIndex Dec 4, 2026.</span>
-            <span>View <a href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_plywood_sheet_click', 'Peach State Lumber Products Inc.', 'Cobb County')">Lumber & Plywood Sheets ↗</a></span>
+            <span><a href="#plywood-sheets">See Peach State Plywood Card ↓</a></span>
           </div>
         </article>
 
@@ -1549,64 +1549,175 @@
       </div>
     </section>
 
-    <!-- 2B. Georgia Plywood & Sheet Goods (Per Sheet) -->
+    <!-- 2B. Georgia Plywood Cards (4 Stores: The Wood Yard, Peach State Lumber, Lowe's, Home Depot) -->
     <section id="plywood-sheets" class="section-block">
       <div class="section-header">
         <div>
-          <h2>Georgia Cabinet & Shop Plywood (Per Sheet)</h2>
-          <p>Sheet-good pricing tracked per panel rather than per board foot.</p>
+          <h2>Georgia Plywood Cards (Per Sheet)</h2>
+          <p>Store-by-store plywood and panel sheet prices across specialty hardwood yards and big-box stores.</p>
         </div>
       </div>
 
-      <article class="mill-card">
-        <div class="mill-card-header">
-          <div>
-            <div class="mill-title-row">
-              <h3 class="mill-name" style="font-size: 19px;">The Wood Yard — Concord, GA (Plywood Sheet List)</h3>
-              <span class="badge badge-region">Middle Georgia</span>
-              <span class="badge badge-verified">Price List · Dec 2026</span>
-            </div>
-            <div class="mill-meta">
-              <span>101 Main St, Concord, GA 30206</span>
-              <span>• <a href="https://www.thewoodyard.com/current-pricing-list/" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'The Wood Yard Plywood', 'Pike County')">Source Price List ↗</a></span>
+      <div class="bigbox-grid">
+
+        <!-- Plywood Card 1: The Wood Yard -->
+        <article class="mill-card">
+          <div class="mill-card-header">
+            <div>
+              <div class="mill-title-row">
+                <h3 class="mill-name" style="font-size: 19px;">The Wood Yard — Concord, GA</h3>
+                <span class="badge badge-region">Pike County</span>
+                <span class="badge badge-verified">Price List · Dec 2026</span>
+              </div>
+              <div class="mill-meta">
+                <span>101 Main St, Concord, GA 30206</span>
+                <span>• <a href="https://www.thewoodyard.com/current-pricing-list/" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'The Wood Yard Plywood', 'Pike County')">Price Sheet ↗</a></span>
+              </div>
             </div>
           </div>
-          <div class="mill-services">
-            <span class="service-tag">Baltic Birch & Hardwood Veneers</span>
-            <span class="service-tag">Marine & Bendable</span>
-            <span class="service-tag">MDF</span>
+          <div class="wood-table-wrap">
+            <table class="wood-table">
+              <thead>
+                <tr>
+                  <th style="width: 28%;">Panel / Species</th>
+                  <th style="width: 44%;">Thicknesses</th>
+                  <th style="width: 28%;">Price / Sheet</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Bendable</strong></td><td>3/8" (9mm)</td><td class="price-cell"><span class="price-live">$75.00</span></td></tr>
+                <tr><td><strong>Baltic</strong></td><td>1/8" (3mm) / 1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$40 / $58 / $79 / $98</span></td></tr>
+                <tr><td><strong>Birch</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$38.00 / $69.00 / $95.00</span></td></tr>
+                <tr><td><strong>Birch (Prefinished)</strong></td><td>1/4" / 1/2" / 3/4" (prefinished)</td><td class="price-cell"><span class="price-live">$44 / $103 / $105</span></td></tr>
+                <tr><td><strong>Cherry</strong></td><td>1/4" (6mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$89.00 / $169.00</span></td></tr>
+                <tr><td><strong>MDF</strong></td><td>1/8" (3mm) / 1/4" (6mm)</td><td class="price-cell"><span class="price-live">$28.00 / $45.00</span></td></tr>
+                <tr><td><strong>Mahogany</strong></td><td>1/4" (6mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$88.00 / $179.00</span></td></tr>
+                <tr><td><strong>Maple</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$75.00 / $88.00 / $167.00</span></td></tr>
+                <tr><td><strong>Marine Grade</strong></td><td>1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$90.00 / $160.00</span></td></tr>
+                <tr><td><strong>Red Oak</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$79.00 / $134.00 / $159.00</span></td></tr>
+                <tr><td><strong>White Oak</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$133.00 / $189.00 / $220.00</span></td></tr>
+                <tr><td><strong>Walnut</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$150.00 / $180.00 / $255.00</span></td></tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-        <div class="wood-table-wrap">
-          <table class="wood-table">
-            <thead>
-              <tr>
-                <th style="width: 28%;">Panel / Species</th>
-                <th style="width: 44%;">Thicknesses</th>
-                <th style="width: 28%;">Price / Sheet</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Bendable</strong></td><td>3/8" (9mm)</td><td class="price-cell"><span class="price-live">$75.00</span></td></tr>
-              <tr><td><strong>Baltic</strong></td><td>1/8" (3mm) / 1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$40 / $58 / $79 / $98</span></td></tr>
-              <tr><td><strong>Birch</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$38.00 / $69.00 / $95.00</span></td></tr>
-              <tr><td><strong>Birch (Prefinished)</strong></td><td>1/4" / 1/2" / 3/4" (prefinished)</td><td class="price-cell"><span class="price-live">$44 / $103 / $105</span></td></tr>
-              <tr><td><strong>Cherry</strong></td><td>1/4" (6mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$89.00 / $169.00</span></td></tr>
-              <tr><td><strong>MDF</strong></td><td>1/8" (3mm) / 1/4" (6mm)</td><td class="price-cell"><span class="price-live">$28.00 / $45.00</span></td></tr>
-              <tr><td><strong>Mahogany</strong></td><td>1/4" (6mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$88.00 / $179.00</span></td></tr>
-              <tr><td><strong>Maple</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$75.00 / $88.00 / $167.00</span></td></tr>
-              <tr><td><strong>Marine Grade</strong></td><td>1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$90.00 / $160.00</span></td></tr>
-              <tr><td><strong>Red Oak</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$79.00 / $134.00 / $159.00</span></td></tr>
-              <tr><td><strong>White Oak</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$133.00 / $189.00 / $220.00</span></td></tr>
-              <tr><td><strong>Walnut</strong></td><td>1/4" (6mm) / 1/2" (12mm) / 3/4" (18mm)</td><td class="price-cell"><span class="price-live">$150.00 / $180.00 / $255.00</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="mill-card-footer">
-          <span><strong>Source Note:</strong> The Wood Yard plywood list updated <strong>December 2026</strong> · Peach State Lumber also posts a plywood sheet dated <strong>6/3/2026</strong>.</span>
-          <span><a href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_plywood_sheet_click', 'Peach State Lumber Plywood', 'Cobb County')">Peach State Plywood Sheet ↗</a></span>
-        </div>
-      </article>
+          <div class="mill-card-footer">
+            <span><strong>Source Note:</strong> Updated <strong>December 2026</strong> · Checked Dec 4, 2026.</span>
+          </div>
+        </article>
+
+        <!-- Plywood Card 2: Peach State Lumber Products Inc. -->
+        <article class="mill-card">
+          <div class="mill-card-header">
+            <div>
+              <div class="mill-title-row">
+                <h3 class="mill-name" style="font-size: 19px;">Peach State Lumber — Kennesaw, GA</h3>
+                <span class="badge badge-region">Cobb County</span>
+                <span class="badge badge-verified">Plywood Sheet · 6/3/2026</span>
+              </div>
+              <div class="mill-meta">
+                <span>4000 Moon Station Rd NW, Kennesaw, GA 30144</span>
+                <span>• <a href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_plywood_sheet_click', 'Peach State Lumber Plywood', 'Cobb County')">Plywood Sheet ↗</a></span>
+              </div>
+            </div>
+          </div>
+          <div class="wood-table-wrap">
+            <table class="wood-table">
+              <thead>
+                <tr>
+                  <th style="width: 34%;">Panel / Species</th>
+                  <th style="width: 40%;">Size & Grade</th>
+                  <th style="width: 26%;">Price / Sheet</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>White Birch VC (Import)</strong></td><td>3/4" · 1/2" · 1/4" (4×8, C-2)</td><td class="price-cell"><span class="price-live">$70 / $67 / $27</span></td></tr>
+                <tr><td><strong>White Birch VC (Domestic)</strong></td><td>3/4" (4×8, B-2)</td><td class="price-cell"><span class="price-live">$64.00</span></td></tr>
+                <tr><td><strong>Baltic Birch</strong></td><td>1" (4×8) · 1/2" (4×8) · 1/4" (4×8)</td><td class="price-cell"><span class="price-live">$165 / $80.25 / $49</span></td></tr>
+                <tr><td><strong>Walnut (FC / VC)</strong></td><td>3/4" (4×10 / 4×8) · 1/4" (4×8)</td><td class="price-cell"><span class="price-live">$249.25 / $194 / $101.25</span></td></tr>
+                <tr><td><strong>Red Oak (VC / FC)</strong></td><td>3/4" VC · 1/2" VC · 1/4" FC (4×8, B-2)</td><td class="price-cell"><span class="price-live">$103 / $84 / $55.75</span></td></tr>
+                <tr><td><strong>Cherry (FC / VC)</strong></td><td>3/4" (4×10 / 4×8) · 1/2" VC · 1/4" FC</td><td class="price-cell"><span class="price-live">$204 / $154.25 / $102 / $80.25</span></td></tr>
+                <tr><td><strong>Maple (VC / FC)</strong></td><td>3/4" (4×10 / 4×8) · 1/2" VC · 1/4" FC</td><td class="price-cell"><span class="price-live">$194.50 / $145.50 / $80 / $63.25</span></td></tr>
+                <tr><td><strong>Hickory (VC / FC)</strong></td><td>3/4" VC · 1/4" FC (4×8, B-2)</td><td class="price-cell"><span class="price-live">$125.00 / $68.50</span></td></tr>
+                <tr><td><strong>Rift White Oak (VC / FC)</strong></td><td>3/4" (4×10 / 4×8) · 1/4" FC</td><td class="price-cell"><span class="price-live">$230.50 / $173.50 / $108</span></td></tr>
+                <tr><td><strong>Sapele (FC / VC)</strong></td><td>3/4" A-1 Ribbon / B-2 VC / B-2 FC</td><td class="price-cell"><span class="price-live">$146 / $133 / $85</span></td></tr>
+                <tr><td><strong>White Ash & Knotty Pine</strong></td><td>3/4" VC · 1/4" FC (4×8)</td><td class="price-cell"><span class="price-live">Ash $125/$79.50 · Pine $127/$82.25</span></td></tr>
+                <tr><td><strong>MDF & HDF</strong></td><td>3/4" Elite / 3/4" A-Grade / HDF 52#</td><td class="price-cell"><span class="price-live">$41.00 / $35.00 / $55.00</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mill-card-footer">
+            <span><strong>Source Note:</strong> Plywood sheet dated <strong>6/3/2026</strong> (subject to change) · Checked Dec 4, 2026.</span>
+          </div>
+        </article>
+
+        <!-- Plywood Card 3: Lowe's (Madison #1958 & McDonough #1153) -->
+        <article class="mill-card">
+          <div class="mill-card-header">
+            <div>
+              <div class="mill-title-row">
+                <h3 class="mill-name" style="font-size: 19px;">Lowe's — Madison (#1958) & McDonough (#1153)</h3>
+                <span class="badge badge-retail">Big-Box Panels</span>
+              </div>
+              <div class="mill-meta">
+                <span>1821 Eatonton Hwy, Madison, GA · 101 Willow Ln, McDonough, GA</span>
+              </div>
+            </div>
+          </div>
+          <div class="wood-table-wrap">
+            <table class="wood-table">
+              <thead>
+                <tr>
+                  <th style="width: 52%;">Plywood / Sheet Panel</th>
+                  <th style="width: 24%;">Store Set</th>
+                  <th style="width: 24%;">Price / Sheet</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Sanded Plywood Panel</strong></td><td>Madison #1958</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
+                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Corry PRO-Panel Sanded Plywood</strong></td><td>McDonough #1153</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
+                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Madison & McDonough</td><td class="price-cell"><span class="price-benchmark">$12.58</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mill-card-footer">
+            <span><strong>Source Note:</strong> Retail store benchmark · Confirm in-store stock before pickup.</span>
+          </div>
+        </article>
+
+        <!-- Plywood Card 4: The Home Depot (Covington #0165 & McDonough #0157) -->
+        <article class="mill-card">
+          <div class="mill-card-header">
+            <div>
+              <div class="mill-title-row">
+                <h3 class="mill-name" style="font-size: 19px;">The Home Depot — Covington (#0165) & McDonough (#0157)</h3>
+                <span class="badge badge-retail">Big-Box Panels</span>
+              </div>
+              <div class="mill-meta">
+                <span>13171 Hwy 142 NW, Covington, GA · 1750 Jonesboro Rd, McDonough, GA</span>
+              </div>
+            </div>
+          </div>
+          <div class="wood-table-wrap">
+            <table class="wood-table">
+              <thead>
+                <tr>
+                  <th style="width: 52%;">Plywood / Sheet Panel</th>
+                  <th style="width: 24%;">Store Set</th>
+                  <th style="width: 24%;">Price / Sheet</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Sandeply Hardwood Plywood</strong></td><td>Covington & McDonough</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
+                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Covington & McDonough</td><td class="price-cell"><span class="price-benchmark">$13.63</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mill-card-footer">
+            <span><strong>Source Note:</strong> Retail store benchmark · Confirm in-store stock before pickup.</span>
+          </div>
+        </article>
+
+      </div>
     </section>
 
     <!-- 3. Regional Construction Lumber (Pre-Rendered Static HTML + Live Supabase Sync) -->
@@ -1891,7 +2002,6 @@
 
     function renderBigBoxCards(stores) {
       const container = document.getElementById("bigbox-container");
-      document.getElementById("kpi-stores-count").textContent = stores.length;
 
       container.innerHTML = stores.map(store => {
         const rows = store.items.map(i => `
