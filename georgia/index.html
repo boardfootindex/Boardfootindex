@@ -11,14 +11,14 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Georgia Lumber Prices & Sawmill Directory | BoardfootIndex</title>
+  <title>Georgia Lumber Prices &amp; Sawmill Directory | BoardfootIndex</title>
   <meta name="description" content="Compare Georgia board-foot prices for White Oak, Red Oak, Yellow Poplar, Walnut, and Southern Yellow Pine. Calculate project lumber costs and browse verified Georgia sawmills and big-box construction lumber." />
   <link rel="canonical" href="https://boardfootindex.com/georgia/" />
   <link rel="icon" type="image/png" href="/logo-icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://boardfootindex.com/georgia/" />
-  <meta property="og:title" content="Georgia Lumber Prices & Sawmill Directory | BoardfootIndex" />
+  <meta property="og:title" content="Georgia Lumber Prices &amp; Sawmill Directory | BoardfootIndex" />
   <meta property="og:description" content="Calculate board-foot project costs and compare verified Georgia sawmills, hardwood lumber yards, and regional big-box construction lumber." />
 
   <!-- Structured Data (SEO & Local Business Directory) -->
@@ -359,7 +359,7 @@
     }
 
     .nav-alert-btn:hover {
-      background: rgba(234, 88, 12, 0.36);
+      background: var(--brand-orange);
       color: #FFFFFF;
     }
 
@@ -487,35 +487,221 @@
       font-size: 14px;
     }
 
-    /* Calculator Card */
+    /* Estimator Card (Matching Main Index Takeoff Workflow, GA Pricing Only) */
+    .estimator-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .estimator-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .estimator-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .estimator-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .tab-btn.active {
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
+      font-weight: 600;
+    }
+
+    .estimator-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field-group select,
+    .field-group input {
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+    }
+
+    .field-group.grow {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .field-group.med {
+      width: 175px;
+    }
+
+    .field-group.small {
+      width: 98px;
+    }
+
+    .bf-result-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.95rem;
+    }
+
+    .bf-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+    }
+
+    .estimate-list {
+      margin-top: 18px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+    }
+
+    .estimate-list-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .estimate-list-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .estimate-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bg-subtle);
+      font-size: 0.95rem;
+    }
+
+    .estimate-item-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .badge-custom {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #E7F3ED;
+      color: var(--pine-accent);
+      border: 1px solid #B9DEC9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .estimate-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .estimate-item-actions input {
+      width: 65px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #A63A2B;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.15rem;
+      padding: 2px 6px;
+    }
+
+    .estimate-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+
+    .total-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--pine-accent);
+    }
+
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
       padding: 24px;
-    }
-
-    .calc-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 16px;
-    }
-
-    .calc-table th {
-      text-align: left;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--ink-secondary);
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .calc-table td {
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--bg-subtle);
-      vertical-align: middle;
     }
 
     .calc-input, .calc-select {
@@ -533,21 +719,12 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .calc-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-top: 8px;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-radius: var(--radius-sm);
       font-weight: 600;
       font-size: 14px;
@@ -560,6 +737,7 @@
     .btn-primary {
       background-color: var(--pine-accent);
       color: #FFFFFF;
+      border-color: var(--pine-accent);
     }
 
     .btn-primary:hover {
@@ -569,6 +747,7 @@
     .btn-brand {
       background-color: var(--brand-orange);
       color: #FFFFFF;
+      border-color: var(--brand-orange);
     }
 
     .btn-brand:hover {
@@ -583,45 +762,6 @@
 
     .btn-outline:hover {
       background-color: var(--bg-subtle);
-    }
-
-    .btn-remove {
-      background: transparent;
-      border: 1px solid var(--border-light);
-      color: var(--ink-muted);
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .btn-remove:hover {
-      color: #A63A2B;
-      border-color: #D8A7A0;
-    }
-
-    .calc-summary {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      background: var(--bg-subtle);
-      padding: 12px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-    }
-
-    .calc-stat-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--ink-secondary);
-    }
-
-    .calc-stat-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--pine-accent);
     }
 
     /* Two-Button Global Action Bar */
@@ -1030,7 +1170,7 @@
       border: 1px solid #E5B4AE;
     }
 
-    /* Yard-Ready Print View */
+    /* Yard-Ready Print Sheet */
     .print-cutlist-sheet {
       display: none;
     }
@@ -1121,10 +1261,11 @@
       <span class="brand-tag">Georgia State Directory</span>
       <nav class="nav-links">
         <a href="/">← Main US Index</a>
-        <a href="#calculator">Calculator</a>
+        <a href="#calculator">Takeoff Calculator</a>
         <a href="#sawmills">Georgia Sawmills</a>
         <a href="#plywood-sheets">Plywood Cards</a>
         <a href="#construction-lumber">Construction Lumber</a>
+        <a href="#statewide-index">Statewide Index</a>
         <button type="button" class="nav-alert-btn" onclick="openAlertsModal()">Price Alerts</button>
       </nav>
     </div>
@@ -1145,24 +1286,24 @@
       </div>
       <div class="hero-grid">
         <div>
-          <h1>Georgia Lumber Prices & Sawmill Directory</h1>
+          <h1>Georgia Lumber Prices &amp; Sawmill Directory</h1>
           <p>Calculate board-foot project totals and browse verified Georgia sawmills, hardwood lumber yards, store plywood cards, and regional big-box construction lumber benchmarks.</p>
         </div>
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">Verified GA Mills</div>
             <div class="kpi-value" id="kpi-mills-count">7</div>
-            <div class="kpi-sub">Middle GA, Metro ATL & North GA</div>
+            <div class="kpi-sub">Middle GA, Metro ATL &amp; North GA</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Plywood Store Cards</div>
             <div class="kpi-value">4</div>
-            <div class="kpi-sub">Specialty Yards & Big-Box</div>
+            <div class="kpi-sub">Specialty Yards &amp; Big-Box</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Species Tracked</div>
             <div class="kpi-value" id="kpi-species-count">8</div>
-            <div class="kpi-sub">Domestic Hardwoods & Pine</div>
+            <div class="kpi-sub">Domestic Hardwoods &amp; Pine</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Live Hardwood Rates</div>
@@ -1176,59 +1317,126 @@
 
   <main class="container">
 
-    <!-- 1. Multi-Row Board-Foot Calculator -->
+    <!-- 1. Georgia Project & Board-Foot Takeoff Calculator (Same Workflow as Main Index, GA Prices Only) -->
     <section id="calculator" class="section-block">
-      <div class="section-header">
-        <div>
-          <h2>Project Board-Foot Takeoff Calculator</h2>
-          <p>Formula: (Thickness in inches × Width in inches × Length in feet) ÷ 12 × Quantity</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="wood-table-wrap">
-          <table class="calc-table">
-            <thead>
-              <tr>
-                <th style="width: 24%;">Species / Material</th>
-                <th style="width: 14%;">Thickness</th>
-                <th style="width: 12%;">Width (in)</th>
-                <th style="width: 12%;">Length (ft)</th>
-                <th style="width: 10%;">Qty</th>
-                <th style="width: 14%;">Rate ($/BF)</th>
-                <th style="width: 10%;">Board Ft</th>
-                <th style="width: 4%;"></th>
-              </tr>
-            </thead>
-            <tbody id="calc-rows"></tbody>
-          </table>
+      <div class="estimator-card" aria-label="Georgia Project and Board-Foot Estimator">
+        <div class="estimator-header">
+          <div>
+            <h2>Georgia Project &amp; Board-Foot Takeoff Calculator</h2>
+            <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 2px;">
+              Using Georgia benchmark rates — select a species/material or enter custom board-foot dimensions to tally up your project.
+            </p>
+          </div>
+          <div class="estimator-tabs">
+            <button type="button" class="tab-btn active" id="tab-ga-catalog">GA Materials (BF &amp; Sheet)</button>
+            <button type="button" class="tab-btn" id="tab-ga-bf">Custom Dimensions (BF)</button>
+          </div>
         </div>
 
-        <div class="calc-controls">
-          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <button type="button" class="btn btn-outline" id="add-row-btn">+ Add Cut-List Row</button>
-            <button type="button" class="btn btn-primary" id="open-cutlist-btn" onclick="openCutlistModal()">Print / Email Cut List</button>
-            <label style="font-size: 13px; color: var(--ink-secondary); display: flex; align-items: center; gap: 6px;">
-              Waste / Kerf Allowance:
-              <select id="waste-select" class="calc-select" style="width: auto; padding: 6px 10px;">
-                <option value="0">0% (Exact Net)</option>
-                <option value="0.10" selected>+10% Standard</option>
-                <option value="0.15">+15% Rough Lumber</option>
-                <option value="0.20">+20% Character / Knotty</option>
+        <!-- Mode 1: Pick Georgia Wood / Material from Dropdown & Tally Up -->
+        <div id="panel-ga-catalog">
+          <div class="estimator-row">
+            <div class="field-group grow">
+              <label for="ga-material-select">Select Georgia Wood / Material</label>
+              <select id="ga-material-select">
+                <option value="White Oak 4/4 (GA Avg)|4/4 (1&quot;)|$9.33 / BF|9.33|bf">White Oak (4/4) — $9.33 / BF (GA Avg)</option>
+                <option value="White Oak 4/4 — The Wood Yard|4/4 (1&quot;)|$10.00 / BF|10.00|bf">White Oak (4/4) — $10.00 / BF (The Wood Yard)</option>
+                <option value="White Oak 4/4 — Peach State Lumber|4/4 (1&quot;)|$8.65 / BF|8.65|bf">White Oak (4/4) — $8.65 / BF (Peach State Lumber)</option>
+                <option value="White Oak 8/4 — The Wood Yard|8/4 (2&quot;)|$15.00 / BF|15.00|bf">White Oak (8/4) — $15.00 / BF (The Wood Yard)</option>
+                <option value="White Oak 8/4 — Peach State Lumber|8/4 (2&quot;)|$13.55 / BF|13.55|bf">White Oak (8/4) — $13.55 / BF (Peach State Lumber)</option>
+                <option value="Black Walnut 4/4 (GA Avg)|4/4 (1&quot;)|$14.63 / BF|14.63|bf">Black Walnut (4/4) — $14.63 / BF (GA Avg)</option>
+                <option value="Black Walnut 4/4 — The Wood Yard|4/4 (1&quot;)|$16.50 / BF|16.50|bf">Black Walnut (4/4) — $16.50 / BF (The Wood Yard)</option>
+                <option value="Black Walnut 4/4 — Peach State Lumber|4/4 (1&quot;)|$12.75 / BF|12.75|bf">Black Walnut (4/4) — $12.75 / BF (Peach State Lumber)</option>
+                <option value="Black Walnut 8/4 — The Wood Yard|8/4 (2&quot;)|$17.00 / BF|17.00|bf">Black Walnut (8/4) — $17.00 / BF (The Wood Yard)</option>
+                <option value="Black Walnut 8/4 — Peach State Lumber|8/4 (2&quot;)|$15.15 / BF|15.15|bf">Black Walnut (8/4) — $15.15 / BF (Peach State Lumber)</option>
+                <option value="Red Oak 4/4 (GA Avg)|4/4 (1&quot;)|$4.93 / BF|4.93|bf">Red Oak (4/4) — $4.93 / BF (GA Avg)</option>
+                <option value="Red Oak 4/4 — The Wood Yard|4/4 (1&quot;)|$6.10 / BF|6.10|bf">Red Oak (4/4) — $6.10 / BF (The Wood Yard)</option>
+                <option value="Red Oak 4/4 — Peach State Lumber|4/4 (1&quot;)|$3.75 / BF|3.75|bf">Red Oak (4/4) — $3.75 / BF (Peach State Lumber)</option>
+                <option value="Yellow Poplar 4/4 (GA Avg)|4/4 (1&quot;)|$4.28 / BF|4.28|bf">Yellow Poplar (4/4) — $4.28 / BF (GA Avg)</option>
+                <option value="Yellow Poplar 4/4 — The Wood Yard|4/4 (1&quot;)|$5.35 / BF|5.35|bf">Yellow Poplar (4/4) — $5.35 / BF (The Wood Yard)</option>
+                <option value="Yellow Poplar 4/4 — Peach State Lumber|4/4 (1&quot;)|$3.20 / BF|3.20|bf">Yellow Poplar (4/4) — $3.20 / BF (Peach State Lumber)</option>
+                <option value="Hard Maple 4/4 (GA Avg)|4/4 (1&quot;)|$6.83 / BF|6.83|bf">Hard Maple (4/4) — $6.83 / BF (GA Avg)</option>
+                <option value="Hard Maple 4/4 — The Wood Yard|4/4 (1&quot;)|$8.35 / BF|8.35|bf">Hard Maple (4/4) — $8.35 / BF (The Wood Yard)</option>
+                <option value="Hard Maple 4/4 — Peach State Lumber|4/4 (1&quot;)|$5.30 / BF|5.30|bf">Hard Maple (4/4) — $5.30 / BF (Peach State Lumber)</option>
+                <option value="Cherry 4/4 — The Wood Yard|4/4 (1&quot;)|$6.75 / BF|6.75|bf">Cherry (4/4) — $6.75 / BF (The Wood Yard)</option>
+                <option value="Hickory 4/4 (GA Avg)|4/4 (1&quot;)|$4.70 / BF|4.70|bf">Hickory (4/4) — $4.70 / BF (GA Avg)</option>
+                <option value="Hickory 4/4 — The Wood Yard|4/4 (1&quot;)|$6.00 / BF|6.00|bf">Hickory (4/4) — $6.00 / BF (The Wood Yard)</option>
+                <option value="Hickory 4/4 — Peach State Lumber|4/4 (1&quot;)|$3.40 / BF|3.40|bf">Hickory (4/4) — $3.40 / BF (Peach State Lumber)</option>
+                <option value="3/4&quot; x 4&apos; x 8&apos; Sanded Plywood (GA Store)|3/4&quot; 4x8|$70.55 / sheet|70.55|sheet">3/4&quot; &times; 4&apos; &times; 8&apos; Sanded Plywood — $70.55 / sheet</option>
+                <option value="7/16&quot; x 4&apos; x 8&apos; OSB Sheathing (GA Store)|7/16&quot; 4x8|$12.58 / sheet|12.58|sheet">7/16&quot; &times; 4&apos; &times; 8&apos; OSB Sheathing — $12.58 / sheet</option>
               </select>
-            </label>
+            </div>
+            <div class="field-group small">
+              <label for="ga-cat-width">Width (in)</label>
+              <input type="number" id="ga-cat-width" min="0.5" step="0.25" value="6" oninput="updateGaCatalogPreview()" />
+            </div>
+            <div class="field-group small">
+              <label for="ga-cat-length">Length (ft)</label>
+              <input type="number" id="ga-cat-length" min="1" step="0.5" value="8" oninput="updateGaCatalogPreview()" />
+            </div>
+            <div class="field-group small">
+              <label for="ga-cat-qty">Qty</label>
+              <input type="number" id="ga-cat-qty" min="1" step="1" value="4" oninput="updateGaCatalogPreview()" />
+            </div>
+            <button type="button" class="btn btn-primary" id="ga-add-catalog-btn">+ Add to Takeoff</button>
           </div>
-
-          <div class="calc-summary">
-            <div>
-              <div class="calc-stat-label">Total Board Feet</div>
-              <div class="calc-stat-val" id="total-bf">0.00 BF</div>
-            </div>
-            <div>
-              <div class="calc-stat-label">Estimated Cost</div>
-              <div class="calc-stat-val" id="total-cost">$0.00</div>
-            </div>
+          <div class="bf-result-box">
+            <div class="bf-metrics" id="ga-cat-metrics"></div>
+            <span style="font-size: 12.5px; color: var(--ink-secondary);">Board feet use (Thickness &times; Width &times; Length) &divide; 12; sheets price per sheet.</span>
           </div>
         </div>
+
+        <!-- Mode 2: Custom Board-Foot Dimensions -> Adds into Same Takeoff -->
+        <div id="panel-ga-bf" style="display: none;">
+          <div class="estimator-row">
+            <div class="field-group med">
+              <label for="ga-bf-species">GA Species</label>
+              <select id="ga-bf-species" onchange="syncGaBfRate()">
+                <option value="White Oak|9.33" selected>White Oak ($9.33/BF)</option>
+                <option value="Black Walnut|14.63">Black Walnut ($14.63/BF)</option>
+                <option value="Red Oak|4.93">Red Oak ($4.93/BF)</option>
+                <option value="Yellow Poplar|4.28">Yellow Poplar ($4.28/BF)</option>
+                <option value="Hard Maple|6.83">Hard Maple ($6.83/BF)</option>
+                <option value="Cherry|6.75">Cherry ($6.75/BF)</option>
+                <option value="Hickory|4.70">Hickory ($4.70/BF)</option>
+              </select>
+            </div>
+            <div class="field-group small">
+              <label for="ga-bf-thickness">Thickness</label>
+              <select id="ga-bf-thickness" onchange="updateGaBfCalc()">
+                <option value="1" selected>4/4 (1&quot;)</option>
+                <option value="1.25">5/4 (1.25&quot;)</option>
+                <option value="1.5">6/4 (1.5&quot;)</option>
+                <option value="2">8/4 (2&quot;)</option>
+                <option value="3">12/4 (3&quot;)</option>
+              </select>
+            </div>
+            <div class="field-group small">
+              <label for="ga-bf-width">Width (in)</label>
+              <input type="number" id="ga-bf-width" min="0.5" step="0.25" value="6" oninput="updateGaBfCalc()" />
+            </div>
+            <div class="field-group small">
+              <label for="ga-bf-length">Length (ft)</label>
+              <input type="number" id="ga-bf-length" min="1" step="0.5" value="8" oninput="updateGaBfCalc()" />
+            </div>
+            <div class="field-group small">
+              <label for="ga-bf-qty">Pieces</label>
+              <input type="number" id="ga-bf-qty" min="1" step="1" value="4" oninput="updateGaBfCalc()" />
+            </div>
+            <div class="field-group small">
+              <label for="ga-bf-rate">GA $/BF</label>
+              <input type="number" id="ga-bf-rate" min="0" step="0.05" value="9.33" oninput="updateGaBfCalc()" />
+            </div>
+          </div>
+
+          <div class="bf-result-box">
+            <div class="bf-metrics" id="ga-bf-metrics"></div>
+            <button type="button" class="btn btn-primary" id="ga-add-bf-btn">+ Add Custom Lumber to Takeoff</button>
+          </div>
+        </div>
+
+        <!-- Shared Georgia Project Takeoff List -->
+        <div id="ga-estimate-list-wrapper"></div>
       </div>
     </section>
 
@@ -1250,7 +1458,7 @@
     <section id="sawmills" class="section-block">
       <div class="section-header">
         <div>
-          <h2>Georgia Sawmills & Hardwood Yards</h2>
+          <h2>Georgia Sawmills &amp; Hardwood Yards</h2>
           <p>Hardwood lumber rates in $/BF from public price sheets and yard listings.</p>
         </div>
       </div>
@@ -1300,12 +1508,12 @@
               <div class="mill-meta">
                 <span>262 Southern Ave, Monticello, GA 31064</span>
                 <span>• <a href="tel:+14782513582" onclick="trackMillClick('mill_phone_click', 'Jasper County Lumber Company', 'Jasper County')">(478) 251-3582</a></span>
-                <span>• <a href="https://www.google.com/maps/search/?api=1&query=Jasper+County+Lumber+Company+262+Southern+Ave+Monticello+GA+31064" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Jasper County Lumber Company', 'Jasper County')">Directions ↗</a></span>
+                <span>• <a href="https://www.google.com/maps/search/?api=1&amp;query=Jasper+County+Lumber+Company+262+Southern+Ave+Monticello+GA+31064" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Jasper County Lumber Company', 'Jasper County')">Directions ↗</a></span>
               </div>
             </div>
             <div class="mill-services">
               <span class="service-tag">Southern Yellow Pine Sawmill</span>
-              <span class="service-tag">Dimensional & Timber</span>
+              <span class="service-tag">Dimensional &amp; Timber</span>
               <span class="service-tag">Local Mill Yard</span>
             </div>
           </div>
@@ -1322,7 +1530,7 @@
               <tbody>
                 <tr>
                   <td><strong>Southern Yellow Pine</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Rough / Structural</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
@@ -1350,12 +1558,12 @@
               <div class="mill-meta">
                 <span>22722 Hwy 83 North, Shady Dale, GA 31085</span>
                 <span>• <a href="tel:+17064686518" onclick="trackMillClick('mill_phone_click', 'Champion Lumber', 'Jasper County')">(706) 468-6518</a></span>
-                <span>• <a href="https://www.google.com/maps/search/?api=1&query=Champion+Lumber+22722+Hwy+83+North+Shady+Dale+GA+31085" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Champion Lumber', 'Jasper County')">Directions ↗</a></span>
+                <span>• <a href="https://www.google.com/maps/search/?api=1&amp;query=Champion+Lumber+22722+Hwy+83+North+Shady+Dale+GA+31085" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Champion Lumber', 'Jasper County')">Directions ↗</a></span>
               </div>
             </div>
             <div class="mill-services">
               <span class="service-tag">Custom-Cut Lumber</span>
-              <span class="service-tag">Mantels & Beams</span>
+              <span class="service-tag">Mantels &amp; Beams</span>
               <span class="service-tag">Traditional Mill Stock</span>
             </div>
           </div>
@@ -1372,19 +1580,19 @@
               <tbody>
                 <tr>
                   <td><strong>Southern Yellow Pine</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Custom Cut / Rough</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
                 <tr>
                   <td><strong>White Oak</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Custom Cut / Mantels</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
                 <tr>
                   <td><strong>Red Oak</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Custom Cut / Rough</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
@@ -1407,13 +1615,13 @@
                 <span>55 Potts Ln, Covington, GA 30016</span>
                 <span>• <a href="tel:+14044142041" onclick="trackMillClick('mill_phone_click', 'Woodpecker Sawmill', 'Newton County')">(404) 414-2041</a></span>
                 <span>• <a href="https://www.woodpeckersawmillofcov.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Woodpecker Sawmill', 'Newton County')">Website ↗</a></span>
-                <span>• <a href="https://www.google.com/maps/search/?api=1&query=Woodpecker+Sawmill+55+Potts+Ln+Covington+GA+30016" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Woodpecker Sawmill', 'Newton County')">Directions ↗</a></span>
+                <span>• <a href="https://www.google.com/maps/search/?api=1&amp;query=Woodpecker+Sawmill+55+Potts+Ln+Covington+GA+30016" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Woodpecker Sawmill', 'Newton County')">Directions ↗</a></span>
               </div>
             </div>
             <div class="mill-services">
               <span class="service-tag">Custom Sawmilling</span>
               <span class="service-tag">Live Edge Slabs</span>
-              <span class="service-tag">Resawing & Planing</span>
+              <span class="service-tag">Resawing &amp; Planing</span>
             </div>
           </div>
           <div class="wood-table-wrap">
@@ -1429,13 +1637,13 @@
               <tbody>
                 <tr>
                   <td><strong>White Oak</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Rough-Sawn / Slabs</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
                 <tr>
                   <td><strong>Red Oak</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Rough-Sawn</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
@@ -1470,7 +1678,7 @@
                 <span>1491 Fairground Rd, Madison, GA 30650</span>
                 <span>• <a href="tel:+17063421004" onclick="trackMillClick('mill_phone_click', 'Lake Country Specialty Milling', 'Morgan County')">(706) 342-1004</a></span>
                 <span>• <a href="https://lcsmilling.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Lake Country Specialty Milling', 'Morgan County')">Website ↗</a></span>
-                <span>• <a href="https://www.google.com/maps/search/?api=1&query=Lake+Country+Specialty+Milling+1491+Fairground+Rd+Madison+GA+30650" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Lake Country Specialty Milling', 'Morgan County')">Directions ↗</a></span>
+                <span>• <a href="https://www.google.com/maps/search/?api=1&amp;query=Lake+Country+Specialty+Milling+1491+Fairground+Rd+Madison+GA+30650" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Lake Country Specialty Milling', 'Morgan County')">Directions ↗</a></span>
               </div>
             </div>
             <div class="mill-services">
@@ -1492,13 +1700,13 @@
               <tbody>
                 <tr>
                   <td><strong>White Oak</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Kiln-Dried / Slabs</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
                 <tr>
                   <td><strong>Red Oak</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Kiln-Dried / Slabs</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
@@ -1533,12 +1741,12 @@
                 <span>101 Main St, Concord, GA 30206</span>
                 <span>• <a href="tel:+17708840033" onclick="trackMillClick('mill_phone_click', 'The Wood Yard', 'Pike County')">(770) 884-0033</a></span>
                 <span>• <a href="https://www.thewoodyard.com/current-pricing-list/" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'The Wood Yard', 'Pike County')">Price Sheet ↗</a></span>
-                <span>• <a href="https://www.google.com/maps/search/?api=1&query=The+Wood+Yard+101+Main+St+Concord+GA+30206" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'The Wood Yard', 'Pike County')">Directions ↗</a></span>
+                <span>• <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Wood+Yard+101+Main+St+Concord+GA+30206" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'The Wood Yard', 'Pike County')">Directions ↗</a></span>
               </div>
             </div>
             <div class="mill-services">
-              <span class="service-tag">Domestic & Exotic Hardwoods</span>
-              <span class="service-tag">S3S Planks & Slabs</span>
+              <span class="service-tag">Domestic &amp; Exotic Hardwoods</span>
+              <span class="service-tag">S3S Planks &amp; Slabs</span>
               <span class="service-tag">Custom Milling</span>
             </div>
           </div>
@@ -1553,13 +1761,13 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>White Oak</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$10.00 / $15.00</span></td></tr>
-                <tr><td><strong>Red Oak</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.10 / $7.45</span></td></tr>
-                <tr><td><strong>Black Walnut</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$16.50 / $17.00</span></td></tr>
-                <tr><td><strong>Hard Maple</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$8.35 / $9.20</span></td></tr>
-                <tr><td><strong>Cherry</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.75 / $8.70</span></td></tr>
-                <tr><td><strong>Yellow Poplar</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$5.35 / $5.70</span></td></tr>
-                <tr><td><strong>Hickory</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.00 / $9.75</span></td></tr>
+                <tr><td><strong>White Oak</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$10.00 / $15.00</span></td></tr>
+                <tr><td><strong>Red Oak</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.10 / $7.45</span></td></tr>
+                <tr><td><strong>Black Walnut</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$16.50 / $17.00</span></td></tr>
+                <tr><td><strong>Hard Maple</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$8.35 / $9.20</span></td></tr>
+                <tr><td><strong>Cherry</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.75 / $8.70</span></td></tr>
+                <tr><td><strong>Yellow Poplar</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$5.35 / $5.70</span></td></tr>
+                <tr><td><strong>Hickory</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.00 / $9.75</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1583,13 +1791,13 @@
                 <span>2310 Monroe Hwy, Bogart, GA 30622</span>
                 <span>• <a href="tel:+17063100255" onclick="trackMillClick('mill_phone_click', 'PCW Milling', 'Oconee County')">(706) 310-0255</a></span>
                 <span>• <a href="https://pcwmilling.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'PCW Milling', 'Oconee County')">Website ↗</a></span>
-                <span>• <a href="https://www.google.com/maps/search/?api=1&query=PCW+Milling+2310+Monroe+Hwy+Bogart+GA+30622" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'PCW Milling', 'Oconee County')">Directions ↗</a></span>
+                <span>• <a href="https://www.google.com/maps/search/?api=1&amp;query=PCW+Milling+2310+Monroe+Hwy+Bogart+GA+30622" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'PCW Milling', 'Oconee County')">Directions ↗</a></span>
               </div>
             </div>
             <div class="mill-services">
               <span class="service-tag">Kiln-Dried Hardwoods</span>
               <span class="service-tag">Live Edge Slabs</span>
-              <span class="service-tag">Custom Milling & Planing</span>
+              <span class="service-tag">Custom Milling &amp; Planing</span>
             </div>
           </div>
           <div class="wood-table-wrap">
@@ -1605,25 +1813,25 @@
               <tbody>
                 <tr>
                   <td><strong>White Oak</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Kiln-Dried / Slabs</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
                 <tr>
                   <td><strong>Red Oak</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Kiln-Dried</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
                 <tr>
                   <td><strong>Black Walnut</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Kiln-Dried / Slabs</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
                 <tr>
                   <td><strong>Cherry</strong></td>
-                  <td>4/4 & 8/4</td>
+                  <td>4/4 &amp; 8/4</td>
                   <td>Kiln-Dried</td>
                   <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
                 </tr>
@@ -1645,14 +1853,14 @@
               <div class="mill-meta">
                 <span>4000 Moon Station Rd NW, Kennesaw, GA 30144</span>
                 <span>• <a href="tel:+17704283622" onclick="trackMillClick('mill_phone_click', 'Peach State Lumber Products Inc.', 'Cobb County')">(770) 428-3622</a></span>
-                <span>• <a href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Peach State Lumber Products Inc.', 'Cobb County')">Lumber & Plywood Sheets ↗</a></span>
-                <span>• <a href="https://www.google.com/maps/search/?api=1&query=Peach+State+Lumber+4000+Moon+Station+Rd+NW+Kennesaw+GA+30144" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Peach State Lumber Products Inc.', 'Cobb County')">Directions ↗</a></span>
+                <span>• <a href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Peach State Lumber Products Inc.', 'Cobb County')">Lumber &amp; Plywood Sheets ↗</a></span>
+                <span>• <a href="https://www.google.com/maps/search/?api=1&amp;query=Peach+State+Lumber+4000+Moon+Station+Rd+NW+Kennesaw+GA+30144" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Peach State Lumber Products Inc.', 'Cobb County')">Directions ↗</a></span>
               </div>
             </div>
             <div class="mill-services">
               <span class="service-tag">Walk-In Hardwood Retail</span>
-              <span class="service-tag">Kiln-Dried Domestic & Exotics</span>
-              <span class="service-tag">Live Edge Slabs & Plywood</span>
+              <span class="service-tag">Kiln-Dried Domestic &amp; Exotics</span>
+              <span class="service-tag">Live Edge Slabs &amp; Plywood</span>
             </div>
           </div>
           <div class="wood-table-wrap">
@@ -1666,13 +1874,13 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>White Oak</strong></td><td>4/4 & 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$8.65 / $13.55</span></td></tr>
-                <tr><td><strong>Red Oak</strong></td><td>4/4 & 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.75 / $5.75</span></td></tr>
-                <tr><td><strong>Black Walnut</strong></td><td>4/4 & 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$12.75 / $15.15</span></td></tr>
-                <tr><td><strong>Hard Maple</strong></td><td>4/4 & 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$5.30 / $7.00</span></td></tr>
-                <tr><td><strong>Yellow Poplar</strong></td><td>4/4 & 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.20 / $3.55</span></td></tr>
-                <tr><td><strong>Hickory</strong></td><td>4/4 & 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.40 / $6.40</span></td></tr>
-                <tr><td><strong>Cherry</strong></td><td>4/4 & 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-pending">See Price Sheet</span></td></tr>
+                <tr><td><strong>White Oak</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$8.65 / $13.55</span></td></tr>
+                <tr><td><strong>Red Oak</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.75 / $5.75</span></td></tr>
+                <tr><td><strong>Black Walnut</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$12.75 / $15.15</span></td></tr>
+                <tr><td><strong>Hard Maple</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$5.30 / $7.00</span></td></tr>
+                <tr><td><strong>Yellow Poplar</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.20 / $3.55</span></td></tr>
+                <tr><td><strong>Hickory</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.40 / $6.40</span></td></tr>
+                <tr><td><strong>Cherry</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-pending">See Price Sheet</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1765,7 +1973,7 @@
               <thead>
                 <tr>
                   <th style="width: 34%;">Panel / Species</th>
-                  <th style="width: 40%;">Size & Grade</th>
+                  <th style="width: 40%;">Size &amp; Grade</th>
                   <th style="width: 26%;">Price / Sheet</th>
                 </tr>
               </thead>
@@ -1780,8 +1988,8 @@
                 <tr><td><strong>Hickory (VC / FC)</strong></td><td>3/4" VC · 1/4" FC (4×8, B-2)</td><td class="price-cell"><span class="price-live">$125.00 / $68.50</span></td></tr>
                 <tr><td><strong>Rift White Oak (VC / FC)</strong></td><td>3/4" (4×10 / 4×8) · 1/4" FC</td><td class="price-cell"><span class="price-live">$230.50 / $173.50 / $108</span></td></tr>
                 <tr><td><strong>Sapele (FC / VC)</strong></td><td>3/4" A-1 Ribbon / B-2 VC / B-2 FC</td><td class="price-cell"><span class="price-live">$146 / $133 / $85</span></td></tr>
-                <tr><td><strong>White Ash & Knotty Pine</strong></td><td>3/4" VC · 1/4" FC (4×8)</td><td class="price-cell"><span class="price-live">Ash $125/$79.50 · Pine $127/$82.25</span></td></tr>
-                <tr><td><strong>MDF & HDF</strong></td><td>3/4" Elite / 3/4" A-Grade / HDF 52#</td><td class="price-cell"><span class="price-live">$41.00 / $35.00 / $55.00</span></td></tr>
+                <tr><td><strong>White Ash &amp; Knotty Pine</strong></td><td>3/4" VC · 1/4" FC (4×8)</td><td class="price-cell"><span class="price-live">Ash $125/$79.50 · Pine $127/$82.25</span></td></tr>
+                <tr><td><strong>MDF &amp; HDF</strong></td><td>3/4" Elite / 3/4" A-Grade / HDF 52#</td><td class="price-cell"><span class="price-live">$41.00 / $35.00 / $55.00</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1795,7 +2003,7 @@
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
-                <h3 class="mill-name" style="font-size: 19px;">Lowe's — Madison (#1958) & McDonough (#1153)</h3>
+                <h3 class="mill-name" style="font-size: 19px;">Lowe's — Madison (#1958) &amp; McDonough (#1153)</h3>
                 <span class="badge badge-retail">Big-Box Panels</span>
               </div>
               <div class="mill-meta">
@@ -1815,7 +2023,7 @@
               <tbody>
                 <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Sanded Plywood Panel</strong></td><td>Madison #1958</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
                 <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Corry PRO-Panel Sanded Plywood</strong></td><td>McDonough #1153</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
-                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Madison & McDonough</td><td class="price-cell"><span class="price-benchmark">$12.58</span></td></tr>
+                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Madison &amp; McDonough</td><td class="price-cell"><span class="price-benchmark">$12.58</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1829,7 +2037,7 @@
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
-                <h3 class="mill-name" style="font-size: 19px;">The Home Depot — Covington (#0165) & McDonough (#0157)</h3>
+                <h3 class="mill-name" style="font-size: 19px;">The Home Depot — Covington (#0165) &amp; McDonough (#0157)</h3>
                 <span class="badge badge-retail">Big-Box Panels</span>
               </div>
               <div class="mill-meta">
@@ -1847,8 +2055,8 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Sandeply Hardwood Plywood</strong></td><td>Covington & McDonough</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
-                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Covington & McDonough</td><td class="price-cell"><span class="price-benchmark">$13.63</span></td></tr>
+                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Sandeply Hardwood Plywood</strong></td><td>Covington &amp; McDonough</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
+                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Covington &amp; McDonough</td><td class="price-cell"><span class="price-benchmark">$13.63</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1864,7 +2072,7 @@
     <section id="construction-lumber" class="section-block">
       <div class="section-header">
         <div>
-          <h2>Regional Construction Lumber (Lowe's & Home Depot)</h2>
+          <h2>Regional Construction Lumber (Lowe's &amp; Home Depot)</h2>
           <p id="bigbox-sync-subtitle">Framing studs, OSB sheathing, sanded plywood, and pressure-treated dimensional lumber benchmarks.</p>
         </div>
       </div>
@@ -1947,3 +2155,946 @@
                 <span>• <a href="tel:+16784320311" onclick="trackMillClick('bigbox_phone_click', 'Lowes McDonough #1153', 'McDonough, GA')">(678) 432-0311</a></span>
               </div>
             </div>
+          </div>
+          <div class="wood-table-wrap">
+            <table class="wood-table">
+              <thead>
+                <tr>
+                  <th style="width: 56%;">Construction Lumber / Panel</th>
+                  <th style="width: 20%;">Unit</th>
+                  <th style="width: 24%;">Store Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>2 in. x 4 in. x 8 ft. #2 Prime KD Framing Stud</strong></td><td>Per Stud</td><td class="price-cell"><span class="price-benchmark">$4.65</span></td></tr>
+                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Per Sheet</td><td class="price-cell"><span class="price-benchmark">$12.58</span></td></tr>
+                <tr><td><strong>2 in. x 6 in. x 8 ft. #2 Prime Pressure-Treated SYP</strong></td><td>Per Board</td><td class="price-cell"><span class="price-benchmark">$9.68</span></td></tr>
+                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Corry PRO-Panel Sanded Plywood</strong></td><td>Per Sheet</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="mill-card">
+          <div class="mill-card-header">
+            <div>
+              <div class="mill-title-row">
+                <h3 class="mill-name" style="font-size: 19px;">The Home Depot — McDonough (#0157)</h3>
+                <span class="badge badge-retail">McDonough, GA</span>
+              </div>
+              <div class="mill-meta">
+                <span>1750 Jonesboro Rd, McDonough, GA 30253</span>
+                <span>• <a href="tel:+16784325827" onclick="trackMillClick('bigbox_phone_click', 'Home Depot McDonough #0157', 'McDonough, GA')">(678) 432-5827</a></span>
+              </div>
+            </div>
+          </div>
+          <div class="wood-table-wrap">
+            <table class="wood-table">
+              <thead>
+                <tr>
+                  <th style="width: 56%;">Construction Lumber / Panel</th>
+                  <th style="width: 20%;">Unit</th>
+                  <th style="width: 24%;">Store Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>2 in. x 4 in. x 96 in. #2 Premium KD-HT Stud</strong></td><td>Per Stud</td><td class="price-cell"><span class="price-benchmark">$3.98</span></td></tr>
+                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Per Sheet</td><td class="price-cell"><span class="price-benchmark">$13.63</span></td></tr>
+                <tr><td><strong>2 in. x 6 in. x 8 ft. #2 Prime Ground Contact PT SYP</strong></td><td>Per Board</td><td class="price-cell"><span class="price-benchmark">$9.68</span></td></tr>
+                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Sandeply Hardwood Plywood</strong></td><td>Per Sheet</td><td class="price-cell"><span class="price-benchmark">$70.55</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. Statewide Species Benchmark Summary & Milling Notes -->
+    <section id="statewide-index" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Statewide Species Benchmark Summary</h2>
+          <p>Calculated from verified Georgia yard public price sheets (4/4 $/BF benchmarks, verified Dec 4, 2026). Per-sheet studs &amp; OSB appear in Construction Lumber above.</p>
+        </div>
+      </div>
+      <div class="benchmark-card">
+        <div class="wood-table-wrap">
+          <table class="wood-table">
+            <thead>
+              <tr>
+                <th>Species</th>
+                <th>Tracked Yards</th>
+                <th>Reported Price Points</th>
+                <th>Georgia Average ($/BF)</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-tbody">
+              <tr><td><a href="/georgia/white-oak/"><strong>White Oak (4/4)</strong></a></td><td>6 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$9.33 / BF</span></td></tr>
+              <tr><td><strong>Red Oak (4/4)</strong></td><td>6 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.93 / BF</span></td></tr>
+              <tr><td><strong>Yellow Poplar (4/4)</strong></td><td>4 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.28 / BF</span></td></tr>
+              <tr><td><a href="/georgia/black-walnut/"><strong>Black Walnut (4/4)</strong></a></td><td>5 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$14.63 / BF</span></td></tr>
+              <tr><td><strong>Hard Maple (4/4)</strong></td><td>2 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$6.83 / BF</span></td></tr>
+              <tr><td><strong>Cherry (4/4)</strong></td><td>3 Yards</td><td>1</td><td class="price-cell"><span class="price-live">$6.75 / BF</span></td></tr>
+              <tr><td><strong>Hickory (4/4)</strong></td><td>2 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.70 / BF</span></td></tr>
+              <tr><td><strong>Southern Yellow Pine ($/BF)</strong></td><td>2 Yards</td><td>0</td><td class="price-cell"><span class="price-pending">Awaiting $/BF Mill Sheets</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="card guide-card">
+          <h3>Thickness &amp; Kerf</h3>
+          <p>Quarter-inch stock (<strong>4/4</strong> = 1", <strong>8/4</strong> = 2") measures rough thickness before surfacing. Account for saw <strong>kerf</strong> and <strong>10%&ndash;20%</strong> waste when cutting parts to final size.</p>
+        </div>
+        <div class="card guide-card">
+          <h3>Milling State</h3>
+          <p><strong>Rough-sawn</strong> boards preserve maximum thickness for shop planing, while <strong>surfaced</strong> (S2S/S3S) stock is planed/jointed; <strong>kiln-dried</strong> (KD) and <strong>air-dried</strong> (AD) stock differ in moisture stabilization and lead time.</p>
+        </div>
+        <div class="card guide-card">
+          <h3>Grade &amp; Unit Scope</h3>
+          <p>Hardwood grades (such as <strong>FAS</strong> vs. utility/construction grades) affect clear yield and price. This benchmark table tracks <strong>$/BF</strong> hardwood rates; per-sheet construction lumber is listed above.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #F7F4EE;">BoardfootIndex.com</strong> — Georgia Lumber Price Index &amp; Sawmill Directory
+      </div>
+      <div>
+        All business addresses and phone numbers verified against public directories. Retail store prices sync automatically; confirm current in-store stock before hauling.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Print / Email Cut List Modal -->
+  <div class="modal-backdrop" id="cutlist-modal" role="dialog" aria-modal="true" aria-labelledby="cutlist-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="cutlist-modal-title">Print / Email Cut List</h3>
+        <button type="button" class="modal-close" onclick="closeCutlistModal()" aria-label="Close">×</button>
+      </div>
+      <p style="font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 14px;">
+        Enter your email to send a copy to yourself and open a clean, yard-ready print sheet.
+      </p>
+      <form id="cutlist-form" onsubmit="handleCutlistSubmit(event)">
+        <div class="form-field">
+          <label for="cutlist-email">Email</label>
+          <input type="email" id="cutlist-email" class="calc-input" required placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="cutlist-region">Georgia Area</label>
+          <select id="cutlist-region" class="calc-select">
+            <option value="Middle Georgia" selected>Middle Georgia</option>
+            <option value="Metro Atlanta">Metro Atlanta</option>
+            <option value="North Georgia">North Georgia</option>
+            <option value="All Georgia">All Georgia</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="cutlist-preview">Cut-List Preview</label>
+          <textarea id="cutlist-preview" readonly></textarea>
+        </div>
+        <label class="optin-row">
+          <input type="checkbox" id="cutlist-alert-optin" />
+          <span>Also send me Georgia price-drop or new mill sheet alerts (optional, one-click unsubscribe anytime).</span>
+        </label>
+        <div id="cutlist-status" class="cutlist-status"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline" onclick="closeCutlistModal()">Close</button>
+          <button type="button" class="btn btn-primary" id="print-unlocked-btn" style="display: none;" onclick="window.print()">Print Yard-Ready Sheet</button>
+          <button type="submit" class="btn btn-brand" id="cutlist-submit-btn">Email Cut List &amp; Open Print Sheet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Price Alerts Modal -->
+  <div class="modal-backdrop" id="alerts-modal" role="dialog" aria-modal="true" aria-labelledby="alerts-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="alerts-modal-title">Georgia Lumber Price Alerts</h3>
+        <button type="button" class="modal-close" onclick="closeAlertsModal()" aria-label="Close">×</button>
+      </div>
+      <p style="font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 14px;">
+        Get notified when Georgia mills post new $/BF sheets or rates shift. Mill and retail prices can change with stock and grading—confirm availability before hauling.
+      </p>
+      <form id="alerts-form" onsubmit="handleAlertsSubmit(event)">
+        <div class="form-field">
+          <label for="alert-email">Email</label>
+          <input type="email" id="alert-email" class="calc-input" required placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="alert-region">Georgia Area</label>
+          <select id="alert-region" class="calc-select">
+            <option value="Middle Georgia" selected>Middle Georgia</option>
+            <option value="Metro Atlanta">Metro Atlanta</option>
+            <option value="North Georgia">North Georgia</option>
+            <option value="All Georgia">All Georgia</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="alert-species">Species</label>
+          <select id="alert-species" class="calc-select">
+            <option value="White Oak">White Oak</option>
+            <option value="Black Walnut">Black Walnut</option>
+            <option value="Red Oak">Red Oak</option>
+            <option value="Yellow Poplar">Yellow Poplar</option>
+            <option value="Southern Yellow Pine">Southern Yellow Pine</option>
+            <option value="Hard Maple">Hard Maple</option>
+            <option value="Cherry">Cherry</option>
+            <option value="Hickory">Hickory</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="alert-target-price">Target Max $/BF (Optional)</label>
+          <input type="number" id="alert-target-price" class="calc-input num" min="0" step="0.05" placeholder="e.g., 8.50" />
+        </div>
+        <div id="alerts-status" class="cutlist-status"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+          <button type="button" class="btn btn-outline" onclick="closeAlertsModal()">Cancel</button>
+          <button type="submit" class="btn btn-brand" id="submit-alert-btn">Save Price Alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yard-Ready Print View -->
+  <div class="print-cutlist-sheet" id="print-cutlist-sheet">
+    <h1>BoardfootIndex — Yard-Ready Georgia Cut List</h1>
+    <p id="print-sheet-meta" style="font-size: 13px; color: #4D5953; margin-bottom: 8px;"></p>
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Material / Species</th>
+          <th>Dimensions</th>
+          <th>Qty</th>
+          <th>BF / Unit</th>
+          <th>Line Est.</th>
+        </tr>
+      </thead>
+      <tbody id="print-sheet-rows"></tbody>
+    </table>
+    <div class="print-totals-box" id="print-sheet-totals"></div>
+    <p style="font-size: 12px; color: #4D5953;">
+      Reminder: Mill and retail prices vary with live stock, moisture state (rough vs. surfaced/kiln-dried), and grade. Confirm availability and dimensions at the yard or mill before hauling.
+    </p>
+  </div>
+
+  <!-- Submission Modal -->
+  <div class="modal-backdrop" id="submission-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Submit a Price Update</h3>
+        <button type="button" class="modal-close" onclick="closeSubmissionModal()" aria-label="Close">×</button>
+      </div>
+      <form id="submission-form" onsubmit="handleSubmission(event)">
+        <input type="hidden" id="submission-type" value="price" />
+        <div class="form-field">
+          <label for="sub-company" id="label-company">Sawmill / Lumber Yard Name</label>
+          <input type="text" id="sub-company" class="calc-input" required placeholder="e.g., Woodpecker Sawmill" />
+        </div>
+        <div class="form-field">
+          <label for="sub-city">City, GA</label>
+          <input type="text" id="sub-city" class="calc-input" required placeholder="e.g., Covington, GA" />
+        </div>
+        <div class="form-field">
+          <label for="sub-details" id="label-details">Species, Thickness, Grade &amp; Price ($/BF)</label>
+          <textarea id="sub-details" required placeholder="e.g., 4/4 Kiln-Dried White Oak (FAS) - $6.50/BF; 4/4 Yellow Poplar - $3.25/BF"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="sub-contact">Your Name &amp; Email or Phone (for verification)</label>
+          <input type="text" id="sub-contact" class="calc-input" required placeholder="Name / email or phone" />
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+          <button type="button" class="btn btn-outline" onclick="closeSubmissionModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Submission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://atfzmiysioscncztytvu.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
+    const CUTLIST_DELIVERY_ENDPOINT = '';
+    const supabaseClient = typeof supabase !== 'undefined'
+      ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    let gaTakeoffItems = [];
+    let gaWastePercent = 10;
+
+    function trackMillClick(eventName, millName, areaLabel) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, {
+          mill_name: millName,
+          area: areaLabel,
+          page_path: window.location.pathname
+        });
+      }
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function parseSelectedGaMaterial() {
+      const val = document.getElementById("ga-material-select").value;
+      const [name, thicknessLabel, rateDisplay, rateStr, unitType] = val.split("|");
+      const thicknessIn = thicknessLabel.includes("8/4") ? 2 : thicknessLabel.includes("3/4") ? 0.75 : thicknessLabel.includes("7/16") ? 0.4375 : 1;
+      return {
+        name,
+        thicknessLabel,
+        thicknessIn,
+        rateDisplay,
+        rate: parseFloat(rateStr) || 0,
+        unitType: unitType || "bf"
+      };
+    }
+
+    function updateGaCatalogPreview() {
+      const mat = parseSelectedGaMaterial();
+      const w = Math.max(0.25, parseFloat(document.getElementById("ga-cat-width").value) || 0);
+      const l = Math.max(0.5, parseFloat(document.getElementById("ga-cat-length").value) || 0);
+      const qty = Math.max(1, parseInt(document.getElementById("ga-cat-qty").value, 10) || 1);
+
+      if (mat.unitType === "sheet") {
+        const lineCost = mat.rate * qty;
+        document.getElementById("ga-cat-metrics").innerHTML = `
+          <div><strong>Sheets:</strong> ${qty}</div>
+          <div><strong>Sheet Rate:</strong> $${mat.rate.toFixed(2)}</div>
+          <div><strong>Line Est.:</strong> $${lineCost.toFixed(2)}</div>
+        `;
+      } else {
+        const bfPerPiece = (mat.thicknessIn * w * l) / 12;
+        const totalBf = bfPerPiece * qty;
+        const lineCost = totalBf * mat.rate;
+        document.getElementById("ga-cat-metrics").innerHTML = `
+          <div><strong>Per Piece:</strong> ${bfPerPiece.toFixed(2)} BF</div>
+          <div><strong>Total BF:</strong> ${totalBf.toFixed(2)} BF</div>
+          <div><strong>Line Est.:</strong> $${lineCost.toFixed(2)}</div>
+        `;
+      }
+    }
+
+    function syncGaBfRate() {
+      const [, rateStr] = document.getElementById("ga-bf-species").value.split("|");
+      document.getElementById("ga-bf-rate").value = Number(rateStr || 0).toFixed(2);
+      updateGaBfCalc();
+    }
+
+    function getGaBfValues() {
+      const [species] = document.getElementById("ga-bf-species").value.split("|");
+      const tSelect = document.getElementById("ga-bf-thickness");
+      const t = parseFloat(tSelect.value) || 0;
+      const tLabel = tSelect.options[tSelect.selectedIndex].text;
+      const w = Math.max(0.25, parseFloat(document.getElementById("ga-bf-width").value) || 0);
+      const l = Math.max(0.5, parseFloat(document.getElementById("ga-bf-length").value) || 0);
+      const qty = Math.max(1, parseInt(document.getElementById("ga-bf-qty").value, 10) || 1);
+      const rate = Math.max(0, parseFloat(document.getElementById("ga-bf-rate").value) || 0);
+
+      const bfPerPiece = (t * w * l) / 12;
+      const totalBf = bfPerPiece * qty;
+      const lineCost = totalBf * rate;
+
+      return { species, tLabel, w, l, qty, rate, bfPerPiece, totalBf, lineCost };
+    }
+
+    function updateGaBfCalc() {
+      const { bfPerPiece, totalBf, lineCost } = getGaBfValues();
+      document.getElementById("ga-bf-metrics").innerHTML = `
+        <div><strong>Per Piece:</strong> ${bfPerPiece.toFixed(2)} BF</div>
+        <div><strong>Total BF:</strong> ${totalBf.toFixed(2)} BF</div>
+        <div><strong>Line Est.:</strong> $${lineCost.toFixed(2)}</div>
+      `;
+    }
+
+    function addGaCatalogToTakeoff() {
+      const mat = parseSelectedGaMaterial();
+      const w = Math.max(0.25, parseFloat(document.getElementById("ga-cat-width").value) || 0);
+      const l = Math.max(0.5, parseFloat(document.getElementById("ga-cat-length").value) || 0);
+      const qty = Math.max(1, parseInt(document.getElementById("ga-cat-qty").value, 10) || 1);
+
+      if (mat.unitType === "sheet") {
+        gaTakeoffItems.push({
+          name: mat.name,
+          dimensions: mat.thicknessLabel,
+          qty,
+          unitPrice: mat.rate,
+          unitLabel: "/ sheet",
+          bfPerPiece: 0,
+          isCustom: false
+        });
+      } else {
+        const bfPerPiece = (mat.thicknessIn * w * l) / 12;
+        gaTakeoffItems.push({
+          name: mat.name,
+          dimensions: `${mat.thicknessLabel}, ${w}" × ${l}'`,
+          qty,
+          unitPrice: bfPerPiece * mat.rate,
+          unitLabel: `@ $${mat.rate.toFixed(2)}/BF (${bfPerPiece.toFixed(2)} BF/pc)`,
+          bfPerPiece,
+          isCustom: false
+        });
+      }
+
+      renderGaEstimateList();
+    }
+
+    function addGaBfToTakeoff() {
+      const { species, tLabel, w, l, qty, rate, bfPerPiece } = getGaBfValues();
+      if (bfPerPiece <= 0) return;
+
+      gaTakeoffItems.push({
+        name: `${species} (GA)`,
+        dimensions: `${tLabel}, ${w}" × ${l}'`,
+        qty,
+        unitPrice: bfPerPiece * rate,
+        unitLabel: `@ $${rate.toFixed(2)}/BF (${bfPerPiece.toFixed(2)} BF/pc)`,
+        bfPerPiece,
+        isCustom: true
+      });
+
+      renderGaEstimateList();
+    }
+
+    function getGaTakeoffSnapshot() {
+      let netBf = 0;
+      let subtotal = 0;
+
+      const lines = gaTakeoffItems.map((entry, idx) => {
+        const lineTotal = entry.unitPrice * entry.qty;
+        const lineBf = (entry.bfPerPiece || 0) * entry.qty;
+        netBf += lineBf;
+        subtotal += lineTotal;
+        const bfPart = lineBf > 0 ? ` — ${lineBf.toFixed(2)} BF` : "";
+        return `${idx + 1}. ${entry.name} (${entry.dimensions}) — Qty ${entry.qty}${bfPart} = $${lineTotal.toFixed(2)}`;
+      });
+
+      const wasteMultiplier = 1 + gaWastePercent / 100;
+      const totalBf = Number((netBf * wasteMultiplier).toFixed(2));
+      const estimatedCost = Number((subtotal * wasteMultiplier).toFixed(2));
+
+      const summary = [
+        ...lines,
+        `Waste Allowance: +${gaWastePercent}%`,
+        `Total Board Feet: ${totalBf.toFixed(2)} BF · Estimated Total: $${estimatedCost.toFixed(2)}`
+      ].join("\n");
+
+      return { netBf: Number(netBf.toFixed(2)), subtotal, totalBf, estimatedCost, summary };
+    }
+
+    function renderGaEstimateList() {
+      const wrapper = document.getElementById("ga-estimate-list-wrapper");
+      if (gaTakeoffItems.length === 0) {
+        wrapper.innerHTML = '<p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 14px 0 0;">Choose a Georgia wood or panel above and click <strong>+ Add to Takeoff</strong> to tally your board feet and estimated cost.</p>';
+        return;
+      }
+
+      const { netBf, subtotal, totalBf, estimatedCost } = getGaTakeoffSnapshot();
+
+      const itemsHtml = gaTakeoffItems.map((entry, idx) => {
+        const lineTotal = entry.unitPrice * entry.qty;
+        const lineBf = (entry.bfPerPiece || 0) * entry.qty;
+        const badge = entry.isCustom ? '<span class="badge-custom">Custom BF</span>' : '';
+        const bfDetail = lineBf > 0 ? ` · <strong>${lineBf.toFixed(2)} BF</strong>` : "";
+
+        return `
+          <div class="estimate-item">
+            <div class="estimate-item-info">
+              <strong>${escapeHtml(entry.name)}</strong>${badge}
+              <div style="color: var(--ink-secondary); font-size: 0.88rem; margin-top: 2px;">
+                ${escapeHtml(entry.dimensions)} · ${escapeHtml(entry.unitLabel)}${bfDetail}
+              </div>
+            </div>
+            <div class="estimate-item-actions">
+              <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
+              <input type="number" min="1" step="1" value="${entry.qty}" data-ga-idx="${idx}" class="ga-qty-input" />
+              <strong class="price-cell" style="min-width: 78px; text-align: right;">$${lineTotal.toFixed(2)}</strong>
+              <button type="button" class="remove-btn" data-ga-remove="${idx}" title="Remove item">&times;</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrapper.innerHTML = `
+        <div class="estimate-list">
+          <div class="estimate-list-header">
+            <div class="estimate-list-title">Georgia Project Takeoff (${gaTakeoffItems.length} ${gaTakeoffItems.length === 1 ? "line" : "lines"})</div>
+            <button type="button" class="btn btn-primary" id="ga-print-email-btn">Print / Email Cut List</button>
+          </div>
+          ${itemsHtml}
+          <div class="estimate-summary">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <label for="ga-waste-select" style="font-size: 0.9rem; color: var(--ink-secondary);">Waste / Kerf:</label>
+              <select id="ga-waste-select" style="padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 5px; background: #fff;">
+                <option value="0" ${gaWastePercent === 0 ? "selected" : ""}>0% (Exact)</option>
+                <option value="10" ${gaWastePercent === 10 ? "selected" : ""}>+10% (Standard)</option>
+                <option value="15" ${gaWastePercent === 15 ? "selected" : ""}>+15% (Rough Lumber)</option>
+                <option value="20" ${gaWastePercent === 20 ? "selected" : ""}>+20% (Character / Knotty)</option>
+              </select>
+              <button type="button" class="btn btn-outline" id="ga-clear-btn">Clear All</button>
+            </div>
+            <div class="total-box">
+              ${totalBf.toFixed(2)} BF · $${estimatedCost.toFixed(2)}
+              ${gaWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / $${subtotal.toFixed(2)})</small>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+
+      wrapper.querySelectorAll(".ga-qty-input").forEach(input => {
+        input.addEventListener("change", e => {
+          const i = Number(e.target.dataset.gaIdx);
+          gaTakeoffItems[i].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+          renderGaEstimateList();
+        });
+      });
+
+      wrapper.querySelectorAll(".remove-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          gaTakeoffItems.splice(Number(e.target.dataset.gaRemove), 1);
+          renderGaEstimateList();
+        });
+      });
+
+      document.getElementById("ga-print-email-btn").addEventListener("click", openCutlistModal);
+      document.getElementById("ga-waste-select").addEventListener("change", e => {
+        gaWastePercent = Number(e.target.value);
+        renderGaEstimateList();
+      });
+      document.getElementById("ga-clear-btn").addEventListener("click", () => {
+        gaTakeoffItems = [];
+        renderGaEstimateList();
+      });
+    }
+
+    function openCutlistModal() {
+      if (gaTakeoffItems.length === 0) {
+        alert("Add at least one Georgia item to your takeoff list before printing or emailing a cut list.");
+        return;
+      }
+      trackMillClick("cutlist_modal_open", "Georgia Cut List", "Georgia");
+      const { summary } = getGaTakeoffSnapshot();
+      document.getElementById("cutlist-preview").value = summary;
+      const statusEl = document.getElementById("cutlist-status");
+      statusEl.className = "cutlist-status";
+      statusEl.textContent = "";
+      document.getElementById("print-unlocked-btn").style.display = "none";
+      document.getElementById("cutlist-modal").classList.add("open");
+    }
+
+    function closeCutlistModal() {
+      document.getElementById("cutlist-modal").classList.remove("open");
+    }
+
+    function populateYardReadyPrintSheet(email, region) {
+      const { netBf, subtotal, totalBf, estimatedCost } = getGaTakeoffSnapshot();
+
+      document.getElementById("print-sheet-meta").textContent =
+        `Georgia Pricing (${region}) · Prepared for: ${email} · Date: ${new Date().toLocaleDateString("en-US")}`;
+
+      document.getElementById("print-sheet-rows").innerHTML = gaTakeoffItems.map((entry, idx) => {
+        const lineTotal = entry.unitPrice * entry.qty;
+        const lineBf = (entry.bfPerPiece || 0) * entry.qty;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(entry.name)}</strong></td>
+            <td>${escapeHtml(entry.dimensions)}</td>
+            <td>${entry.qty}</td>
+            <td>${lineBf > 0 ? `${lineBf.toFixed(2)} BF` : escapeHtml(entry.unitLabel)}</td>
+            <td>$${lineTotal.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("print-sheet-totals").textContent =
+        `Net Volume: ${netBf.toFixed(2)} BF  |  Waste Allowance: +${gaWastePercent}%  |  Total With Waste: ${totalBf.toFixed(2)} BF  |  Subtotal: $${subtotal.toFixed(2)}  |  Estimated Total: $${estimatedCost.toFixed(2)}`;
+    }
+
+    async function sendCutlistInBackground(payload) {
+      if (!CUTLIST_DELIVERY_ENDPOINT) return false;
+      try {
+        const res = await fetch(CUTLIST_DELIVERY_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        return res.ok;
+      } catch (err) {
+        console.warn("Background cutlist delivery warning:", err);
+        return false;
+      }
+    }
+
+    async function handleCutlistSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById("cutlist-email").value.trim().toLowerCase();
+      const region = document.getElementById("cutlist-region").value;
+      const optInAlerts = document.getElementById("cutlist-alert-optin").checked;
+      const { summary, totalBf, estimatedCost } = getGaTakeoffSnapshot();
+      const statusEl = document.getElementById("cutlist-status");
+      const submitBtn = document.getElementById("cutlist-submit-btn");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
+
+      let savedToSupabase = false;
+      if (supabaseClient) {
+        try {
+          const { error } = await supabaseClient
+            .from("cutlist_leads")
+            .insert({
+              email,
+              region,
+              source_page: "/georgia/",
+              takeoff_summary: summary,
+              total_bf: totalBf > 0 ? totalBf : null,
+              estimated_cost: estimatedCost,
+              waste_percent: gaWastePercent,
+              delivery_status: "captured"
+            });
+          if (!error) savedToSupabase = true;
+
+          if (optInAlerts && gaTakeoffItems.length > 0) {
+            await supabaseClient
+              .from("price_alerts")
+              .insert({
+                email,
+                region,
+                species: gaTakeoffItems[0].name,
+                source_page: "/georgia/",
+                is_active: true
+              });
+          }
+        } catch (err) {
+          console.warn("Supabase cutlist_leads insert issue:", err);
+        }
+      }
+
+      const deliveredInBackground = await sendCutlistInBackground({
+        email,
+        region,
+        source_page: "/georgia/",
+        takeoff_summary: summary,
+        total_bf: totalBf > 0 ? totalBf : null,
+        estimated_cost: estimatedCost,
+        waste_percent: gaWastePercent
+      });
+
+      populateYardReadyPrintSheet(email, region);
+      trackMillClick("cutlist_email_submitted", region, optInAlerts ? "with_alert_optin" : "transactional_only");
+
+      statusEl.className = "cutlist-status success";
+      if (deliveredInBackground) {
+        statusEl.textContent = `Cut list sent to ${email} and saved. Your yard-ready print sheet is unlocked below.`;
+      } else {
+        statusEl.textContent = savedToSupabase
+          ? `Cut list saved for ${email} (automated email sends once Brevo is connected—no mail app opened). Your yard-ready print sheet is unlocked below.`
+          : "Your yard-ready print sheet is unlocked below.";
+      }
+
+      document.getElementById("print-unlocked-btn").style.display = "inline-flex";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Email Cut List & Open Print Sheet";
+    }
+
+    function openAlertsModal() {
+      trackMillClick("price_alert_modal_open", "Georgia Alerts", "Georgia");
+      const statusEl = document.getElementById("alerts-status");
+      statusEl.className = "cutlist-status";
+      statusEl.textContent = "";
+      document.getElementById("alerts-modal").classList.add("open");
+    }
+
+    function closeAlertsModal() {
+      document.getElementById("alerts-modal").classList.remove("open");
+    }
+
+    async function handleAlertsSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById("alert-email").value.trim().toLowerCase();
+      const region = document.getElementById("alert-region").value;
+      const species = document.getElementById("alert-species").value;
+      const rawTarget = document.getElementById("alert-target-price").value;
+      const targetMaxPrice = rawTarget !== "" ? Number(rawTarget) : null;
+      const statusEl = document.getElementById("alerts-status");
+      const submitBtn = document.getElementById("submit-alert-btn");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving Alert...";
+
+      if (!supabaseClient) {
+        statusEl.className = "cutlist-status error";
+        statusEl.textContent = "Database connection unavailable right now. Please try again shortly.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Save Price Alert";
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from("price_alerts")
+        .insert({
+          email,
+          region,
+          species,
+          target_max_price: targetMaxPrice,
+          source_page: "/georgia/",
+          is_active: true
+        });
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Save Price Alert";
+
+      if (error) {
+        statusEl.className = "cutlist-status error";
+        statusEl.textContent = `Could not save alert: ${error.message}`;
+        return;
+      }
+
+      trackMillClick("price_alert_saved", species, region);
+      statusEl.className = "cutlist-status success";
+      statusEl.textContent = `Alert saved for ${species} (${region}). Confirm live stock and grading before hauling.`;
+      document.getElementById("alerts-form").reset();
+    }
+
+    function filterMills() {
+      const regionVal = document.getElementById("filter-region").value;
+      const speciesVal = document.getElementById("filter-species").value;
+      const searchVal = document.getElementById("filter-search").value.trim().toLowerCase();
+
+      const cards = document.querySelectorAll("#mills-container .mill-card");
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardRegion = card.dataset.region || "";
+        const cardSpecies = (card.dataset.species || "").split(",");
+        const cardText = card.textContent.toLowerCase();
+
+        const matchesRegion = regionVal === "all" || cardRegion === regionVal;
+        const matchesSpecies = speciesVal === "all" || cardSpecies.includes(speciesVal);
+        const matchesSearch = !searchVal || cardText.includes(searchVal);
+
+        const show = matchesRegion && matchesSpecies && matchesSearch;
+        card.style.display = show ? "" : "none";
+        if (show) visibleCount++;
+      });
+
+      const emptyMsg = document.getElementById("mills-empty-state");
+      if (emptyMsg) {
+        emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+      }
+    }
+
+    function renderBigBoxCards(stores) {
+      const container = document.getElementById("bigbox-container");
+
+      container.innerHTML = stores.map(store => {
+        const rows = store.items.map(i => `
+          <tr>
+            <td><strong>${i.item}</strong></td>
+            <td>${i.unit}</td>
+            <td class="price-cell"><span class="price-benchmark">${i.price}</span></td>
+          </tr>
+        `).join("");
+
+        const phoneClean = (store.phone || "").replace(/[^0-9]/g, "");
+        const phoneHtml = store.phone
+          ? `<span>• <a href="tel:+1${phoneClean}" onclick="trackMillClick('bigbox_phone_click', '${store.name.replace(/'/g, "\\'")}', '${store.cityLabel.replace(/'/g, "\\'")}')">${store.phone}</a></span>`
+          : "";
+
+        return `
+          <article class="mill-card">
+            <div class="mill-card-header">
+              <div>
+                <div class="mill-title-row">
+                  <h3 class="mill-name" style="font-size: 19px;">${store.name}</h3>
+                  <span class="badge badge-retail">${store.cityLabel}</span>
+                </div>
+                <div class="mill-meta">
+                  <span>${store.address}</span>
+                  ${phoneHtml}
+                </div>
+              </div>
+            </div>
+            <div class="wood-table-wrap">
+              <table class="wood-table">
+                <thead>
+                  <tr>
+                    <th style="width: 56%;">Construction Lumber / Panel</th>
+                    <th style="width: 20%;">Unit</th>
+                    <th style="width: 24%;">Store Price</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadBigBoxStoresFromSupabase() {
+      if (!supabaseClient) return;
+
+      try {
+        const { data, error } = await supabaseClient
+          .from("retail_store_prices")
+          .select("*")
+          .eq("state", "GA")
+          .order("id", { ascending: true });
+
+        if (error || !data || data.length === 0) {
+          return;
+        }
+
+        const groupedMap = new Map();
+        let latestSync = 0;
+
+        data.forEach(row => {
+          if (row.updated_at) {
+            const ts = Date.parse(row.updated_at);
+            if (!Number.isNaN(ts) && ts > latestSync) latestSync = ts;
+          }
+
+          if (!groupedMap.has(row.store_code)) {
+            groupedMap.set(row.store_code, {
+              storeCode: row.store_code,
+              name: row.store_name,
+              cityLabel: `${row.city}, ${row.state}`,
+              address: row.address,
+              phone: row.phone || "",
+              items: []
+            });
+          }
+
+          groupedMap.get(row.store_code).items.push({
+            item: row.item_name,
+            unit: row.unit,
+            price: row.price != null ? `$${Number(row.price).toFixed(2)}` : "Syncing"
+          });
+        });
+
+        renderBigBoxCards(Array.from(groupedMap.values()));
+
+        if (latestSync > 0) {
+          const dateLabel = new Date(latestSync).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+          document.getElementById("bigbox-sync-subtitle").textContent =
+            `Framing studs, OSB sheathing, sanded plywood, and pressure-treated dimensional lumber (Live store sync: ${dateLabel}).`;
+        }
+      } catch (err) {
+        console.warn("Using pre-rendered store benchmarks:", err);
+      }
+    }
+
+    function openSubmissionModal(type) {
+      trackMillClick("submission_modal_open", type, "Georgia");
+      const modal = document.getElementById("submission-modal");
+      document.getElementById("submission-type").value = type;
+      if (type === "price") {
+        document.getElementById("modal-title").textContent = "Submit a Price Update";
+        document.getElementById("label-company").textContent = "Sawmill / Lumber Yard Name";
+        document.getElementById("label-details").textContent = "Species, Thickness, Grade & Price ($/BF)";
+        document.getElementById("sub-details").placeholder = "e.g., 4/4 Kiln-Dried White Oak (FAS) - $6.50/BF; 4/4 Yellow Poplar - $3.25/BF";
+      } else {
+        document.getElementById("modal-title").textContent = "Submit a Mill Listing";
+        document.getElementById("label-company").textContent = "New Sawmill / Yard Business Name";
+        document.getElementById("label-details").textContent = "Street Address, Phone, Website & Stocked Woods";
+        document.getElementById("sub-details").placeholder = "Street address, phone number, services (kiln drying, S2S, slabs), and primary species stocked.";
+      }
+      modal.classList.add("open");
+    }
+
+    function closeSubmissionModal() {
+      document.getElementById("submission-modal").classList.remove("open");
+    }
+
+    function handleSubmission(event) {
+      event.preventDefault();
+      const type = document.getElementById("submission-type").value;
+      const company = document.getElementById("sub-company").value.trim();
+      const city = document.getElementById("sub-city").value.trim();
+      const details = document.getElementById("sub-details").value.trim();
+      const contact = document.getElementById("sub-contact").value.trim();
+
+      trackMillClick("submission_form_submit", company, city);
+
+      if (supabaseClient) {
+        supabaseClient
+          .from("cutlist_leads")
+          .insert({
+            email: contact.includes("@") ? contact : "boardfootindex@gmail.com",
+            region: "Georgia",
+            source_page: "/georgia/",
+            takeoff_summary: `[${type.toUpperCase()} SUBMISSION] ${company} (${city}) | Contact: ${contact} | ${details}`,
+            waste_percent: 0,
+            delivery_status: "submission_captured"
+          })
+          .then(() => {});
+      }
+
+      alert(`Submission recorded for ${company} (${city}).`);
+      closeSubmissionModal();
+    }
+
+    function initGeorgiaPage() {
+      loadBigBoxStoresFromSupabase();
+
+      const tabCatalog = document.getElementById("tab-ga-catalog");
+      const tabBf = document.getElementById("tab-ga-bf");
+      const panelCatalog = document.getElementById("panel-ga-catalog");
+      const panelBf = document.getElementById("panel-ga-bf");
+
+      tabCatalog.addEventListener("click", () => {
+        tabCatalog.classList.add("active");
+        tabBf.classList.remove("active");
+        panelCatalog.style.display = "block";
+        panelBf.style.display = "none";
+        updateGaCatalogPreview();
+      });
+
+      tabBf.addEventListener("click", () => {
+        tabBf.classList.add("active");
+        tabCatalog.classList.remove("active");
+        panelBf.style.display = "block";
+        panelCatalog.style.display = "none";
+        updateGaBfCalc();
+      });
+
+      document.getElementById("ga-material-select").addEventListener("change", updateGaCatalogPreview);
+      document.getElementById("ga-add-catalog-btn").addEventListener("click", addGaCatalogToTakeoff);
+      document.getElementById("ga-add-bf-btn").addEventListener("click", addGaBfToTakeoff);
+
+      document.getElementById("filter-region").addEventListener("change", filterMills);
+      document.getElementById("filter-species").addEventListener("change", filterMills);
+      document.getElementById("filter-search").addEventListener("input", filterMills);
+
+      updateGaCatalogPreview();
+      updateGaBfCalc();
+      renderGaEstimateList();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initGeorgiaPage);
+    } else {
+      initGeorgiaPage();
+    }
+  </script>
+</body>
+</html>
