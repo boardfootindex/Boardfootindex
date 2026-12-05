@@ -12,12 +12,13 @@
   <meta name="impact-site-verification" value="03966db2-e8b7-4357-9125-db53930af402" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BoardfootIndex | Regional Lumber Prices & Project Takeoff Estimator</title>
+  <title>BoardfootIndex | Regional Lumber Prices &amp; Project Takeoff Estimator</title>
   <meta name="description" content="Track live regional lumber and sheet-good prices across the US, calculate board feet, and build instant project material takeoffs." />
-  <meta property="og:title" content="BoardfootIndex | Regional Lumber Prices & Project Takeoff Estimator" />
-  <meta property="og:description" content="Live regional lumber & sheet-good prices, board-foot calculator, and instant project takeoff estimator." />
+  <link rel="canonical" href="https://boardfootindex.com/" />
+  <meta property="og:title" content="BoardfootIndex | Regional Lumber Prices &amp; Project Takeoff Estimator" />
+  <meta property="og:description" content="Live regional lumber &amp; sheet-good prices, board-foot calculator, and instant project takeoff estimator." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://boardfootindex.com" />
+  <meta property="og:url" content="https://boardfootindex.com/" />
   <link rel="icon" type="image/png" href="/logo-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -800,7 +801,7 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .search-box {
@@ -830,6 +831,24 @@
       white-space: nowrap;
     }
 
+    /* Nominal vs. Actual $/BF Clarification Bar */
+    .math-note-bar {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--pine-accent);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    .math-note-bar strong {
+      color: var(--ink-primary);
+    }
+
     /* Table */
     #prices-container {
       overflow-x: auto;
@@ -846,15 +865,15 @@
     }
 
     th, td {
-      padding: 12px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border-light);
       vertical-align: top;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     th {
       background-color: var(--bg-subtle);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       font-weight: 700;
@@ -900,6 +919,13 @@
     .mono-price {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .verified-date {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
     }
 
     .source-cell-stack {
@@ -954,7 +980,7 @@
       font-size: 0.88rem;
       color: var(--ink-secondary);
       text-align: left;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     /* Site Footer */
@@ -1044,6 +1070,7 @@
       #clear-estimate-btn,
       .controls,
       .search-row,
+      .math-note-bar,
       #result-count,
       #prices-container,
       .site-footer {
@@ -1091,11 +1118,11 @@
 
 <div class="top-bar">
   <div class="container top-bar-inner">
-    <span style="font-size: 13px; color: #D5DDD9; font-weight: 500;">Regional Lumber & Sawmill Price Index</span>
+    <span style="font-size: 13px; color: #D5DDD9; font-weight: 500;">Regional Lumber &amp; Sawmill Price Index</span>
     <nav class="top-nav">
       <a href="#regional-map">US Regional Map</a>
       <a href="#takeoff-estimator">Takeoff Calculator</a>
-      <a href="/georgia/" class="nav-state-pill">Georgia Directory →</a>
+      <a href="/georgia/" class="nav-state-pill">Georgia Directory &rarr;</a>
     </nav>
   </div>
 </div>
@@ -1104,7 +1131,7 @@
   <header class="brand-header">
     <h1 class="sr-only">BoardfootIndex</h1>
     <img src="/logo-horizontal.png" alt="BoardfootIndex.com" class="brand-logo" />
-    <p class="subtitle">Live regional lumber & sheet-good prices, board-foot calculator, and instant project takeoff estimator.</p>
+    <p class="subtitle">Live regional lumber &amp; sheet-good prices, board-foot calculator, and instant project takeoff estimator.</p>
     <div class="freshness-bar" id="freshness-bar">
       <span class="freshness-dot"></span>
       <span id="last-updated-text">Checking latest retail price index...</span>
@@ -1116,11 +1143,11 @@
   <section class="georgia-callout" aria-label="State Sawmill Directories">
     <div>
       <span class="georgia-callout-tag">Live State Directory</span>
-      <h2>Georgia Sawmills, Hardwood Yards & Local Lumber Index</h2>
-      <p>Browse verified Georgia sawmills, company-by-company stocked wood lists, and regional Lowe's & Home Depot construction lumber benchmarks.</p>
+      <h2>Georgia Sawmills, Hardwood Yards &amp; Local Lumber Index</h2>
+      <p>Browse verified Georgia sawmills, company-by-company stocked wood lists, and regional Lowe's &amp; Home Depot construction lumber benchmarks.</p>
     </div>
     <div class="georgia-callout-actions">
-      <a href="/georgia/" class="georgia-cta-btn">Open Georgia Directory →</a>
+      <a href="/georgia/" class="georgia-cta-btn">Open Georgia Directory &rarr;</a>
       <span class="georgia-soon-pill">More states coming soon</span>
     </div>
   </section>
@@ -1144,7 +1171,7 @@
 
     <div class="map-wrapper" id="map-wrapper">
       <div class="map-legend">
-        <span>Click any region on the map to load regional lumber prices into the estimator & table:</span>
+        <span>Click any region on the map to load regional lumber prices into the estimator &amp; table:</span>
         <div class="legend-items">
           <span><span class="legend-swatch" style="background: #ea580c; border-color: #15211c;"></span>Selected Region</span>
           <span><span class="legend-swatch" style="background: #fed7aa;"></span>Regional Data Live</span>
@@ -1160,7 +1187,7 @@
   <!-- Unified Project & Board-Foot Estimator -->
   <section id="takeoff-estimator" class="estimator-card" aria-label="Project and Board-Foot Estimator">
     <div class="estimator-header">
-      <h2>Project & Board-Foot Estimator</h2>
+      <h2>Project &amp; Board-Foot Estimator</h2>
       <div class="estimator-tabs">
         <button type="button" class="tab-btn active" id="tab-catalog">Index Materials (Per Piece / Sheet)</button>
         <button type="button" class="tab-btn" id="tab-bf">Custom / Rough Lumber (BF)</button>
@@ -1231,11 +1258,11 @@
   <div class="controls">
     <div class="filter-buttons" id="filter-buttons">
       <button type="button" class="filter-btn active" data-category="All">All</button>
-      <button type="button" class="filter-btn" data-category="Framing & Posts">Framing & Posts</button>
-      <button type="button" class="filter-btn" data-category="Headers & Beams">Headers & Beams</button>
-      <button type="button" class="filter-btn" data-category="Sheathing & Subfloor">Sheathing & Subfloor</button>
-      <button type="button" class="filter-btn" data-category="Trim & Paneling">Trim & Paneling</button>
-      <button type="button" class="filter-btn" data-category="Cabinet Plywood & Sheet">Cabinet Plywood & Sheet</button>
+      <button type="button" class="filter-btn" data-category="Framing & Posts">Framing &amp; Posts</button>
+      <button type="button" class="filter-btn" data-category="Headers & Beams">Headers &amp; Beams</button>
+      <button type="button" class="filter-btn" data-category="Sheathing & Subfloor">Sheathing &amp; Subfloor</button>
+      <button type="button" class="filter-btn" data-category="Trim & Paneling">Trim &amp; Paneling</button>
+      <button type="button" class="filter-btn" data-category="Cabinet Plywood & Sheet">Cabinet Plywood &amp; Sheet</button>
       <button type="button" class="filter-btn" data-category="Hardwood Lumber">Hardwood Lumber</button>
     </div>
   </div>
@@ -1255,6 +1282,10 @@
     </label>
   </div>
 
+  <div class="math-note-bar">
+    <strong>$/BF Formula Note (Nominal vs. Actual):</strong> Dimensional lumber $/BF rates use industry-standard <strong>nominal</strong> dimensions &mdash; <code>(Thickness &times; Width &times; Length in ft) &divide; 12</code> (e.g., a 2&times;4&times;8 stud equals 5.33 nominal BF, not 3.50 actual BF at 1.5"&times;3.5"). Sheet goods (plywood, OSB, MDF) are priced per sheet.
+  </div>
+
   <div id="result-count" class="result-count"></div>
 
   <div id="prices-container">
@@ -1266,7 +1297,7 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
-      <span>© <span id="footer-year"></span> BoardfootIndex.com · Regional Lumber & Workshop Cost Index</span>
+      <span>&copy; <span id="footer-year"></span> BoardfootIndex.com &middot; Regional Lumber &amp; Workshop Cost Index</span>
       <div class="footer-links">
         <a href="/georgia/" style="color: #FDBA74; font-weight: 600; text-decoration: underline;">Georgia Sawmill Directory</a>
         <button type="button" class="footer-link-btn" data-drawer="methodology">Pricing Methodology</button>
@@ -1277,11 +1308,11 @@
 
     <div class="footer-drawer" id="drawer-methodology">
       <h3>How BoardfootIndex Tracks Prices</h3>
-      <p>BoardfootIndex monitors public retail listings across major national home improvement retailers on an automated schedule. When a primary product listing goes out of stock, the index flags the item and surfaces verified backup retail listings where available. Board-foot ($/BF) rates are calculated from nominal or listed dimensions.</p>
+      <p>BoardfootIndex monitors public retail listings across major national home improvement retailers on an automated weekly schedule. When a primary product listing goes out of stock, the index flags the item and surfaces verified backup retail listings where available. Board-foot ($/BF) rates are calculated from industry-standard nominal dimensions, while sheet goods are tracked per sheet.</p>
     </div>
 
     <div class="footer-drawer" id="drawer-affiliate">
-      <h3>Affiliate & Retail Link Disclosure</h3>
+      <h3>Affiliate &amp; Retail Link Disclosure</h3>
       <p>Some outbound retailer links on BoardfootIndex.com (such as links to The Home Depot or Lowe's) may participate in retail affiliate programs. Clicking a store link and making a qualifying purchase may earn a small commission at no additional cost to you, which helps keep this price index and takeoff calculator free.</p>
     </div>
 
@@ -1319,8 +1350,9 @@ const COLUMNS = [
   { key: 'state', label: 'Region', type: 'text' },
   { key: 'category', label: 'Category', type: 'text' },
   { key: 'dimensions', label: 'Dimensions', type: 'text' },
-  { key: 'price_per_board_foot', label: '$/BF', type: 'number' },
+  { key: 'price_per_board_foot', label: '$/BF', type: 'number', title: 'Nominal board-foot rate: (Thickness × Width × Length in ft) ÷ 12' },
   { key: 'unit_price', label: 'Unit Price', type: 'number' },
+  { key: 'updated_at', label: 'Last Verified', type: 'date' },
   { key: 'source_name', label: 'Source', type: 'text' }
 ];
 
@@ -1344,10 +1376,10 @@ function normalizeMaterialKey(item) {
 
 function escapeHtml(val) {
   return String(val ?? '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 function isItemOutOfStock(item) {
@@ -1371,23 +1403,49 @@ function hasDistinctBackupUrl(item) {
   return isSafeUrl(cleanBackup) && cleanBackup !== cleanSource;
 }
 
+function formatPricingUnit(item) {
+  if (item.unit_label) return item.unit_label;
+  const u = String(item.pricing_unit || '').trim().toLowerCase();
+  if (u === 'per_sheet') return 'per sheet';
+  if (u === 'per_linear_foot') return 'per LF';
+  if (u === 'per_piece') return 'per piece';
+  return '';
+}
+
+function formatVerifiedDate(item) {
+  const raw = item.updated_at || item.last_checked || item.created_at;
+  if (!raw) return '—';
+  const parsed = Date.parse(raw);
+  if (Number.isNaN(parsed)) return '—';
+  return new Date(parsed).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  });
+}
+
+function getVerifiedTimestamp(item) {
+  const raw = item.updated_at || item.last_checked || item.created_at;
+  if (!raw) return null;
+  const parsed = Date.parse(raw);
+  return Number.isNaN(parsed) ? null : parsed;
+}
+
 function updateFreshnessBanner(rows) {
   const labelEl = document.getElementById('last-updated-text');
   if (!labelEl) return;
 
   let latestTs = 0;
   (rows || []).forEach(row => {
-    const raw = row.updated_at || row.last_checked || row.created_at;
-    if (!raw) return;
-    const parsed = Date.parse(raw);
-    if (!Number.isNaN(parsed) && parsed > latestTs) latestTs = parsed;
+    const ts = getVerifiedTimestamp(row);
+    if (ts && ts > latestTs) latestTs = ts;
   });
 
   if (latestTs > 0) {
     const formatted = new Date(latestTs).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    labelEl.textContent = `Index synced ${formatted} · Automated retail price & stock tracking`;
+    labelEl.textContent = `Prices verified ${formatted} · Weekly retail price & stock tracking`;
   } else {
-    labelEl.textContent = 'Automated retail price & stock tracking active';
+    labelEl.textContent = 'Weekly retail price & stock tracking active';
   }
 }
 
@@ -1604,13 +1662,15 @@ function isSafeUrl(url) {
 
 function renderSourceCell(item) {
   const outOfStock = isItemOutOfStock(item);
-  const primaryLabel = escapeHtml(item.source_name || inferStoreLabel(item.source_url, 'View Store'));
+  const primaryStoreName = item.source_name || inferStoreLabel(item.source_url, 'View Store');
+  const primaryLabel = escapeHtml(primaryStoreName);
+  const safeMaterial = escapeHtml(item.material_name || '');
 
   let primaryHtml = escapeHtml(item.source_name ?? '—');
   if (isSafeUrl(item.source_url)) {
     const safeHref = escapeHtml(String(item.source_url).trim());
     const strikeClass = outOfStock ? ' oos-strike' : '';
-    primaryHtml = `<a class="source-link${strikeClass}" href="${safeHref}" target="_blank" rel="noopener noreferrer">${primaryLabel} ↗</a>`;
+    primaryHtml = `<a class="source-link${strikeClass}" href="${safeHref}" target="_blank" rel="noopener noreferrer" data-track-store="${primaryLabel}" data-track-material="${safeMaterial}" data-track-type="primary">${primaryLabel} &nearr;</a>`;
   }
 
   const oosBadgeHtml = outOfStock ? `<span class="badge-oos">Out of Stock</span>` : '';
@@ -1621,7 +1681,7 @@ function renderSourceCell(item) {
     const safeBackupHref = escapeHtml(String(item.backup_url).trim());
     const backupStore = escapeHtml(inferStoreLabel(item.backup_url, 'Backup Store'));
     const prefix = outOfStock ? 'Alternative:' : 'Backup:';
-    backupHtml = `<a class="backup-link" href="${safeBackupHref}" target="_blank" rel="noopener noreferrer">${prefix} ${backupStore} ↗</a>`;
+    backupHtml = `<a class="backup-link" href="${safeBackupHref}" target="_blank" rel="noopener noreferrer" data-track-store="${backupStore}" data-track-material="${safeMaterial}" data-track-type="backup">${prefix} ${backupStore} &nearr;</a>`;
   }
 
   return `<div class="source-cell-stack">${primaryHtml}${oosBadgeHtml}${noteHtml}${backupHtml}</div>`;
@@ -1765,7 +1825,7 @@ function renderEstimateList() {
       : '';
     const oosBadge = entry.outOfStock ? `<span class="badge-oos" style="margin-left: 6px;">Out of Stock</span>` : '';
     const altLinkHtml = entry.outOfStock && isSafeUrl(entry.backupUrl)
-      ? `<a class="takeoff-alt-link" href="${escapeHtml(entry.backupUrl)}" target="_blank" rel="noopener noreferrer">Alternative: ${escapeHtml(inferStoreLabel(entry.backupUrl, 'Backup Store'))} ↗</a>`
+      ? `<a class="takeoff-alt-link" href="${escapeHtml(entry.backupUrl)}" target="_blank" rel="noopener noreferrer">Alternative: ${escapeHtml(inferStoreLabel(entry.backupUrl, 'Backup Store'))} &nearr;</a>`
       : '';
     const bfNote = entry.bfPerPiece ? ` · ${(entry.bfPerPiece * entry.qty).toFixed(2)} BF` : '';
     const storeNote = entry.sourceName ? ` · ${escapeHtml(entry.sourceName)}` : '';
@@ -1775,14 +1835,14 @@ function renderEstimateList() {
         <div class="estimate-item-info">
           <strong>${escapeHtml(entry.name)}</strong>${customBadge}${regionBadge}${oosBadge}${altLinkHtml}
           <div style="color: var(--ink-secondary); font-size: 0.88rem; margin-top: 2px;">
-            ${escapeHtml(entry.dimensions || '—')} · ${formatPrice(entry.unitPrice)} ${escapeHtml(entry.unitLabel || '')}${bfNote}${storeNote}
+            ${escapeHtml(entry.dimensions || '—')} &middot; ${formatPrice(entry.unitPrice)} ${escapeHtml(entry.unitLabel || '')}${bfNote}${storeNote}
           </div>
         </div>
         <div class="estimate-item-actions">
           <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
           <input type="number" min="1" step="1" value="${entry.qty}" data-est-idx="${idx}" class="est-qty-input" />
           <strong class="mono-price" style="min-width: 78px; text-align: right;">${formatPrice(lineTotal)}</strong>
-          <button type="button" class="remove-btn" data-remove-idx="${idx}" title="Remove item">×</button>
+          <button type="button" class="remove-btn" data-remove-idx="${idx}" title="Remove item">&times;</button>
         </div>
       </div>
     `;
@@ -1892,7 +1952,7 @@ function setupEstimator() {
         name: matchedItem.material_name,
         dimensions: matchedItem.dimensions,
         unitPrice: Number(matchedItem.unit_price || 0),
-        unitLabel: matchedItem.unit_label || 'each',
+        unitLabel: formatPricingUnit(matchedItem) || 'each',
         sourceName: matchedItem.source_name || '',
         appliedRegion: (matchedItem.state || 'US').toUpperCase(),
         outOfStock: isItemOutOfStock(matchedItem),
@@ -1949,6 +2009,16 @@ function setupEstimator() {
 function compareItems(a, b) {
   if (!sortKey) return 0;
   const col = COLUMNS.find(c => c.key === sortKey);
+
+  if (col && col.type === 'date') {
+    const tsA = getVerifiedTimestamp(a);
+    const tsB = getVerifiedTimestamp(b);
+    if (tsA === null && tsB === null) return 0;
+    if (tsA === null) return 1;
+    if (tsB === null) return -1;
+    return sortDirection === 'asc' ? tsA - tsB : tsB - tsA;
+  }
+
   const valA = a[sortKey];
   const valB = b[sortKey];
 
@@ -2002,6 +2072,7 @@ function renderTable() {
       item.stock_note,
       item.notes,
       item.unit_label,
+      item.pricing_unit,
       rowRegCode,
       rowRegInfo.name,
       rowRegInfo.statesLabel
@@ -2021,8 +2092,9 @@ function renderTable() {
 
   const headersHtml = COLUMNS.map(col => {
     const isSorted = sortKey === col.key;
-    const indicator = isSorted ? (sortDirection === 'asc' ? '▲' : '▼') : '⇵';
-    return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-sort-key="${col.key}">${col.label}<span class="sort-indicator">${indicator}</span></th>`;
+    const indicator = isSorted ? (sortDirection === 'asc' ? '&#9650;' : '&#9660;') : '&#8693;';
+    const titleAttr = col.title ? ` title="${escapeHtml(col.title)}"` : '';
+    return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-sort-key="${col.key}"${titleAttr}>${col.label}<span class="sort-indicator">${indicator}</span></th>`;
   }).join('');
 
   const rowsHtml = sorted.map(item => {
@@ -2031,6 +2103,7 @@ function renderTable() {
       ? `<span class="badge-region" style="margin-left: 0;">${reg}</span>`
       : `<span class="badge-baseline" style="margin-left: 0;">US</span>`;
     const outOfStock = isItemOutOfStock(item);
+    const unitText = formatPricingUnit(item);
 
     return `
       <tr class="${outOfStock ? 'row-oos' : ''}">
@@ -2039,7 +2112,8 @@ function renderTable() {
         <td>${escapeHtml(item.category ?? '—')}</td>
         <td>${escapeHtml(item.dimensions ?? '—')}</td>
         <td class="mono-price">${formatPrice(item.price_per_board_foot)}</td>
-        <td class="mono-price">${formatPrice(item.unit_price)} ${item.unit_label ? `<small style="font-family: 'Inter', sans-serif; font-weight: 400;">(${escapeHtml(item.unit_label)})</small>` : ''}</td>
+        <td class="mono-price">${formatPrice(item.unit_price)} ${unitText ? `<small style="font-family: 'Inter', sans-serif; font-weight: 400; color: var(--ink-secondary);">(${escapeHtml(unitText)})</small>` : ''}</td>
+        <td class="verified-date">${formatVerifiedDate(item)}</td>
         <td>${renderSourceCell(item)}</td>
       </tr>
     `;
@@ -2086,6 +2160,19 @@ function setupControls() {
     toggleMapBtn.textContent = isHidden ? 'Hide Map' : 'Show Map';
   });
 
+  // GA4 outbound retail link tracking
+  document.getElementById('prices-container').addEventListener('click', e => {
+    const link = e.target.closest('a[data-track-store]');
+    if (link && typeof gtag === 'function') {
+      gtag('event', 'retail_outbound_click', {
+        store: link.dataset.trackStore || '',
+        material: link.dataset.trackMaterial || '',
+        link_type: link.dataset.trackType || 'primary',
+        region: selectedRegion
+      });
+    }
+  });
+
   document.getElementById('footer-year').textContent = new Date().getFullYear();
   document.querySelectorAll('.footer-link-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2103,7 +2190,7 @@ async function loadPrices() {
   const { data, error } = await supabaseClient
     .from('lumber_prices')
     .select('*')
-    .order('created_at', { ascending: false });
+    .order('updated_at', { ascending: false });
 
   if (error) {
     console.error('Error:', error);
