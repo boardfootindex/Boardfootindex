@@ -888,6 +888,24 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .guide-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .guide-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -1872,12 +1890,12 @@
       </div>
     </section>
 
-    <!-- 4. Statewide Species Benchmark Summary (Pre-Rendered Static HTML for SEO) -->
+    <!-- 4. Statewide Species Benchmark Summary & Milling Notes (Pre-Rendered Static HTML for SEO) -->
     <section id="statewide-index" class="section-block">
       <div class="section-header">
         <div>
           <h2>Statewide Species Benchmark Summary</h2>
-          <p>Calculated from verified Georgia yard public price sheets (4/4 retail benchmarks, verified Dec 4, 2026).</p>
+          <p>Calculated from verified Georgia yard public price sheets (4/4 $/BF benchmarks, verified Dec 4, 2026). Per-sheet studs &amp; OSB appear in Construction Lumber above.</p>
         </div>
       </div>
       <div class="benchmark-card">
@@ -1899,9 +1917,24 @@
               <tr><td><strong>Hard Maple (4/4)</strong></td><td>2 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$6.83 / BF</span></td></tr>
               <tr><td><strong>Cherry (4/4)</strong></td><td>3 Yards</td><td>1</td><td class="price-cell"><span class="price-live">$6.75 / BF</span></td></tr>
               <tr><td><strong>Hickory (4/4)</strong></td><td>2 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.70 / BF</span></td></tr>
-              <tr><td><strong>Southern Yellow Pine</strong></td><td>2 Yards</td><td>0</td><td class="price-cell"><span class="price-pending">Awaiting Mill Price Sheets</span></td></tr>
+              <tr><td><strong>Southern Yellow Pine ($/BF)</strong></td><td>2 Yards</td><td>0</td><td class="price-cell"><span class="price-pending">Awaiting $/BF Mill Sheets</span></td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="card guide-card">
+          <h3>Thickness &amp; Kerf</h3>
+          <p>Quarter-inch stock (<strong>4/4</strong> = 1", <strong>8/4</strong> = 2") measures rough thickness before surfacing. Account for saw <strong>kerf</strong> and <strong>10%&ndash;20%</strong> waste when cutting parts to final size.</p>
+        </div>
+        <div class="card guide-card">
+          <h3>Milling State</h3>
+          <p><strong>Rough-sawn</strong> boards preserve maximum thickness for shop planing, while <strong>surfaced</strong> (S2S/S3S) stock is planed/jointed; <strong>kiln-dried</strong> (KD) and <strong>air-dried</strong> (AD) stock differ in moisture stabilization and lead time.</p>
+        </div>
+        <div class="card guide-card">
+          <h3>Grade &amp; Unit Scope</h3>
+          <p>Hardwood grades (such as <strong>FAS</strong> vs. utility/construction grades) affect clear yield and price. This benchmark table tracks <strong>$/BF</strong> hardwood rates; per-sheet construction lumber is listed above.</p>
         </div>
       </div>
     </section>
