@@ -1584,8 +1584,7 @@
 <script>
 const SUPABASE_URL = 'https://atfzmiysioscncztytvu.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
-// Optional: set to your Supabase Edge Function or Brevo relay URL once Brevo is connected
-const CUTLIST_DELIVERY_ENDPOINT = '';
+const CUTLIST_DELIVERY_ENDPOINT = 'https://atfzmiysioscncztytvu.supabase.co/functions/v1/send-cutlist';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const US_REGIONS = [
@@ -2116,7 +2115,7 @@ async function handleCutlistSubmit(event) {
   const submitBtn = document.getElementById('submit-cutlist-btn');
 
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Saving...';
+  submitBtn.textContent = 'Sending...';
 
   let saved = false;
   if (supabaseClient) {
@@ -2172,7 +2171,7 @@ async function handleCutlistSubmit(event) {
     statusEl.textContent = `Cut list sent to ${email} and saved. Your yard-ready print sheet is unlocked below.`;
   } else {
     statusEl.textContent = saved
-      ? `Cut list saved for ${email} (automated email sends once Brevo is connected—no mail app opened). Your yard-ready print sheet is unlocked below.`
+      ? `Cut list saved for ${email}. Your yard-ready print sheet is unlocked below.`
       : 'Your yard-ready print sheet is unlocked below.';
   }
 
