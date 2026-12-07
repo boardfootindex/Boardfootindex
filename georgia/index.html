@@ -1130,7 +1130,8 @@
       border-radius: var(--radius-sm);
       font-family: 'JetBrains Mono', monospace;
       font-size: 12.5px;
-      min-height: 98px;
+      min-height: 120px;
+      line-height: 1.5;
       background: #FFFFFF;
     }
 
@@ -1221,6 +1222,53 @@
       gap: 16px;
     }
 
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .bigbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .wood-table th, .wood-table td, .mill-card-footer {
+        padding: 10px 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .modal-box {
+        padding: 18px 16px;
+      }
+
+      .estimate-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px 0;
+      }
+
+      .estimate-item-actions {
+        justify-content: space-between;
+        border-top: 1px dashed var(--border-light);
+        padding-top: 8px;
+      }
+
+      .estimate-summary {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .total-box {
+        text-align: left !important;
+      }
+
+      #cutlist-preview {
+        font-size: 12.5px;
+        line-height: 1.5;
+        min-height: 140px;
+      }
+    }
+
     @media print {
       body > *:not(.print-cutlist-sheet) {
         display: none !important;
@@ -1238,18 +1286,6 @@
         font-family: 'Playfair Display', Georgia, serif;
         font-size: 22px;
         margin-bottom: 4px;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .bigbox-grid {
-        grid-template-columns: 1fr;
-      }
-      .wood-table th, .wood-table td, .mill-card-footer {
-        padding: 10px 14px;
       }
     }
   </style>
@@ -2578,8 +2614,11 @@
         const lineBf = (entry.bfPerPiece || 0) * entry.qty;
         netBf += lineBf;
         subtotal += lineTotal;
-        const bfPart = lineBf > 0 ? ` — ${lineBf.toFixed(2)} BF` : "";
-        return `${idx + 1}. ${entry.name} (${entry.dimensions}) — Qty ${entry.qty}${bfPart} = $${lineTotal.toFixed(2)}`;
+        const bfPart = lineBf > 0 ? ` (${lineBf.toFixed(2)} BF)` : "";
+        return [
+          `${idx + 1}. ${entry.name}${bfPart} — $${lineTotal.toFixed(2)}`,
+          `   ${entry.dimensions} · Qty ${entry.qty}`
+        ].join("\n");
       });
 
       const wasteMultiplier = 1 + gaWastePercent / 100;
@@ -2588,8 +2627,9 @@
 
       const summary = [
         ...lines,
-        `Waste Allowance: +${gaWastePercent}%`,
-        `Total Board Feet: ${totalBf.toFixed(2)} BF · Estimated Total: $${estimatedCost.toFixed(2)}`
+        "",
+        `Waste: +${gaWastePercent}%`,
+        `Total: ${totalBf.toFixed(2)} BF · $${estimatedCost.toFixed(2)}`
       ].join("\n");
 
       return { netBf: Number(netBf.toFixed(2)), subtotal, totalBf, estimatedCost, summary };
