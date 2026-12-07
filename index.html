@@ -1095,8 +1095,9 @@
 
     .modal-field textarea {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      min-height: 105px;
+      font-size: 0.82rem;
+      min-height: 120px;
+      line-height: 1.5;
     }
 
     .optin-row {
@@ -1230,6 +1231,41 @@
 
     .footer-drawer p {
       margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .modal-box {
+        padding: 18px 16px;
+      }
+
+      .estimate-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px 0;
+      }
+
+      .estimate-item-actions {
+        justify-content: space-between;
+        border-top: 1px dashed var(--border-light);
+        padding-top: 8px;
+      }
+
+      .estimate-summary {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .total-box {
+        text-align: left !important;
+      }
+
+      #cutlist-preview {
+        font-size: 12.5px;
+        line-height: 1.5;
+        min-height: 140px;
+      }
     }
 
     @media print {
@@ -2017,14 +2053,18 @@ function getTakeoffSnapshot() {
     const lineTotal = entry.unitPrice * entry.qty;
     subtotal += lineTotal;
     if (entry.bfPerPiece) totalBf += entry.bfPerPiece * entry.qty;
-    return `${idx + 1}. ${entry.name} (${entry.dimensions || '—'}) — Qty ${entry.qty} × ${formatPrice(entry.unitPrice)} = ${formatPrice(lineTotal)}`;
+    return [
+      `${idx + 1}. ${entry.name} — ${formatPrice(lineTotal)}`,
+      `   ${entry.dimensions || '—'} · Qty ${entry.qty} × ${formatPrice(entry.unitPrice)}`
+    ].join('\n');
   });
 
   const totalCost = Number((subtotal * (1 + wastePercent / 100)).toFixed(2));
   const summary = [
     ...lines,
-    `Waste Factor: +${wastePercent}%`,
-    `Estimated Total: ${formatPrice(totalCost)}`
+    '',
+    `Waste: +${wastePercent}%`,
+    `Est. Total: ${formatPrice(totalCost)}`
   ].join('\n');
 
   return {
