@@ -337,7 +337,6 @@
       padding: 0 20px;
     }
 
-    /* Top Bar */
     .top-bar {
       background-color: var(--forest-dark);
       color: #F7F4EE;
@@ -384,7 +383,6 @@
       color: #FFFFFF;
     }
 
-    /* On-Brand Logo Banner */
     .brand-showcase {
       background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border-light);
@@ -400,7 +398,6 @@
       display: inline-block;
     }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
       color: #F7F4EE;
@@ -479,7 +476,6 @@
       margin-top: 2px;
     }
 
-    /* Main Sections */
     main {
       padding: 36px 0 64px;
     }
@@ -508,7 +504,6 @@
       font-size: 14px;
     }
 
-    /* Calculator Card */
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
@@ -645,7 +640,6 @@
       color: var(--pine-accent);
     }
 
-    /* Two-Button Global Action Bar */
     .submission-bar {
       background: var(--brand-orange-bg);
       border: 1px solid var(--brand-orange-border);
@@ -676,7 +670,6 @@
       flex-wrap: wrap;
     }
 
-    /* Filter Bar */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -703,7 +696,6 @@
       font-weight: 600;
     }
 
-    /* Company-First Mill Cards */
     .mills-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -900,14 +892,12 @@
       font-size: 15px;
     }
 
-    /* Big-Box Grid */
     .bigbox-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(490px, 1fr));
       gap: 20px;
     }
 
-    /* Statewide Benchmark Table */
     .benchmark-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
@@ -916,7 +906,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -984,7 +973,28 @@
       min-height: 84px;
     }
 
-    /* Footer */
+    .submission-feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .submission-feedback.success {
+      display: block;
+      background: #E7F3ED;
+      color: var(--pine-accent);
+      border: 1px solid #B9DEC9;
+    }
+
+    .submission-feedback.error {
+      display: block;
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+    }
+
     footer {
       background: var(--forest-dark);
       color: #B6C2BC;
@@ -1060,8 +1070,8 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Species Tracked</div>
-            <div class="kpi-value" id="kpi-species-count">8</div>
-            <div class="kpi-sub">Domestic Hardwoods & Pine</div>
+            <div class="kpi-value" id="kpi-species-count">9</div>
+            <div class="kpi-sub">Domestic Hardwoods, Cypress & Pine</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Live Hardwood Rates</div>
@@ -1144,7 +1154,7 @@
       </div>
     </section>
 
-    <!-- 2. Company-First Georgia Sawmills & Hardwood Yards Directory (Pre-Rendered Static HTML for SEO) -->
+    <!-- 2. Company-First Georgia Sawmills & Hardwood Yards Directory -->
     <section id="sawmills" class="section-block">
       <div class="section-header">
         <div>
@@ -1458,7 +1468,7 @@
                 <tr><td><strong>Black Walnut</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$16.50 / $17.00</span></td></tr>
                 <tr><td><strong>Hard Maple</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$8.35 / $9.20</span></td></tr>
                 <tr><td><strong>Cherry</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.75 / $8.70</span></td></tr>
-                <tr><td><strong>Yellow Poplar</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-live"><span class="price-live">$5.35 / $5.70</span></td></tr>
+                <tr><td><strong>Yellow Poplar</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$5.35 / $5.70</span></td></tr>
                 <tr><td><strong>Hickory</strong></td><td>4/4 & 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.00 / $9.75</span></td></tr>
               </tbody>
             </table>
@@ -1746,7 +1756,7 @@
       </article>
     </section>
 
-    <!-- 3. Regional Construction Lumber (Pre-Rendered Static HTML + Live Supabase Sync) -->
+    <!-- 3. Regional Construction Lumber -->
     <section id="construction-lumber" class="section-block">
       <div class="section-header">
         <div>
@@ -1888,7 +1898,7 @@
       </div>
     </section>
 
-    <!-- 4. Statewide Species Benchmark Summary (Pre-Rendered Static HTML for SEO) -->
+    <!-- 4. Statewide Species Benchmark Summary -->
     <section id="statewide-index" class="section-block">
       <div class="section-header">
         <div>
@@ -1936,7 +1946,7 @@
     </div>
   </footer>
 
-  <!-- Submission Modal -->
+  <!-- Submission Modal (Saves Directly to Supabase Without Opening a Mail Client) -->
   <div class="modal-backdrop" id="submission-modal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
@@ -1961,9 +1971,10 @@
           <label for="sub-contact">Your Name & Email or Phone (for verification)</label>
           <input type="text" id="sub-contact" class="calc-input" required placeholder="Name / email or phone" />
         </div>
+        <div id="submission-feedback" class="submission-feedback" role="status"></div>
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
-          <button type="button" class="btn btn-outline" onclick="closeSubmissionModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Prepare Email Submission</button>
+          <button type="button" class="btn btn-outline" onclick="closeSubmissionModal()">Close</button>
+          <button type="submit" class="btn btn-primary" id="submission-submit-btn">Save Submission</button>
         </div>
       </form>
     </div>
@@ -2198,6 +2209,10 @@
     function openSubmissionModal(type) {
       trackMillClick("submission_modal_open", type, "Georgia");
       const modal = document.getElementById("submission-modal");
+      const feedback = document.getElementById("submission-feedback");
+      feedback.className = "submission-feedback";
+      feedback.textContent = "";
+
       document.getElementById("submission-type").value = type;
       if (type === "price") {
         document.getElementById("modal-title").textContent = "Submit a Price Update";
@@ -2217,32 +2232,52 @@
       document.getElementById("submission-modal").classList.remove("open");
     }
 
-    function handleSubmission(event) {
+    async function handleSubmission(event) {
       event.preventDefault();
       const type = document.getElementById("submission-type").value;
       const company = document.getElementById("sub-company").value.trim();
       const city = document.getElementById("sub-city").value.trim();
       const details = document.getElementById("sub-details").value.trim();
       const contact = document.getElementById("sub-contact").value.trim();
+      const feedback = document.getElementById("submission-feedback");
+      const submitBtn = document.getElementById("submission-submit-btn");
 
       trackMillClick("submission_form_submit", company, city);
 
-      const subject = encodeURIComponent(
-        type === "price"
-          ? `[BoardfootIndex GA] Price Update: ${company} (${city})`
-          : `[BoardfootIndex GA] New Mill Listing: ${company} (${city})`
-      );
+      if (!supabaseClient) {
+        feedback.className = "submission-feedback error";
+        feedback.textContent = "Database connection unavailable right now. Please try again in a moment.";
+        return;
+      }
 
-      const body = encodeURIComponent(
-        `Submission Type: ${type === "price" ? "Price Update" : "New Mill Listing"}\n` +
-        `Company: ${company}\n` +
-        `City: ${city}\n` +
-        `Contact: ${contact}\n\n` +
-        `Details:\n${details}`
-      );
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
 
-      window.location.href = `mailto:boardfootindex@gmail.com?subject=${subject}&body=${body}`;
-      closeSubmissionModal();
+      const { error } = await supabaseClient
+        .from("mill_submissions")
+        .insert({
+          submission_type: type,
+          company_name: company,
+          city,
+          details,
+          contact
+        });
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Save Submission";
+
+      if (error) {
+        feedback.className = "submission-feedback error";
+        feedback.textContent = `Could not save submission: ${error.message}`;
+        return;
+      }
+
+      feedback.className = "submission-feedback success";
+      feedback.textContent = type === "price"
+        ? `Saved price update for ${company} (${city}) for review.`
+        : `Saved new mill listing request for ${company} (${city}) for review.`;
+      document.getElementById("submission-form").reset();
+      document.getElementById("submission-type").value = type;
     }
 
     function initBoardFootIndexPage() {
