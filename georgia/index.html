@@ -573,7 +573,7 @@
     }
 
     .field-group.med {
-      width: 175px;
+      width: 215px;
     }
 
     .field-group.small {
@@ -1360,48 +1360,30 @@
           <div>
             <h2>Georgia Project &amp; Board-Foot Takeoff Calculator</h2>
             <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 2px;">
-              Using Georgia benchmark rates — select a species/material or enter custom board-foot dimensions to tally up your project.
+              Choose a Georgia mill or benchmark source first, then pick the wood or sheet material it provides to tally your project.
             </p>
           </div>
           <div class="estimator-tabs">
-            <button type="button" class="tab-btn active" id="tab-ga-catalog">GA Materials (BF &amp; Sheet)</button>
+            <button type="button" class="tab-btn active" id="tab-ga-catalog">GA Materials (By Mill)</button>
             <button type="button" class="tab-btn" id="tab-ga-bf">Custom Dimensions (BF)</button>
           </div>
         </div>
 
-        <!-- Mode 1: Pick Georgia Wood / Material from Dropdown & Tally Up -->
+        <!-- Mode 1: Mill Dropdown First -> Adapting Wood Dropdown Second -->
         <div id="panel-ga-catalog">
           <div class="estimator-row">
-            <div class="field-group grow">
-              <label for="ga-material-select">Select Georgia Wood / Material</label>
-              <select id="ga-material-select">
-                <option value="White Oak 4/4 (GA Avg)|4/4 (1&quot;)|$9.33 / BF|9.33|bf">White Oak (4/4) — $9.33 / BF (GA Avg)</option>
-                <option value="White Oak 4/4 — The Wood Yard|4/4 (1&quot;)|$10.00 / BF|10.00|bf">White Oak (4/4) — $10.00 / BF (The Wood Yard)</option>
-                <option value="White Oak 4/4 — Peach State Lumber|4/4 (1&quot;)|$8.65 / BF|8.65|bf">White Oak (4/4) — $8.65 / BF (Peach State Lumber)</option>
-                <option value="White Oak 8/4 — The Wood Yard|8/4 (2&quot;)|$15.00 / BF|15.00|bf">White Oak (8/4) — $15.00 / BF (The Wood Yard)</option>
-                <option value="White Oak 8/4 — Peach State Lumber|8/4 (2&quot;)|$13.55 / BF|13.55|bf">White Oak (8/4) — $13.55 / BF (Peach State Lumber)</option>
-                <option value="Black Walnut 4/4 (GA Avg)|4/4 (1&quot;)|$14.63 / BF|14.63|bf">Black Walnut (4/4) — $14.63 / BF (GA Avg)</option>
-                <option value="Black Walnut 4/4 — The Wood Yard|4/4 (1&quot;)|$16.50 / BF|16.50|bf">Black Walnut (4/4) — $16.50 / BF (The Wood Yard)</option>
-                <option value="Black Walnut 4/4 — Peach State Lumber|4/4 (1&quot;)|$12.75 / BF|12.75|bf">Black Walnut (4/4) — $12.75 / BF (Peach State Lumber)</option>
-                <option value="Black Walnut 8/4 — The Wood Yard|8/4 (2&quot;)|$17.00 / BF|17.00|bf">Black Walnut (8/4) — $17.00 / BF (The Wood Yard)</option>
-                <option value="Black Walnut 8/4 — Peach State Lumber|8/4 (2&quot;)|$15.15 / BF|15.15|bf">Black Walnut (8/4) — $15.15 / BF (Peach State Lumber)</option>
-                <option value="Red Oak 4/4 (GA Avg)|4/4 (1&quot;)|$4.93 / BF|4.93|bf">Red Oak (4/4) — $4.93 / BF (GA Avg)</option>
-                <option value="Red Oak 4/4 — The Wood Yard|4/4 (1&quot;)|$6.10 / BF|6.10|bf">Red Oak (4/4) — $6.10 / BF (The Wood Yard)</option>
-                <option value="Red Oak 4/4 — Peach State Lumber|4/4 (1&quot;)|$3.75 / BF|3.75|bf">Red Oak (4/4) — $3.75 / BF (Peach State Lumber)</option>
-                <option value="Yellow Poplar 4/4 (GA Avg)|4/4 (1&quot;)|$4.28 / BF|4.28|bf">Yellow Poplar (4/4) — $4.28 / BF (GA Avg)</option>
-                <option value="Yellow Poplar 4/4 — The Wood Yard|4/4 (1&quot;)|$5.35 / BF|5.35|bf">Yellow Poplar (4/4) — $5.35 / BF (The Wood Yard)</option>
-                <option value="Yellow Poplar 4/4 — Peach State Lumber|4/4 (1&quot;)|$3.20 / BF|3.20|bf">Yellow Poplar (4/4) — $3.20 / BF (Peach State Lumber)</option>
-                <option value="Hard Maple 4/4 (GA Avg)|4/4 (1&quot;)|$6.83 / BF|6.83|bf">Hard Maple (4/4) — $6.83 / BF (GA Avg)</option>
-                <option value="Hard Maple 4/4 — The Wood Yard|4/4 (1&quot;)|$8.35 / BF|8.35|bf">Hard Maple (4/4) — $8.35 / BF (The Wood Yard)</option>
-                <option value="Hard Maple 4/4 — Peach State Lumber|4/4 (1&quot;)|$5.30 / BF|5.30|bf">Hard Maple (4/4) — $5.30 / BF (Peach State Lumber)</option>
-                <option value="Cherry 4/4 — The Wood Yard|4/4 (1&quot;)|$6.75 / BF|6.75|bf">Cherry (4/4) — $6.75 / BF (The Wood Yard)</option>
-                <option value="Hickory 4/4 (GA Avg)|4/4 (1&quot;)|$4.70 / BF|4.70|bf">Hickory (4/4) — $4.70 / BF (GA Avg)</option>
-                <option value="Hickory 4/4 — The Wood Yard|4/4 (1&quot;)|$6.00 / BF|6.00|bf">Hickory (4/4) — $6.00 / BF (The Wood Yard)</option>
-                <option value="Hickory 4/4 — Peach State Lumber|4/4 (1&quot;)|$3.40 / BF|3.40|bf">Hickory (4/4) — $3.40 / BF (Peach State Lumber)</option>
-                <option value="Cypress 4/4 (GA Benchmark)|4/4 (1&quot;)|$5.50 / BF|5.50|bf">Cypress (4/4) — $5.50 / BF (GA Benchmark)</option>
-                <option value="3/4&quot; x 4&apos; x 8&apos; Sanded Plywood (GA Store)|3/4&quot; 4x8|$70.55 / sheet|70.55|sheet">3/4&quot; &times; 4&apos; &times; 8&apos; Sanded Plywood — $70.55 / sheet</option>
-                <option value="7/16&quot; x 4&apos; x 8&apos; OSB Sheathing (GA Store)|7/16&quot; 4x8|$12.58 / sheet|12.58|sheet">7/16&quot; &times; 4&apos; &times; 8&apos; OSB Sheathing — $12.58 / sheet</option>
+            <div class="field-group med">
+              <label for="ga-mill-select">1. Select Mill / Source</label>
+              <select id="ga-mill-select" onchange="populateGaMillWoods()">
+                <option value="benchmark" selected>Georgia Benchmark (4/4)</option>
+                <option value="wood_yard">The Wood Yard (Concord, GA)</option>
+                <option value="peach_state">Peach State Lumber (Kennesaw, GA)</option>
+                <option value="ga_panels">GA Store Panels (Sheet)</option>
               </select>
+            </div>
+            <div class="field-group grow">
+              <label for="ga-material-select">2. Wood / Item Provided</label>
+              <select id="ga-material-select" onchange="updateGaCatalogPreview()"></select>
             </div>
             <div class="field-group small">
               <label for="ga-cat-width">Width (in)</label>
@@ -1419,7 +1401,7 @@
           </div>
           <div class="bf-result-box">
             <div class="bf-metrics" id="ga-cat-metrics"></div>
-            <span style="font-size: 12.5px; color: var(--ink-secondary);">Board feet use (Thickness &times; Width &times; Length) &divide; 12; sheets price per sheet.</span>
+            <span style="font-size: 12.5px; color: var(--ink-secondary);">Pick a mill first to filter the woods/items it provides; board feet use (Thickness &times; Width &times; Length) &divide; 12.</span>
           </div>
         </div>
 
@@ -2414,6 +2396,53 @@
     let gaTakeoffItems = [];
     let gaWastePercent = 10;
 
+    const GA_MILL_WOODS = {
+      benchmark: [
+        { label: "White Oak (4/4) — $9.33 / BF", name: "White Oak 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$9.33 / BF", rate: 9.33, unitType: "bf" },
+        { label: "Red Oak (4/4) — $4.93 / BF", name: "Red Oak 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$4.93 / BF", rate: 4.93, unitType: "bf" },
+        { label: "Yellow Poplar (4/4) — $4.28 / BF", name: "Yellow Poplar 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$4.28 / BF", rate: 4.28, unitType: "bf" },
+        { label: "Black Walnut (4/4) — $14.63 / BF", name: "Black Walnut 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$14.63 / BF", rate: 14.63, unitType: "bf" },
+        { label: "Hickory (4/4) — $4.70 / BF", name: "Hickory 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$4.70 / BF", rate: 4.70, unitType: "bf" },
+        { label: "Hard Maple (4/4) — $6.83 / BF", name: "Hard Maple 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.83 / BF", rate: 6.83, unitType: "bf" },
+        { label: "Cherry (4/4) — $6.75 / BF", name: "Cherry 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.75 / BF", rate: 6.75, unitType: "bf" },
+        { label: "Cypress (4/4) — $5.50 / BF", name: "Cypress 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$5.50 / BF", rate: 5.50, unitType: "bf" }
+      ],
+      wood_yard: [
+        { label: "White Oak (4/4) — $10.00 / BF", name: "White Oak 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$10.00 / BF", rate: 10.00, unitType: "bf" },
+        { label: "White Oak (8/4) — $15.00 / BF", name: "White Oak 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$15.00 / BF", rate: 15.00, unitType: "bf" },
+        { label: "Red Oak (4/4) — $6.10 / BF", name: "Red Oak 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.10 / BF", rate: 6.10, unitType: "bf" },
+        { label: "Red Oak (8/4) — $7.45 / BF", name: "Red Oak 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$7.45 / BF", rate: 7.45, unitType: "bf" },
+        { label: "Yellow Poplar (4/4) — $5.35 / BF", name: "Yellow Poplar 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$5.35 / BF", rate: 5.35, unitType: "bf" },
+        { label: "Yellow Poplar (8/4) — $5.70 / BF", name: "Yellow Poplar 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$5.70 / BF", rate: 5.70, unitType: "bf" },
+        { label: "Black Walnut (4/4) — $16.50 / BF", name: "Black Walnut 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$16.50 / BF", rate: 16.50, unitType: "bf" },
+        { label: "Black Walnut (8/4) — $17.00 / BF", name: "Black Walnut 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$17.00 / BF", rate: 17.00, unitType: "bf" },
+        { label: "Hickory (4/4) — $6.00 / BF", name: "Hickory 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.00 / BF", rate: 6.00, unitType: "bf" },
+        { label: "Hickory (8/4) — $9.75 / BF", name: "Hickory 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$9.75 / BF", rate: 9.75, unitType: "bf" },
+        { label: "Hard Maple (4/4) — $8.35 / BF", name: "Hard Maple 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$8.35 / BF", rate: 8.35, unitType: "bf" },
+        { label: "Hard Maple (8/4) — $9.20 / BF", name: "Hard Maple 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$9.20 / BF", rate: 9.20, unitType: "bf" },
+        { label: "Cherry (4/4) — $6.75 / BF", name: "Cherry 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.75 / BF", rate: 6.75, unitType: "bf" },
+        { label: "Cherry (8/4) — $8.70 / BF", name: "Cherry 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$8.70 / BF", rate: 8.70, unitType: "bf" }
+      ],
+      peach_state: [
+        { label: "White Oak (4/4) — $8.65 / BF", name: "White Oak 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$8.65 / BF", rate: 8.65, unitType: "bf" },
+        { label: "White Oak (8/4) — $13.55 / BF", name: "White Oak 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$13.55 / BF", rate: 13.55, unitType: "bf" },
+        { label: "Red Oak (4/4) — $3.75 / BF", name: "Red Oak 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$3.75 / BF", rate: 3.75, unitType: "bf" },
+        { label: "Red Oak (8/4) — $5.75 / BF", name: "Red Oak 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$5.75 / BF", rate: 5.75, unitType: "bf" },
+        { label: "Yellow Poplar (4/4) — $3.20 / BF", name: "Yellow Poplar 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$3.20 / BF", rate: 3.20, unitType: "bf" },
+        { label: "Yellow Poplar (8/4) — $3.55 / BF", name: "Yellow Poplar 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$3.55 / BF", rate: 3.55, unitType: "bf" },
+        { label: "Black Walnut (4/4) — $12.75 / BF", name: "Black Walnut 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$12.75 / BF", rate: 12.75, unitType: "bf" },
+        { label: "Black Walnut (8/4) — $15.15 / BF", name: "Black Walnut 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$15.15 / BF", rate: 15.15, unitType: "bf" },
+        { label: "Hickory (4/4) — $3.40 / BF", name: "Hickory 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$3.40 / BF", rate: 3.40, unitType: "bf" },
+        { label: "Hickory (8/4) — $6.40 / BF", name: "Hickory 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$6.40 / BF", rate: 6.40, unitType: "bf" },
+        { label: "Hard Maple (4/4) — $5.30 / BF", name: "Hard Maple 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$5.30 / BF", rate: 5.30, unitType: "bf" },
+        { label: "Hard Maple (8/4) — $7.00 / BF", name: "Hard Maple 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$7.00 / BF", rate: 7.00, unitType: "bf" }
+      ],
+      ga_panels: [
+        { label: '3/4" × 4\' × 8\' Sanded Plywood — $70.55 / sheet', name: '3/4" x 4\' x 8\' Sanded Plywood (GA Store)', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$70.55 / sheet", rate: 70.55, unitType: "sheet" },
+        { label: '7/16" × 4\' × 8\' OSB Sheathing — $12.58 / sheet', name: '7/16" x 4\' x 8\' OSB Sheathing (GA Store)', thicknessLabel: '7/16" 4x8', thicknessIn: 0.4375, rateDisplay: "$12.58 / sheet", rate: 12.58, unitType: "sheet" }
+      ]
+    };
+
     function trackMillClick(eventName, millName, areaLabel) {
       if (typeof gtag === "function") {
         gtag("event", eventName, {
@@ -2432,18 +2461,21 @@
         .replace(/"/g, "&quot;");
     }
 
+    function populateGaMillWoods() {
+      const millKey = document.getElementById("ga-mill-select").value;
+      const woodSelect = document.getElementById("ga-material-select");
+      const list = GA_MILL_WOODS[millKey] || GA_MILL_WOODS.benchmark;
+      woodSelect.innerHTML = list.map((item, idx) =>
+        `<option value="${idx}">${escapeHtml(item.label)}</option>`
+      ).join("");
+      updateGaCatalogPreview();
+    }
+
     function parseSelectedGaMaterial() {
-      const val = document.getElementById("ga-material-select").value;
-      const [name, thicknessLabel, rateDisplay, rateStr, unitType] = val.split("|");
-      const thicknessIn = thicknessLabel.includes("8/4") ? 2 : thicknessLabel.includes("3/4") ? 0.75 : thicknessLabel.includes("7/16") ? 0.4375 : 1;
-      return {
-        name,
-        thicknessLabel,
-        thicknessIn,
-        rateDisplay,
-        rate: parseFloat(rateStr) || 0,
-        unitType: unitType || "bf"
-      };
+      const millKey = document.getElementById("ga-mill-select").value;
+      const woodIdx = parseInt(document.getElementById("ga-material-select").value, 10) || 0;
+      const list = GA_MILL_WOODS[millKey] || GA_MILL_WOODS.benchmark;
+      return list[woodIdx] || list[0];
     }
 
     function updateGaCatalogPreview() {
@@ -2585,7 +2617,7 @@
     function renderGaEstimateList() {
       const wrapper = document.getElementById("ga-estimate-list-wrapper");
       if (gaTakeoffItems.length === 0) {
-        wrapper.innerHTML = '<p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 14px 0 0;">Choose a Georgia wood or panel above and click <strong>+ Add to Takeoff</strong> to tally your board feet and estimated cost.</p>';
+        wrapper.innerHTML = '<p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 14px 0 0;">Choose a Georgia mill or panel above and click <strong>+ Add to Takeoff</strong> to tally your board feet and estimated cost.</p>';
         return;
       }
 
@@ -3064,7 +3096,6 @@
         updateGaBfCalc();
       });
 
-      document.getElementById("ga-material-select").addEventListener("change", updateGaCatalogPreview);
       document.getElementById("ga-add-catalog-btn").addEventListener("click", addGaCatalogToTakeoff);
       document.getElementById("ga-add-bf-btn").addEventListener("click", addGaBfToTakeoff);
 
@@ -3072,7 +3103,7 @@
       document.getElementById("filter-species").addEventListener("change", filterMills);
       document.getElementById("filter-search").addEventListener("input", filterMills);
 
-      updateGaCatalogPreview();
+      populateGaMillWoods();
       updateGaBfCalc();
       renderGaEstimateList();
     }
