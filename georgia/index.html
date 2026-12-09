@@ -1386,16 +1386,16 @@
               <label for="ga-material-select">2. Wood / Sheet Provided</label>
               <select id="ga-material-select" onchange="updateGaCatalogPreview()"></select>
             </div>
-            <div class="field-group small">
+            <div class="field-group small" id="ga-cat-width-group">
               <label for="ga-cat-width">Width (in)</label>
               <input type="number" id="ga-cat-width" min="0.5" step="0.25" value="6" oninput="updateGaCatalogPreview()" />
             </div>
-            <div class="field-group small">
+            <div class="field-group small" id="ga-cat-length-group">
               <label for="ga-cat-length">Length (ft)</label>
               <input type="number" id="ga-cat-length" min="1" step="0.5" value="8" oninput="updateGaCatalogPreview()" />
             </div>
             <div class="field-group small">
-              <label for="ga-cat-qty">Qty</label>
+              <label for="ga-cat-qty" id="ga-cat-qty-label">Qty</label>
               <input type="number" id="ga-cat-qty" min="1" step="1" value="4" oninput="updateGaCatalogPreview()" />
             </div>
             <button type="button" class="btn btn-primary" id="ga-add-catalog-btn">+ Add to Takeoff</button>
@@ -2504,11 +2504,17 @@
 
     function updateGaCatalogPreview() {
       const mat = parseSelectedGaMaterial();
+      const isSheet = mat.unitType === "sheet";
+
+      document.getElementById("ga-cat-width-group").style.display = isSheet ? "none" : "flex";
+      document.getElementById("ga-cat-length-group").style.display = isSheet ? "none" : "flex";
+      document.getElementById("ga-cat-qty-label").textContent = isSheet ? "Sheets" : "Qty";
+
       const w = Math.max(0.25, parseFloat(document.getElementById("ga-cat-width").value) || 0);
       const l = Math.max(0.5, parseFloat(document.getElementById("ga-cat-length").value) || 0);
       const qty = Math.max(1, parseInt(document.getElementById("ga-cat-qty").value, 10) || 1);
 
-      if (mat.unitType === "sheet") {
+      if (isSheet) {
         const lineCost = mat.rate * qty;
         document.getElementById("ga-cat-metrics").innerHTML = `
           <div><strong>Sheets:</strong> ${qty}</div>
