@@ -1360,7 +1360,7 @@
           <div>
             <h2>Georgia Project &amp; Board-Foot Takeoff Calculator</h2>
             <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 2px;">
-              Choose a Georgia mill or benchmark source first, then pick the wood or sheet material it provides to tally your project.
+              Choose a Georgia mill or plywood/panel source first, then pick the wood or sheet material it provides to tally your project.
             </p>
           </div>
           <div class="estimator-tabs">
@@ -1378,6 +1378,7 @@
                 <option value="benchmark" selected>Georgia Benchmark (4/4)</option>
                 <option value="wood_yard">The Wood Yard (Concord, GA)</option>
                 <option value="peach_state">Peach State Lumber (Kennesaw, GA)</option>
+                <option value="plywood">Georgia Plywoods (Sheet)</option>
                 <option value="ga_panels">GA Store Panels (Sheet)</option>
               </select>
             </div>
@@ -1401,7 +1402,7 @@
           </div>
           <div class="bf-result-box">
             <div class="bf-metrics" id="ga-cat-metrics"></div>
-            <span style="font-size: 12.5px; color: var(--ink-secondary);">Pick a mill first to filter the woods/items it provides; board feet use (Thickness &times; Width &times; Length) &divide; 12.</span>
+            <span style="font-size: 12.5px; color: var(--ink-secondary);">Pick a mill or plywood option first to filter available items; board feet use (Thickness &times; Width &times; Length) &divide; 12; sheets price per sheet.</span>
           </div>
         </div>
 
@@ -2437,6 +2438,19 @@
         { label: "Hard Maple (4/4) — $5.30 / BF", name: "Hard Maple 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$5.30 / BF", rate: 5.30, unitType: "bf" },
         { label: "Hard Maple (8/4) — $7.00 / BF", name: "Hard Maple 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$7.00 / BF", rate: 7.00, unitType: "bf" }
       ],
+      plywood: [
+        { label: 'Baltic Birch 1" (4x8) — $165.00 / sheet (Peach State)', name: 'Baltic Birch 1" (4x8) — Peach State', thicknessLabel: '1" 4x8', thicknessIn: 1, rateDisplay: "$165.00 / sheet", rate: 165.00, unitType: "sheet" },
+        { label: 'Baltic Birch 1/2" (4x8) — $80.25 / sheet (Peach State)', name: 'Baltic Birch 1/2" (4x8) — Peach State', thicknessLabel: '1/2" 4x8', thicknessIn: 0.5, rateDisplay: "$80.25 / sheet", rate: 80.25, unitType: "sheet" },
+        { label: 'Baltic Birch 1/4" (4x8) — $49.00 / sheet (Peach State)', name: 'Baltic Birch 1/4" (4x8) — Peach State', thicknessLabel: '1/4" 4x8', thicknessIn: 0.25, rateDisplay: "$49.00 / sheet", rate: 49.00, unitType: "sheet" },
+        { label: 'Baltic Birch 3/4" (4x8) — $98.00 / sheet (The Wood Yard)', name: 'Baltic Birch 3/4" (4x8) — The Wood Yard', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$98.00 / sheet", rate: 98.00, unitType: "sheet" },
+        { label: 'White Oak P/S 3/4" FC (4x8) — $133.00 / sheet (Peach State)', name: 'White Oak P/S 3/4" FC (4x8) — Peach State', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$133.00 / sheet", rate: 133.00, unitType: "sheet" },
+        { label: 'Rift White Oak 3/4" FC (4x8) — $173.50 / sheet (Peach State)', name: 'Rift White Oak 3/4" FC (4x8) — Peach State', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$173.50 / sheet", rate: 173.50, unitType: "sheet" },
+        { label: 'Red Oak 3/4" VC (4x8) — $111.00 / sheet (Peach State)', name: 'Red Oak 3/4" VC (4x8) — Peach State', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$111.00 / sheet", rate: 111.00, unitType: "sheet" },
+        { label: 'Maple 3/4" FC (4x8) — $145.50 / sheet (Peach State)', name: 'Maple 3/4" FC (4x8) — Peach State', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$145.50 / sheet", rate: 145.50, unitType: "sheet" },
+        { label: 'Walnut 3/4" FC (4x8) — $194.00 / sheet (Peach State)', name: 'Walnut 3/4" FC (4x8) — Peach State', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$194.00 / sheet", rate: 194.00, unitType: "sheet" },
+        { label: 'Cherry 3/4" FC (4x8) — $154.25 / sheet (Peach State)', name: 'Cherry 3/4" FC (4x8) — Peach State', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$154.25 / sheet", rate: 154.25, unitType: "sheet" },
+        { label: 'Hickory 3/4" VC (4x8) — $125.00 / sheet (Peach State)', name: 'Hickory 3/4" VC (4x8) — Peach State', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$125.00 / sheet", rate: 125.00, unitType: "sheet" }
+      ],
       ga_panels: [
         { label: '3/4" × 4\' × 8\' Sanded Plywood — $70.55 / sheet', name: '3/4" x 4\' x 8\' Sanded Plywood (GA Store)', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$70.55 / sheet", rate: 70.55, unitType: "sheet" },
         { label: '7/16" × 4\' × 8\' OSB Sheathing — $12.58 / sheet', name: '7/16" x 4\' x 8\' OSB Sheathing (GA Store)', thicknessLabel: '7/16" 4x8', thicknessIn: 0.4375, rateDisplay: "$12.58 / sheet", rate: 12.58, unitType: "sheet" }
@@ -2617,7 +2631,7 @@
     function renderGaEstimateList() {
       const wrapper = document.getElementById("ga-estimate-list-wrapper");
       if (gaTakeoffItems.length === 0) {
-        wrapper.innerHTML = '<p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 14px 0 0;">Choose a Georgia mill or panel above and click <strong>+ Add to Takeoff</strong> to tally your board feet and estimated cost.</p>';
+        wrapper.innerHTML = '<p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 14px 0 0;">Choose a Georgia mill or plywood option above and click <strong>+ Add to Takeoff</strong> to tally your board feet and estimated cost.</p>';
         return;
       }
 
