@@ -83,7 +83,8 @@
           "rough sawn hardwood prices Georgia",
           "Georgia sawmill directory",
           "white oak price per board foot Georgia",
-          "yellow poplar lumber price Georgia"
+          "yellow poplar lumber price Georgia",
+          "southern yellow pine lumber price Georgia"
         ],
         "creator": {
           "@id": "https://boardfootindex.com/#organization"
@@ -1043,6 +1044,35 @@
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
+    }
+
+    .species-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .species-pill {
+      display: inline-block;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+
+    .species-pill:hover {
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
     }
 
     .guide-grid {
@@ -2182,6 +2212,20 @@
           <p>Calculated from verified Georgia yard public price sheets (4/4 $/BF benchmarks, verified Dec 4, 2026). Per-sheet studs &amp; OSB appear in Construction Lumber above.</p>
         </div>
       </div>
+
+      <div class="species-pills-bar">
+        <span><strong>Georgia Species Pages:</strong></span>
+        <a href="/georgia/yellow-poplar/" class="species-pill">Yellow Poplar</a>
+        <a href="/georgia/white-oak/" class="species-pill">White Oak</a>
+        <a href="/georgia/black-walnut/" class="species-pill">Black Walnut</a>
+        <a href="/georgia/red-oak/" class="species-pill">Red Oak</a>
+        <a href="/georgia/hickory/" class="species-pill">Hickory</a>
+        <a href="/georgia/hard-maple/" class="species-pill">Hard Maple</a>
+        <a href="/georgia/cherry/" class="species-pill">Cherry</a>
+        <a href="/georgia/cypress/" class="species-pill">Cypress</a>
+        <a href="/georgia/southern-yellow-pine/" class="species-pill">Southern Yellow Pine</a>
+      </div>
+
       <div class="benchmark-card">
         <div class="wood-table-wrap">
           <table class="wood-table">
@@ -2194,15 +2238,15 @@
               </tr>
             </thead>
             <tbody id="benchmark-tbody">
-              <tr><td><strong>White Oak (4/4)</strong></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$9.33 / BF</span></td></tr>
-              <tr><td><strong>Red Oak (4/4)</strong></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.93 / BF</span></td></tr>
-              <tr><td><strong>Yellow Poplar (4/4)</strong></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.28 / BF</span></td></tr>
-              <tr><td><strong>Black Walnut (4/4)</strong></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$14.63 / BF</span></td></tr>
-              <tr><td><strong>Hard Maple (4/4)</strong></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$6.83 / BF</span></td></tr>
-              <tr><td><strong>Cherry (4/4)</strong></td><td>7 Yards</td><td>1</td><td class="price-cell"><span class="price-live">$6.75 / BF</span></td></tr>
-              <tr><td><strong>Hickory (4/4)</strong></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.70 / BF</span></td></tr>
-              <tr><td><strong>Cypress (4/4)</strong></td><td>7 Yards</td><td>1</td><td class="price-cell"><span class="price-live">$5.50 / BF</span></td></tr>
-              <tr><td><strong>Southern Yellow Pine ($/BF)</strong></td><td>2 Yards</td><td>0</td><td class="price-cell"><span class="price-pending">Awaiting $/BF Mill Sheets</span></td></tr>
+              <tr><td><a href="/georgia/white-oak/"><strong>White Oak (4/4)</strong></a></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$9.33 / BF</span></td></tr>
+              <tr><td><a href="/georgia/red-oak/"><strong>Red Oak (4/4)</strong></a></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.93 / BF</span></td></tr>
+              <tr><td><a href="/georgia/yellow-poplar/"><strong>Yellow Poplar (4/4)</strong></a></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.28 / BF</span></td></tr>
+              <tr><td><a href="/georgia/black-walnut/"><strong>Black Walnut (4/4)</strong></a></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$14.63 / BF</span></td></tr>
+              <tr><td><a href="/georgia/hard-maple/"><strong>Hard Maple (4/4)</strong></a></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$6.83 / BF</span></td></tr>
+              <tr><td><a href="/georgia/cherry/"><strong>Cherry (4/4)</strong></a></td><td>7 Yards</td><td>1</td><td class="price-cell"><span class="price-live">$6.75 / BF</span></td></tr>
+              <tr><td><a href="/georgia/hickory/"><strong>Hickory (4/4)</strong></a></td><td>7 Yards</td><td>2</td><td class="price-cell"><span class="price-live">$4.70 / BF</span></td></tr>
+              <tr><td><a href="/georgia/cypress/"><strong>Cypress (4/4)</strong></a></td><td>7 Yards</td><td>1</td><td class="price-cell"><span class="price-live">$5.50 / BF</span></td></tr>
+              <tr><td><a href="/georgia/southern-yellow-pine/"><strong>Southern Yellow Pine ($/BF)</strong></a></td><td>2 Yards</td><td>0</td><td class="price-cell"><span class="price-pending">Awaiting $/BF Mill Sheets</span></td></tr>
             </tbody>
           </table>
         </div>
