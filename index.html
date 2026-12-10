@@ -259,7 +259,29 @@
     .ga-spotlight p {
       font-size: 13.5px;
       color: #D5DDD9;
+      margin-bottom: 12px;
+    }
+
+    .ga-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    .ga-quick-links a {
+      color: #FDBA74;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(253, 186, 116, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ga-quick-links a:hover {
+      background: rgba(234, 88, 12, 0.25);
+      color: #FFFFFF;
     }
 
     main {
@@ -959,6 +981,12 @@
           <div class="ga-spotlight-label">Georgia Sawmill &amp; Hardwood Hub</div>
           <h2>Looking for Georgia Mills &amp; Hardwoods?</h2>
           <p>Browse verified Georgia sawmills, hardwood yard $/BF sheets, plywood cards, and species pages.</p>
+          <div class="ga-quick-links">
+            <a href="/georgia/yellow-poplar/">Yellow Poplar</a>
+            <a href="/georgia/white-oak/">White Oak</a>
+            <a href="/georgia/black-walnut/">Black Walnut</a>
+            <a href="/georgia/southern-yellow-pine/">SYP</a>
+          </div>
           <a href="/georgia/" class="btn btn-brand">Open Georgia Directory →</a>
         </div>
       </div>
@@ -1123,6 +1151,10 @@
       <div class="footer-links">
         <a href="/">Main</a>
         <a href="/georgia/">Georgia Directory</a>
+        <a href="/georgia/yellow-poplar/">Yellow Poplar</a>
+        <a href="/georgia/white-oak/">White Oak</a>
+        <a href="/georgia/black-walnut/">Black Walnut</a>
+        <a href="/georgia/southern-yellow-pine/">SYP</a>
         <button type="button" onclick="openAlertsModal()">Price Alerts</button>
         <button type="button" onclick="toggleDrawer('drawer-methodology')">Pricing Methodology</button>
         <button type="button" onclick="toggleDrawer('drawer-affiliate')">Affiliate Disclosure</button>
@@ -1199,6 +1231,10 @@
             <option value="Yellow Poplar">Yellow Poplar</option>
             <option value="Black Walnut">Black Walnut</option>
             <option value="Red Oak">Red Oak</option>
+            <option value="Hard Maple">Hard Maple</option>
+            <option value="Cherry">Cherry</option>
+            <option value="Hickory">Hickory</option>
+            <option value="Cypress">Cypress</option>
             <option value="Plywood & Sheet Goods">Plywood &amp; Sheet Goods</option>
           </select>
         </div>
