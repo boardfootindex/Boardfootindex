@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B761GN92RN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B761GN92RN');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Georgia Southern Yellow Pine Lumber Prices & Suppliers | BoardfootIndex</title>
+  <meta name="description" content="Compare Georgia Southern Yellow Pine lumber options, framing studs, pressure-treated stock, and sawmill listings. Calculate board-foot project costs and set Georgia lumber price alerts." />
+  <link rel="canonical" href="https://boardfootindex.com/georgia/southern-yellow-pine/" />
+  <link rel="icon" type="image/png" href="/logo-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boardfootindex.com/georgia/southern-yellow-pine/" />
+  <meta property="og:title" content="Georgia Southern Yellow Pine Lumber Prices & Suppliers | BoardfootIndex" />
+  <meta property="og:description" content="Compare Georgia Southern Yellow Pine mill and retail construction lumber, calculate board feet, and browse verified Georgia sawmills." />
+
+  <!-- Structured Data (SEO & Breadcrumb) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://boardfootindex.com/#organization",
+        "name": "BoardfootIndex",
+        "url": "https://boardfootindex.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://boardfootindex.com/logo-horizontal.png"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://boardfootindex.com/georgia/southern-yellow-pine/#webpage",
+        "url": "https://boardfootindex.com/georgia/southern-yellow-pine/",
+        "name": "Georgia Southern Yellow Pine Lumber Prices & Suppliers | BoardfootIndex",
+        "description": "Compare Georgia Southern Yellow Pine lumber options, framing studs, pressure-treated stock, and sawmill listings.",
+        "isPartOf": {
+          "@id": "https://boardfootindex.com/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://boardfootindex.com/georgia/southern-yellow-pine/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://boardfootindex.com/georgia/southern-yellow-pine/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://boardfootindex.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Georgia Lumber Index",
+            "item": "https://boardfootindex.com/georgia/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Southern Yellow Pine",
+            "item": "https://boardfootindex.com/georgia/southern-yellow-pine/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg-page: #F7F4EE;
+      --bg-surface: #FCFBF8;
+      --bg-subtle: #EFECE4;
+      --ink-primary: #1B2420;
+      --ink-secondary: #4D5953;
+      --ink-muted: #707C76;
+      --forest-dark: #15211C;
+      --forest-mid: #1F322A;
+      --pine-accent: #245740;
+      --pine-hover: #1B4331;
+      --brand-orange: #EA580C;
+      --brand-orange-hover: #C2410C;
+      --brand-orange-bg: #FFF3E6;
+      --brand-orange-border: #FDBA74;
+      --border-light: #DFD8CA;
+      --border-strong: #C6BCAE;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(21, 33, 28, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: var(--forest-dark);
+      color: #F7F4EE;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #FDBA74;
+      background: rgba(234, 88, 12, 0.22);
+      border: 1px solid rgba(253, 186, 116, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #D5DDD9;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-alert-btn {
+      background: rgba(234, 88, 12, 0.22);
+      color: #FDBA74;
+      border: 1px solid rgba(253, 186, 116, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-alert-btn:hover {
+      background: var(--brand-orange);
+      color: #FFFFFF;
+    }
+
+    /* On-Brand Logo Banner */
+    .brand-showcase {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 22px 0 18px;
+      text-align: center;
+    }
+
+    .brand-logo {
+      max-height: clamp(64px, 9vw, 94px);
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+      color: #F7F4EE;
+      padding: 38px 0 42px;
+      border-bottom: 3px solid var(--brand-orange);
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #B6C2BC;
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: #FDBA74;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.18;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      color: #D5DDD9;
+      font-size: 15.5px;
+      max-width: 620px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #B6C2BC;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 600;
+      color: #FDBA74;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: #C7D1CC;
+      margin-top: 2px;
+    }
+
+    /* Main Sections */
+    main {
+      padding: 36px 0 64px;
+    }
+
+    .section-block {
+      margin-bottom: 42px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      color: var(--ink-primary);
+    }
+
+    .section-header p {
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+
+    /* Tables & Cards */
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wood-table-wrap {
+      overflow-x: auto;
+    }
+
+    .wood-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .wood-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 11px 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .wood-table td {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    .wood-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .wood-table td a {
+      color: var(--pine-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .wood-table td a:hover {
+      text-decoration: underline;
+    }
+
+    .table-footer-note {
+      padding: 12px 20px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .price-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    .price-benchmark {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand-orange-hover);
+      background: var(--brand-orange-bg);
+      border: 1px solid var(--brand-orange-border);
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .price-pending {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    /* Guide Grid */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 24px;
+    }
+
+    .guide-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 8px;
+      color: var(--ink-primary);
+    }
+
+    .guide-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Estimator Card */
+    .estimator-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .estimator-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .estimator-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .estimator-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field-group select,
+    .field-group input {
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+    }
+
+    .field-group.grow {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .field-group.small {
+      width: 98px;
+    }
+
+    .bf-result-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.95rem;
+    }
+
+    .bf-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+    }
+
+    .estimate-list {
+      margin-top: 18px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+    }
+
+    .estimate-list-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .estimate-list-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .estimate-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bg-subtle);
+      font-size: 0.95rem;
+    }
+
+    .estimate-item-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .estimate-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .estimate-item-actions input {
+      width: 65px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #A63A2B;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.15rem;
+      padding: 2px 6px;
+    }
+
+    .estimate-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+
+    .total-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--pine-accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--pine-accent);
+      color: #FFFFFF;
+      border-color: var(--pine-accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--pine-hover);
+    }
+
+    .btn-brand {
+      background-color: var(--brand-orange);
+      color: #FFFFFF;
+      border-color: var(--brand-orange);
+    }
+
+    .btn-brand:hover {
+      background-color: var(--brand-orange-hover);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    /* Yard Cards Grid */
+    .yards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .yard-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .yard-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .yard-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-region {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-light);
+    }
+
+    .badge-verified {
+      background: #E7F3ED;
+      color: var(--pine-accent);
+      border: 1px solid #B9DEC9;
+    }
+
+    .yard-meta {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .yard-rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13.5px;
+    }
+
+    .yard-rate-row a {
+      color: var(--pine-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .yard-rate-row a:hover {
+      text-decoration: underline;
+    }
+
+    /* CTA & Internal Links Banner */
+    .cta-banner {
+      background: var(--brand-orange-bg);
+      border: 1px solid var(--brand-orange-border);
+      border-left: 5px solid var(--brand-orange);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cta-banner h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .cta-banner p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 640px;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .species-links-bar {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .species-pill {
+      display: inline-block;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+
+    .species-pill:hover {
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 33, 28, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink-primary);
+    }
+
+    .calc-input, .calc-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink-primary);
+    }
+
+    .calc-input.num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .form-field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      min-height: 110px;
+      line-height: 1.5;
+      background: #FFFFFF;
+    }
+
+    .status-box {
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      display: none;
+    }
+
+    .status-box.success {
+      display: block;
+      background: #E7F3ED;
+      color: var(--pine-accent);
+      border: 1px solid #B9DEC9;
+    }
+
+    .status-box.error {
+      display: block;
+      background: #FDECEA;
+      color: #A63A2B;
+      border: 1px solid #E5B4AE;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--forest-dark);
+      color: #B6C2BC;
+      padding: 32px 0;
+      font-size: 13px;
+      border-top: 3px solid var(--brand-orange);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .wood-table th, .wood-table td {
+        padding: 10px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation matching /georgia/ -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="brand-tag">Georgia Species Index · Southern Yellow Pine</span>
+      <nav class="nav-links">
+        <a href="/georgia/">← Georgia Directory</a>
+        <a href="#pricing-table">SYP Prices & Stock</a>
+        <a href="#buying-guide">Buying & Milling Guide</a>
+        <a href="#syp-calculator">Takeoff Calculator</a>
+        <a href="#georgia-yards">Georgia Sawmills</a>
+        <a href="/georgia/#statewide-index">Statewide Index</a>
+        <button type="button" class="nav-alert-btn" onclick="openAlertsModal()">Price Alerts</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Brand Logo Banner -->
+  <div class="brand-showcase">
+    <div class="container">
+      <a href="/" title="Back to BoardfootIndex Home">
+        <img src="/logo-horizontal.png" alt="BoardfootIndex.com" class="brand-logo" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a> › <a href="/georgia/">Georgia Lumber Index</a> › Southern Yellow Pine
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Georgia Southern Yellow Pine Lumber Prices & Suppliers</h1>
+          <p>
+            Southern Yellow Pine (SYP) is Georgia's backbone structural and mill species—used for framing studs, timbers, custom-cut beams, and outdoor/pressure-treated applications. Compare regional Georgia store benchmarks, mill listings, and board-foot takeoff estimates.
+          </p>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">4/4 Mill $/BF Sheet</div>
+            <div class="kpi-value">Pending</div>
+            <div class="kpi-sub">Awaiting $/BF mill sheets</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tracked SYP Yards</div>
+            <div class="kpi-value">2 Mills + Retail</div>
+            <div class="kpi-sub">Monticello, Shady Dale & Stores</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Common Thicknesses</div>
+            <div class="kpi-value">4/4, 8/4 & Dim.</div>
+            <div class="kpi-sub">Mill stock, 2x4, 2x6 & timbers</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Verified Date</div>
+            <div class="kpi-value">Dec 4, 2026</div>
+            <div class="kpi-sub">Checked against GA listings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 1. Georgia Southern Yellow Pine Pricing & Benchmarks Table -->
+    <section id="pricing-table" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Georgia Southern Yellow Pine Pricing & Benchmarks</h2>
+          <p>Current Georgia mill status alongside verified regional big-box dimensional lumber benchmarks.</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="wood-table-wrap">
+          <table class="wood-table">
+            <thead>
+              <tr>
+                <th style="width: 32%;">Supplier / Lumber Item</th>
+                <th style="width: 18%;">Location</th>
+                <th style="width: 16%;">Thickness / Size</th>
+                <th style="width: 18%;">Grade / Milling</th>
+                <th style="width: 16%;">Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="/georgia/#mill-jasper-county-lumber">Jasper County Lumber Company</a></td>
+                <td>Monticello, GA</td>
+                <td>4/4 & 8/4</td>
+                <td>Rough / Structural</td>
+                <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
+              </tr>
+              <tr>
+                <td><a href="/georgia/#mill-champion-lumber-shady-dale">Champion Lumber</a></td>
+                <td>Shady Dale, GA</td>
+                <td>4/4 & 8/4</td>
+                <td>Custom Cut / Rough</td>
+                <td class="price-cell"><span class="price-pending">Price Sheet Pending</span></td>
+              </tr>
+              <tr>
+                <td><strong>Lowe's — 2" × 4" × 8' #2 Prime KD Stud</strong></td>
+                <td>Madison (#1958) & McDonough (#1153)</td>
+                <td>2" × 4" × 8'</td>
+                <td>#2 Prime KD Stud</td>
+                <td class="price-cell"><span class="price-benchmark">$4.65 / stud</span></td>
+              </tr>
+              <tr>
+                <td><strong>The Home Depot — 2" × 4" × 96" #2 Stud</strong></td>
+                <td>Covington (#0165) & McDonough (#0157)</td>
+                <td>2" × 4" × 96"</td>
+                <td>#2 Premium KD-HT</td>
+                <td class="price-cell"><span class="price-benchmark">$3.98 / stud</span></td>
+              </tr>
+              <tr>
+                <td><strong>2" × 6" × 8' #2 Prime PT SYP</strong></td>
+                <td>Madison, Covington & McDonough Stores</td>
+                <td>2" × 6" × 8'</td>
+                <td>#2 Prime Pressure-Treated</td>
+                <td class="price-cell"><span class="price-benchmark">$9.68 / board</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer-note">
+          <strong>Reminder:</strong> Live yard stock, moisture state (green/air-dried vs. kiln-dried), surfacing (rough-sawn vs. S2S/S4S), and structural grade affect final quotes. Always confirm availability and dimensions before hauling.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Buying & Milling Guide for Southern Yellow Pine in Georgia -->
+    <section id="buying-guide" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Buying & Milling Guide for Southern Yellow Pine in Georgia</h2>
+          <p>Practical notes on thickness, drying/surfacing, and project applications across Georgia.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <article class="card guide-card">
+          <h3>4/4, 8/4 & Dimensional Yield</h3>
+          <p>
+            Sawmill <strong>4/4</strong> (~1" rough) and <strong>8/4</strong> (~2" rough) boards measure rough thickness before dressing, while retail dimensional lumber (like 2×4 or 2×6) uses standard dressed sizes. Allow <strong>10%–15%</strong> for saw kerf, crown selection, and trim waste.
+          </p>
+        </article>
+
+        <article class="card guide-card">
+          <h3>Rough-Sawn, Kiln-Dried & Treated Stock</h3>
+          <p>
+            Local sawmills can cut rough-sawn lumber and custom timbers to order, whereas kiln-dried (KD/KD-HT) framing stock is dried for dimensional stability and pressure-treated (PT) SYP is treated for ground contact or exterior exposure.
+          </p>
+        </article>
+
+        <article class="card guide-card">
+          <h3>Best Uses for Buyers</h3>
+          <p>
+            Dense and strong for its weight, Southern Yellow Pine is ideal for <strong>wall framing, structural beams and headers, utility shelving, workbenches, shop benches, trailers, and outdoor/treated structures</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Quick Board-Foot & Project Cost Calculator (Pre-set to Southern Yellow Pine) -->
+    <section id="syp-calculator" class="section-block">
+      <div class="estimator-card" aria-label="Georgia Southern Yellow Pine Board-Foot Calculator">
+        <div class="estimator-header">
+          <div>
+            <h2>Georgia Southern Yellow Pine Board-Foot Calculator</h2>
+            <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 2px;">
+              Enter your custom SYP $/BF mill quote and dimensions to calculate board feet and estimated cost — or open the full Georgia takeoff calculator.
+            </p>
+          </div>
+          <a href="/georgia/#calculator" class="btn btn-outline">Open Full Georgia Calculator →</a>
+        </div>
+
+        <div class="estimator-row">
+          <div class="field-group grow">
+            <label for="syp-preset-select">SYP Stock Type</label>
+            <select id="syp-preset-select" onchange="syncSypPreset()">
+              <option value="Southern Yellow Pine 4/4 Mill Stock|1" selected>Southern Yellow Pine — 4/4 (1") Mill Stock</option>
+              <option value="Southern Yellow Pine 8/4 Mill Stock|2">Southern Yellow Pine — 8/4 (2") Mill Stock</option>
+              <option value="Southern Yellow Pine 2x4x8 Stud (5.33 BF)|1.5">2" × 4" × 8' Stud Reference (5.33 BF)</option>
+              <option value="Southern Yellow Pine 2x6x8 Board (8.00 BF)|1.5">2" × 6" × 8' Board Reference (8.00 BF)</option>
+            </select>
+          </div>
+          <div class="field-group small">
+            <label for="syp-width">Width (in)</label>
+            <input type="number" id="syp-width" min="0.5" step="0.25" value="6" oninput="updateSypCalc()" />
+          </div>
+          <div class="field-group small">
+            <label for="syp-length">Length (ft)</label>
+            <input type="number" id="syp-length" min="1" step="0.5" value="8" oninput="updateSypCalc()" />
+          </div>
+          <div class="field-group small">
+            <label for="syp-qty">Pieces</label>
+            <input type="number" id="syp-qty" min="1" step="1" value="6" oninput="updateSypCalc()" />
+          </div>
+          <div class="field-group small">
+            <label for="syp-rate">Quote $/BF</label>
+            <input type="number" id="syp-rate" min="0" step="0.05" value="2.50" oninput="updateSypCalc()" />
+          </div>
+        </div>
+
+        <div class="bf-result-box">
+          <div class="bf-metrics" id="syp-metrics"></div>
+          <button type="button" class="btn btn-primary" onclick="addSypToTakeoff()">+ Add to Cut List</button>
+        </div>
+
+        <div id="syp-takeoff-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- 4. Georgia Yards Stocking Southern Yellow Pine -->
+    <section id="georgia-yards" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Georgia Yards Stocking Southern Yellow Pine</h2>
+          <p>Verified Middle Georgia mill listings carrying Southern Yellow Pine — jump to their full cards or submit a price update.</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="openSubmissionModal()">Submit a SYP Price Update</button>
+      </div>
+
+      <div class="yards-grid">
+        <article class="yard-card">
+          <div>
+            <div class="yard-title-row">
+              <h3 class="yard-name">Jasper County Lumber Company</h3>
+              <span class="badge badge-verified">Middle Georgia</span>
+            </div>
+            <div class="yard-meta">
+              262 Southern Ave, Monticello, GA 31064 · (478) 251-3582<br />
+              Southern Yellow Pine sawmill, dimensional & timber stock, and local mill yard.
+            </div>
+          </div>
+          <div class="yard-rate-row">
+            <span class="price-pending">Price Sheet Pending</span>
+            <a href="/georgia/#mill-jasper-county-lumber">View Yard Card →</a>
+          </div>
+        </article>
+
+        <article class="yard-card">
+          <div>
+            <div class="yard-title-row">
+              <h3 class="yard-name">Champion Lumber</h3>
+              <span class="badge badge-verified">Middle Georgia</span>
+            </div>
+            <div class="yard-meta">
+              22722 Hwy 83 North, Shady Dale, GA 31085 · (706) 468-6518<br />
+              Custom-cut lumber, mantels, beams, and traditional mill stock.
+            </div>
+          </div>
+          <div class="yard-rate-row">
+            <span class="price-pending">Price Sheet Pending</span>
+            <a href="/georgia/#mill-champion-lumber-shady-dale">View Yard Card →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Price Alerts & Internal Links -->
+    <section class="section-block">
+      <div class="cta-banner">
+        <div>
+          <h3>Get Georgia Southern Yellow Pine Price Alerts</h3>
+          <p>
+            Get notified when Georgia mills publish new Southern Yellow Pine $/BF sheets or rate updates across Middle Georgia, Metro Atlanta, or North Georgia.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-brand" onclick="openAlertsModal()">Set SYP Price Alert</button>
+          <a href="/georgia/" class="btn btn-primary">Browse All Georgia Mills</a>
+        </div>
+      </div>
+
+      <div class="species-links-bar">
+        <span><strong>Georgia Species Pages:</strong></span>
+        <a href="/georgia/" class="species-pill">All Georgia Lumber & Sawmills</a>
+        <a href="/georgia/yellow-poplar/" class="species-pill">Yellow Poplar</a>
+        <a href="/georgia/white-oak/" class="species-pill">White Oak</a>
+        <a href="/georgia/black-walnut/" class="species-pill">Black Walnut</a>
+        <a href="/georgia/red-oak/" class="species-pill">Red Oak</a>
+        <a href="/georgia/hickory/" class="species-pill">Hickory</a>
+        <a href="/georgia/hard-maple/" class="species-pill">Hard Maple</a>
+        <a href="/georgia/cherry/" class="species-pill">Cherry</a>
+        <a href="/georgia/cypress/" class="species-pill">Cypress</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #F7F4EE;">BoardfootIndex.com</strong> — Georgia Southern Yellow Pine Index & Sawmill Directory
+      </div>
+      <div>
+        Listings verified Dec 4, 2026. Confirm current stock, surfacing, and grade directly with the mill or store before hauling.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Southern Yellow Pine Price Alerts Modal -->
+  <div class="modal-backdrop" id="alerts-modal" role="dialog" aria-modal="true" aria-labelledby="alerts-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="alerts-modal-title">Georgia Southern Yellow Pine Alerts</h3>
+        <button type="button" class="modal-close" onclick="closeAlertsModal()" aria-label="Close">×</button>
+      </div>
+      <p style="font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 14px;">
+        Get notified when Georgia yards post new Southern Yellow Pine rates or updates in your area.
+      </p>
+      <form id="alerts-form" onsubmit="handleAlertsSubmit(event)">
+        <div class="form-field">
+          <label for="alert-email">Email</label>
+          <input type="email" id="alert-email" class="calc-input" required placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="alert-region">Georgia Area</label>
+          <select id="alert-region" class="calc-select">
+            <option value="Middle Georgia" selected>Middle Georgia</option>
+            <option value="Metro Atlanta">Metro Atlanta</option>
+            <option value="North Georgia">North Georgia</option>
+            <option value="All Georgia">All Georgia</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="alert-species">Species</label>
+          <select id="alert-species" class="calc-select">
+            <option value="Southern Yellow Pine" selected>Southern Yellow Pine</option>
+            <option value="Yellow Poplar">Yellow Poplar</option>
+            <option value="White Oak">White Oak</option>
+            <option value="Black Walnut">Black Walnut</option>
+            <option value="Red Oak">Red Oak</option>
+            <option value="Hard Maple">Hard Maple</option>
+            <option value="Cherry">Cherry</option>
+            <option value="Hickory">Hickory</option>
+            <option value="Cypress">Cypress</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="alert-target-price">Target Max $/BF (Optional)</label>
+          <input type="number" id="alert-target-price" class="calc-input num" min="0" step="0.05" placeholder="e.g., 2.50" />
+        </div>
+        <div id="alerts-status" class="status-box"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+          <button type="button" class="btn btn-outline" onclick="closeAlertsModal()">Cancel</button>
+          <button type="submit" class="btn btn-brand" id="submit-alert-btn">Save Price Alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Submit Price Update Modal -->
+  <div class="modal-backdrop" id="submission-modal" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="sub-modal-title">Submit a Southern Yellow Pine Update</h3>
+        <button type="button" class="modal-close" onclick="closeSubmissionModal()" aria-label="Close">×</button>
+      </div>
+      <form id="submission-form" onsubmit="handleSubmission(event)">
+        <div class="form-field">
+          <label for="sub-company">Sawmill / Lumber Yard Name</label>
+          <input type="text" id="sub-company" class="calc-input" required placeholder="e.g., Jasper County Lumber Company" />
+        </div>
+        <div class="form-field">
+          <label for="sub-city">City, GA</label>
+          <input type="text" id="sub-city" class="calc-input" required placeholder="e.g., Monticello, GA" />
+        </div>
+        <div class="form-field">
+          <label for="sub-details">Thickness, Grade/Milling & Price ($/BF or Piece)</label>
+          <textarea id="sub-details" required placeholder="e.g., 4/4 Rough-Sawn Southern Yellow Pine - $1.85/BF; 8/4 Structural Stock"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="sub-contact">Your Name & Email or Phone</label>
+          <input type="text" id="sub-contact" class="calc-input" required placeholder="Name / email or phone" />
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button type="button" class="btn btn-outline" onclick="closeSubmissionModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Submission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://atfzmiysioscncztytvu.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
+    const supabaseClient = typeof supabase !== 'undefined'
+      ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    let sypTakeoffItems = [];
+    let sypWastePercent = 10;
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function syncSypPreset() {
+      const val = document.getElementById("syp-preset-select").value;
+      if (val.includes("2x4x8")) {
+        document.getElementById("syp-width").value = "4";
+        document.getElementById("syp-length").value = "8";
+      } else if (val.includes("2x6x8")) {
+        document.getElementById("syp-width").value = "6";
+        document.getElementById("syp-length").value = "8";
+      } else {
+        document.getElementById("syp-width").value = "6";
+        document.getElementById("syp-length").value = "8";
+      }
+      updateSypCalc();
+    }
+
+    function getSypValues() {
+      const [label, tStr] = document.getElementById("syp-preset-select").value.split("|");
+      const t = parseFloat(tStr) || 1;
+      const w = Math.max(0.25, parseFloat(document.getElementById("syp-width").value) || 0);
+      const l = Math.max(0.5, parseFloat(document.getElementById("syp-length").value) || 0);
+      const qty = Math.max(1, parseInt(document.getElementById("syp-qty").value, 10) || 1);
+      const rate = Math.max(0, parseFloat(document.getElementById("syp-rate").value) || 0);
+
+      const bfPerPiece = (t * w * l) / 12;
+      const totalBf = bfPerPiece * qty;
+      const lineCost = totalBf * rate;
+
+      return { label, w, l, qty, rate, bfPerPiece, totalBf, lineCost };
+    }
+
+    function updateSypCalc() {
+      const { bfPerPiece, totalBf, lineCost } = getSypValues();
+      document.getElementById("syp-metrics").innerHTML = `
+        <div><strong>Per Piece:</strong> ${bfPerPiece.toFixed(2)} BF</div>
+        <div><strong>Total BF:</strong> ${totalBf.toFixed(2)} BF</div>
+        <div><strong>Line Est.:</strong> $${lineCost.toFixed(2)}</div>
+      `;
+    }
+
+    function addSypToTakeoff() {
+      const { label, w, l, qty, rate, bfPerPiece } = getSypValues();
+      if (bfPerPiece <= 0) return;
+
+      sypTakeoffItems.push({
+        name: label,
+        dimensions: `${w}" × ${l}'`,
+        qty,
+        rate,
+        bfPerPiece
+      });
+
+      renderSypTakeoff();
+    }
+
+    function renderSypTakeoff() {
+      const wrapper = document.getElementById("syp-takeoff-wrapper");
+      if (sypTakeoffItems.length === 0) {
+        wrapper.innerHTML = '<p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 14px 0 0;">Enter your board dimensions and $/BF quote above, then click <strong>+ Add to Cut List</strong> to tally your Southern Yellow Pine volume.</p>';
+        return;
+      }
+
+      let netBf = 0;
+      let subtotal = 0;
+
+      const itemsHtml = sypTakeoffItems.map((entry, idx) => {
+        const lineBf = entry.bfPerPiece * entry.qty;
+        const lineTotal = lineBf * entry.rate;
+        netBf += lineBf;
+        subtotal += lineTotal;
+
+        return `
+          <div class="estimate-item">
+            <div class="estimate-item-info">
+              <strong>${escapeHtml(entry.name)}</strong>
+              <div style="color: var(--ink-secondary); font-size: 0.88rem; margin-top: 2px;">
+                ${escapeHtml(entry.dimensions)} · @ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc) · <strong>${lineBf.toFixed(2)} BF</strong>
+              </div>
+            </div>
+            <div class="estimate-item-actions">
+              <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
+              <input type="number" min="1" step="1" value="${entry.qty}" onchange="updateSypRowQty(${idx}, this.value)" />
+              <strong class="price-cell" style="min-width: 78px; text-align: right;">$${lineTotal.toFixed(2)}</strong>
+              <button type="button" class="remove-btn" onclick="removeSypRow(${idx})" title="Remove line">×</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const mult = 1 + sypWastePercent / 100;
+      const totalBf = netBf * mult;
+      const totalCost = subtotal * mult;
+
+      wrapper.innerHTML = `
+        <div class="estimate-list">
+          <div class="estimate-list-header">
+            <div class="estimate-list-title">Southern Yellow Pine Cut List (${sypTakeoffItems.length} ${sypTakeoffItems.length === 1 ? "line" : "lines"})</div>
+            <a href="/georgia/#calculator" class="btn btn-primary">Compare Other Woods on /georgia/</a>
+          </div>
+          ${itemsHtml}
+          <div class="estimate-summary">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <label for="syp-waste-select" style="font-size: 0.9rem; color: var(--ink-secondary);">Waste / Kerf:</label>
+              <select id="syp-waste-select" onchange="sypWastePercent = Number(this.value); renderSypTakeoff();" style="padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 5px; background: #fff;">
+                <option value="0" ${sypWastePercent === 0 ? "selected" : ""}>0% (Exact)</option>
+                <option value="10" ${sypWastePercent === 10 ? "selected" : ""}>+10% (Standard)</option>
+                <option value="15" ${sypWastePercent === 15 ? "selected" : ""}>+15% (Rough Lumber)</option>
+                <option value="20" ${sypWastePercent === 20 ? "selected" : ""}>+20% (Heavy Trim / Knotty)</option>
+              </select>
+              <button type="button" class="btn btn-outline" onclick="sypTakeoffItems = []; renderSypTakeoff();">Clear All</button>
+            </div>
+            <div class="total-box">
+              ${totalBf.toFixed(2)} BF · $${totalCost.toFixed(2)}
+              ${sypWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / $${subtotal.toFixed(2)})</small>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateSypRowQty(idx, val) {
+      sypTakeoffItems[idx].qty = Math.max(1, parseInt(val, 10) || 1);
+      renderSypTakeoff();
+    }
+
+    function removeSypRow(idx) {
+      sypTakeoffItems.splice(idx, 1);
+      renderSypTakeoff();
+    }
+
+    function openAlertsModal() {
+      const statusEl = document.getElementById("alerts-status");
+      statusEl.className = "status-box";
+      statusEl.textContent = "";
+      document.getElementById("alerts-modal").classList.add("open");
+    }
+
+    function closeAlertsModal() {
+      document.getElementById("alerts-modal").classList.remove("open");
+    }
+
+    async function handleAlertsSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById("alert-email").value.trim().toLowerCase();
+      const region = document.getElementById("alert-region").value;
+      const species = document.getElementById("alert-species").value;
+      const rawTarget = document.getElementById("alert-target-price").value;
+      const targetMaxPrice = rawTarget !== "" ? Number(rawTarget) : null;
+      const statusEl = document.getElementById("alerts-status");
+      const submitBtn = document.getElementById("submit-alert-btn");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving Alert...";
+
+      if (!supabaseClient) {
+        statusEl.className = "status-box error";
+        statusEl.textContent = "Database connection unavailable right now. Please try again shortly.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Save Price Alert";
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from("price_alerts")
+        .insert({
+          email,
+          region,
+          species,
+          target_max_price: targetMaxPrice,
+          source_page: "/georgia/southern-yellow-pine/",
+          is_active: true
+        });
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Save Price Alert";
+
+      if (error) {
+        statusEl.className = "status-box error";
+        statusEl.textContent = `Could not save alert: ${error.message}`;
+        return;
+      }
+
+      statusEl.className = "status-box success";
+      statusEl.textContent = `Alert saved for ${species} (${region}). Confirm live stock and grading before hauling.`;
+      document.getElementById("alerts-form").reset();
+    }
+
+    function openSubmissionModal() {
+      document.getElementById("submission-modal").classList.add("open");
+    }
+
+    function closeSubmissionModal() {
+      document.getElementById("submission-modal").classList.remove("open");
+    }
+
+    function handleSubmission(event) {
+      event.preventDefault();
+      const company = document.getElementById("sub-company").value.trim();
+      const city = document.getElementById("sub-city").value.trim();
+      const details = document.getElementById("sub-details").value.trim();
+      const contact = document.getElementById("sub-contact").value.trim();
+
+      if (supabaseClient) {
+        supabaseClient
+          .from("cutlist_leads")
+          .insert({
+            email: contact.includes("@") ? contact : "boardfootindex@gmail.com",
+            region: "Georgia",
+            source_page: "/georgia/southern-yellow-pine/",
+            takeoff_summary: `[SYP PRICE UPDATE] ${company} (${city}) | Contact: ${contact} | ${details}`,
+            waste_percent: 0,
+            delivery_status: "submission_captured"
+          })
+          .then(() => {});
+      }
+
+      alert(`Submission recorded for ${company} (${city}).`);
+      closeSubmissionModal();
+    }
+
+    updateSypCalc();
+    renderSypTakeoff();
+  </script>
+</body>
+</html>
