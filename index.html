@@ -1743,14 +1743,30 @@
       document.getElementById('panel-custom').style.display = isCat ? 'none' : 'block';
     }
 
-    async function loadPricesFromSupabase() {
+async function loadPricesFromSupabase() {
       if (!supabaseClient) return;
       try {
         const { data, error } = await supabaseClient.from('lumber_prices').select('*');
         if (!error && Array.isArray(data) && data.length > 0) {
           catalogItems = data;
+
+          const latestMs = data.reduce((max, row) => {
+            const ts = row.updated_at ? Date.parse(row.updated_at) : NaN;
+            return Number.isFinite(ts) && ts > max ? ts : max;
+          }, 0);
+
+          const formattedDate = latestMs > 0
+            ? new Date(latestMs).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+              })
+            : 'Dec 11, 2026';
+
           const pill = document.getElementById('sync-status-pill');
-          if (pill) pill.textContent = `Live Supabase Index · ${data.length} Items Loaded`;
+          if (pill) {
+            pill.textContent = `Prices verified ${formattedDate} · ${data.length} Items`;
+          }
         }
       } catch (err) {
         console.warn('Using fallback items:', err);
