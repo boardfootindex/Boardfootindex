@@ -1211,12 +1211,12 @@
       : null;
 
     const FALLBACK_ITEMS = [
-      { id: 1, material_name: '2x4x8 Southern Yellow Pine Stud', category: 'Framing & Posts', dimensions: '2" x 4" x 8\'', region: 'US', price: 4.25, unit_type: 'bf', bf_per_unit: 5.33, source_name: 'The Home Depot', source_url: 'https://www.homedepot.com/', backup_url: 'https://www.lowes.com/', stock_status: 'in_stock' },
-      { id: 2, material_name: '2x6x8 Southern Yellow Pine Board', category: 'Framing & Posts', dimensions: '2" x 6" x 8\'', region: 'SE', price: 8.40, unit_type: 'bf', bf_per_unit: 8.00, source_name: "Lowe's", source_url: 'https://www.lowes.com/', backup_url: 'https://www.homedepot.com/', stock_status: 'in_stock' },
-      { id: 3, material_name: 'LVL Structural Beam (1.9E)', category: 'Headers & Beams', dimensions: '1.75" x 9.5" x 16\'', region: 'US', price: 68.00, unit_type: 'bf', bf_per_unit: 22.17, source_name: 'The Home Depot', source_url: 'https://www.homedepot.com/', backup_url: 'https://www.lowes.com/', stock_status: 'out_of_stock' },
-      { id: 4, material_name: '7/16" OSB Sheathing Panel', category: 'Sheathing & Subfloor', dimensions: '7/16" x 4\' x 8\'', region: 'US', price: 13.50, unit_type: 'sheet', bf_per_unit: 0, source_name: "Lowe's", source_url: 'https://www.lowes.com/', backup_url: 'https://www.homedepot.com/', stock_status: 'in_stock' },
-      { id: 5, material_name: '3/4" Sanded Hardwood Plywood', category: 'Cabinet Plywood', dimensions: '3/4" x 4\' x 8\'', region: 'SE', price: 70.55, unit_type: 'sheet', bf_per_unit: 0, source_name: 'The Home Depot', source_url: 'https://www.homedepot.com/', backup_url: 'https://www.lowes.com/', stock_status: 'in_stock' },
-      { id: 6, material_name: '1x4x8 Select Trim Board', category: 'Trim & Paneling', dimensions: '1" x 4" x 8\'', region: 'US', price: 9.20, unit_type: 'bf', bf_per_unit: 2.67, source_name: "Lowe's", source_url: 'https://www.lowes.com/', backup_url: 'https://www.homedepot.com/', stock_status: 'in_stock' }
+      { id: 1, material_name: '2x4x8 Southern Yellow Pine Stud', category: 'Framing & Posts', dimensions: '2" x 4" x 8\'', region: 'US', unit_price: 4.25, unit_type: 'bf', bf_per_unit: 5.33, source_name: 'The Home Depot', source_url: 'https://www.homedepot.com/', backup_url: 'https://www.lowes.com/', stock_status: 'in_stock' },
+      { id: 2, material_name: '2x6x8 Southern Yellow Pine Board', category: 'Framing & Posts', dimensions: '2" x 6" x 8\'', region: 'SE', unit_price: 8.40, unit_type: 'bf', bf_per_unit: 8.00, source_name: "Lowe's", source_url: 'https://www.lowes.com/', backup_url: 'https://www.homedepot.com/', stock_status: 'in_stock' },
+      { id: 3, material_name: 'LVL Structural Beam (1.9E)', category: 'Headers & Beams', dimensions: '1.75" x 9.5" x 16\'', region: 'US', unit_price: 68.00, unit_type: 'bf', bf_per_unit: 22.17, source_name: 'The Home Depot', source_url: 'https://www.homedepot.com/', backup_url: 'https://www.lowes.com/', stock_status: 'out_of_stock' },
+      { id: 4, material_name: '7/16" OSB Sheathing Panel', category: 'Sheathing & Subfloor', dimensions: '7/16" x 4\' x 8\'', region: 'US', unit_price: 13.50, unit_type: 'sheet', bf_per_unit: 0, source_name: "Lowe's", source_url: 'https://www.lowes.com/', backup_url: 'https://www.homedepot.com/', stock_status: 'in_stock' },
+      { id: 5, material_name: '3/4" Sanded Hardwood Plywood', category: 'Cabinet Plywood', dimensions: '3/4" x 4\' x 8\'', region: 'SE', unit_price: 70.55, unit_type: 'sheet', bf_per_unit: 0, source_name: 'The Home Depot', source_url: 'https://www.homedepot.com/', backup_url: 'https://www.lowes.com/', stock_status: 'in_stock' },
+      { id: 6, material_name: '1x4x8 Select Trim Board', category: 'Trim & Paneling', dimensions: '1" x 4" x 8\'', region: 'US', unit_price: 9.20, unit_type: 'bf', bf_per_unit: 2.67, source_name: "Lowe's", source_url: 'https://www.lowes.com/', backup_url: 'https://www.homedepot.com/', stock_status: 'in_stock' }
     ];
 
     let catalogItems = [...FALLBACK_ITEMS];
@@ -1235,6 +1235,29 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function getItemPrice(item) {
+      const candidates = [item.unit_price, item.price, item.current_price];
+      for (const val of candidates) {
+        if (val !== undefined && val !== null && val !== '') {
+          const num = Number(val);
+          if (Number.isFinite(num) && num > 0) return num;
+        }
+      }
+      for (const val of candidates) {
+        if (val !== undefined && val !== null && val !== '') {
+          const num = Number(val);
+          if (Number.isFinite(num)) return num;
+        }
+      }
+      return 0;
+    }
+
+    function getItemBf(item) {
+      const raw = item.bf_per_unit ?? item.board_feet ?? 0;
+      const num = Number(raw);
+      return Number.isFinite(num) ? num : 0;
     }
 
     function toggleDrawer(id) {
@@ -1273,8 +1296,8 @@
         String(item.category || '').toLowerCase().includes(search)
       );
 
-      if (sortBy === 'price_asc') rows.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
-      else if (sortBy === 'price_desc') rows.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      if (sortBy === 'price_asc') rows.sort((a, b) => getItemPrice(a) - getItemPrice(b));
+      else if (sortBy === 'price_desc') rows.sort((a, b) => getItemPrice(b) - getItemPrice(a));
       else if (sortBy === 'source') rows.sort((a, b) => String(a.source_name || '').localeCompare(String(b.source_name || '')));
       else rows.sort((a, b) => String(a.material_name || '').localeCompare(String(b.material_name || '')));
 
@@ -1285,8 +1308,8 @@
       }
 
       tbody.innerHTML = rows.map(item => {
-        const priceNum = Number(item.price || 0);
-        const bfNum = Number(item.bf_per_unit || 0);
+        const priceNum = getItemPrice(item);
+        const bfNum = getItemBf(item);
         const bfText = item.unit_type === 'sheet' || bfNum <= 0 ? 'Per Sheet' : `$${(priceNum / bfNum).toFixed(2)}/BF`;
         const isOos = item.stock_status === 'out_of_stock';
         const primaryUrl = isSafeUrl(item.source_url) ? item.source_url : '#';
@@ -1313,7 +1336,7 @@
       const sel = document.getElementById('catalog-select');
       const pool = getVisiblePool();
       sel.innerHTML = pool.map((item, idx) =>
-        `<option value="${idx}">${escapeHtml(item.material_name)} — $${Number(item.price || 0).toFixed(2)}</option>`
+        `<option value="${idx}">${escapeHtml(item.material_name)} — $${getItemPrice(item).toFixed(2)}</option>`
       ).join('');
     }
 
@@ -1324,12 +1347,13 @@
       const qty = Math.max(1, parseInt(document.getElementById('catalog-qty').value, 10) || 1);
       if (!item) return;
 
+      const bfNum = getItemBf(item);
       takeoffEntries.push({
         name: item.material_name,
         dimensions: item.dimensions || '',
         qty,
-        unitPrice: Number(item.price || 0),
-        bfPerUnit: item.unit_type === 'sheet' ? 0 : Number(item.bf_per_unit || 0),
+        unitPrice: getItemPrice(item),
+        bfPerUnit: item.unit_type === 'sheet' ? 0 : bfNum,
         oos: item.stock_status === 'out_of_stock',
         backupUrl: isSafeUrl(item.backup_url) && item.backup_url !== item.source_url ? item.backup_url : ''
       });
