@@ -429,21 +429,15 @@
       color: var(--pine-accent);
     }
 
-    /* US Regional Map */
-    .region-quick-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    /* Interactive SVG US Map */
     .map-wrapper {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      position: relative;
     }
 
     .map-legend {
@@ -454,7 +448,7 @@
       gap: 10px;
       font-size: 12.5px;
       color: var(--ink-secondary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .legend-items {
@@ -466,51 +460,70 @@
 
     .legend-swatch {
       display: inline-block;
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 3px;
-      border: 1px solid var(--border-strong);
-      margin-right: 6px;
+      border: 1px solid #cbd5e1;
+      margin-right: 5px;
       vertical-align: middle;
     }
 
-    .us-map-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
+    #us-map-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
     }
 
-    .map-region-btn {
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: #EFECE4;
-      color: var(--ink-primary);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .map-region-btn.has-data {
-      background: #FFEDD5;
-      border-color: #FDBA74;
-    }
-
-    .map-region-btn.selected {
-      background: var(--brand-orange);
-      color: #FFFFFF;
-      border-color: var(--forest-dark);
-    }
-
-    .map-region-btn strong {
+    #us-map-container svg {
+      width: 100%;
+      height: auto;
       display: block;
-      font-size: 14px;
-      margin-bottom: 2px;
     }
 
-    .map-region-btn span {
+    .state-path {
+      fill: #e5e7eb;
+      stroke: #ffffff;
+      stroke-width: 1.1;
+      cursor: pointer;
+      transition: fill 0.15s ease;
+    }
+
+    .state-path.has-data {
+      fill: #fed7aa;
+    }
+
+    .state-path.region-hover {
+      fill: #fb923c;
+    }
+
+    .state-path.selected {
+      fill: #ea580c;
+      stroke: #15211c;
+      stroke-width: 1.6;
+    }
+
+    .region-boundary {
+      fill: none;
+      stroke: #374151;
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .map-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #15211c;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 6px;
       font-size: 12px;
-      opacity: 0.88;
+      font-weight: 500;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     /* Region & Category Controls */
@@ -1080,15 +1093,13 @@
         </div>
       </div>
 
-      <div class="region-quick-pills" id="region-quick-pills"></div>
-
       <div class="map-wrapper" id="map-wrapper">
         <div class="map-legend">
-          <span>Click any region to load regional lumber prices into the estimator &amp; table:</span>
+          <span>Click any region on the map to load regional lumber prices into the estimator &amp; table:</span>
           <div class="legend-items">
             <span><span class="legend-swatch" style="background: #ea580c; border-color: #15211c;"></span>Selected Region</span>
             <span><span class="legend-swatch" style="background: #fed7aa;"></span>Regional Data Live</span>
-            <span><span class="legend-swatch" style="background: #e4dfd5;"></span>US Baseline</span>
+            <span><span class="legend-swatch" style="background: #e5e7eb;"></span>US Baseline</span>
           </div>
         </div>
         <div id="us-map-container"></div>
@@ -1170,6 +1181,8 @@
     </section>
 
   </main>
+
+  <div class="map-tooltip" id="map-tooltip"></div>
 
   <footer>
     <div class="container footer-inner">
@@ -1307,14 +1320,23 @@
       ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
-    const REGIONS_META = [
-      { code: 'US', label: 'US — National Baseline', short: 'US Baseline' },
-      { code: 'NE', label: 'Northeast (NE)', short: 'Northeast' },
-      { code: 'SE', label: 'Southeast (SE)', short: 'Southeast' },
-      { code: 'MW', label: 'Midwest (MW)', short: 'Midwest' },
-      { code: 'SC', label: 'South Central (SC)', short: 'South Central' },
-      { code: 'MT', label: 'Mountain (MT)', short: 'Mountain' },
-      { code: 'PC', label: 'Pacific (PC)', short: 'Pacific' }
+    const REGION_LABELS = {
+      US: 'US — National Baseline',
+      NE: 'Northeast (NE)',
+      SE: 'Southeast (SE)',
+      MW: 'Midwest (MW)',
+      SC: 'South Central (SC)',
+      MT: 'Mountain (MT)',
+      PC: 'Pacific (PC)'
+    };
+
+    const MAP_ZONES = [
+      { code: 'PC', label: 'Pacific (WA, OR, CA)', x: 35, y: 55, w: 135, h: 270 },
+      { code: 'MT', label: 'Mountain (MT, ID, WY, NV, UT, CO, AZ, NM)', x: 180, y: 55, w: 170, h: 270 },
+      { code: 'SC', label: 'South Central (TX, OK, AR, LA)', x: 360, y: 215, w: 180, h: 130 },
+      { code: 'MW', label: 'Midwest (ND, SD, NE, KS, MN, IA, MO, WI, IL, MI, IN, OH)', x: 360, y: 55, w: 225, h: 150 },
+      { code: 'SE', label: 'Southeast (KY, TN, MS, AL, GA, FL, SC, NC, VA, WV)', x: 550, y: 215, w: 210, h: 130 },
+      { code: 'NE', label: 'Northeast (PA, NY, NJ, CT, RI, MA, VT, NH, ME)', x: 595, y: 55, w: 165, h: 145 }
     ];
 
     const FALLBACK_ITEMS = [
@@ -1331,6 +1353,20 @@
     let selectedCategory = 'All';
     let takeoffEntries = [];
     let wastePct = 10;
+
+    function normalizeRegion(val) {
+      const clean = String(val || 'US').trim().toUpperCase();
+      const map = {
+        NORTHEAST: 'NE',
+        SOUTHEAST: 'SE',
+        MIDWEST: 'MW',
+        'SOUTH CENTRAL': 'SC',
+        MOUNTAIN: 'MT',
+        PACIFIC: 'PC',
+        NATIONAL: 'US'
+      };
+      return map[clean] || clean || 'US';
+    }
 
     function isSafeUrl(url) {
       return /^https?:\/\//i.test(String(url || '').trim());
@@ -1372,39 +1408,59 @@
       if (el) el.classList.toggle('open');
     }
 
-    function renderRegionMapAndQuickPills() {
+    function renderSvgUsMap() {
+      const container = document.getElementById('us-map-container');
+      if (!container) return;
+
       const counts = {};
       catalogItems.forEach(item => {
-        const r = item.region || 'US';
+        const r = normalizeRegion(item.region);
         counts[r] = (counts[r] || 0) + 1;
       });
 
-      const quickEl = document.getElementById('region-quick-pills');
-      if (quickEl) {
-        quickEl.innerHTML = REGIONS_META.map(r => {
-          const isSel = selectedRegion === r.code;
-          const cnt = r.code === 'US' ? catalogItems.length : (counts[r.code] || 0);
-          return `<button type="button" class="region-pill ${isSel ? 'active' : ''}" onclick="selectRegion('${r.code}')">${escapeHtml(r.label)} (${cnt})</button>`;
-        }).join('');
-      }
+      const zonesMarkup = MAP_ZONES.map(z => {
+        const hasData = (counts[z.code] || 0) > 0;
+        const isSel = selectedRegion === z.code;
+        const cls = ['state-path', hasData ? 'has-data' : '', isSel ? 'selected' : ''].filter(Boolean).join(' ');
+        const cntText = `${counts[z.code] || 0} regional items`;
+        return `
+          <g class="map-zone-group" data-region="${z.code}" data-label="${escapeHtml(z.label)}" data-count="${cntText}">
+            <rect class="${cls}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="8" ry="8" onclick="selectRegion('${z.code}')" />
+            <text x="${z.x + z.w / 2}" y="${z.y + z.h / 2 - 6}" text-anchor="middle" fill="#15211c" font-size="18" font-weight="700" pointer-events="none">${z.code}</text>
+            <text x="${z.x + z.w / 2}" y="${z.y + z.h / 2 + 15}" text-anchor="middle" fill="#374151" font-size="11" font-weight="600" pointer-events="none">${cntText}</text>
+          </g>
+        `;
+      }).join('');
 
-      const mapEl = document.getElementById('us-map-container');
-      if (mapEl) {
-        mapEl.innerHTML = `<div class="us-map-grid">${REGIONS_META.map(r => {
-          const isSel = selectedRegion === r.code;
-          const cnt = counts[r.code] || 0;
-          const cls = isSel ? 'selected' : (r.code !== 'US' && cnt > 0 ? 'has-data' : '');
-          const statusText = r.code === 'US'
-            ? `${catalogItems.length} total items`
-            : (cnt > 0 ? `${cnt} regional items` : 'Uses US baseline');
-          return `
-            <button type="button" class="map-region-btn ${cls}" onclick="selectRegion('${r.code}')">
-              <strong>${escapeHtml(r.short)} (${r.code})</strong>
-              <span>${statusText}</span>
-            </button>
-          `;
-        }).join('')}</div>`;
-      }
+      container.innerHTML = `
+        <svg viewBox="0 0 800 380" role="img" aria-label="Interactive US Lumber Pricing Regions Map">
+          <rect class="region-boundary" x="20" y="20" width="760" height="340" rx="12" fill="#f7f4ee" />
+          ${zonesMarkup}
+        </svg>
+      `;
+
+      const tooltip = document.getElementById('map-tooltip');
+      container.querySelectorAll('.map-zone-group').forEach(g => {
+        const rect = g.querySelector('.state-path');
+        const code = g.dataset.region;
+        g.addEventListener('mouseenter', () => {
+          if (selectedRegion !== code) rect.classList.add('region-hover');
+          if (tooltip) {
+            tooltip.textContent = `${g.dataset.label} · ${g.dataset.count}`;
+            tooltip.style.opacity = '1';
+          }
+        });
+        g.addEventListener('mousemove', e => {
+          if (tooltip) {
+            tooltip.style.left = `${e.clientX + 12}px`;
+            tooltip.style.top = `${e.clientY + 12}px`;
+          }
+        });
+        g.addEventListener('mouseleave', () => {
+          rect.classList.remove('region-hover');
+          if (tooltip) tooltip.style.opacity = '0';
+        });
+      });
 
       document.querySelectorAll('#region-pills .region-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.region === selectedRegion);
@@ -1412,14 +1468,14 @@
     }
 
     function selectRegion(code) {
-      selectedRegion = code || 'US';
+      selectedRegion = normalizeRegion(code);
       onRegionOrFilterChange();
     }
 
     function getVisiblePool() {
       const includeBaseline = document.getElementById('include-baseline-chk')?.checked ?? true;
       return catalogItems.filter(item => {
-        const itemRegion = item.region || 'US';
+        const itemRegion = normalizeRegion(item.region);
         const regionMatch = selectedRegion === 'US'
           ? true
           : (itemRegion === selectedRegion || (includeBaseline && itemRegion === 'US'));
@@ -1431,7 +1487,7 @@
     function onRegionOrFilterChange() {
       const wrap = document.getElementById('baseline-toggle-wrap');
       if (wrap) wrap.style.display = selectedRegion === 'US' ? 'none' : 'inline-flex';
-      renderRegionMapAndQuickPills();
+      renderSvgUsMap();
       renderPricesTable();
       populateEstimatorDropdown();
     }
@@ -1439,9 +1495,8 @@
     function renderPricesTable() {
       const search = (document.getElementById('item-search').value || '').trim().toLowerCase();
       const sortBy = document.getElementById('sort-select').value;
-      const meta = REGIONS_META.find(r => r.code === selectedRegion);
       document.getElementById('active-region-label').textContent =
-        `Viewing: ${meta ? meta.label : selectedRegion}`;
+        `Viewing: ${REGION_LABELS[selectedRegion] || selectedRegion}`;
 
       let rows = getVisiblePool().filter(item =>
         !search ||
@@ -1812,7 +1867,7 @@
       } catch (err) {
         console.warn('Using fallback items:', err);
       }
-      renderRegionMapAndQuickPills();
+      renderSvgUsMap();
       renderPricesTable();
       populateEstimatorDropdown();
     }
@@ -1833,7 +1888,7 @@
       });
     });
 
-    renderRegionMapAndQuickPills();
+    renderSvgUsMap();
     renderPricesTable();
     populateEstimatorDropdown();
     renderTakeoff();
