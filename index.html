@@ -99,7 +99,6 @@
       padding: 0 20px;
     }
 
-    /* Top Bar */
     .top-bar {
       background-color: var(--forest-dark);
       color: #F7F4EE;
@@ -176,7 +175,6 @@
       color: #FFFFFF;
     }
 
-    /* Logo Showcase */
     .brand-showcase {
       background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border-light);
@@ -192,7 +190,6 @@
       display: inline-block;
     }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
       color: #F7F4EE;
@@ -312,7 +309,6 @@
       font-size: 14px;
     }
 
-    /* Region & Category Controls */
     .controls-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
@@ -419,7 +415,6 @@
       color: var(--ink-secondary);
     }
 
-    /* Prices Table */
     .table-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
@@ -496,7 +491,7 @@
     }
 
     /* Estimator & Takeoff */
-   .estimator-card {
+    .estimator-card {
       position: relative;
       background: var(--bg-surface);
       border: 2px solid var(--pine-accent);
@@ -518,31 +513,6 @@
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
-    }
-
-    .estimator-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      padding: 7px 13px;
-      border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      color: var(--ink-primary);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    .tab-btn.active {
-      background: var(--forest-dark);
-      color: #FFFFFF;
-      border-color: var(--forest-dark);
-      font-weight: 600;
     }
 
     .estimator-row {
@@ -573,21 +543,6 @@
 
     .field-group.small {
       width: 96px;
-    }
-
-    .bf-result-box {
-      margin-top: 14px;
-      padding: 12px 16px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.92rem;
-      font-family: 'JetBrains Mono', monospace;
     }
 
     .takeoff-list {
@@ -698,7 +653,6 @@
       background-color: var(--bg-subtle);
     }
 
-    /* Drawers */
     .footer-drawer {
       display: none;
       margin-top: 16px;
@@ -721,7 +675,6 @@
       margin-bottom: 6px;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -829,7 +782,6 @@
       border: 1px solid #E5B4AE;
     }
 
-    /* Yard-Ready Print Sheet */
     .print-cutlist-sheet {
       display: none;
     }
@@ -864,7 +816,6 @@
       margin-bottom: 12px;
     }
 
-    /* Footer */
     footer {
       background: var(--forest-dark);
       color: #B6C2BC;
@@ -1011,7 +962,6 @@
 
   <main class="container">
 
-    <!-- Regional Lumber & Sheet-Good Table -->
     <section id="regional-index" class="section-block">
       <div class="section-header">
         <div>
@@ -1080,67 +1030,32 @@
       </div>
     </section>
 
-    <!-- Project Takeoff Estimator -->
     <section id="takeoff-estimator" class="section-block">
-      <div class="estimator-card">
+      <div class="estimator-card" role="region" aria-label="Board-Foot & Project Cost Calculator">
+        <span class="calculator-badge">Board-Foot &amp; Project Cost Calculator</span>
         <div class="section-header" style="margin-bottom: 12px;">
           <div>
             <h2>Project Takeoff Estimator</h2>
-            <p>Add catalog items or custom board-foot lumber to build a project estimate, copy your list, or email and print a yard-ready cut list.</p>
           </div>
-        </div>
-
-        <div class="estimator-tabs">
-          <button type="button" class="tab-btn active" id="tab-catalog" onclick="switchEstTab('catalog')">Catalog Items</button>
-          <button type="button" class="tab-btn" id="tab-custom" onclick="switchEstTab('custom')">Custom / Rough Lumber (BF)</button>
         </div>
 
         <div id="panel-catalog">
           <div class="estimator-row">
             <div class="field-group grow">
               <label for="catalog-select">Material</label>
-              <select id="catalog-select" class="calc-select" onchange="updateCatalogPreview()"></select>
+              <select id="catalog-select" class="calc-select"></select>
             </div>
             <div class="field-group small">
               <label for="catalog-qty">Qty</label>
-              <input type="number" id="catalog-qty" class="calc-input num" min="1" step="1" value="1" oninput="updateCatalogPreview()" />
+              <input type="number" id="catalog-qty" class="calc-input num" min="1" step="1" value="1" />
             </div>
             <button type="button" class="btn btn-primary" onclick="addCatalogToTakeoff()">+ Add to Takeoff</button>
           </div>
-          <div class="bf-result-box" id="catalog-preview"></div>
-        </div>
-
-        <div id="panel-custom" style="display: none;">
-          <div class="estimator-row">
-            <div class="field-group small">
-              <label for="custom-t">Thick (in)</label>
-              <input type="number" id="custom-t" class="calc-input num" min="0.25" step="0.25" value="1" oninput="updateCustomPreview()" />
-            </div>
-            <div class="field-group small">
-              <label for="custom-w">Width (in)</label>
-              <input type="number" id="custom-w" class="calc-input num" min="0.5" step="0.25" value="6" oninput="updateCustomPreview()" />
-            </div>
-            <div class="field-group small">
-              <label for="custom-l">Len (ft)</label>
-              <input type="number" id="custom-l" class="calc-input num" min="1" step="0.5" value="8" oninput="updateCustomPreview()" />
-            </div>
-            <div class="field-group small">
-              <label for="custom-qty">Pieces</label>
-              <input type="number" id="custom-qty" class="calc-input num" min="1" step="1" value="4" oninput="updateCustomPreview()" />
-            </div>
-            <div class="field-group small">
-              <label for="custom-rate">$/BF</label>
-              <input type="number" id="custom-rate" class="calc-input num" min="0" step="0.05" value="5.00" oninput="updateCustomPreview()" />
-            </div>
-            <button type="button" class="btn btn-primary" onclick="addCustomToTakeoff()">+ Add Custom Lumber to Takeoff</button>
-          </div>
-          <div class="bf-result-box" id="custom-preview"></div>
         </div>
 
         <div id="takeoff-wrapper"></div>
       </div>
 
-      <!-- Footer Info Drawers -->
       <div class="footer-drawer" id="drawer-methodology">
         <h3>How BoardfootIndex Tracks Prices</h3>
         <p>BoardfootIndex monitors public retail listings across major national home improvement retailers and tracks regional mill/hardwood pricing on Georgia's directory. When a primary product listing goes out of stock, the index flags the item and surfaces verified backup retail listings where available.</p>
@@ -1179,7 +1094,6 @@
     </div>
   </footer>
 
-  <!-- Print / Email Cut List Modal -->
   <div class="modal-backdrop" id="cutlist-modal" role="dialog" aria-modal="true" aria-labelledby="cutlist-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -1212,7 +1126,6 @@
     </div>
   </div>
 
-  <!-- Price Alerts Modal -->
   <div class="modal-backdrop" id="alerts-modal" role="dialog" aria-modal="true" aria-labelledby="alerts-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -1267,7 +1180,6 @@
     </div>
   </div>
 
-  <!-- Yard-Ready Print View -->
   <div class="print-cutlist-sheet" id="print-cutlist-sheet">
     <h1>BoardfootIndex — Yard-Ready Project Cut List</h1>
     <p id="print-sheet-meta" style="font-size: 13px; color: #4D5953; margin-bottom: 8px;"></p>
@@ -1403,23 +1315,6 @@
       sel.innerHTML = pool.map((item, idx) =>
         `<option value="${idx}">${escapeHtml(item.material_name)} — $${Number(item.price || 0).toFixed(2)}</option>`
       ).join('');
-      updateCatalogPreview();
-    }
-
-    function updateCatalogPreview() {
-      const pool = getVisiblePool();
-      const idx = parseInt(document.getElementById('catalog-select').value, 10) || 0;
-      const item = pool[idx] || pool[0];
-      const qty = Math.max(1, parseInt(document.getElementById('catalog-qty').value, 10) || 1);
-      if (!item) return;
-
-      const total = Number(item.price || 0) * qty;
-      const totalBf = item.unit_type === 'sheet' ? 0 : Number(item.bf_per_unit || 0) * qty;
-      document.getElementById('catalog-preview').innerHTML = `
-        <div><strong>Qty:</strong> ${qty}</div>
-        <div><strong>Est. BF:</strong> ${totalBf > 0 ? `${totalBf.toFixed(2)} BF` : 'Sheet'}</div>
-        <div><strong>Line Est.:</strong> $${total.toFixed(2)}</div>
-      `;
     }
 
     function addCatalogToTakeoff() {
@@ -1437,45 +1332,6 @@
         bfPerUnit: item.unit_type === 'sheet' ? 0 : Number(item.bf_per_unit || 0),
         oos: item.stock_status === 'out_of_stock',
         backupUrl: isSafeUrl(item.backup_url) && item.backup_url !== item.source_url ? item.backup_url : ''
-      });
-      renderTakeoff();
-    }
-
-    function updateCustomPreview() {
-      const t = Math.max(0.1, parseFloat(document.getElementById('custom-t').value) || 0);
-      const w = Math.max(0.25, parseFloat(document.getElementById('custom-w').value) || 0);
-      const l = Math.max(0.5, parseFloat(document.getElementById('custom-l').value) || 0);
-      const qty = Math.max(1, parseInt(document.getElementById('custom-qty').value, 10) || 1);
-      const rate = Math.max(0, parseFloat(document.getElementById('custom-rate').value) || 0);
-
-      const bfPerPiece = (t * w * l) / 12;
-      const totalBf = bfPerPiece * qty;
-      const totalCost = totalBf * rate;
-
-      document.getElementById('custom-preview').innerHTML = `
-        <div><strong>Per Piece:</strong> ${bfPerPiece.toFixed(2)} BF</div>
-        <div><strong>Total BF:</strong> ${totalBf.toFixed(2)} BF</div>
-        <div><strong>Line Est.:</strong> $${totalCost.toFixed(2)}</div>
-      `;
-    }
-
-    function addCustomToTakeoff() {
-      const t = Math.max(0.1, parseFloat(document.getElementById('custom-t').value) || 0);
-      const w = Math.max(0.25, parseFloat(document.getElementById('custom-w').value) || 0);
-      const l = Math.max(0.5, parseFloat(document.getElementById('custom-l').value) || 0);
-      const qty = Math.max(1, parseInt(document.getElementById('custom-qty').value, 10) || 1);
-      const rate = Math.max(0, parseFloat(document.getElementById('custom-rate').value) || 0);
-      const bfPerPiece = (t * w * l) / 12;
-      if (bfPerPiece <= 0) return;
-
-      takeoffEntries.push({
-        name: 'Custom Lumber',
-        dimensions: `${t}" x ${w}" x ${l}' (@ $${rate.toFixed(2)}/BF)`,
-        qty,
-        unitPrice: bfPerPiece * rate,
-        bfPerUnit: bfPerPiece,
-        oos: false,
-        backupUrl: ''
       });
       renderTakeoff();
     }
@@ -1521,7 +1377,7 @@
     function renderTakeoff() {
       const wrapper = document.getElementById('takeoff-wrapper');
       if (!takeoffEntries.length) {
-        wrapper.innerHTML = '<p style="font-size: 0.9rem; color: var(--ink-secondary); margin-top: 14px;">No items in your takeoff yet. Select an item above and click <strong>+ Add to Takeoff</strong>.</p>';
+        wrapper.innerHTML = '';
         return;
       }
 
@@ -1751,15 +1607,7 @@
       document.getElementById('alerts-form').reset();
     }
 
-    function switchEstTab(tab) {
-      const isCat = tab === 'catalog';
-      document.getElementById('tab-catalog').classList.toggle('active', isCat);
-      document.getElementById('tab-custom').classList.toggle('active', !isCat);
-      document.getElementById('panel-catalog').style.display = isCat ? 'block' : 'none';
-      document.getElementById('panel-custom').style.display = isCat ? 'none' : 'block';
-    }
-
-async function loadPricesFromSupabase() {
+    async function loadPricesFromSupabase() {
       if (!supabaseClient) return;
       try {
         const { data, error } = await supabaseClient.from('lumber_prices').select('*');
@@ -1812,7 +1660,6 @@ async function loadPricesFromSupabase() {
 
     renderPricesTable();
     populateEstimatorDropdown();
-    updateCustomPreview();
     renderTakeoff();
     loadPricesFromSupabase();
   </script>
