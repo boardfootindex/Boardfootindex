@@ -193,7 +193,7 @@
     .hero {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
       color: #F7F4EE;
-      padding: 36px 0 40px;
+      padding: 32px 0 36px;
       border-bottom: 3px solid var(--brand-orange);
     }
 
@@ -282,11 +282,11 @@
     }
 
     main {
-      padding: 34px 0 64px;
+      padding: 28px 0 64px;
     }
 
     .section-block {
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .section-header {
@@ -295,12 +295,12 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .section-header h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 25px;
+      font-size: 24px;
       color: var(--ink-primary);
     }
 
@@ -309,6 +309,211 @@
       font-size: 14px;
     }
 
+    /* Bordered 1st-Line Calculator */
+    .estimator-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 2px solid var(--pine-accent);
+      border-top: 4px solid var(--brand-orange);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(21, 33, 28, 0.08);
+    }
+
+    .calculator-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-orange-hover);
+      background: var(--brand-orange-bg);
+      border: 1px solid var(--brand-orange-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .estimator-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field-group.grow {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .field-group.small {
+      width: 96px;
+    }
+
+    .takeoff-list {
+      margin-top: 18px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+    }
+
+    .takeoff-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .takeoff-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .takeoff-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bg-subtle);
+      font-size: 0.94rem;
+    }
+
+    .takeoff-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .takeoff-actions input {
+      width: 64px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .takeoff-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .total-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--pine-accent);
+    }
+
+    /* US Regional Map */
+    .region-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .map-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .us-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .map-region-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #EFECE4;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .map-region-btn.has-data {
+      background: #FFEDD5;
+      border-color: #FDBA74;
+    }
+
+    .map-region-btn.selected {
+      background: var(--brand-orange);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
+    }
+
+    .map-region-btn strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .map-region-btn span {
+      font-size: 12px;
+      opacity: 0.88;
+    }
+
+    /* Region & Category Controls */
     .controls-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
@@ -487,126 +692,6 @@
     .price-val {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 600;
-      color: var(--pine-accent);
-    }
-
-    /* Estimator & Takeoff */
-    .estimator-card {
-      position: relative;
-      background: var(--bg-surface);
-      border: 2px solid var(--pine-accent);
-      border-top: 4px solid var(--brand-orange);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      box-shadow: 0 4px 14px rgba(21, 33, 28, 0.08);
-    }
-
-    .calculator-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--brand-orange-hover);
-      background: var(--brand-orange-bg);
-      border: 1px solid var(--brand-orange-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .estimator-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: flex-end;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field-group label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-
-    .field-group.grow {
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .field-group.small {
-      width: 96px;
-    }
-
-    .takeoff-list {
-      margin-top: 18px;
-      border-top: 1px solid var(--border-light);
-      padding-top: 14px;
-    }
-
-    .takeoff-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .takeoff-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-secondary);
-    }
-
-    .takeoff-item {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--bg-subtle);
-      font-size: 0.94rem;
-    }
-
-    .takeoff-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .takeoff-actions input {
-      width: 64px;
-      padding: 4px 8px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .takeoff-summary {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .total-box {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.12rem;
-      font-weight: 700;
       color: var(--pine-accent);
     }
 
@@ -869,24 +954,20 @@
       .modal-box {
         padding: 18px 16px;
       }
-
       .takeoff-item {
         flex-direction: column;
         align-items: stretch;
         gap: 8px;
       }
-
       .takeoff-actions {
         justify-content: space-between;
         border-top: 1px dashed var(--border-light);
         padding-top: 8px;
       }
-
       .takeoff-summary {
         flex-direction: column;
         align-items: stretch;
       }
-
       .total-box {
         text-align: left !important;
       }
@@ -920,8 +1001,8 @@
       <span class="brand-tag">US Regional Lumber Index</span>
       <nav class="nav-links">
         <a href="/">Main</a>
-        <a href="#regional-index">Regional Prices</a>
         <a href="#takeoff-estimator">Takeoff Calculator</a>
+        <a href="#regional-index">Regional Prices</a>
         <button type="button" class="nav-alert-btn" onclick="openAlertsModal()">Price Alerts</button>
         <a href="/georgia/" class="nav-ga-link">Georgia Directory →</a>
       </nav>
@@ -941,7 +1022,7 @@
       <div class="hero-grid">
         <div>
           <h1>Regional Lumber &amp; Sheet-Good Prices</h1>
-          <p>Compare US lumber and sheet-good benchmarks by region, check out-of-stock alternatives, calculate board feet, and email or print yard-ready cut lists.</p>
+          <p>Compare US lumber and sheet-good benchmarks by region, calculate board feet, and email or print yard-ready cut lists.</p>
           <div class="status-pill" id="sync-status-pill">National &amp; Regional Index · Dec 2026</div>
         </div>
         <div class="ga-spotlight">
@@ -962,12 +1043,55 @@
 
   <main class="container">
 
+    <!-- 1. Bordered 1st-Line Calculator Near Top -->
+    <section id="takeoff-estimator" class="section-block">
+      <div class="estimator-card" role="region" aria-label="Board-Foot & Project Cost Calculator">
+        <span class="calculator-badge">Board-Foot &amp; Project Cost Calculator</span>
+        <div class="section-header" style="margin-bottom: 12px;">
+          <div>
+            <h2>Project Takeoff Estimator</h2>
+          </div>
+        </div>
+
+        <div id="panel-catalog">
+          <div class="estimator-row">
+            <div class="field-group grow">
+              <label for="catalog-select">Material</label>
+              <select id="catalog-select" class="calc-select"></select>
+            </div>
+            <div class="field-group small">
+              <label for="catalog-qty">Qty</label>
+              <input type="number" id="catalog-qty" class="calc-input num" min="1" step="1" value="1" />
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addCatalogToTakeoff()">+ Add to Takeoff</button>
+          </div>
+        </div>
+
+        <div id="takeoff-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive US Regional Map + Price Table -->
     <section id="regional-index" class="section-block">
       <div class="section-header">
         <div>
           <h2>Regional Lumber &amp; Panel Price Table</h2>
           <p id="active-region-label">Viewing: US — National Baseline</p>
         </div>
+      </div>
+
+      <div class="region-quick-pills" id="region-quick-pills"></div>
+
+      <div class="map-wrapper" id="map-wrapper">
+        <div class="map-legend">
+          <span>Click any region to load regional lumber prices into the estimator &amp; table:</span>
+          <div class="legend-items">
+            <span><span class="legend-swatch" style="background: #ea580c; border-color: #15211c;"></span>Selected Region</span>
+            <span><span class="legend-swatch" style="background: #fed7aa;"></span>Regional Data Live</span>
+            <span><span class="legend-swatch" style="background: #e4dfd5;"></span>US Baseline</span>
+          </div>
+        </div>
+        <div id="us-map-container"></div>
       </div>
 
       <div class="controls-card">
@@ -1027,33 +1151,6 @@
             <tbody id="prices-tbody"></tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <section id="takeoff-estimator" class="section-block">
-      <div class="estimator-card" role="region" aria-label="Board-Foot & Project Cost Calculator">
-        <span class="calculator-badge">Board-Foot &amp; Project Cost Calculator</span>
-        <div class="section-header" style="margin-bottom: 12px;">
-          <div>
-            <h2>Project Takeoff Estimator</h2>
-          </div>
-        </div>
-
-        <div id="panel-catalog">
-          <div class="estimator-row">
-            <div class="field-group grow">
-              <label for="catalog-select">Material</label>
-              <select id="catalog-select" class="calc-select"></select>
-            </div>
-            <div class="field-group small">
-              <label for="catalog-qty">Qty</label>
-              <input type="number" id="catalog-qty" class="calc-input num" min="1" step="1" value="1" />
-            </div>
-            <button type="button" class="btn btn-primary" onclick="addCatalogToTakeoff()">+ Add to Takeoff</button>
-          </div>
-        </div>
-
-        <div id="takeoff-wrapper"></div>
       </div>
 
       <div class="footer-drawer" id="drawer-methodology">
@@ -1210,6 +1307,16 @@
       ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
+    const REGIONS_META = [
+      { code: 'US', label: 'US — National Baseline', short: 'US Baseline' },
+      { code: 'NE', label: 'Northeast (NE)', short: 'Northeast' },
+      { code: 'SE', label: 'Southeast (SE)', short: 'Southeast' },
+      { code: 'MW', label: 'Midwest (MW)', short: 'Midwest' },
+      { code: 'SC', label: 'South Central (SC)', short: 'South Central' },
+      { code: 'MT', label: 'Mountain (MT)', short: 'Mountain' },
+      { code: 'PC', label: 'Pacific (PC)', short: 'Pacific' }
+    ];
+
     const FALLBACK_ITEMS = [
       { id: 1, material_name: '2x4x8 Southern Yellow Pine Stud', category: 'Framing & Posts', dimensions: '2" x 4" x 8\'', region: 'US', unit_price: 4.25, unit_type: 'bf', bf_per_unit: 5.33, source_name: 'The Home Depot', source_url: 'https://www.homedepot.com/', backup_url: 'https://www.lowes.com/', stock_status: 'in_stock' },
       { id: 2, material_name: '2x6x8 Southern Yellow Pine Board', category: 'Framing & Posts', dimensions: '2" x 6" x 8\'', region: 'SE', unit_price: 8.40, unit_type: 'bf', bf_per_unit: 8.00, source_name: "Lowe's", source_url: 'https://www.lowes.com/', backup_url: 'https://www.homedepot.com/', stock_status: 'in_stock' },
@@ -1265,6 +1372,50 @@
       if (el) el.classList.toggle('open');
     }
 
+    function renderRegionMapAndQuickPills() {
+      const counts = {};
+      catalogItems.forEach(item => {
+        const r = item.region || 'US';
+        counts[r] = (counts[r] || 0) + 1;
+      });
+
+      const quickEl = document.getElementById('region-quick-pills');
+      if (quickEl) {
+        quickEl.innerHTML = REGIONS_META.map(r => {
+          const isSel = selectedRegion === r.code;
+          const cnt = r.code === 'US' ? catalogItems.length : (counts[r.code] || 0);
+          return `<button type="button" class="region-pill ${isSel ? 'active' : ''}" onclick="selectRegion('${r.code}')">${escapeHtml(r.label)} (${cnt})</button>`;
+        }).join('');
+      }
+
+      const mapEl = document.getElementById('us-map-container');
+      if (mapEl) {
+        mapEl.innerHTML = `<div class="us-map-grid">${REGIONS_META.map(r => {
+          const isSel = selectedRegion === r.code;
+          const cnt = counts[r.code] || 0;
+          const cls = isSel ? 'selected' : (r.code !== 'US' && cnt > 0 ? 'has-data' : '');
+          const statusText = r.code === 'US'
+            ? `${catalogItems.length} total items`
+            : (cnt > 0 ? `${cnt} regional items` : 'Uses US baseline');
+          return `
+            <button type="button" class="map-region-btn ${cls}" onclick="selectRegion('${r.code}')">
+              <strong>${escapeHtml(r.short)} (${r.code})</strong>
+              <span>${statusText}</span>
+            </button>
+          `;
+        }).join('')}</div>`;
+      }
+
+      document.querySelectorAll('#region-pills .region-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.region === selectedRegion);
+      });
+    }
+
+    function selectRegion(code) {
+      selectedRegion = code || 'US';
+      onRegionOrFilterChange();
+    }
+
     function getVisiblePool() {
       const includeBaseline = document.getElementById('include-baseline-chk')?.checked ?? true;
       return catalogItems.filter(item => {
@@ -1280,6 +1431,7 @@
     function onRegionOrFilterChange() {
       const wrap = document.getElementById('baseline-toggle-wrap');
       if (wrap) wrap.style.display = selectedRegion === 'US' ? 'none' : 'inline-flex';
+      renderRegionMapAndQuickPills();
       renderPricesTable();
       populateEstimatorDropdown();
     }
@@ -1287,8 +1439,9 @@
     function renderPricesTable() {
       const search = (document.getElementById('item-search').value || '').trim().toLowerCase();
       const sortBy = document.getElementById('sort-select').value;
+      const meta = REGIONS_META.find(r => r.code === selectedRegion);
       document.getElementById('active-region-label').textContent =
-        `Viewing: ${selectedRegion === 'US' ? 'US — National Baseline' : selectedRegion}`;
+        `Viewing: ${meta ? meta.label : selectedRegion}`;
 
       let rows = getVisiblePool().filter(item =>
         !search ||
@@ -1659,16 +1812,14 @@
       } catch (err) {
         console.warn('Using fallback items:', err);
       }
+      renderRegionMapAndQuickPills();
       renderPricesTable();
       populateEstimatorDropdown();
     }
 
     document.querySelectorAll('#region-pills .region-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#region-pills .region-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedRegion = btn.dataset.region;
-        onRegionOrFilterChange();
+        selectRegion(btn.dataset.region);
       });
     });
 
@@ -1682,6 +1833,7 @@
       });
     });
 
+    renderRegionMapAndQuickPills();
     renderPricesTable();
     populateEstimatorDropdown();
     renderTakeoff();
