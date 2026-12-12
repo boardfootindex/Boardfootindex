@@ -53,6 +53,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 
   <style>
     :root {
@@ -483,8 +485,7 @@
     .state-path {
       fill: #e5e7eb;
       stroke: #ffffff;
-      stroke-width: 1.4;
-      stroke-linejoin: round;
+      stroke-width: 0.9;
       cursor: pointer;
       transition: fill 0.15s ease;
     }
@@ -500,15 +501,7 @@
     .state-path.selected {
       fill: #ea580c;
       stroke: #15211c;
-      stroke-width: 1.8;
-    }
-
-    .region-boundary {
-      fill: none;
-      stroke: #374151;
-      stroke-width: 1.5;
-      stroke-linejoin: round;
-      pointer-events: none;
+      stroke-width: 1.4;
     }
 
     .map-tooltip {
@@ -1096,7 +1089,7 @@
 
       <div class="map-wrapper" id="map-wrapper">
         <div class="map-legend">
-          <span>Click any region on the US map to filter prices &amp; takeoff items:</span>
+          <span>Click any state or region on the US map to filter prices &amp; takeoff items:</span>
           <div class="legend-items">
             <span><span class="legend-swatch" style="background: #ea580c; border-color: #15211c;"></span>Selected Region</span>
             <span><span class="legend-swatch" style="background: #fed7aa;"></span>Regional Data Live</span>
@@ -1331,97 +1324,27 @@
       PC: 'Pacific (PC)'
     };
 
-    /* Contiguous US Regional SVG Shapes */
-    const US_REGIONS_SVG = [
-      {
-        code: 'PC',
-        name: 'Pacific (WA, OR, CA)',
-        labelX: 112,
-        labelY: 265,
-        paths: [
-          'M 75,85 L 185,102 L 178,195 L 62,182 Z',
-          'M 62,182 L 178,195 L 165,295 L 55,275 Z',
-          'M 55,275 L 165,295 L 210,455 L 152,475 L 92,385 L 64,315 Z'
-        ]
-      },
-      {
-        code: 'MT',
-        name: 'Mountain (MT, ID, WY, NV, UT, CO, AZ, NM)',
-        labelX: 280,
-        labelY: 265,
-        paths: [
-          'M 185,102 L 355,122 L 348,205 L 245,192 L 235,235 L 178,195 Z',
-          'M 245,192 L 348,205 L 342,282 L 238,272 Z',
-          'M 165,295 L 238,272 L 256,375 L 210,455 Z',
-          'M 238,272 L 342,282 L 336,368 L 256,375 Z',
-          'M 342,282 L 455,290 L 452,374 L 336,368 Z',
-          'M 210,455 L 256,375 L 336,368 L 328,488 L 245,482 Z',
-          'M 336,368 L 452,374 L 448,492 L 375,490 L 368,425 L 328,422 Z'
-        ]
-      },
-      {
-        code: 'MW',
-        name: 'Midwest (ND, SD, NE, KS, MN, IA, MO, WI, IL, MI, IN, OH)',
-        labelX: 525,
-        labelY: 215,
-        paths: [
-          'M 355,122 L 478,132 L 475,198 L 348,205 Z',
-          'M 348,205 L 475,198 L 478,266 L 342,282 Z',
-          'M 342,282 L 478,266 L 492,332 L 455,332 L 455,290 L 342,282 Z',
-          'M 455,290 L 568,292 L 575,342 L 492,332 Z',
-          'M 478,132 L 565,138 L 592,205 L 542,225 L 515,205 L 475,198 Z',
-          'M 578,162 L 652,148 L 672,215 L 642,245 L 605,235 L 592,205 Z',
-          'M 475,198 L 542,225 L 548,292 L 478,266 Z',
-          'M 542,225 L 592,205 L 605,278 L 568,292 L 548,292 Z',
-          'M 605,235 L 642,245 L 645,305 L 605,308 Z',
-          'M 568,292 L 605,278 L 622,338 L 575,342 Z',
-          'M 605,278 L 668,272 L 672,328 L 622,338 Z'
-        ]
-      },
-      {
-        code: 'SC',
-        name: 'South Central (TX, OK, AR, LA)',
-        labelX: 485,
-        labelY: 410,
-        paths: [
-          'M 455,332 L 575,342 L 578,392 L 452,374 Z',
-          'M 575,342 L 635,345 L 648,402 L 578,392 Z',
-          'M 578,392 L 648,402 L 655,468 L 602,468 L 592,425 L 578,422 Z',
-          'M 448,374 L 578,392 L 578,422 L 592,425 L 542,522 L 485,495 L 448,445 Z'
-        ]
-      },
-      {
-        code: 'SE',
-        name: 'Southeast (KY, TN, MS, AL, GA, FL, SC, NC, VA, WV)',
-        labelX: 705,
-        labelY: 365,
-        paths: [
-          'M 622,338 L 718,322 L 755,295 L 725,342 L 648,358 Z',
-          'M 615,358 L 725,342 L 712,375 L 612,382 Z',
-          'M 612,382 L 652,378 L 655,468 L 612,468 Z',
-          'M 652,378 L 702,375 L 708,468 L 655,468 Z',
-          'M 702,375 L 768,368 L 748,438 L 708,428 Z',
-          'M 725,342 L 798,322 L 818,355 L 768,368 L 702,375 Z',
-          'M 708,428 L 748,438 L 798,528 L 765,535 L 732,465 L 708,462 Z',
-          'M 748,318 L 818,288 L 835,318 L 798,322 Z'
-        ]
-      },
-      {
-        code: 'NE',
-        name: 'Northeast (PA, NY, NJ, CT, RI, MA, VT, NH, ME)',
-        labelX: 815,
-        labelY: 185,
-        paths: [
-          'M 748,268 L 828,255 L 832,302 L 752,312 Z',
-          'M 765,212 L 838,195 L 845,255 L 828,255 L 748,268 Z',
-          'M 828,255 L 852,252 L 855,282 L 832,282 Z',
-          'M 838,195 L 865,190 L 868,238 L 845,242 Z',
-          'M 858,188 L 882,182 L 886,232 L 868,235 Z',
-          'M 862,235 L 902,225 L 905,245 L 868,248 Z',
-          'M 882,102 L 928,118 L 905,192 L 882,182 Z'
-        ]
-      }
-    ];
+    const STATE_TO_REGION = {
+      '02': 'PC', '15': 'PC', '53': 'PC', '41': 'PC', '06': 'PC',
+      '30': 'MT', '16': 'MT', '56': 'MT', '32': 'MT', '49': 'MT', '08': 'MT', '04': 'MT', '35': 'MT',
+      '38': 'MW', '46': 'MW', '31': 'MW', '20': 'MW', '27': 'MW', '19': 'MW', '29': 'MW', '55': 'MW', '17': 'MW', '26': 'MW', '18': 'MW', '39': 'MW',
+      '40': 'SC', '48': 'SC', '05': 'SC', '22': 'SC',
+      '21': 'SE', '47': 'SE', '28': 'SE', '01': 'SE', '13': 'SE', '12': 'SE', '45': 'SE', '37': 'SE', '51': 'SE', '54': 'SE', '10': 'SE', '24': 'SE',
+      '42': 'NE', '36': 'NE', '34': 'NE', '09': 'NE', '44': 'NE', '25': 'NE', '50': 'NE', '33': 'NE', '23': 'NE'
+    };
+
+    const STATE_NAMES = {
+      '01': 'Alabama', '02': 'Alaska', '04': 'Arizona', '05': 'Arkansas', '06': 'California',
+      '08': 'Colorado', '09': 'Connecticut', '10': 'Delaware', '12': 'Florida', '13': 'Georgia',
+      '15': 'Hawaii', '16': 'Idaho', '17': 'Illinois', '18': 'Indiana', '19': 'Iowa',
+      '20': 'Kansas', '21': 'Kentucky', '22': 'Louisiana', '23': 'Maine', '24': 'Maryland',
+      '25': 'Massachusetts', '26': 'Michigan', '27': 'Minnesota', '28': 'Mississippi', '29': 'Missouri',
+      '30': 'Montana', '31': 'Nebraska', '32': 'Nevada', '33': 'New Hampshire', '34': 'New Jersey',
+      '35': 'New Mexico', '36': 'New York', '37': 'North Carolina', '38': 'North Dakota', '39': 'Ohio',
+      '40': 'Oklahoma', '41': 'Oregon', '42': 'Pennsylvania', '44': 'Rhode Island', '45': 'South Carolina',
+      '46': 'South Dakota', '47': 'Tennessee', '48': 'Texas', '49': 'Utah', '50': 'Vermont',
+      '51': 'Virginia', '53': 'Washington', '54': 'West Virginia', '55': 'Wisconsin', '56': 'Wyoming'
+    };
 
     const FALLBACK_ITEMS = [
       { id: 1, material_name: '2x4x8 Southern Yellow Pine Stud', category: 'Framing & Posts', dimensions: '2" x 4" x 8\'', region: 'US', unit_price: 4.25, unit_type: 'bf', bf_per_unit: 5.33, source_name: 'The Home Depot', source_url: 'https://www.homedepot.com/', backup_url: 'https://www.lowes.com/', stock_status: 'in_stock' },
@@ -1437,6 +1360,7 @@
     let selectedCategory = 'All';
     let takeoffEntries = [];
     let wastePct = 10;
+    let usTopology = null;
 
     function normalizeRegion(val) {
       const clean = String(val || 'US').trim().toUpperCase();
@@ -1492,62 +1416,79 @@
       if (el) el.classList.toggle('open');
     }
 
-    function renderSvgUsMap() {
-      const container = document.getElementById('us-map-container');
-      if (!container) return;
-
+    function getRegionCounts() {
       const counts = {};
       catalogItems.forEach(item => {
         const r = normalizeRegion(item.region);
         counts[r] = (counts[r] || 0) + 1;
       });
+      return counts;
+    }
 
-      const groupsMarkup = US_REGIONS_SVG.map(reg => {
-        const hasData = (counts[reg.code] || 0) > 0;
-        const isSel = selectedRegion === reg.code;
-        const cls = ['state-path', hasData ? 'has-data' : '', isSel ? 'selected' : ''].filter(Boolean).join(' ');
-        const cntText = `${counts[reg.code] || 0} regional items`;
-        const pathsHtml = reg.paths.map(d => `<path class="${cls}" d="${d}" />`).join('');
-        const outlineHtml = reg.paths.map(d => `<path class="region-boundary" d="${d}" />`).join('');
+    async function renderUsMap() {
+      const container = document.getElementById('us-map-container');
+      if (!container || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
 
-        return `
-          <g class="map-zone-group" data-region="${reg.code}" data-label="${escapeHtml(reg.name)}" data-count="${cntText}" onclick="selectRegion('${reg.code}')">
-            ${pathsHtml}
-            ${outlineHtml}
-            <text x="${reg.labelX}" y="${reg.labelY}" text-anchor="middle" fill="#15211c" font-size="15" font-weight="700" pointer-events="none">${reg.code}</text>
-          </g>
-        `;
-      }).join('');
+      if (!usTopology) {
+        try {
+          usTopology = await d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json');
+        } catch (err) {
+          container.innerHTML = '<p style="text-align:center; color:var(--ink-secondary); padding:16px;">Use the region buttons below to switch lumber pricing regions.</p>';
+          return;
+        }
+      }
 
-      container.innerHTML = `
-        <svg viewBox="0 0 960 560" role="img" aria-label="Interactive US Lumber Pricing Regions Map">
-          <rect x="12" y="12" width="936" height="536" rx="14" fill="#f7f4ee" stroke="#dfd8ca" stroke-width="1.5" />
-          ${groupsMarkup}
-        </svg>
-      `;
+      const counts = getRegionCounts();
+      const features = topojson.feature(usTopology, usTopology.objects.states).features
+        .filter(f => STATE_TO_REGION[String(f.id).padStart(2, '0')]);
 
+      const width = 960;
+      const height = 540;
+      const projection = d3.geoAlbersUsa().scale(1160).translate([width / 2, height / 2]);
+      const pathGen = d3.geoPath().projection(projection);
+
+      container.innerHTML = '';
+      const svg = d3.select(container).append('svg').attr('viewBox', `0 0 ${width} ${height}`);
       const tooltip = document.getElementById('map-tooltip');
-      container.querySelectorAll('.map-zone-group').forEach(g => {
-        const paths = g.querySelectorAll('.state-path');
-        const code = g.dataset.region;
-        g.addEventListener('mouseenter', () => {
-          if (selectedRegion !== code) paths.forEach(p => p.classList.add('region-hover'));
-          if (tooltip) {
-            tooltip.textContent = `${g.dataset.label} · ${g.dataset.count}`;
+
+      svg.selectAll('path')
+        .data(features)
+        .enter()
+        .append('path')
+        .attr('d', pathGen)
+        .attr('class', d => {
+          const fips = String(d.id).padStart(2, '0');
+          const reg = STATE_TO_REGION[fips];
+          const hasData = (counts[reg] || 0) > 0;
+          const isSel = selectedRegion === reg;
+          return ['state-path', hasData ? 'has-data' : '', isSel ? 'selected' : ''].filter(Boolean).join(' ');
+        })
+        .on('click', (_, d) => {
+          const fips = String(d.id).padStart(2, '0');
+          const reg = STATE_TO_REGION[fips];
+          if (reg) selectRegion(reg);
+        })
+        .on('mouseenter', function (_, d) {
+          const fips = String(d.id).padStart(2, '0');
+          const reg = STATE_TO_REGION[fips];
+          if (selectedRegion !== reg) d3.select(this).classed('region-hover', true);
+          if (tooltip && reg) {
+            const stateName = STATE_NAMES[fips] || fips;
+            const cnt = counts[reg] || 0;
+            tooltip.textContent = `${stateName} (${reg}) · ${cnt > 0 ? `${cnt} regional items` : 'US baseline'}`;
             tooltip.style.opacity = '1';
           }
-        });
-        g.addEventListener('mousemove', e => {
+        })
+        .on('mousemove', event => {
           if (tooltip) {
-            tooltip.style.left = `${e.clientX + 12}px`;
-            tooltip.style.top = `${e.clientY + 12}px`;
+            tooltip.style.left = `${event.clientX + 12}px`;
+            tooltip.style.top = `${event.clientY + 12}px`;
           }
-        });
-        g.addEventListener('mouseleave', () => {
-          paths.forEach(p => p.classList.remove('region-hover'));
+        })
+        .on('mouseleave', function () {
+          d3.select(this).classed('region-hover', false);
           if (tooltip) tooltip.style.opacity = '0';
         });
-      });
 
       document.querySelectorAll('#region-pills .region-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.region === selectedRegion);
@@ -1574,7 +1515,7 @@
     function onRegionOrFilterChange() {
       const wrap = document.getElementById('baseline-toggle-wrap');
       if (wrap) wrap.style.display = selectedRegion === 'US' ? 'none' : 'inline-flex';
-      renderSvgUsMap();
+      renderUsMap();
       renderPricesTable();
       populateEstimatorDropdown();
     }
@@ -1954,7 +1895,7 @@
       } catch (err) {
         console.warn('Using fallback items:', err);
       }
-      renderSvgUsMap();
+      renderUsMap();
       renderPricesTable();
       populateEstimatorDropdown();
     }
@@ -1975,7 +1916,7 @@
       });
     });
 
-    renderSvgUsMap();
+    renderUsMap();
     renderPricesTable();
     populateEstimatorDropdown();
     renderTakeoff();
