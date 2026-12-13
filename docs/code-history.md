@@ -1,5 +1,27 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-12 — Tighten Decoy & Outlier Guardrails (`scripts/update-prices.mjs`, Issue #1)
+
+### Scope
+- **In-Scope:** [scripts/update-prices.mjs](../scripts/update-prices.mjs) (decoy price filtering, category sanity bounds, multiplier bounds, `outlier_flagged` reporting/flagging, and `select("*")` schema-safe fetch) and [docs/code-history.md](./code-history.md).
+- **Standing Rules Applied:** [ANTIGRAVITY.md](../ANTIGRAVITY.md) (strict scoping, inspect existing files/schemas first, preserve weekly schedule and rate-limit/decoy guardrails, no live scrape / no Supabase mutations).
+
+### What Changed & Why
+1. **Baseline-aware decoy filtering (`BLOCKED_DECOY_PRICES`, `DECOY_BASELINE_TOLERANCE_PCT`, `isBlockedDecoyPrice`, `isValidPriceCandidate`):**
+   - **Why:** Recurring false-positive promo/banner/shipping thresholds (`5`, `10`, `45`, `99`, `100`, `299`) must stay blocked while avoiding false rejection when an item's existing verified positive baseline legitimately sits right at one of those values (e.g., a `$44.50` sheet updating to `$45.00`).
+   - **Change:** Preserved `BLOCKED_DECOY_PRICES = new Set([5, 10, 45, 99, 100, 299])` and added `isBlockedDecoyPrice(num, currentPrice)` with a strict `±5%` (`DECOY_BASELINE_TOLERANCE_PCT = 0.05`) tolerance against a positive `currentPrice`, passing `currentPrice` through `extractJsonLdPrices`, `extractEmbeddedScriptPrices`, and `extractHtmlTextPrices`.
+2. **Tight multiplier + category min/max sanity bounds & `outlier_flagged` (`OUTLIER_MIN_MULTIPLIER`, `OUTLIER_MAX_MULTIPLIER`, `CATEGORY_PRICE_BOUNDS`, `DEFAULT_PRICE_BOUNDS`, `getCategoryPriceBounds`, `selectBestPrice`, `processRow`):**
+   - **Why:** Previously, rows without a positive baseline fell back to a wide `$1–$2000` range, allowing promo fragments or multi-unit pallet/bundle prices to overwrite `unit_price`, and outliers were not flagged in `outlier_flagged`.
+   - **Change:** Named `OUTLIER_MIN_MULTIPLIER = 0.65` and `OUTLIER_MAX_MULTIPLIER = 1.5`, added `CATEGORY_PRICE_BOUNDS` (with `DEFAULT_PRICE_BOUNDS = { min: 2, max: 450 }`), switched `main()` to `.select("*")` so `category` (and `outlier_flagged` when present on the table) are available safely, updated `selectBestPrice` to enforce both category and `0.65x–1.50x` bounds with an explicit rejection `reason`, renamed `report.outliers` to `report.outlier_flagged`, updated `$GITHUB_STEP_SUMMARY` and console logs, and guarded optional Supabase `outlier_flagged` flag updates (`true` on outlier without overwriting `unit_price`; `false` on valid update) behind `Object.prototype.hasOwnProperty.call(row, "outlier_flagged")`.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- Rate-limit and reliability settings in `scripts/update-prices.mjs`: `CONCURRENCY = 1`, `REQUEST_DELAY_MS = 1200`, `REQUEST_TIMEOUT_MS = 30000`, `MAX_RETRIES = 2`, `isRetryableError` (`429`/timeout/5xx retries), `calculateNominalPricePerBf` (nominal `$/BF` recalculation), `updated_at` stamping, `sendWebhookIfNeeded`, and `$GITHUB_STEP_SUMMARY` generation.
+- `.github/workflows/update-prices.yml` (weekly Monday cron schedule untouched).
+- `index.html`, `georgia/index.html`, and all other frontend/static files.
+- Live Supabase data and ScraperAPI credits (no live scrape executed).
+
+---
+
 ## 2026-12-12 — Fix Board-Foot Calculation, Unit Labels, and Category Filters (`index.html`)
 
 ### Scope

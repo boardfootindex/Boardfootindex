@@ -14,6 +14,21 @@ const MAX_RETRIES = 2;
 
 // Recurring site/promo/shipping decoys seen across retailer HTML/JSON-LD
 const BLOCKED_DECOY_PRICES = new Set([5, 10, 45, 99, 100, 299]);
+const DECOY_BASELINE_TOLERANCE_PCT = 0.05; // Allow decoy value only within +/-5% of a verified positive baseline
+const OUTLIER_MIN_MULTIPLIER = 0.65;
+const OUTLIER_MAX_MULTIPLIER = 1.5;
+
+// Sensible retail unit-price sanity bounds by category (blocks promo fragments & pallet/bundle prices)
+const CATEGORY_PRICE_BOUNDS = {
+  "framing & posts": { min: 2, max: 120 },
+  "headers & beams": { min: 15, max: 450 },
+  "sheathing & subfloor": { min: 8, max: 140 },
+  "cabinet plywood & sheet": { min: 12, max: 220 },
+  "cabinet plywood": { min: 12, max: 220 },
+  "trim & paneling": { min: 2, max: 150 },
+  "hardwood lumber": { min: 2, max: 180 },
+};
+const DEFAULT_PRICE_BOUNDS = { min: 2, max: 450 };
 
 if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
   console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
@@ -24,7 +39,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
 const report = {
   updated: [],
-  outliers: [],
+  outlier_flagged: [],
   outOfStock: [],
   unparsed: [],
   urlAudits: [],
@@ -52,8 +67,33 @@ function extractTitle(html = "") {
   return match ? match[1].replace(/\s+/g, " ").trim() : "";
 }
 
-function isValidPriceCandidate(num) {
-  return Number.isFinite(num) && num >= 1 && num <= 2000 && !BLOCKED_DECOY_PRICES.has(num);
+function getCategoryPriceBounds(category = "") {
+  const key = String(category || "").trim().toLowerCase();
+  return CATEGORY_PRICE_BOUNDS[key] || DEFAULT_PRICE_BOUNDS;
+}
+
+function isBlockedDecoyPrice(num, currentPrice = null) {
+  if (!Number.isFinite(num)) return true;
+  const rounded = Number(num.toFixed(2));
+  if (!BLOCKED_DECOY_PRICES.has(rounded)) return false;
+
+  const baseline = Number(currentPrice);
+  if (Number.isFinite(baseline) && baseline > 0) {
+    const variance = Math.abs(rounded - baseline) / baseline;
+    if (variance <= DECOY_BASELINE_TOLERANCE_PCT) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isValidPriceCandidate(num, currentPrice = null) {
+  return (
+    Number.isFinite(num) &&
+    num >= 1 &&
+    num <= 2000 &&
+    !isBlockedDecoyPrice(num, currentPrice)
+  );
 }
 
 function calculateNominalPricePerBf(unitPrice, dimensions = "", pricingUnit = "", materialName = "") {
@@ -113,7 +153,7 @@ function detectOutOfStock(html = "") {
   return null;
 }
 
-function extractJsonLdPrices(html = "") {
+function extractJsonLdPrices(html = "", currentPrice = null) {
   const prices = [];
   const scriptMatches = [
     ...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi),
@@ -136,7 +176,7 @@ function extractJsonLdPrices(html = "") {
         for (const key of ["price", "lowPrice", "highPrice"]) {
           if (current[key] !== undefined && current[key] !== null) {
             const num = Number.parseFloat(String(current[key]).replace(/[^0-9.]/g, ""));
-            if (isValidPriceCandidate(num)) {
+            if (isValidPriceCandidate(num, currentPrice)) {
               prices.push(num);
             }
           }
@@ -153,7 +193,7 @@ function extractJsonLdPrices(html = "") {
   return prices;
 }
 
-function extractEmbeddedScriptPrices(html = "") {
+function extractEmbeddedScriptPrices(html = "", currentPrice = null) {
   const prices = [];
   const scriptMatches = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 
@@ -166,7 +206,7 @@ function extractEmbeddedScriptPrices(html = "") {
 
     for (const match of content.matchAll(priceKeyRegex)) {
       const num = Number.parseFloat(match[1]);
-      if (isValidPriceCandidate(num)) {
+      if (isValidPriceCandidate(num, currentPrice)) {
         prices.push(num);
       }
     }
@@ -175,7 +215,7 @@ function extractEmbeddedScriptPrices(html = "") {
   return prices;
 }
 
-function extractHtmlTextPrices(html = "") {
+function extractHtmlTextPrices(html = "", currentPrice = null) {
   const cleanedHtml = html
     .replace(/<(del|s|strike)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
@@ -194,7 +234,7 @@ function extractHtmlTextPrices(html = "") {
 
   for (const match of matches) {
     const val = Number.parseFloat(match[1].replace(/,/g, ""));
-    if (!isValidPriceCandidate(val)) continue;
+    if (!isValidPriceCandidate(val, currentPrice)) continue;
 
     const start = Math.max(0, (match.index ?? 0) - 40);
     const end = Math.min(text.length, (match.index ?? 0) + match[0].length + 40);
@@ -208,55 +248,60 @@ function extractHtmlTextPrices(html = "") {
   return candidates;
 }
 
-function selectBestPrice(candidates, currentPrice) {
+function selectBestPrice(candidates, currentPrice, category = "") {
   if (!candidates || candidates.length === 0) {
     return { status: "unparsed", price: null };
   }
 
+  const bounds = getCategoryPriceBounds(category);
   const numericCurrent = Number(currentPrice);
-  if (Number.isFinite(numericCurrent) && numericCurrent > 0) {
-    const withinRange = candidates.filter(
-      (p) => p >= numericCurrent * 0.65 && p <= numericCurrent * 1.5
-    );
-    if (withinRange.length > 0) {
-      return { status: "ok", price: withinRange[0] };
-    }
-    return {
-      status: "outlier",
-      price: null,
-      candidate: candidates[0],
-    };
+  const hasBaseline = Number.isFinite(numericCurrent) && numericCurrent > 0;
+  const minAllowed = hasBaseline ? numericCurrent * OUTLIER_MIN_MULTIPLIER : bounds.min;
+  const maxAllowed = hasBaseline ? numericCurrent * OUTLIER_MAX_MULTIPLIER : bounds.max;
+
+  const valid = candidates.filter((p) => {
+    if (p < bounds.min || p > bounds.max) return false;
+    if (hasBaseline && (p < minAllowed || p > maxAllowed)) return false;
+    return true;
+  });
+
+  if (valid.length > 0) {
+    return { status: "ok", price: valid[0] };
   }
 
-  return { status: "ok", price: candidates[0] };
+  const candidate = candidates[0];
+  const reason =
+    candidate < bounds.min || candidate > bounds.max
+      ? `outside category bounds ($${bounds.min}–$${bounds.max})`
+      : `outside ${OUTLIER_MIN_MULTIPLIER}x–${OUTLIER_MAX_MULTIPLIER.toFixed(2)}x baseline ($${minAllowed.toFixed(2)}–$${maxAllowed.toFixed(2)})`;
+
+  return {
+    status: "outlier",
+    price: null,
+    candidate,
+    reason,
+  };
 }
 
-function extractPriceFromHtml(html, currentPrice) {
-  const jsonLdCandidates = extractJsonLdPrices(html);
-  if (jsonLdCandidates.length > 0) {
-    const jsonPick = selectBestPrice(jsonLdCandidates, currentPrice);
-    if (jsonPick.status === "ok") return jsonPick;
-  }
+function extractPriceFromHtml(html, currentPrice, category = "") {
+  const jsonLdCandidates = extractJsonLdPrices(html, currentPrice);
+  const jsonPick = selectBestPrice(jsonLdCandidates, currentPrice, category);
+  if (jsonPick.status === "ok") return jsonPick;
 
-  const scriptCandidates = extractEmbeddedScriptPrices(html);
-  if (scriptCandidates.length > 0) {
-    const scriptPick = selectBestPrice(scriptCandidates, currentPrice);
-    if (scriptPick.status === "ok") return scriptPick;
-  }
+  const scriptCandidates = extractEmbeddedScriptPrices(html, currentPrice);
+  const scriptPick = selectBestPrice(scriptCandidates, currentPrice, category);
+  if (scriptPick.status === "ok") return scriptPick;
 
-  const textCandidates = extractHtmlTextPrices(html);
-  const textPick = selectBestPrice(textCandidates, currentPrice);
+  const textCandidates = extractHtmlTextPrices(html, currentPrice);
+  const textPick = selectBestPrice(textCandidates, currentPrice, category);
   if (textPick.status === "ok") return textPick;
 
-  const firstOutlier =
-    jsonLdCandidates[0] ?? scriptCandidates[0] ?? textCandidates[0] ?? null;
+  const firstOutlierPick = [jsonPick, scriptPick, textPick].find(
+    (pick) => pick.status === "outlier"
+  );
 
-  if (firstOutlier !== null) {
-    return {
-      status: "outlier",
-      price: null,
-      candidate: firstOutlier,
-    };
+  if (firstOutlierPick) {
+    return firstOutlierPick;
   }
 
   return { status: "unparsed", price: null };
@@ -342,11 +387,11 @@ async function evaluateUrlCandidate(url, row) {
     return { status: "out_of_stock", reason: oosReason, title };
   }
 
-  let parsed = extractPriceFromHtml(html, row.unit_price);
+  let parsed = extractPriceFromHtml(html, row.unit_price, row.category);
   if (parsed.status === "unparsed" && SCRAPER_API_KEY && ENABLE_JS_RENDER_FALLBACK) {
     html = await fetchPageHtml(url, true);
     title = extractTitle(html);
-    parsed = extractPriceFromHtml(html, row.unit_price);
+    parsed = extractPriceFromHtml(html, row.unit_price, row.category);
   }
 
   return { ...parsed, title };
@@ -420,6 +465,9 @@ async function processRow(row) {
           ? "Primary listing out of stock — priced via backup store"
           : null,
       };
+      if (Object.prototype.hasOwnProperty.call(row, "outlier_flagged")) {
+        patch.outlier_flagged = false;
+      }
 
       const { error: updateError } = await supabase
         .from("lumber_prices")
@@ -453,15 +501,29 @@ async function processRow(row) {
         })
         .eq("id", row.id);
     } else if (result.status === "outlier") {
-      report.outliers.push({
+      if (Object.prototype.hasOwnProperty.call(row, "outlier_flagged")) {
+        const { error: flagError } = await supabase
+          .from("lumber_prices")
+          .update({
+            outlier_flagged: true,
+            updated_at: nowIso,
+          })
+          .eq("id", row.id);
+        if (flagError) {
+          console.log(`⚠ Could not set outlier_flagged for ${label}: ${flagError.message}`);
+        }
+      }
+      report.outlier_flagged.push({
         id: row.id,
         state: row.state,
+        category: row.category || "Uncategorized",
         material: row.material_name,
         currentPrice: row.unit_price,
         candidatePrice: result.candidate,
+        reason: result.reason || "outside allowed bounds",
       });
       console.log(
-        `⚠ Outlier rejected for ${label}: candidate $${result.candidate} vs current $${row.unit_price} (keeping $${row.unit_price})`
+        `⚠ Outlier flagged for ${label}: candidate $${result.candidate} vs current $${row.unit_price ?? "N/A"} (${result.reason || "outside allowed bounds"}) — keeping $${row.unit_price ?? "N/A"}`
       );
     } else {
       report.unparsed.push({
@@ -531,7 +593,7 @@ function writeStepSummary() {
     "| --- | ---: |",
     `| Updated (with Nominal $/BF & Timestamp) | ${report.updated.length} |`,
     `| Out of Stock Detected | ${report.outOfStock.length} |`,
-    `| Outliers Rejected (Kept Current) | ${report.outliers.length} |`,
+    `| Outliers Flagged (Kept Current) | ${report.outlier_flagged.length} |`,
     `| Unparsed (Kept Current) | ${report.unparsed.length} |`,
     `| URL / Title Audits Needed | ${report.urlAudits.length} |`,
     `| Fetch / DB Errors | ${report.failed.length} |`,
@@ -548,11 +610,11 @@ function writeStepSummary() {
     lines.push("");
   }
 
-  if (report.outliers.length > 0) {
-    lines.push("### Outlier Prices Rejected", "");
-    for (const item of report.outliers) {
+  if (report.outlier_flagged.length > 0) {
+    lines.push("### Outlier Prices Flagged (`outlier_flagged`)", "");
+    for (const item of report.outlier_flagged) {
       lines.push(
-        `- **${item.material}** (${item.state || "US"}): kept **$${item.currentPrice}**, ignored candidate **$${item.candidatePrice}**`
+        `- **${item.material}** (${item.state || "US"}, ${item.category}): kept **$${item.currentPrice ?? "N/A"}**, flagged candidate **$${item.candidatePrice}** — *${item.reason}*`
       );
     }
     lines.push("");
@@ -583,7 +645,7 @@ async function main() {
   console.log("Fetching lumber catalog from Supabase...");
   const { data: rows, error } = await supabase
     .from("lumber_prices")
-    .select("id, state, material_name, dimensions, unit_price, pricing_unit, source_url, backup_url")
+    .select("*")
     .order("state", { ascending: true })
     .order("material_name", { ascending: true });
 
@@ -600,7 +662,7 @@ async function main() {
   writeStepSummary();
 
   console.log(
-    `Done. Updated: ${report.updated.length}, OOS: ${report.outOfStock.length}, Outliers: ${report.outliers.length}, Unparsed: ${report.unparsed.length}, Audits: ${report.urlAudits.length}, Failed: ${report.failed.length}`
+    `Done. Updated: ${report.updated.length}, OOS: ${report.outOfStock.length}, Outlier Flagged: ${report.outlier_flagged.length}, Unparsed: ${report.unparsed.length}, Audits: ${report.urlAudits.length}, Failed: ${report.failed.length}`
   );
 }
 
