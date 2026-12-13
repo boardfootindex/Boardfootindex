@@ -1120,8 +1120,9 @@
             <button type="button" class="cat-pill" data-cat="Framing & Posts">Framing &amp; Posts</button>
             <button type="button" class="cat-pill" data-cat="Headers & Beams">Headers &amp; Beams</button>
             <button type="button" class="cat-pill" data-cat="Sheathing & Subfloor">Sheathing &amp; Subfloor</button>
-            <button type="button" class="cat-pill" data-cat="Cabinet Plywood">Cabinet Plywood</button>
+            <button type="button" class="cat-pill" data-cat="Cabinet Plywood & Sheet">Cabinet Plywood &amp; Sheet</button>
             <button type="button" class="cat-pill" data-cat="Trim & Paneling">Trim &amp; Paneling</button>
+            <button type="button" class="cat-pill" data-cat="Hardwood Lumber">Hardwood Lumber</button>
           </div>
 
           <div class="search-sort-group">
@@ -1405,10 +1406,123 @@
       return 0;
     }
 
+    const PREFERRED_CATEGORY_ORDER = [
+      'Framing & Posts',
+      'Headers & Beams',
+      'Sheathing & Subfloor',
+      'Cabinet Plywood & Sheet',
+      'Cabinet Plywood',
+      'Trim & Paneling',
+      'Hardwood Lumber'
+    ];
+
+    function normalizeCategoryKey(cat) {
+      const clean = String(cat || '').trim().toLowerCase();
+      if (clean === 'cabinet plywood' || clean === 'cabinet plywood & sheet') {
+        return 'cabinet plywood & sheet';
+      }
+      return clean;
+    }
+
+    function isSheetGood(item) {
+      if (!item) return false;
+      const cat = String(item.category || '').toLowerCase();
+      if (/plywood|sheathing|subfloor|sheet/.test(cat)) return true;
+      const name = String(item.material_name || '').toLowerCase();
+      if (/\b(plywood|osb|mdf|subfloor|sheathing|panel)\b/.test(name)) return true;
+      const unit = String(item.pricing_unit || item.unit_type || '').trim().toLowerCase();
+      if ((unit === 'sheet' || unit === 'per_sheet') && parseDimensionsToBf(item.dimensions) <= 0) return true;
+      return false;
+    }
+
+    function parseDimPart(part) {
+      const clean = String(part || '')
+        .trim()
+        .replace(/["'′″]/g, '')
+        .replace(/\b(?:in|inch|inches|ft|feet|foot)\b/gi, '')
+        .trim();
+      if (!clean) return NaN;
+
+      const mixed = clean.match(/^(\d+)\s*[-\s]\s*(\d+)\s*\/\s*(\d+)$/);
+      if (mixed) {
+        const den = Number(mixed[3]);
+        return den > 0 ? Number(mixed[1]) + Number(mixed[2]) / den : NaN;
+      }
+
+      const frac = clean.match(/^(\d+)\s*\/\s*(\d+)$/);
+      if (frac) {
+        const den = Number(frac[2]);
+        return den > 0 ? Number(frac[1]) / den : NaN;
+      }
+
+      if (/^\d+(?:\.\d+)?$/.test(clean)) {
+        return Number(clean);
+      }
+
+      return NaN;
+    }
+
+    function parseDimensionsToBf(dimensions) {
+      const dim = String(dimensions || '').replace(/\([^)]*\)/g, ' ').trim();
+      if (!dim) return 0;
+
+      const parts = dim.split(/\s*[x×]\s*/i);
+      if (parts.length !== 3) return 0;
+
+      const thicknessIn = parseDimPart(parts[0]);
+      const widthIn = parseDimPart(parts[1]);
+      let lengthFt = parseDimPart(parts[2]);
+
+      if (
+        !Number.isFinite(thicknessIn) || thicknessIn <= 0 ||
+        !Number.isFinite(widthIn) || widthIn <= 0 ||
+        !Number.isFinite(lengthFt) || lengthFt <= 0
+      ) {
+        return 0;
+      }
+
+      const lenPart = parts[2];
+      if ((/["″]|\bin(?:ch(?:es)?)?\b/i.test(lenPart)) && !(/['′]|\b(?:ft|feet|foot)\b/i.test(lenPart))) {
+        lengthFt = lengthFt / 12;
+      }
+
+      return (thicknessIn * widthIn * lengthFt) / 12;
+    }
+
+    function isDirectPerBf(item) {
+      if (!item || isSheetGood(item)) return false;
+      const pricingUnit = String(item.pricing_unit || '').trim().toLowerCase();
+      const unitType = String(item.unit_type || '').trim().toLowerCase();
+      if (
+        /^(per_?bf|board_?foot|board_?feet|\$\/bf)$/.test(pricingUnit) ||
+        /^(per_?bf|board_?foot|board_?feet|\$\/bf)$/.test(unitType)
+      ) {
+        return true;
+      }
+      const hasPieceBf =
+        Number(item.bf_per_unit) > 0 ||
+        Number(item.board_feet) > 0 ||
+        parseDimensionsToBf(item.dimensions) > 0;
+      if (!hasPieceBf && (pricingUnit === 'bf' || unitType === 'bf')) return true;
+      const cat = String(item.category || '').toLowerCase();
+      const cleanDims = String(item.dimensions || '').replace(/\([^)]*\)/g, ' ');
+      if (!hasPieceBf && cat.includes('hardwood') && /\b(?:[4-9]|1[0-6])\/4\b/.test(cleanDims)) {
+        return true;
+      }
+      return false;
+    }
+
     function getItemBf(item) {
-      const raw = item.bf_per_unit ?? item.board_feet ?? 0;
-      const num = Number(raw);
-      return Number.isFinite(num) ? num : 0;
+      if (!item || isSheetGood(item)) return 0;
+      const raw = item.bf_per_unit ?? item.board_feet;
+      if (raw !== undefined && raw !== null && raw !== '') {
+        const num = Number(raw);
+        if (Number.isFinite(num) && num > 0) return num;
+      }
+      const parsed = parseDimensionsToBf(item.dimensions);
+      if (parsed > 0) return parsed;
+      if (isDirectPerBf(item)) return 1;
+      return 0;
     }
 
     function toggleDrawer(id) {
@@ -1500,16 +1614,70 @@
       onRegionOrFilterChange();
     }
 
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      if (!container) return;
+
+      const uniqueMap = new Map();
+      catalogItems.forEach(item => {
+        const rawCat = String(item.category || '').trim();
+        if (!rawCat) return;
+        const key = normalizeCategoryKey(rawCat);
+        if (!uniqueMap.has(key)) {
+          uniqueMap.set(key, rawCat);
+        } else if (rawCat.length > uniqueMap.get(key).length) {
+          uniqueMap.set(key, rawCat);
+        }
+      });
+
+      const categories = Array.from(uniqueMap.values()).sort((a, b) => {
+        const idxA = PREFERRED_CATEGORY_ORDER.findIndex(c => normalizeCategoryKey(c) === normalizeCategoryKey(a));
+        const idxB = PREFERRED_CATEGORY_ORDER.findIndex(c => normalizeCategoryKey(c) === normalizeCategoryKey(b));
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return -1;
+        if (idxB !== -1) return 1;
+        return a.localeCompare(b);
+      });
+
+      const selectedKey = normalizeCategoryKey(selectedCategory);
+      if (selectedCategory !== 'All' && !uniqueMap.has(selectedKey)) {
+        selectedCategory = 'All';
+      }
+
+      const activeKey = normalizeCategoryKey(selectedCategory);
+      const buttons = [
+        `<button type="button" class="cat-pill${selectedCategory === 'All' ? ' active' : ''}" data-cat="All">All</button>`,
+        ...categories.map(cat => {
+          const isActive = selectedCategory !== 'All' && normalizeCategoryKey(cat) === activeKey;
+          return `<button type="button" class="cat-pill${isActive ? ' active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        })
+      ];
+      container.innerHTML = buttons.join('');
+    }
+
     function getVisiblePool() {
       const includeBaseline = document.getElementById('include-baseline-chk')?.checked ?? true;
+      const selectedCatKey = normalizeCategoryKey(selectedCategory);
       return catalogItems.filter(item => {
         const itemRegion = normalizeRegion(item.region);
         const regionMatch = selectedRegion === 'US'
           ? true
           : (itemRegion === selectedRegion || (includeBaseline && itemRegion === 'US'));
-        const catMatch = selectedCategory === 'All' || item.category === selectedCategory;
+        const catMatch = selectedCategory === 'All' || normalizeCategoryKey(item.category) === selectedCatKey;
         return regionMatch && catMatch;
       });
+    }
+
+    function getEstimatorPool() {
+      const includeBaseline = document.getElementById('include-baseline-chk')?.checked ?? true;
+      const validItems = catalogItems.filter(item => getItemPrice(item) > 0);
+      const regionItems = validItems.filter(item => {
+        const itemRegion = normalizeRegion(item.region);
+        return selectedRegion === 'US'
+          ? true
+          : (itemRegion === selectedRegion || (includeBaseline && itemRegion === 'US'));
+      });
+      return regionItems.length > 0 ? regionItems : validItems;
     }
 
     function onRegionOrFilterChange() {
@@ -1545,8 +1713,25 @@
 
       tbody.innerHTML = rows.map(item => {
         const priceNum = getItemPrice(item);
+        const sheet = isSheetGood(item);
+        const directBf = isDirectPerBf(item);
         const bfNum = getItemBf(item);
-        const bfText = item.unit_type === 'sheet' || bfNum <= 0 ? 'Per Sheet' : `$${(priceNum / bfNum).toFixed(2)}/BF`;
+        const storedBfPrice = Number(item.price_per_board_foot);
+        const priceText = priceNum <= 0 ? 'Quote / Pending' : `$${priceNum.toFixed(2)}`;
+        let bfText;
+        if (priceNum <= 0) {
+          bfText = 'Quote / Pending';
+        } else if (sheet) {
+          bfText = 'Per Sheet';
+        } else if (directBf) {
+          bfText = `$${priceNum.toFixed(2)}/BF`;
+        } else if (bfNum > 0) {
+          bfText = `$${(priceNum / bfNum).toFixed(2)}/BF`;
+        } else if (Number.isFinite(storedBfPrice) && storedBfPrice > 0) {
+          bfText = `$${storedBfPrice.toFixed(2)}/BF`;
+        } else {
+          bfText = 'Per Piece';
+        }
         const isOos = item.stock_status === 'out_of_stock';
         const primaryUrl = isSafeUrl(item.source_url) ? item.source_url : '#';
         const backupUrl = isSafeUrl(item.backup_url) ? item.backup_url : '';
@@ -1557,7 +1742,7 @@
             <td><strong>${escapeHtml(item.material_name)}</strong>${isOos ? '<span class="oos-badge">Out of Stock</span>' : ''}</td>
             <td>${escapeHtml(item.category)}</td>
             <td>${escapeHtml(item.dimensions || '-')}</td>
-            <td class="price-val">$${priceNum.toFixed(2)}</td>
+            <td class="price-val">${priceText}</td>
             <td>${bfText}</td>
             <td>
               <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="${isOos ? 'strike-link' : ''}">${escapeHtml(item.source_name || 'Retailer')} ↗</a>
@@ -1570,26 +1755,29 @@
 
     function populateEstimatorDropdown() {
       const sel = document.getElementById('catalog-select');
-      const pool = getVisiblePool();
-      sel.innerHTML = pool.map((item, idx) =>
-        `<option value="${idx}">${escapeHtml(item.material_name)} — $${getItemPrice(item).toFixed(2)}</option>`
-      ).join('');
+      const pool = getEstimatorPool();
+      sel.innerHTML = pool.map((item, idx) => {
+        const dims = item.dimensions ? ` (${item.dimensions})` : '';
+        return `<option value="${idx}">${escapeHtml(item.material_name)}${escapeHtml(dims)} — $${getItemPrice(item).toFixed(2)}</option>`;
+      }).join('');
     }
 
     function addCatalogToTakeoff() {
-      const pool = getVisiblePool();
+      const pool = getEstimatorPool();
       const idx = parseInt(document.getElementById('catalog-select').value, 10) || 0;
       const item = pool[idx] || pool[0];
       const qty = Math.max(1, parseInt(document.getElementById('catalog-qty').value, 10) || 1);
       if (!item) return;
 
+      const sheet = isSheetGood(item);
       const bfNum = getItemBf(item);
       takeoffEntries.push({
         name: item.material_name,
         dimensions: item.dimensions || '',
         qty,
         unitPrice: getItemPrice(item),
-        bfPerUnit: item.unit_type === 'sheet' ? 0 : bfNum,
+        bfPerUnit: sheet ? 0 : bfNum,
+        isSheet: sheet,
         oos: item.stock_status === 'out_of_stock',
         backupUrl: isSafeUrl(item.backup_url) && item.backup_url !== item.source_url ? item.backup_url : ''
       });
@@ -1600,13 +1788,20 @@
       let netBf = 0;
       let subtotal = 0;
       const lines = takeoffEntries.map((entry, idx) => {
-        const lineBf = entry.bfPerUnit * entry.qty;
+        const lineBf = entry.isSheet ? 0 : entry.bfPerUnit * entry.qty;
         const lineCost = entry.unitPrice * entry.qty;
         netBf += lineBf;
         subtotal += lineCost;
-        const bfPart = lineBf > 0 ? ` (${lineBf.toFixed(2)} BF)` : '';
+        const unitPart = entry.unitPrice <= 0
+          ? ' (Quote / Pending)'
+          : entry.isSheet
+            ? ' (Per Sheet)'
+            : lineBf > 0
+              ? ` (${lineBf.toFixed(2)} BF)`
+              : ' (Per Piece)';
+        const costPart = entry.unitPrice <= 0 ? 'Quote / Pending' : `$${lineCost.toFixed(2)}`;
         return [
-          `${idx + 1}. ${entry.name}${entry.oos ? ' [OUT OF STOCK]' : ''}${bfPart} — $${lineCost.toFixed(2)}`,
+          `${idx + 1}. ${entry.name}${entry.oos ? ' [OUT OF STOCK]' : ''}${unitPart} — ${costPart}`,
           `   ${entry.dimensions} · Qty ${entry.qty}`
         ].join('\n');
       });
@@ -1643,8 +1838,16 @@
 
       const { netBf, subtotal, totalBf, estimatedCost } = getTakeoffSnapshot();
       const rowsHtml = takeoffEntries.map((entry, idx) => {
-        const lineBf = entry.bfPerUnit * entry.qty;
+        const lineBf = entry.isSheet ? 0 : entry.bfPerUnit * entry.qty;
         const lineCost = entry.unitPrice * entry.qty;
+        const lineUnitMeta = entry.unitPrice <= 0
+          ? ' · Quote / Pending'
+          : entry.isSheet
+            ? ' · Per Sheet'
+            : lineBf > 0
+              ? ` · ${lineBf.toFixed(2)} BF`
+              : ' · Per Piece';
+        const lineCostText = entry.unitPrice <= 0 ? 'Quote / Pending' : `$${lineCost.toFixed(2)}`;
 
         return `
           <div class="takeoff-item">
@@ -1652,12 +1855,12 @@
               <strong>${escapeHtml(entry.name)}</strong>
               ${entry.oos ? '<span class="oos-badge">Out of Stock</span>' : ''}
               ${entry.backupUrl ? `<a href="${escapeHtml(entry.backupUrl)}" target="_blank" rel="noopener noreferrer" class="alt-link">Alternative ↗</a>` : ''}
-              <div style="font-size: 0.85rem; color: var(--ink-secondary);">${escapeHtml(entry.dimensions)} · Qty ${entry.qty}${lineBf > 0 ? ` · ${lineBf.toFixed(2)} BF` : ''}</div>
+              <div style="font-size: 0.85rem; color: var(--ink-secondary);">${escapeHtml(entry.dimensions)} · Qty ${entry.qty}${lineUnitMeta}</div>
             </div>
             <div class="takeoff-actions">
               <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
               <input type="number" min="1" step="1" value="${entry.qty}" onchange="takeoffEntries[${idx}].qty = Math.max(1, parseInt(this.value, 10) || 1); renderTakeoff();" />
-              <strong class="price-val">$${lineCost.toFixed(2)}</strong>
+              <strong class="price-val">${lineCostText}</strong>
               <button type="button" class="btn btn-outline" style="padding: 4px 10px;" onclick="takeoffEntries.splice(${idx}, 1); renderTakeoff();">Remove</button>
             </div>
           </div>
@@ -1717,16 +1920,24 @@
       document.getElementById('print-sheet-meta').textContent =
         `Region: ${selectedRegion} · Prepared for: ${email} · Date: ${new Date().toLocaleDateString('en-US')}`;
       document.getElementById('print-sheet-rows').innerHTML = takeoffEntries.map((entry, idx) => {
-        const lineBf = entry.bfPerUnit * entry.qty;
+        const lineBf = entry.isSheet ? 0 : entry.bfPerUnit * entry.qty;
         const lineCost = entry.unitPrice * entry.qty;
+        const bfCell = entry.unitPrice <= 0
+          ? 'Quote / Pending'
+          : entry.isSheet
+            ? 'Per Sheet'
+            : lineBf > 0
+              ? `${lineBf.toFixed(2)} BF`
+              : 'Per Piece';
+        const costCell = entry.unitPrice <= 0 ? 'Quote / Pending' : `$${lineCost.toFixed(2)}`;
         return `
           <tr>
             <td>${idx + 1}</td>
             <td><strong>${escapeHtml(entry.name)}</strong>${entry.oos ? ' [OUT OF STOCK]' : ''}</td>
             <td>${escapeHtml(entry.dimensions)}</td>
             <td>${entry.qty}</td>
-            <td>${lineBf > 0 ? `${lineBf.toFixed(2)} BF` : 'Sheet'}</td>
-            <td>$${lineCost.toFixed(2)}</td>
+            <td>${bfCell}</td>
+            <td>${costCell}</td>
           </tr>
         `;
       }).join('');
@@ -1895,6 +2106,7 @@
       } catch (err) {
         console.warn('Using fallback items:', err);
       }
+      renderCategoryPills();
       renderUsMap();
       renderPricesTable();
       populateEstimatorDropdown();
@@ -1906,16 +2118,19 @@
       });
     });
 
-    document.querySelectorAll('#category-pills .cat-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#category-pills .cat-pill').forEach(b => b.classList.remove('active'));
+    const categoryPillsEl = document.getElementById('category-pills');
+    if (categoryPillsEl) {
+      categoryPillsEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('.cat-pill');
+        if (!btn) return;
+        categoryPillsEl.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         selectedCategory = btn.dataset.cat;
         renderPricesTable();
-        populateEstimatorDropdown();
       });
-    });
+    }
 
+    renderCategoryPills();
     renderUsMap();
     renderPricesTable();
     populateEstimatorDropdown();
