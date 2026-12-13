@@ -1,5 +1,33 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-12 — Add Georgia `Dataset` JSON-LD, `apple-touch-icon` Parity & Status/Label Fixes (Issue #5)
+
+### Scope
+- **In-Scope:**
+  - [georgia/index.html](../georgia/index.html)
+  - All 9 Georgia species pages: [georgia/white-oak/index.html](../georgia/white-oak/index.html), [georgia/black-walnut/index.html](../georgia/black-walnut/index.html), [georgia/yellow-poplar/index.html](../georgia/yellow-poplar/index.html), [georgia/red-oak/index.html](../georgia/red-oak/index.html), [georgia/hard-maple/index.html](../georgia/hard-maple/index.html), [georgia/cherry/index.html](../georgia/cherry/index.html), [georgia/southern-yellow-pine/index.html](../georgia/southern-yellow-pine/index.html), [georgia/hickory/index.html](../georgia/hickory/index.html), and [georgia/cypress/index.html](../georgia/cypress/index.html).
+  - [docs/code-history.md](./code-history.md).
+- **Standing Rules Applied:** [ANTIGRAVITY.md](../ANTIGRAVITY.md) (static HTML SEO & JSON-LD parity, honest separation of verified mill quotes vs. reference benchmarks and pending mill sheets, accurate `$/BF` / per-stud / per-board / per-sheet unit separation, strict In-Scope vs. Do-Not-Touch boundaries, `/browser` verification at `1440x900` and `390x844`).
+
+### What Changed & Why
+1. **Added `Dataset` JSON-LD across all 9 Georgia species pages & `dateModified` on `/georgia/`:**
+   - **Why:** Only `georgia/index.html` published a Schema.org `Dataset` node (even `yellow-poplar` had a comment referencing Dataset without the object).
+   - **Change:** Added a `@type: "Dataset"` node (`#dataset`) to all 9 `georgia/<species>/index.html` JSON-LD graphs, linked `WebPage.about` → `#dataset` and `Dataset.isPartOf` → `https://boardfootindex.com/georgia/#dataset`, set `isAccessibleForFree: true`, `spatialCoverage`, `temporalCoverage: "2026-01-01/.."`, `dateModified: "2026-12-04"`, and accurate `variableMeasured` / descriptions (explicitly noting statewide reference-benchmark/pending mill sheet status on `cypress` and pending mill `$/BF` sheets alongside per-stud/per-board framing benchmarks on `southern-yellow-pine`). Added `"dateModified": "2026-12-04"` to `georgia/index.html`'s existing `Dataset` node.
+2. **Added `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />` to the 8 missing Georgia pages:**
+   - **Why:** Only `hickory` and `cypress` (and root `index.html`) linked `/apple-touch-icon.png`.
+   - **Change:** Added `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />` to `georgia/index.html`, `white-oak`, `black-walnut`, `yellow-poplar`, `red-oak`, `hard-maple`, `cherry`, and `southern-yellow-pine`.
+3. **Fixed status, unit-label, and naming discrepancies:**
+   - **`georgia/index.html`:** Updated Cypress statewide benchmark row from `1` + `.price-live` (`$5.50 / BF`) to `0 (Ref.)` + `.price-benchmark` (`$5.50 / BF · Ref.`) to match all 7 pending mill cards and `georgia/cypress/index.html`; corrected construction-lumber unit wording (`Per-stud framing lumber & per-sheet OSB...` and `per-stud, per-board, and per-sheet construction lumber`); stamped full date `6/3/2026` on Peach State Plywood Card badge and footer note; aligned Plywood Card 2 heading to `Peach State Lumber Products Inc. — Kennesaw, GA`, section heading to `Regional Construction Lumber (Lowe's & The Home Depot)`, and Covington address to `13171 Highway 142 NW, Covington, GA 30014`.
+   - **`georgia/southern-yellow-pine/index.html`:** Changed the two `Price Sheet Pending` mill card badges (`Jasper County Lumber Company` and `Champion Lumber`) from `badge-verified` to `badge-region` for parity with all other species pages.
+   - **`georgia/cherry/index.html`:** Clarified `<meta name="description">` to `"from verified Georgia sawmills and hardwood yards led by The Wood Yard"` while preserving `"See Price Sheet"` on Peach State Lumber Products Inc.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- Root `index.html`, `sitemap.xml`, `scripts/update-prices.mjs`, `.github/workflows/update-prices.yml`, and all Supabase tables, data, and edge functions.
+- All existing mill prices, calculators, modal/alert JavaScript, GA4 `gtag.js` / `trackMillClick` tracking, and footer disclosures across `georgia/index.html` and the 9 species pages.
+- `"See Price Sheet"` status on Peach State Lumber Products Inc.'s Cherry row (preserved as approved).
+
+---
+
 ## 2026-12-12 — Fix 4 Remaining SKU & Retailer URL Mismatches in `public.lumber_prices` (Issue #4)
 
 ### Scope
