@@ -1,5 +1,31 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-12 — Fix 3 Mismatched Product URLs in `public.lumber_prices` (Issue #2)
+
+### Scope
+- **In-Scope:** Exactly 3 approved rows in Supabase `public.lumber_prices` (updated via authenticated `supabase_mcp` `execute_sql` transaction, `updated_at = 2026-12-13 01:43:14.566824+00`) and [docs/code-history.md](./code-history.md).
+- **Standing Rules Applied:** [ANTIGRAVITY.md](../ANTIGRAVITY.md) (read-only audit first, explicit confirmation before DB `UPDATE`, strict 3-row scope, no live scrape / ScraperAPI credits preserved).
+
+### What Changed & Why
+- Read-only audit confirmed `0` remaining `/b/` category URLs in `public.lumber_prices`, but uncovered 3 wrong-SKU or inverted-retailer URLs among the 6 audited materials. Applied only the 3 approved updates:
+  1. **`0125be85-d32d-418e-b2f7-720b3dc78652` — `Poplar S4S Face Frame / Trim Board` (`1x6x8 (3/4 actual)`, `US`):**
+     - Replaced mismatched `1x3x12` finger-jointed primed poplar SKU with `source_url = 'https://www.homedepot.com/p/1-in-x-6-in-x-8-ft-Poplar-Board-0018366/202089184'`. Left `backup_url` untouched (`null`).
+  2. **`e001db9b-95b0-4dcf-ac12-551f77d49b7a` — `Tongue & Groove OSB Subfloor` (`23/32 (3/4) x 4x8`, `US`):**
+     - Replaced mismatched Lowe's `1-1/8"` Douglas Fir plywood SKU with `source_url = 'https://www.homedepot.com/p/23-32-in-T-G-OSB-Subfloor-920924/100054132'`. Left `backup_url` untouched (`null`).
+  3. **`dfb170bd-8e2f-49ee-b2da-37b49f423bd8` — `Southern Yellow Pine #2 Stud` (`2x4x8`, `US`):**
+     - Swapped inverted Home Depot / Lowe's URLs so `source_url` matches `source_name = 'The Home Depot'`:
+       - `source_url = 'https://www.homedepot.com/p/2-in-x-4-in-x-8-ft-2-Kiln-Dried-Southern-Yellow-Pine-Dimensional-Lumber-208-642921/323099120'`
+       - `backup_url = 'https://www.lowes.com/pd/2-in-x-4-in-x-8-ft-Southern-Yellow-Pine-Stud-Common-1-5-in-x-3-5-in-Actual/1000028839'`
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- All other 32 rows in `public.lumber_prices`, including the 4 out-of-scope SKU/retailer mismatches noted during audit (`Birch Cabinet Back / Drawer Panel`, `Birch Cabinet Grade Plywood (PureBond)`, `CDX Structural Plywood`, and `Southern Yellow Pine #2 Prime` `2x8x12`).
+- `backup_url` on rows `0125be85-d32d-418e-b2f7-720b3dc78652` and `e001db9b-95b0-4dcf-ac12-551f77d49b7a` (left `null` until canonical Lowe's `/pd/` URLs are verified).
+- `unit_price`, `price_per_board_foot`, `stock_status`, and all other columns on the 3 updated rows (only `source_url`, `backup_url` on row 3, and `updated_at` were changed).
+- `.github/workflows/update-prices.yml`, `scripts/update-prices.mjs`, `index.html`, `georgia/index.html`, and all other repo files.
+- No live scrape was run and `update-prices.yml` was not triggered (ScraperAPI credits stay paused until Dec 19).
+
+---
+
 ## 2026-12-12 — Tighten Decoy & Outlier Guardrails (`scripts/update-prices.mjs`, Issue #1)
 
 ### Scope
