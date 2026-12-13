@@ -1,5 +1,30 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-12 — Fix 4 Remaining SKU & Retailer URL Mismatches in `public.lumber_prices` (Issue #4)
+
+### Scope
+- **In-Scope:** Exactly 4 approved rows in Supabase `public.lumber_prices` (updated atomically via authenticated `supabase_mcp` `execute_sql`, `updated_at = 2026-12-13 02:15:52.849363+00`) and [docs/code-history.md](./code-history.md).
+- **Standing Rules Applied:** [ANTIGRAVITY.md](../ANTIGRAVITY.md) (read-only audit first, explicit confirmation before DB `UPDATE`, strict 4-row scope, verified SKUs only, no live scrape / ScraperAPI credits paused until Dec 19).
+
+### What Changed & Why
+- Replaced the 4 remaining SKU/retailer mismatches in `public.lumber_prices` using verified Home Depot SKUs (preserving the existing valid Lowe's Birch plywood URLs as `backup_url` on rows 1 & 2):
+  1. **`40a021ca-82f9-45b2-80d6-47e3253c6193` — `Birch Cabinet Back / Drawer Panel` (`1/4 x 4x8`, `US`):**
+     - Set `source_name = 'The Home Depot'`, `source_url = 'https://www.homedepot.com/p/Columbia-Forest-Products-1-4-in-x-4-ft-x-8-ft-PureBond-Birch-Plywood-165891/100092485'`, and moved the existing Lowe's `1/4 x 4x8` Birch SKU to `backup_url = 'https://www.lowes.com/pd/Top-Choice-1-4-in-HPVA-Birch-Plywood-Application-as-4-x-8/1000177993'`.
+  2. **`6d698817-c53c-4b89-bb46-d30aa42f1c6f` — `Birch Cabinet Grade Plywood (PureBond)` (`3/4 x 4x8`, `US`):**
+     - Set `source_name = 'The Home Depot'`, `source_url = 'https://www.homedepot.com/p/Columbia-Forest-Products-3-4-in-x-4-ft-x-8-ft-PureBond-Birch-Plywood-165921/100077837'`, and moved the existing Lowe's `3/4 x 4x8` Birch SKU to `backup_url = 'https://www.lowes.com/pd/Top-Choice-SkyPly-3-4-in-HPVA-Birch-Plywood-Application-as-4-x-8/1000083327'`.
+  3. **`f2cd8923-35bb-4cc8-86d8-35708e6aa0da` — `CDX Structural Plywood` (`23/32 (3/4) x 4x8`, `US`):**
+     - Replaced mismatched Lowe's `15/32` Pressure-Treated SKU with `source_name = 'The Home Depot'` and `source_url = 'https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Sheathing-Syp-Plywood-157946/100041308'`. Left `backup_url` untouched (`null`).
+  4. **`29ee26b2-1209-46a8-8220-b579d35b2bab` — `Southern Yellow Pine #2 Prime` (`2x8x12`, `US`):**
+     - Replaced mismatched Lowe's `2x10x12` SKU with `source_name = 'The Home Depot'` and `source_url = 'https://www.homedepot.com/p/2-in-x-8-in-x-12-ft-2-Premium-Grade-Southern-Yellow-Pine-Dimensional-Lumber-70013410/315988667'`. Left `backup_url` untouched (`null`).
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- All other `31` rows in `public.lumber_prices`, plus `unit_price`, `price_per_board_foot`, `stock_status`, and all non-URL/source columns on the 4 updated rows.
+- `backup_url` on rows `f2cd8923-35bb-4cc8-86d8-35708e6aa0da` and `29ee26b2-1209-46a8-8220-b579d35b2bab` (left `null`).
+- `index.html`, `georgia/`, `sitemap.xml`, `scripts/update-prices.mjs`, `.github/workflows/update-prices.yml`, and all other repo files.
+- No live scrape was run and `update-prices.yml` was not triggered.
+
+---
+
 ## 2026-12-12 — Add Georgia Hickory & Cypress Species Pages, Fix SYP Syntax Error & Sync Cross-Links (Issue #3)
 
 ### Scope
