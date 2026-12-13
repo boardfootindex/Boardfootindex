@@ -1,5 +1,35 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-12 — Add Georgia Hickory & Cypress Species Pages, Fix SYP Syntax Error & Sync Cross-Links (Issue #3)
+
+### Scope
+- **In-Scope:**
+  - Created [georgia/hickory/index.html](../georgia/hickory/index.html) and [georgia/cypress/index.html](../georgia/cypress/index.html).
+  - Fixed [georgia/southern-yellow-pine/index.html](../georgia/southern-yellow-pine/index.html) (`escapeHtml()` quote syntax error and unescaped `&` entities).
+  - Synced `.species-links-bar` (all 8 sibling species) and `#alert-species` (all 9 species including `Southern Yellow Pine`) across [georgia/yellow-poplar/index.html](../georgia/yellow-poplar/index.html), [georgia/red-oak/index.html](../georgia/red-oak/index.html), [georgia/hard-maple/index.html](../georgia/hard-maple/index.html), [georgia/cherry/index.html](../georgia/cherry/index.html), [georgia/white-oak/index.html](../georgia/white-oak/index.html), and [georgia/black-walnut/index.html](../georgia/black-walnut/index.html).
+  - Updated [docs/code-history.md](./code-history.md).
+- **Standing Rules Applied:** [ANTIGRAVITY.md](../ANTIGRAVITY.md) (Georgia-first static HTML crawlability, sitemap parity resolving 2 live 404s, honest separation of verified mill quotes vs. reference benchmarks and pending mill sheets, buyer caveats on stock/grade/milling state, GA4 click tracking, `/browser` verification at `1440x900` and `390x844`).
+
+### What Changed & Why
+1. **Created `/georgia/hickory/index.html`:**
+   - **Why:** Listed in `sitemap.xml` and linked from `/georgia/` and sibling species pages, causing a live 404.
+   - **Change:** Built full static HTML page matching the Georgia species template (canonical, OG, `Organization`/`WebPage`/`BreadcrumbList` JSON-LD, `apple-touch-icon`, GA4 `gtag.js` + `trackMillClick()`, `@media (max-width: 640px)` modal/estimator responsive rules, all 8 sibling `.species-links-bar` pills, all 9 `#alert-species` options). Populated verified Hickory rates from `/georgia/` (`$4.70/BF` 4/4 GA avg; Peach State Lumber `$3.40` 4/4 & `$6.40` 8/4 FAS KD; The Wood Yard `$6.00` 4/4 & `$9.75` 8/4 retail; 5 remaining verified GA yards as `Price Sheet Pending`), with explicit per-sheet plywood separation and buyer caveats.
+2. **Created `/georgia/cypress/index.html`:**
+   - **Why:** Listed in `sitemap.xml` and linked from `/georgia/` and sibling species pages, causing a live 404.
+   - **Change:** Built full static HTML page with the same template and explicitly distinguished the `$5.50/BF` 4/4 Georgia statewide reference benchmark from the 7 individual Georgia yards (all honestly marked `Price Sheet Pending`—no fabricated mill quotes), with custom-quote calculator presets and buyer caveats.
+3. **Fixed `/georgia/southern-yellow-pine/index.html`:**
+   - **Why:** `escapeHtml()` had `.replace(/"/g, """)` (a JavaScript `SyntaxError` breaking the calculator and modals), plus unescaped `&` characters in `<title>`, `<h1>`, `<h2>`, nav links, and table cells.
+   - **Change:** Restored valid HTML entity escaping in `escapeHtml()` and escaped `&` → `&amp;` across static HTML text.
+4. **Synced cross-links and alert dropdowns across the 6 sibling species pages:**
+   - **Why:** `yellow-poplar`, `red-oak`, `hard-maple`, and `cherry` were missing links to newer species pages in `.species-links-bar`, and all 6 omitted `Southern Yellow Pine` from `#alert-species`.
+   - **Change:** Updated only `.species-links-bar` and `#alert-species` without altering any species copy, mill tables, or prices.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- Root `index.html`, `georgia/index.html`, `sitemap.xml`, `scripts/update-prices.mjs`, `.github/workflows/update-prices.yml`, and all Supabase tables/data.
+- Species copy, buying guides, mill pricing, and calculators on `yellow-poplar`, `red-oak`, `hard-maple`, `cherry`, `white-oak`, and `black-walnut`.
+
+---
+
 ## 2026-12-12 — Fix 3 Mismatched Product URLs in `public.lumber_prices` (Issue #2)
 
 ### Scope
