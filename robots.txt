@@ -1,3 +1,35 @@
+# BoardfootIndex.com — Crawler & Search Discovery Rules
+# Public search & discovery crawlers explicitly allowed
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# AI model training crawlers disallowed per CEO policy
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+# Default rule for standard web crawlers
 User-agent: *
 Allow: /
 

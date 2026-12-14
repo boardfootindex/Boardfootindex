@@ -1,5 +1,48 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-13 — Update `robots.txt` With CEO-Approved Search & AI Crawler Rules
+
+### Scope
+- **In-Scope:** [robots.txt](../robots.txt) and [docs/code-history.md](./code-history.md).
+- **Standing Rules Applied:** [ANTIGRAVITY.md](../ANTIGRAVITY.md) (explicit CEO approval obtained prior to editing, static SEO & `sitemap.xml` parity, strict In-Scope vs. Do-Not-Touch boundaries, stop before committing/pushing until CEO review).
+
+### What Changed & Why
+- **Why:** Differentiate public search-discovery crawlers from AI model training crawlers under Owner / CEO policy.
+- **Change:** Updated `robots.txt` (RFC 9309 format) to:
+  - Explicitly allow `Googlebot`, `Bingbot`, and `OAI-SearchBot` (`Allow: /`), plus default `User-agent: *` (`Allow: /`).
+  - Explicitly disallow major AI training crawlers (`GPTBot`, `CCBot`, `Google-Extended`, `ClaudeBot`, `Applebot-Extended`, `Bytespider`) with `Disallow: /`.
+  - Preserve `Sitemap: https://boardfootindex.com/sitemap.xml`.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- `sitemap.xml`, `georgia/`, `scripts/update-prices.mjs`, `.github/workflows/update-prices.yml`, Supabase tables/data, and `C:\Users\brian_berkefeld\boardfootindex-cbkr`.
+- Prior uncommitted homepage snapshot changes (`index.html` and `scripts/render-homepage-snapshot.mjs`) left intact for joint or separate CEO commit review.
+
+---
+
+## 2026-12-13 — Add Pre-Rendered Static HTML Price Snapshot to Homepage (`index.html` & `scripts/render-homepage-snapshot.mjs`)
+
+### Scope
+- **In-Scope:**
+  - Created dedicated static snapshot generator [scripts/render-homepage-snapshot.mjs](../scripts/render-homepage-snapshot.mjs) (Node.js ESM, zero extra dependencies; reads `public.lumber_prices` read-only and updates only `<!-- SNAPSHOT_ROWS_START --> ... <!-- SNAPSHOT_ROWS_END -->` inside `#prices-tbody`).
+  - Updated [index.html](../index.html): added snapshot markers and `35` pre-rendered `public.lumber_prices` `<tr>` rows inside `<tbody id="prices-tbody" data-snapshot="true">`, plus a minimal non-clobbering guard on initial load / Supabase fallback so pre-rendered rows display immediately without JS and are seamlessly refreshed by live `loadPricesFromSupabase()` when JS runs.
+  - Updated [docs/code-history.md](./code-history.md).
+- **Standing Rules Applied:** [ANTIGRAVITY.md](../ANTIGRAVITY.md) (static HTML crawlability without JavaScript execution, accurate `$/BF` / `Per Sheet` / `Quote / Pending` unit separation, anon/publishable read-only access only, `scripts/update-prices.mjs` and weekly schedule untouched, strict In-Scope vs. Do-Not-Touch boundaries, local HTML validation + `/browser` QA at `1440x900` and `390x844`).
+
+### What Changed & Why
+1. **Added dedicated snapshot script (`scripts/render-homepage-snapshot.mjs`):**
+   - **Why:** Read-only live crawl diagnostics showed `<tbody id="prices-tbody"></tbody>` on `https://boardfootindex.com/` was empty (`0` rows) in raw HTML without JavaScript execution, and `scripts/update_prices.py` did not exist (the repo uses Node.js ESM `scripts/update-prices.mjs`). Adding a dedicated script keeps `scripts/update-prices.mjs` and its ScraperAPI guardrails completely untouched.
+   - **Change:** Implemented `scripts/render-homepage-snapshot.mjs` mirroring `index.html`'s exact `getItemPrice`, `isSheetGood`, `parseDimensionsToBf`, `isDirectPerBf`, `getItemBf`, sorting, unit-label, and OOS/backup-link rendering logic, supporting live read-only Supabase REST fetch or deterministic `--input <json>` and `--check` dry-run mode.
+2. **Pre-rendered 35 `public.lumber_prices` rows inside `index.html` `#prices-tbody`:**
+   - **Why:** Ensures search crawlers and non-JS clients receive all `35` regional lumber and sheet-good benchmark rows directly in raw HTML, matching the crawlability of `/georgia/`.
+   - **Change:** Wrapped `<tbody id="prices-tbody" data-snapshot="true">` with `<!-- SNAPSHOT_ROWS_START -->` / `<!-- SNAPSHOT_ROWS_END -->` containing all `35` verified rows, and guarded the synchronous startup `renderPricesTable()` call (and Supabase error fallback) with `!document.querySelector('#prices-tbody tr')` so live `loadPricesFromSupabase()` still refreshes the table on success without flashing down to the 6 hardcoded `FALLBACK_ITEMS` before fetch completes.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- `<head>`, JSON-LD (`Organization` & `WebSite`), `<link rel="canonical">`, CSS layout/styles, `#sync-status-pill`, interactive US map and region pills, `send-cutlist` and `price_alerts` modals/handlers, GA4 `gtag.js`, and footer disclosures in `index.html`.
+- `scripts/update-prices.mjs`, `.github/workflows/update-prices.yml`, `georgia/`, `sitemap.xml`, `robots.txt`, and all Supabase database rows (read-only query only; no live scrape run).
+- `C:\Users\brian_berkefeld\boardfootindex-cbkr` (strictly isolated).
+
+---
+
 ## 2026-12-12 — Add Georgia `Dataset` JSON-LD, `apple-touch-icon` Parity & Status/Label Fixes (Issue #5)
 
 ### Scope
