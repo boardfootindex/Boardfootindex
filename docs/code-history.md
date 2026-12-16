@@ -1,5 +1,33 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-16 — Georgia Directory Data-Integrity Remediation (Contacts, Categories & Honest Verification Labels)
+
+### Scope
+- **In-Scope:**
+  - [georgia/index.html](../georgia/index.html)
+  - All 9 Georgia species pages: [georgia/white-oak/index.html](../georgia/white-oak/index.html), [georgia/black-walnut/index.html](../georgia/black-walnut/index.html), [georgia/yellow-poplar/index.html](../georgia/yellow-poplar/index.html), [georgia/red-oak/index.html](../georgia/red-oak/index.html), [georgia/hard-maple/index.html](../georgia/hard-maple/index.html), [georgia/cherry/index.html](../georgia/cherry/index.html), [georgia/hickory/index.html](../georgia/hickory/index.html), [georgia/cypress/index.html](../georgia/cypress/index.html), and [georgia/southern-yellow-pine/index.html](../georgia/southern-yellow-pine/index.html).
+  - [docs/code-history.md](./code-history.md).
+- **Standing Rules Applied:** [ANTIGRAVITY.md](../ANTIGRAVITY.md) (CEO-authorized remediation after read-only audit, honest verification separation, buyer caveats preserved, strict In-Scope vs. Do-Not-Touch boundaries, local `/browser` QA at `1440x900` and `390x844` before pushing).
+
+### What Changed & Why
+1. **Applied CEO-verified contact, address, and category corrections across `georgia/index.html` (JSON-LD `#sawmill-directory`, mill cards, Plywood Card 1, `tel:` links, Google Maps links) and all affected `georgia/<species>/index.html` pages:**
+   - **Lake Country Specialty Milling:** Updated to `1201 Fairground Rd, Madison, GA 30650 · (478) 900-6455` (replacing `1491 Fairground Rd` / `(706) 342-1004`).
+   - **PCW Milling:** Updated to `3501 Monroe Hwy, Bogart, GA 30622 · (678) 850-0375` (replacing `2310 Monroe Hwy` / `(706) 310-0255`).
+   - **The Wood Yard:** Updated to `122 Main St, Concord, GA 30206 · (770) 468-8588` (replacing `101 Main St` / `(770) 884-0033`), including Plywood Card 1 in `georgia/index.html`.
+   - **Jasper County Lumber Company:** Updated phone to `(706) 468-6444` (replacing `(478) 251-3582`), kept `262 Southern Ave, Monticello, GA 31064`, and corrected category to `Local Lumber & Building Materials Yard` (replacing `Southern Yellow Pine Sawmill`).
+   - **Champion Lumber:** Preserved `(706) 468-6518` per explicit CEO directive and `22722 Hwy 83 North, Shady Dale, GA 31085`; updated category to `Softwood Sawmill (SYP) / Custom-Cut Rough Lumber`.
+2. **Replaced unverified template species/pricing rows and misleading verification headings:**
+   - **`georgia/index.html`:** Replaced the 8–9-row unverified template `"Stocked Species"` tables on the 5 mills without public price sheets (`Jasper County Lumber Company`, `Champion Lumber`, `Woodpecker Sawmill`, `Lake Country Specialty Milling`, `PCW Milling`) with explicit 2-row verification status blocks (`No Public Price Sheet — Call Yard/Mill`, `Stock & Price Unverified — Call Yard/Mill`) and `Call to Confirm Stock & Quote` badges; updated unverified Cypress rows on `The Wood Yard` and `Peach State Lumber Products Inc.` to `Not Indexed on Public Sheet` / `Availability & Price Unverified — Call Yard`; clarified Statewide Benchmark table headers (`Directory Yards` / `Verified Price Sheets`).
+   - **All 9 `georgia/<species>/index.html` pages:** Separated `Verified Price Sheets` from `Regional Yards — Call to Confirm Stock & Quote` in `#pricing-table` and `#georgia-yards`, replaced unverified template thickness/surfacing/`Price Sheet Pending` claims on the 5 non-priced mills with `Call to Confirm`, accurate yard categories, and `Stock & Price Unverified — Call Mill/Yard` (and `No Public Price Sheet — Call Yard/Mill` on `southern-yellow-pine`), and marked all 7 yard rows/cards on `cypress` as `Availability & Price Unverified — Call Yard` while keeping the `$5.50 / BF` statewide reference benchmark clearly labeled.
+   - Retained buyer reminders across all 10 pages to call ahead for live stock, grade, and moisture/milling state (rough-sawn vs. surfaced/kiln-dried) before hauling.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- **Out-of-scope suppliers:** South Georgia Sawmill and Lumberjacks Atlanta (not added).
+- **Verified pricing preserved intact:** All verified hardwood `$ / BF` rates and plywood sheet prices on **The Wood Yard** and **Peach State Lumber Products Inc.** (including `"See Price Sheet"` on Cherry), plus big-box regional framing/OSB benchmarks on `georgia/index.html` and `georgia/southern-yellow-pine/index.html`.
+- **Untouched files & systems:** Root `index.html`, `sitemap.xml`, `robots.txt`, `scripts/update-prices.mjs`, `scripts/render-homepage-snapshot.mjs`, `.github/workflows/update-prices.yml`, production Supabase databases, GA4 tracking / calculators / modals, and `C:\Users\brian_berkefeld\boardfootindex-cbkr` (strictly isolated).
+
+---
+
 ## 2026-12-13 — Update `robots.txt` With CEO-Approved Search & AI Crawler Rules
 
 ### Scope
