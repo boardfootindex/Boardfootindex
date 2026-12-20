@@ -1,5 +1,30 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-20 — BFI-WEB-002 Branding, Navigation, Calculator & Supplier Directory Redesign (`ED-015` / `ED-016`)
+
+### Scope
+- **In-Scope:**
+  - [logo-horizontal.png](../logo-horizontal.png) (trimmed transparent canvas padding `800×320` -> `771×215`, preserving 100% of existing artwork).
+  - [assets/bfi-design-system.css](../assets/bfi-design-system.css) (new shared stylesheet for approved Phase 1A–1D visual system).
+  - [index.html](../index.html) (Homepage).
+  - [georgia/index.html](../georgia/index.html) (Georgia Directory).
+  - All 9 Georgia species pages (`georgia/{white-oak,red-oak,yellow-poplar,black-walnut,hickory,hard-maple,cherry,cypress,southern-yellow-pine}/index.html`).
+  - [calculators/index.html](../calculators/index.html) (new dedicated `/calculators/` center using approved Layout 2A & verified production calculation engine).
+  - [sitemap.xml](../sitemap.xml) (added `https://boardfootindex.com/calculators/`).
+  - [docs/code-history.md](./code-history.md).
+- **Baseline:** `main` (dedicated implementation branch `feat/bfi-web-002-site-redesign`; development-only comparison prototypes remain excluded from production branch).
+
+### What Changed & Why
+1. **Phase 1A (`Prototype C`):** Applied left-aligned `600px` desktop / `270px` mobile trimmed logo, removed regional trust badge beside logo, deployed 6 icon-and-label desktop navigation buttons (`Home`, `Find Suppliers`, `Species`, `Calculators`, `Resources`, burnt-orange `Free Price Alerts`) with `3×2` mobile grid, compact forest-green page banner with `4px` burnt-orange left accent, and removed all 4 Georgia hero stat boxes.
+2. **Phase 1B (`Option 1A-Modified` & `Layout 2A`):** Applied forest-green calculator title bar, thin burnt-orange accent below title bar, white interior, and verified `28px` desktop / `24px` mobile cream (`#F7F4EE`) vertical gap below page banner (`main.container`). Built dedicated `/calculators/` center (`Lumber & Woodworking Calculators`) with top switcher buttons (`Board Foot Calculator` & `Project Takeoff Calculator`) above the full-width workspace, reusing verified production calculation logic with zero unfinished calculators or redundant status cards.
+3. **Phase 1C (`Option 3A-Modified`):** Applied compact forest-green supplier headers with thin burnt-orange accent across the top, larger clickable contact pills (Google Maps, `tel:`, price-sheet links preserving all `trackMillClick` GA4 events), subtle alternating white table rows, and separate `4/4 ($/BF)` and `8/4 ($/BF)` price columns for verified Georgia hardwood yards (*The Wood Yard*, *Peach State Lumber Products Inc.*).
+4. **Phase 1D (`Visitor & Supplier Acquisition`):** Moved Supplier Participation (`List Your Business — Free` & `Submit Updated Prices`) below the supplier directory and inventory/pricing content, added matching `For Suppliers` footer links, and added compact Free Price Alerts signup sections with unchecked affirmative opt-in wired into existing `openAlertsModal()` flow.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- All BFI-WEB-001 mathematical and pricing corrections, verified supplier pricing/contact records, Supabase schemas/tables, `scripts/update-prices.mjs`, `scripts/render-homepage-snapshot.mjs`, `.github/workflows/update-prices.yml`, `robots.txt`, `404.html`, and `boardfootindex/boardfootindex-cbkr` (strictly isolated).
+
+---
+
 ## 2026-12-20 — BFI-WEB-001 Website Accuracy Remediation (`ED-016` / `BFI-ORG-017`)
 
 ### Scope

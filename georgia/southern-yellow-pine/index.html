@@ -967,69 +967,41 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/assets/bfi-design-system.css" />
 </head>
 <body>
 
   <!-- Top Navigation matching /georgia/ -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <span class="brand-tag">Georgia Species Index · Southern Yellow Pine</span>
-      <nav class="nav-links">
-        <a href="/georgia/">← Georgia Directory</a>
-        <a href="#pricing-table">SYP Prices &amp; Stock</a>
-        <a href="#buying-guide">Buying &amp; Milling Guide</a>
-        <a href="#syp-calculator">Takeoff Calculator</a>
-        <a href="#georgia-yards">Georgia Sawmills</a>
-        <a href="/georgia/#statewide-index">Statewide Index</a>
-        <button type="button" class="nav-alert-btn" onclick="openAlertsModal()">Price Alerts</button>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Brand Logo Banner -->
-  <div class="brand-showcase">
-    <div class="container">
-      <a href="/" title="Back to BoardfootIndex Home">
-        <img src="/logo-horizontal.png" alt="BoardfootIndex.com" class="brand-logo" />
-      </a>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="/">Home</a> › <a href="/georgia/">Georgia Lumber Index</a> › Southern Yellow Pine
+    <header class="bfi-site-header" id="top">
+    <div class="bfi-brand-stage">
+      <div class="container bfi-brand-stage-inner">
+        <a href="/" class="bfi-logo-link" title="BoardfootIndex.com Home">
+          <img src="/logo-horizontal.png" alt="BoardfootIndex.com" class="bfi-logo-img" />
+        </a>
       </div>
-      <div class="hero-grid">
-        <div>
+    </div>
+    <div class="bfi-nav-dock">
+      <div class="container">
+        <nav class="bfi-nav-row" aria-label="Primary Navigation">
+          <a href="/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
+          <a href="/georgia/#sawmills" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Find Suppliers</span></a>
+          <a href="/georgia/#statewide-index" class="bfi-nav-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15C7.5 15 5 11.5 5 7.5 5 4.5 7.5 2 12 2s7 2.5 7 5.5c0 4-2.5 7.5-7 7.5z"/><path d="M12 7v8"/></svg><span>Species</span></a>
+          <a href="/calculators/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg><span>Calculators</span></a>
+          <a href="/georgia/#buyer-resources" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Resources</span></a>
+          <button type="button" class="bfi-nav-btn cta-alerts" onclick="openAlertsModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Free Price Alerts</span></button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="bfi-page-banner">
+    <div class="container">
+      <div class="bfi-page-banner-inner">
+        <div class="bfi-banner-line">
           <h1>Georgia Southern Yellow Pine Lumber Prices &amp; Suppliers</h1>
-          <p>
-            Southern Yellow Pine (SYP) is Georgia's backbone structural and mill species—used for framing studs, timbers, custom-cut beams, and outdoor/pressure-treated applications. Compare regional Georgia store benchmarks, mill listings, and board-foot takeoff estimates.
-          </p>
+          <div class="breadcrumb"><a href="/">Home</a> › <a href="/georgia/">Georgia Lumber Index</a> › Southern Yellow Pine</div>
         </div>
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">4/4 Mill $/BF Sheet</div>
-            <div class="kpi-value">Pending</div>
-            <div class="kpi-sub">Awaiting $/BF mill sheets</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Regional Directory</div>
-            <div class="kpi-value">2 Yards + Retail</div>
-            <div class="kpi-sub">Monticello, Shady Dale &amp; Stores</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Common Thicknesses</div>
-            <div class="kpi-value">4/4, 8/4 &amp; Dim.</div>
-            <div class="kpi-sub">Mill stock, 2x4, 2x6 &amp; timbers</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Verified Date</div>
-            <div class="kpi-value">Dec 4, 2026</div>
-            <div class="kpi-sub">Checked against GA listings</div>
-          </div>
-        </div>
+        <p>Southern Yellow Pine (SYP) is Georgia's backbone structural and mill species—used for framing studs, timbers, custom-cut beams, and outdoor/pressure-treated applications. Compare regional Georgia store benchmarks, mill listings, and board-foot takeoff estimates.</p>
       </div>
     </div>
   </section>
@@ -1137,17 +1109,20 @@
 
     <!-- 3. Quick Board-Foot & Project Cost Calculator (Pre-set to Southern Yellow Pine) -->
     <section id="syp-calculator" class="section-block">
-      <div class="estimator-card" aria-label="Georgia Southern Yellow Pine Board-Foot Calculator">
-        <div class="estimator-header">
-          <div>
+      <div class="estimator-card bfi-calc-1a" aria-label="Georgia Southern Yellow Pine Board-Foot Calculator">
+        <div class="bfi-calc-1a-cap">
+          <div class="bfi-calc-1a-title-row">
+            <span class="bfi-calc-1a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg></span>
+            <div>
             <h2>Georgia Southern Yellow Pine Board-Foot Calculator</h2>
-            <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 2px;">
+            <p>
               Enter your custom SYP $/BF mill quote and dimensions to calculate board feet and estimated cost — or open the full Georgia takeoff calculator.
             </p>
           </div>
-          <a href="/georgia/#calculator" class="btn btn-outline">Open Full Georgia Calculator →</a>
+          </div>
+          <a href="/calculators/" class="tab-btn" style="text-decoration:none;">Open Full Georgia Calculator →</a>
         </div>
-
+        <div class="bfi-calc-1a-body">
         <div class="estimator-row">
           <div class="field-group grow">
             <label for="syp-preset-select">SYP Stock Type</label>
@@ -1182,6 +1157,7 @@
         </div>
 
         <div id="syp-takeoff-wrapper"></div>
+      </div>
       </div>
     </section>
 
@@ -1261,15 +1237,76 @@
       </div>
     </section>
 
+
+    <section class="section-block" id="supplier-participation" aria-label="Supplier Participation">
+      <div class="bfi-supplier-acq">
+        <div class="bfi-supplier-acq-copy">
+          <span class="bfi-acq-kicker">For Georgia Sawmills &amp; Hardwood Yards</span>
+          <h2>Get Your Mill Listed Free on BoardfootIndex.com</h2>
+          <p>Reach local Georgia woodworkers, cabinetmakers, and contractors actively pricing projects. Basic supplier listings are 100% free forever with direct calls, Google Maps directions, and price-sheet links.</p>
+          <ul class="bfi-benefit-list">
+            <li>&check; $0 Basic Listing Forever</li>
+            <li>&check; Direct Phone &amp; Directions Referrals</li>
+            <li>&check; Verified Price Sheet Updates Anytime</li>
+          </ul>
+        </div>
+        <div class="bfi-supplier-acq-actions">
+          <a href="/georgia/#supplier-participation" class="btn btn-primary">List Your Business &mdash; Free</a>
+          <button type="button" class="btn btn-outline" onclick="openSubmissionModal()">Submit Updated Prices</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="price-alerts" aria-label="Free Lumber Price Alerts">
+      <div class="bfi-alerts-section">
+        <div class="bfi-alerts-copy">
+          <h2>Free Georgia Lumber Price Alerts</h2>
+          <p>Get notified when verified Georgia mills post new $/BF price sheets or regional hardwood rates change across White Oak, Red Oak, Yellow Poplar, Black Walnut, and more.</p>
+        </div>
+        <form class="bfi-alerts-inline-form" onsubmit="event.preventDefault(); var cb=this.querySelector('.bfi-inline-optin'); var msg=this.querySelector('.bfi-inline-msg'); if(!cb.checked){msg.textContent='Please check the consent box above to opt in to price alerts.'; msg.style.display='block'; return;} msg.style.display='none'; var em=this.querySelector('input[type=email]').value.trim(); var modalEm=document.getElementById('alert-email'); if(modalEm && em){modalEm.value=em;} openAlertsModal();">
+          <div class="bfi-alerts-inputs">
+            <input type="email" placeholder="you@workshop.com" aria-label="Email address for price alerts" required />
+            <button type="submit" class="btn btn-brand">Get Free Price Alerts</button>
+          </div>
+          <label class="bfi-optin-label">
+            <input type="checkbox" class="bfi-inline-optin" />
+            <span>Yes, send me free BoardfootIndex.com lumber price update alerts (optional; unsubscribe anytime).</span>
+          </label>
+          <div class="bfi-inline-msg" style="display:none;font-size:12px;color:#A63A2B;font-weight:600;"></div>
+        </form>
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <strong style="color: #F7F4EE;">BoardfootIndex.com</strong> — Georgia Southern Yellow Pine Index &amp; Sawmill Directory
+    <footer class="bfi-site-footer">
+    <div class="container">
+      <div class="bfi-footer-grid">
+        <div>
+          <h4>BoardfootIndex.com</h4>
+          <p>Free regional lumber price index, board-foot takeoff calculator, and verified Georgia sawmill directory. Basic supplier listings and buyer tools are 100% free.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="bfi-footer-links">
+            <li><a href="/">Home &mdash; Regional Index</a></li>
+            <li><a href="/georgia/">Georgia Sawmill Directory</a></li>
+            <li><a href="/calculators/">Lumber &amp; Woodworking Calculators</a></li>
+            <li><button type="button" onclick="openAlertsModal()">Free Price Alerts</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>For Suppliers</h4>
+          <ul class="bfi-footer-links">
+            <li><button type="button" onclick="openSubmissionModal()">List Your Business &mdash; Free</button></li>
+            <li><button type="button" onclick="openSubmissionModal()">Submit Updated Prices</button></li>
+            <li><a href="mailto:Brian@BoardfootIndex.com">Brian@BoardfootIndex.com</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        Listings verified Dec 4, 2026. Confirm current stock, surfacing, and grade directly with the mill or store before hauling.
+      <div class="bfi-footer-bottom">
+        <span>&copy; 2026 BoardfootIndex.com &middot; Georgia-First Lumber Index</span>
+        <span>All business addresses and phone numbers verified against public directories. Confirm live stock, grade, and milling state before hauling.</span>
       </div>
     </div>
   </footer>
