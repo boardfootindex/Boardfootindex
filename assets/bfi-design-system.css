@@ -1,0 +1,824 @@
+/* ==========================================================================
+   BoardfootIndex.com — BFI-WEB-002 Approved Design System (Phases 1A–1D)
+   - Phase 1A: Prototype C Branding, 600px/270px Logo & 6-Button Nav Dock
+   - Phase 1B: Option 1A-Modified Calculator & Layout 2A Calculator Center
+               + 28px Desktop / 24px Mobile Cream Gap Below Page Banner
+   - Phase 1C: Option 3A-Modified Supplier Cards (Top Burnt-Orange Accent,
+               Enhanced Contact Pills, Separate 4/4 & 8/4 Columns)
+   - Phase 1D: Visitor Price Alerts & Supplier Participation Sections + Footer
+   ========================================================================== */
+
+:root {
+  --bg-page: #F7F4EE;
+  --bg-surface: #FCFBF8;
+  --bg-subtle: #EFECE4;
+  --ink-primary: #1B2420;
+  --ink-secondary: #4D5953;
+  --ink-muted: #707C76;
+  --forest-dark: #15211C;
+  --forest-mid: #1F322A;
+  --pine-accent: #245740;
+  --pine-hover: #1B4331;
+  --brand-orange: #EA580C;
+  --brand-orange-hover: #C2410C;
+  --brand-orange-bg: #FFF3E6;
+  --brand-orange-border: #FDBA74;
+  --border-light: #DFD8CA;
+  --border-strong: #C6BCAE;
+}
+
+.container {
+  max-width: 1180px !important;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   PHASE 1A: PROTOTYPE C HEADER & 6-BUTTON NAVIGATION DOCK
+   ========================================================================== */
+.bfi-site-header {
+  background: var(--bg-surface);
+  border-top: 5px solid var(--forest-dark);
+}
+
+.bfi-brand-stage {
+  padding: 9px 0 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.bfi-brand-stage-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.bfi-logo-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.bfi-logo-img {
+  width: 600px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bfi-nav-dock {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 7px 0;
+}
+
+.bfi-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.bfi-nav-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 14.2px;
+  font-weight: 600;
+  color: var(--forest-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 2px rgba(21, 33, 28, 0.05);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.bfi-nav-btn svg {
+  width: 16.5px;
+  height: 16.5px;
+  flex-shrink: 0;
+  color: var(--pine-accent);
+}
+
+.bfi-nav-btn:hover {
+  border-color: var(--forest-dark);
+  background: var(--bg-surface);
+}
+
+.bfi-nav-btn.active {
+  background: var(--forest-dark);
+  color: #FFFFFF;
+  border-color: var(--forest-dark);
+}
+
+.bfi-nav-btn.active svg {
+  color: #FDBA74;
+}
+
+.bfi-nav-btn.cta-alerts {
+  flex: 1.18;
+  background: var(--brand-orange);
+  color: #FFFFFF;
+  border-color: var(--brand-orange-hover);
+  box-shadow: 0 2px 4px rgba(234, 88, 12, 0.22);
+}
+
+.bfi-nav-btn.cta-alerts svg {
+  color: #FFFFFF;
+}
+
+.bfi-nav-btn.cta-alerts:hover {
+  background: var(--brand-orange-hover);
+}
+
+/* Compact Forest-Green Page Banner + Burnt-Orange Vertical Accent */
+.bfi-page-banner {
+  background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+  color: #F7F4EE;
+  padding: 13px 0 15px;
+  border-bottom: none;
+}
+
+.bfi-page-banner-inner {
+  border-left: 4px solid var(--brand-orange);
+  padding-left: 14px;
+}
+
+.bfi-banner-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bfi-page-banner h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 27px;
+  line-height: 1.18;
+  color: #FFFFFF;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.bfi-page-banner .breadcrumb {
+  font-size: 12px;
+  color: #B6C2BC;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.bfi-page-banner .breadcrumb a {
+  color: #FDBA74;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.bfi-page-banner .breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.bfi-page-banner p {
+  color: #D5DDD9;
+  font-size: 13.5px;
+  margin-top: 3px;
+  max-width: 880px;
+}
+
+/* ==========================================================================
+   APPROVED VERTICAL SEPARATION: 28px DESKTOP / 24px MOBILE CREAM GAP
+   Specificity (0,1,1) overrides .container padding shorthand cleanly.
+   ========================================================================== */
+main.container {
+  padding-top: 28px !important;
+  padding-bottom: 48px;
+  background-color: var(--bg-page);
+}
+
+/* ==========================================================================
+   PHASE 1B: OPTION 1A-MODIFIED CALCULATOR PRESENTATION
+   Forest-green title bar, burnt-orange accent BELOW title bar, white interior
+   ========================================================================== */
+.estimator-card.bfi-calc-1a {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(21, 33, 28, 0.09);
+  padding: 0;
+  overflow: hidden;
+}
+
+.bfi-calc-1a-cap {
+  background: var(--forest-dark);
+  color: #F7F4EE;
+  border-bottom: 3px solid var(--brand-orange);
+  padding: 13px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bfi-calc-1a-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bfi-calc-1a-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: rgba(234, 88, 12, 0.2);
+  border: 1px solid rgba(253, 186, 116, 0.45);
+  color: #FDBA74;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bfi-calc-1a-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bfi-calc-1a-cap h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.bfi-calc-1a-cap p {
+  font-size: 12.5px;
+  color: #C7D1CC;
+  margin: 2px 0 0;
+}
+
+.bfi-calc-1a-cap .tab-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #E7ECE9;
+  font-weight: 600;
+}
+
+.bfi-calc-1a-cap .tab-btn.active {
+  background: #FFFFFF;
+  color: var(--forest-dark);
+  border-color: #FFFFFF;
+}
+
+.bfi-calc-1a-body {
+  padding: 18px 22px 20px;
+  background: #FFFFFF;
+}
+
+/* Layout 2A Dedicated Calculator Center Switcher */
+.bfi-calc-switcher-2a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bfi-switch-btn-2a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--forest-dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bfi-switch-btn-2a svg {
+  width: 16px;
+  height: 16px;
+  color: var(--pine-accent);
+}
+
+.bfi-switch-btn-2a.is-selected {
+  background: var(--forest-dark);
+  color: #FFFFFF;
+  border-color: var(--forest-dark);
+}
+
+.bfi-switch-btn-2a.is-selected svg {
+  color: #FDBA74;
+}
+
+/* ==========================================================================
+   PHASE 1C: OPTION 3A-MODIFIED SUPPLIER CARDS
+   Thin burnt-orange accent ACROSS THE TOP of compact forest-green header,
+   larger Option 3B-style clickable contact pills, clean zebra pricing tables
+   ========================================================================== */
+.mill-card.bfi-sup-3a {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-top: 3.5px solid var(--brand-orange);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(21, 33, 28, 0.06);
+}
+
+.mill-card.bfi-sup-3a .mill-card-header {
+  background: var(--forest-dark);
+  color: #F7F4EE;
+  border-bottom: none;
+  padding: 13px 18px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mill-card.bfi-sup-3a .mill-name {
+  color: #FFFFFF;
+  font-size: 20.5px;
+  line-height: 1.2;
+}
+
+.mill-card.bfi-sup-3a .badge-region {
+  background: rgba(255, 255, 255, 0.1);
+  color: #DCE4DF;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mill-card.bfi-sup-3a .badge-verified {
+  background: var(--pine-accent);
+  color: #E7F3ED;
+  border: 1px solid #3C8061;
+}
+
+.mill-card.bfi-sup-3a .badge-retail {
+  background: rgba(234, 88, 12, 0.22);
+  color: #FDBA74;
+  border: 1px solid rgba(253, 186, 116, 0.45);
+}
+
+.mill-card.bfi-sup-3a .badge-quote {
+  background: rgba(255, 255, 255, 0.08);
+  color: #EFE8DB;
+  border: 1px dashed rgba(255, 255, 255, 0.38);
+}
+
+.mill-card.bfi-sup-3a .service-tag {
+  background: rgba(255, 255, 255, 0.07);
+  color: #C7D1CC;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mill-card.bfi-sup-3a .mill-meta {
+  color: #D5DDD9;
+}
+
+.mill-card.bfi-sup-3a .mill-meta a {
+  color: #FDBA74;
+}
+
+.mill-card.bfi-sup-3a .mill-meta a:hover {
+  color: #FFFFFF;
+}
+
+.bfi-contact-bar {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+  padding: 9px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.bfi-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  color: var(--pine-accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(21, 33, 28, 0.04);
+  transition: all 0.14s ease;
+}
+
+.bfi-contact-pill:hover {
+  border-color: var(--pine-accent);
+  background: #F1F8F4;
+  text-decoration: none;
+}
+
+.bfi-contact-pill svg {
+  width: 14.5px;
+  height: 14.5px;
+  flex-shrink: 0;
+}
+
+.mill-card.bfi-sup-3a .wood-table th {
+  background: var(--bg-surface);
+  padding: 8px 18px;
+}
+
+.mill-card.bfi-sup-3a .wood-table td {
+  padding: 9px 18px;
+}
+
+.mill-card.bfi-sup-3a .wood-table tbody tr:nth-child(even) {
+  background: #FAF8F4;
+}
+
+.mill-card.bfi-sup-3a .wood-table th.num,
+.mill-card.bfi-sup-3a .wood-table td.num {
+  text-align: right;
+}
+
+.mill-card.bfi-sup-3a .mill-card-footer {
+  background: var(--bg-page);
+  padding: 9px 18px;
+}
+
+/* Species Page Yard Cards Top Accent */
+.yard-card {
+  border-top: 3px solid var(--brand-orange) !important;
+}
+
+/* ==========================================================================
+   PHASE 1D: SUPPLIER ACQUISITION & VISITOR FREE PRICE ALERTS + FOOTER
+   ========================================================================== */
+.bfi-supplier-acq {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-left: 5px solid var(--pine-accent);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 1px 3px rgba(21, 33, 28, 0.06);
+}
+
+.bfi-supplier-acq-copy {
+  flex: 1;
+  min-width: 280px;
+}
+
+.bfi-acq-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--pine-accent);
+  background: #E7F3ED;
+  border: 1px solid #B9DEC9;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.bfi-supplier-acq h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: var(--forest-dark);
+  margin: 0 0 5px;
+}
+
+.bfi-supplier-acq p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0 0 8px;
+}
+
+.bfi-benefit-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  font-weight: 500;
+  padding: 0;
+  margin: 0;
+}
+
+.bfi-supplier-acq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bfi-alerts-section {
+  background: var(--brand-orange-bg);
+  border: 1.5px solid var(--brand-orange-border);
+  border-left: 5px solid var(--brand-orange);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.bfi-alerts-copy {
+  flex: 1;
+  min-width: 270px;
+}
+
+.bfi-alerts-copy h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  color: var(--forest-dark);
+  margin: 0 0 4px;
+}
+
+.bfi-alerts-copy p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.bfi-alerts-inline-form {
+  flex: 1.1;
+  min-width: 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bfi-alerts-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bfi-alerts-inputs input[type="email"] {
+  flex: 1;
+  min-width: 190px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--ink-primary);
+}
+
+.bfi-optin-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.bfi-optin-label input {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Unified Site Footer */
+footer.bfi-site-footer {
+  background: var(--forest-dark);
+  color: #C7D1CC;
+  border-top: 3px solid var(--brand-orange);
+  padding: 28px 0 24px;
+  font-size: 13px;
+}
+
+.bfi-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.bfi-footer-grid h4 {
+  color: #FFFFFF;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.bfi-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+}
+
+.bfi-footer-links a,
+.bfi-footer-links button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #D5DDD9;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bfi-footer-links a:hover,
+.bfi-footer-links button:hover {
+  color: #FDBA74;
+  text-decoration: underline;
+}
+
+.bfi-footer-bottom {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #9AA8A1;
+}
+
+/* Homepage Georgia Spotlight Card */
+.bfi-ga-spotlight {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-left: 5px solid var(--pine-accent);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(21, 33, 28, 0.06);
+}
+
+.bfi-ga-spotlight h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  color: var(--forest-dark);
+  margin-bottom: 4px;
+}
+
+.bfi-ga-spotlight p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  max-width: 720px;
+}
+
+/* ==========================================================================
+   MOBILE PRESENTATION (<= 640px / 390px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .bfi-brand-stage {
+    padding: 8px 0 7px;
+  }
+
+  .bfi-brand-stage-inner {
+    justify-content: center;
+  }
+
+  .bfi-logo-img {
+    width: 270px;
+  }
+
+  .bfi-nav-dock {
+    padding: 7px 0;
+  }
+
+  .bfi-nav-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .bfi-nav-btn {
+    flex: initial;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 4px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .bfi-nav-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .bfi-page-banner {
+    padding: 11px 0 13px;
+  }
+
+  .bfi-page-banner-inner {
+    padding-left: 10px;
+  }
+
+  .bfi-page-banner h1 {
+    font-size: 20px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .bfi-page-banner p {
+    font-size: 12.5px;
+  }
+
+  /* Approved 24px Mobile Cream Gap Below Page Banner */
+  main.container {
+    padding-top: 24px !important;
+    padding-bottom: 36px;
+  }
+
+  .bfi-calc-1a-cap {
+    padding: 11px 14px;
+  }
+
+  .bfi-calc-1a-cap h2 {
+    font-size: 17px;
+  }
+
+  .bfi-calc-1a-body {
+    padding: 13px;
+  }
+
+  .mill-card.bfi-sup-3a .mill-card-header {
+    padding: 11px 13px;
+  }
+
+  .mill-card.bfi-sup-3a .mill-name {
+    font-size: 18px;
+  }
+
+  .bfi-contact-bar {
+    padding: 8px 13px;
+    gap: 6px;
+  }
+
+  .bfi-contact-pill {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+
+  .mill-card.bfi-sup-3a .wood-table th,
+  .mill-card.bfi-sup-3a .wood-table td {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .bfi-supplier-acq,
+  .bfi-alerts-section {
+    padding: 15px;
+  }
+
+  .bfi-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bfi-switch-btn-2a {
+    flex: 1;
+    justify-content: center;
+    font-size: 12.5px;
+    padding: 8px 10px;
+  }
+}
+
+@media print {
+  .bfi-site-header,
+  .bfi-page-banner,
+  .bfi-supplier-acq,
+  .bfi-alerts-section,
+  .bfi-site-footer {
+    display: none !important;
+  }
+}

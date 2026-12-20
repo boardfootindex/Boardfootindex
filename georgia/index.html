@@ -1321,64 +1321,40 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/assets/bfi-design-system.css" />
 </head>
 <body>
 
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <span class="brand-tag">Georgia State Directory</span>
-      <nav class="nav-links">
-        <a href="/">← Main US Index</a>
-        <a href="#calculator">Takeoff Calculator</a>
-        <a href="#sawmills">Georgia Sawmills</a>
-        <a href="#plywood-sheets">Plywood Cards</a>
-        <a href="#construction-lumber">Construction Lumber</a>
-        <a href="#statewide-index">Statewide Index</a>
-        <button type="button" class="nav-alert-btn" onclick="openAlertsModal()">Price Alerts</button>
-      </nav>
-    </div>
-  </div>
-
-  <div class="brand-showcase">
-    <div class="container">
-      <a href="/" title="Back to BoardfootIndex Home">
-        <img src="/logo-horizontal.png" alt="BoardfootIndex.com" class="brand-logo" />
-      </a>
-    </div>
-  </div>
-
-  <section class="hero">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="/">Home</a> › Georgia Lumber Index
+    <header class="bfi-site-header" id="top">
+    <div class="bfi-brand-stage">
+      <div class="container bfi-brand-stage-inner">
+        <a href="/" class="bfi-logo-link" title="BoardfootIndex.com Home">
+          <img src="/logo-horizontal.png" alt="BoardfootIndex.com" class="bfi-logo-img" />
+        </a>
       </div>
-      <div class="hero-grid">
-        <div>
+    </div>
+    <div class="bfi-nav-dock">
+      <div class="container">
+        <nav class="bfi-nav-row" aria-label="Primary Navigation">
+          <a href="/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
+          <a href="#sawmills" class="bfi-nav-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Find Suppliers</span></a>
+          <a href="#statewide-index" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15C7.5 15 5 11.5 5 7.5 5 4.5 7.5 2 12 2s7 2.5 7 5.5c0 4-2.5 7.5-7 7.5z"/><path d="M12 7v8"/></svg><span>Species</span></a>
+          <a href="/calculators/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg><span>Calculators</span></a>
+          <a href="#buyer-resources" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Resources</span></a>
+          <button type="button" class="bfi-nav-btn cta-alerts" onclick="openAlertsModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Free Price Alerts</span></button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="bfi-page-banner">
+    <div class="container">
+      <div class="bfi-page-banner-inner">
+        <div class="bfi-banner-line">
           <h1>Georgia Lumber Prices &amp; Sawmill Directory</h1>
-          <p>Calculate board-foot project totals and browse verified Georgia sawmills, hardwood lumber yards, store plywood cards, and regional big-box construction lumber benchmarks.</p>
+          <div class="breadcrumb"><a href="/">Home</a> &rsaquo; Georgia Lumber Index</div>
         </div>
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Verified GA Mills</div>
-            <div class="kpi-value" id="kpi-mills-count">7</div>
-            <div class="kpi-sub">Middle GA, Metro ATL &amp; North GA</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Plywood Store Cards</div>
-            <div class="kpi-value">4</div>
-            <div class="kpi-sub">Specialty Yards &amp; Big-Box</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Species Tracked</div>
-            <div class="kpi-value" id="kpi-species-count">9</div>
-            <div class="kpi-sub">Domestic Hardwoods &amp; Pine</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Live Hardwood Rates</div>
-            <div class="kpi-value">13</div>
-            <div class="kpi-sub">Verified Dec 4, 2026</div>
-          </div>
-        </div>
+        <p>Calculate board-foot project totals and browse verified Georgia sawmills, hardwood lumber yards, store plywood cards, and regional big-box construction lumber benchmarks.</p>
       </div>
     </div>
   </section>
@@ -1387,19 +1363,23 @@
 
     <!-- 1. Georgia Project & Board-Foot Takeoff Calculator -->
     <section id="calculator" class="section-block">
-      <div class="estimator-card" aria-label="Georgia Project and Board-Foot Estimator">
-        <div class="estimator-header">
+      <div class="estimator-card bfi-calc-1a" aria-label="Georgia Project and Board-Foot Estimator">
+        <div class="bfi-calc-1a-cap">
+          <div class="bfi-calc-1a-title-row">
+            <span class="bfi-calc-1a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg></span>
           <div>
             <h2>Georgia Project &amp; Board-Foot Takeoff Calculator</h2>
-            <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 2px;">
+            <p>
               Choose a mill or store first, then pick the wood or plywood sheet it offers. Plywood lines price per sheet rather than by board foot.
             </p>
+          </div>
           </div>
           <div class="estimator-tabs">
             <button type="button" class="tab-btn active" id="tab-ga-catalog">GA Materials (By Mill / Store)</button>
             <button type="button" class="tab-btn" id="tab-ga-bf">Custom Dimensions (BF)</button>
           </div>
         </div>
+        <div class="bfi-calc-1a-body">
 
         <!-- Mode 1: Mill/Store Dropdown First -> Adapting Wood/Sheet Dropdown Second -->
         <div id="panel-ga-catalog">
@@ -1490,22 +1470,11 @@
 
         <!-- Shared Georgia Project Takeoff List -->
         <div id="ga-estimate-list-wrapper"></div>
+        </div>
       </div>
     </section>
 
-    <!-- Two Global Submission Buttons -->
-    <section class="section-block">
-      <div class="submission-bar">
-        <div class="submission-bar-text">
-          <h3>Contribute to the Georgia Lumber Index</h3>
-          <p>Sawmill owners, managers, and woodworkers can report verified board-foot rates or request a new Georgia yard listing.</p>
-        </div>
-        <div class="submission-bar-actions">
-          <button type="button" class="btn btn-primary" onclick="openSubmissionModal('price')">Submit a Price Update</button>
-          <button type="button" class="btn btn-brand" onclick="openSubmissionModal('mill')">Submit a Mill Listing</button>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- 2. Company-First Georgia Sawmills & Hardwood Yards Directory -->
     <section id="sawmills" class="section-block">
@@ -1550,24 +1519,26 @@
       <div class="mills-grid" id="mills-container">
 
         <!-- 1. Jasper County Lumber Company -->
-        <article class="mill-card" id="mill-jasper-county-lumber" data-region="Middle Georgia" data-county="Jasper County" data-species="Southern Yellow Pine,White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
+        <article class="mill-card bfi-sup-3a" id="mill-jasper-county-lumber" data-region="Middle Georgia" data-county="Jasper County" data-species="Southern Yellow Pine,White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name">Jasper County Lumber Company</h3>
                 <span class="badge badge-region">Middle Georgia</span>
                 <span class="badge badge-region">Jasper County</span>
-                <span class="badge badge-region">Call to Confirm Stock &amp; Quote</span>
+                <span class="badge badge-quote">Call to Confirm Stock &amp; Quote</span>
               </div>
-              <div class="mill-meta">
-                <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Jasper+County+Lumber+Company+262+Southern+Ave+Monticello+GA+31064" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Jasper County Lumber Company', 'Jasper County')" aria-label="Directions to Jasper County Lumber Company, 262 Southern Ave, Monticello, GA 31064">262 Southern Ave, Monticello, GA 31064 ↗</a></span>
-                <span>• <a href="tel:+17064686444" onclick="trackMillClick('mill_phone_click', 'Jasper County Lumber Company', 'Jasper County')">(706) 468-6444</a></span>
-              </div>
+              
             </div>
             <div class="mill-services">
               <span class="service-tag">Local Lumber &amp; Building Materials Yard</span>
               <span class="service-tag">Dimensional Lumber &amp; Hardware</span>
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.google.com/maps/search/?api=1&amp;query=Jasper+County+Lumber+Company+262+Southern+Ave+Monticello+GA+31064" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Jasper County Lumber Company', 'Jasper County')" aria-label="Directions to Jasper County Lumber Company, 262 Southern Ave, Monticello, GA 31064"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>262 Southern Ave, Monticello, GA 31064 ↗</span></a>
+            <a class="bfi-contact-pill" href="tel:+17064686444" onclick="trackMillClick('mill_phone_click', 'Jasper County Lumber Company', 'Jasper County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(706) 468-6444</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -1591,24 +1562,26 @@
         </article>
 
         <!-- 2. Champion Lumber -->
-        <article class="mill-card" id="mill-champion-lumber-shady-dale" data-region="Middle Georgia" data-county="Jasper County" data-species="Southern Yellow Pine,White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
+        <article class="mill-card bfi-sup-3a" id="mill-champion-lumber-shady-dale" data-region="Middle Georgia" data-county="Jasper County" data-species="Southern Yellow Pine,White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name">Champion Lumber</h3>
                 <span class="badge badge-region">Middle Georgia</span>
                 <span class="badge badge-region">Jasper County</span>
-                <span class="badge badge-region">Call to Confirm Stock &amp; Quote</span>
+                <span class="badge badge-quote">Call to Confirm Stock &amp; Quote</span>
               </div>
-              <div class="mill-meta">
-                <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Champion+Lumber+22722+Hwy+83+North+Shady+Dale+GA+31085" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Champion Lumber', 'Jasper County')" aria-label="Directions to Champion Lumber, 22722 Hwy 83 North, Shady Dale, GA 31085">22722 Hwy 83 North, Shady Dale, GA 31085 ↗</a></span>
-                <span>• <a href="tel:+17064686518" onclick="trackMillClick('mill_phone_click', 'Champion Lumber', 'Jasper County')">(706) 468-6518</a></span>
-              </div>
+              
             </div>
             <div class="mill-services">
               <span class="service-tag">Softwood Sawmill (SYP)</span>
               <span class="service-tag">Custom-Cut Rough Lumber</span>
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.google.com/maps/search/?api=1&amp;query=Champion+Lumber+22722+Hwy+83+North+Shady+Dale+GA+31085" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Champion Lumber', 'Jasper County')" aria-label="Directions to Champion Lumber, 22722 Hwy 83 North, Shady Dale, GA 31085"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>22722 Hwy 83 North, Shady Dale, GA 31085 ↗</span></a>
+            <a class="bfi-contact-pill" href="tel:+17064686518" onclick="trackMillClick('mill_phone_click', 'Champion Lumber', 'Jasper County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(706) 468-6518</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -1632,26 +1605,28 @@
         </article>
 
         <!-- 3. Woodpecker Sawmill -->
-        <article class="mill-card" id="mill-woodpecker-sawmill-covington" data-region="Middle Georgia" data-county="Newton County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
+        <article class="mill-card bfi-sup-3a" id="mill-woodpecker-sawmill-covington" data-region="Middle Georgia" data-county="Newton County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name">Woodpecker Sawmill</h3>
                 <span class="badge badge-region">Middle Georgia</span>
                 <span class="badge badge-region">Newton County</span>
-                <span class="badge badge-region">Call to Confirm Stock &amp; Quote</span>
+                <span class="badge badge-quote">Call to Confirm Stock &amp; Quote</span>
               </div>
-              <div class="mill-meta">
-                <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Woodpecker+Sawmill+55+Potts+Ln+Covington+GA+30016" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Woodpecker Sawmill', 'Newton County')" aria-label="Directions to Woodpecker Sawmill, 55 Potts Ln, Covington, GA 30016">55 Potts Ln, Covington, GA 30016 ↗</a></span>
-                <span>• <a href="tel:+14044142041" onclick="trackMillClick('mill_phone_click', 'Woodpecker Sawmill', 'Newton County')">(404) 414-2041</a></span>
-                <span>• <a href="https://www.woodpeckersawmillofcov.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Woodpecker Sawmill', 'Newton County')">Website ↗</a></span>
-              </div>
+              
             </div>
             <div class="mill-services">
               <span class="service-tag">Custom Sawmilling</span>
               <span class="service-tag">Live Edge Slabs</span>
               <span class="service-tag">Resawing &amp; Planing</span>
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.google.com/maps/search/?api=1&amp;query=Woodpecker+Sawmill+55+Potts+Ln+Covington+GA+30016" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Woodpecker Sawmill', 'Newton County')" aria-label="Directions to Woodpecker Sawmill, 55 Potts Ln, Covington, GA 30016"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>55 Potts Ln, Covington, GA 30016 ↗</span></a>
+            <a class="bfi-contact-pill" href="tel:+14044142041" onclick="trackMillClick('mill_phone_click', 'Woodpecker Sawmill', 'Newton County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(404) 414-2041</span></a>
+            <a class="bfi-contact-pill" href="https://www.woodpeckersawmillofcov.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Woodpecker Sawmill', 'Newton County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Website ↗</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -1675,26 +1650,28 @@
         </article>
 
         <!-- 4. Lake Country Specialty Milling -->
-        <article class="mill-card" id="mill-lake-country-specialty-milling-madison" data-region="Middle Georgia" data-county="Morgan County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
+        <article class="mill-card bfi-sup-3a" id="mill-lake-country-specialty-milling-madison" data-region="Middle Georgia" data-county="Morgan County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name">Lake Country Specialty Milling</h3>
                 <span class="badge badge-region">Middle Georgia</span>
                 <span class="badge badge-region">Morgan County</span>
-                <span class="badge badge-region">Call to Confirm Stock &amp; Quote</span>
+                <span class="badge badge-quote">Call to Confirm Stock &amp; Quote</span>
               </div>
-              <div class="mill-meta">
-                <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Lake+Country+Specialty+Milling+1201+Fairground+Rd+Madison+GA+30650" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Lake Country Specialty Milling', 'Morgan County')" aria-label="Directions to Lake Country Specialty Milling, 1201 Fairground Rd, Madison, GA 30650">1201 Fairground Rd, Madison, GA 30650 ↗</a></span>
-                <span>• <a href="tel:+14789006455" onclick="trackMillClick('mill_phone_click', 'Lake Country Specialty Milling', 'Morgan County')">(478) 900-6455</a></span>
-                <span>• <a href="https://lcsmilling.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Lake Country Specialty Milling', 'Morgan County')">Website ↗</a></span>
-              </div>
+              
             </div>
             <div class="mill-services">
               <span class="service-tag">Custom Sawmilling</span>
               <span class="service-tag">Live Edge Slabs</span>
               <span class="service-tag">Specialty Local Timber</span>
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.google.com/maps/search/?api=1&amp;query=Lake+Country+Specialty+Milling+1201+Fairground+Rd+Madison+GA+30650" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Lake Country Specialty Milling', 'Morgan County')" aria-label="Directions to Lake Country Specialty Milling, 1201 Fairground Rd, Madison, GA 30650"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>1201 Fairground Rd, Madison, GA 30650 ↗</span></a>
+            <a class="bfi-contact-pill" href="tel:+14789006455" onclick="trackMillClick('mill_phone_click', 'Lake Country Specialty Milling', 'Morgan County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(478) 900-6455</span></a>
+            <a class="bfi-contact-pill" href="https://lcsmilling.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Lake Country Specialty Milling', 'Morgan County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Website ↗</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -1718,7 +1695,7 @@
         </article>
 
         <!-- 5. The Wood Yard -->
-        <article class="mill-card" id="mill-the-wood-yard-concord" data-region="Middle Georgia" data-county="Pike County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
+        <article class="mill-card bfi-sup-3a" id="mill-the-wood-yard-concord" data-region="Middle Georgia" data-county="Pike County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
@@ -1727,11 +1704,7 @@
                 <span class="badge badge-region">Pike County</span>
                 <span class="badge badge-verified">Verified Price List · Dec 2026</span>
               </div>
-              <div class="mill-meta">
-                <span><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Wood+Yard+122+Main+St+Concord+GA+30206" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'The Wood Yard', 'Pike County')" aria-label="Directions to The Wood Yard, 122 Main St, Concord, GA 30206">122 Main St, Concord, GA 30206 ↗</a></span>
-                <span>• <a href="tel:+17704688588" onclick="trackMillClick('mill_phone_click', 'The Wood Yard', 'Pike County')">(770) 468-8588</a></span>
-                <span>• <a href="https://www.thewoodyard.com/current-pricing-list/" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'The Wood Yard', 'Pike County')">Price Sheet ↗</a></span>
-              </div>
+              
             </div>
             <div class="mill-services">
               <span class="service-tag">Domestic &amp; Exotic Hardwoods</span>
@@ -1739,25 +1712,31 @@
               <span class="service-tag">Custom Milling</span>
             </div>
           </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.google.com/maps/search/?api=1&amp;query=The+Wood+Yard+122+Main+St+Concord+GA+30206" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'The Wood Yard', 'Pike County')" aria-label="Directions to The Wood Yard, 122 Main St, Concord, GA 30206"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>122 Main St, Concord, GA 30206 ↗</span></a>
+            <a class="bfi-contact-pill" href="tel:+17704688588" onclick="trackMillClick('mill_phone_click', 'The Wood Yard', 'Pike County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(770) 468-8588</span></a>
+            <a class="bfi-contact-pill" href="https://www.thewoodyard.com/current-pricing-list/" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'The Wood Yard', 'Pike County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Price Sheet ↗</span></a>
+          </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
               <thead>
                 <tr>
-                  <th style="width: 30%;">Species</th>
-                  <th style="width: 22%;">Thickness</th>
-                  <th style="width: 26%;">Grade / Milling</th>
-                  <th style="width: 22%;">Rate ($/BF)</th>
+                  <th style="width: 28%;">Species</th>
+                  <th style="width: 32%;">Grade / Milling</th>
+                  <th class="num" style="width: 20%;">4/4 ($/BF)</th>
+                  <th class="num" style="width: 20%;">8/4 ($/BF)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>White Oak</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$10.00 / $15.00</span></td></tr>
-                <tr><td><strong>Red Oak</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.10 / $7.45</span></td></tr>
-                <tr><td><strong>Yellow Poplar</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$5.35 / $5.70</span></td></tr>
-                <tr><td><strong>Black Walnut</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$16.50 / $17.00</span></td></tr>
-                <tr><td><strong>Hickory</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.00 / $9.75</span></td></tr>
-                <tr><td><strong>Hard Maple</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$8.35 / $9.20</span></td></tr>
-                <tr><td><strong>Cherry</strong></td><td>4/4 &amp; 8/4</td><td>Retail Hardwood</td><td class="price-cell"><span class="price-live">$6.75 / $8.70</span></td></tr>
-                <tr><td><strong>Cypress</strong></td><td>Call to Confirm</td><td>Not Indexed on Public Sheet</td><td class="price-cell"><span class="price-pending">Availability &amp; Price Unverified — Call Yard</span></td></tr>
+                <tr><td><strong>White Oak</strong></td><td>Retail Hardwood</td><td class="price-cell num"><span class="price-live">$10.00</span></td><td class="price-cell num"><span class="price-live">$15.00</span></td></tr>
+                <tr><td><strong>Red Oak</strong></td><td>Retail Hardwood</td><td class="price-cell num"><span class="price-live">$6.10</span></td><td class="price-cell num"><span class="price-live">$7.45</span></td></tr>
+                <tr><td><strong>Yellow Poplar</strong></td><td>Retail Hardwood</td><td class="price-cell num"><span class="price-live">$5.35</span></td><td class="price-cell num"><span class="price-live">$5.70</span></td></tr>
+                <tr><td><strong>Black Walnut</strong></td><td>Retail Hardwood</td><td class="price-cell num"><span class="price-live">$16.50</span></td><td class="price-cell num"><span class="price-live">$17.00</span></td></tr>
+                <tr><td><strong>Hickory</strong></td><td>Retail Hardwood</td><td class="price-cell num"><span class="price-live">$6.00</span></td><td class="price-cell num"><span class="price-live">$9.75</span></td></tr>
+                <tr><td><strong>Hard Maple</strong></td><td>Retail Hardwood</td><td class="price-cell num"><span class="price-live">$8.35</span></td><td class="price-cell num"><span class="price-live">$9.20</span></td></tr>
+                <tr><td><strong>Cherry</strong></td><td>Retail Hardwood</td><td class="price-cell num"><span class="price-live">$6.75</span></td><td class="price-cell num"><span class="price-live">$8.70</span></td></tr>
+                <tr><td><strong>Cypress</strong></td><td>Not Indexed on Public Sheet</td><td class="price-cell num" colspan="2"><span class="price-pending">Availability &amp; Price Unverified — Call Yard</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1768,26 +1747,28 @@
         </article>
 
         <!-- 6. PCW Milling -->
-        <article class="mill-card" id="mill-pcw-milling-bogart" data-region="North Georgia" data-county="Oconee County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
+        <article class="mill-card bfi-sup-3a" id="mill-pcw-milling-bogart" data-region="North Georgia" data-county="Oconee County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name">PCW Milling</h3>
                 <span class="badge badge-region">North Georgia</span>
                 <span class="badge badge-region">Oconee County</span>
-                <span class="badge badge-region">Call to Confirm Stock &amp; Quote</span>
+                <span class="badge badge-quote">Call to Confirm Stock &amp; Quote</span>
               </div>
-              <div class="mill-meta">
-                <span><a href="https://www.google.com/maps/search/?api=1&amp;query=PCW+Milling+3501+Monroe+Hwy+Bogart+GA+30622" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'PCW Milling', 'Oconee County')" aria-label="Directions to PCW Milling, 3501 Monroe Hwy, Bogart, GA 30622">3501 Monroe Hwy, Bogart, GA 30622 ↗</a></span>
-                <span>• <a href="tel:+16788500375" onclick="trackMillClick('mill_phone_click', 'PCW Milling', 'Oconee County')">(678) 850-0375</a></span>
-                <span>• <a href="https://pcwmilling.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'PCW Milling', 'Oconee County')">Website ↗</a></span>
-              </div>
+              
             </div>
             <div class="mill-services">
               <span class="service-tag">Kiln-Dried Hardwoods</span>
               <span class="service-tag">Live Edge Slabs</span>
               <span class="service-tag">Custom Milling &amp; Planing</span>
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.google.com/maps/search/?api=1&amp;query=PCW+Milling+3501+Monroe+Hwy+Bogart+GA+30622" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'PCW Milling', 'Oconee County')" aria-label="Directions to PCW Milling, 3501 Monroe Hwy, Bogart, GA 30622"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>3501 Monroe Hwy, Bogart, GA 30622 ↗</span></a>
+            <a class="bfi-contact-pill" href="tel:+16788500375" onclick="trackMillClick('mill_phone_click', 'PCW Milling', 'Oconee County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(678) 850-0375</span></a>
+            <a class="bfi-contact-pill" href="https://pcwmilling.com" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'PCW Milling', 'Oconee County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Website ↗</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -1811,7 +1792,7 @@
         </article>
 
         <!-- 7. Peach State Lumber Products Inc. -->
-        <article class="mill-card" id="mill-peach-state-lumber-kennesaw" data-region="Metro Atlanta" data-county="Cobb County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
+        <article class="mill-card bfi-sup-3a" id="mill-peach-state-lumber-kennesaw" data-region="Metro Atlanta" data-county="Cobb County" data-species="White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
@@ -1820,11 +1801,7 @@
                 <span class="badge badge-region">Cobb County</span>
                 <span class="badge badge-verified">Verified Price Sheet · Sep 9, 2026</span>
               </div>
-              <div class="mill-meta">
-                <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Peach+State+Lumber+4000+Moon+Station+Rd+NW+Kennesaw+GA+30144" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Peach State Lumber Products Inc.', 'Cobb County')" aria-label="Directions to Peach State Lumber Products Inc., 4000 Moon Station Rd NW, Kennesaw, GA 30144">4000 Moon Station Rd NW, Kennesaw, GA 30144 ↗</a></span>
-                <span>• <a href="tel:+17704283622" onclick="trackMillClick('mill_phone_click', 'Peach State Lumber Products Inc.', 'Cobb County')">(770) 428-3622</a></span>
-                <span>• <a href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Peach State Lumber Products Inc.', 'Cobb County')">Lumber &amp; Plywood Sheets ↗</a></span>
-              </div>
+              
             </div>
             <div class="mill-services">
               <span class="service-tag">Walk-In Hardwood Retail</span>
@@ -1832,25 +1809,31 @@
               <span class="service-tag">Live Edge Slabs &amp; Plywood</span>
             </div>
           </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.google.com/maps/search/?api=1&amp;query=Peach+State+Lumber+4000+Moon+Station+Rd+NW+Kennesaw+GA+30144" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_directions_click', 'Peach State Lumber Products Inc.', 'Cobb County')" aria-label="Directions to Peach State Lumber Products Inc., 4000 Moon Station Rd NW, Kennesaw, GA 30144"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>4000 Moon Station Rd NW, Kennesaw, GA 30144 ↗</span></a>
+            <a class="bfi-contact-pill" href="tel:+17704283622" onclick="trackMillClick('mill_phone_click', 'Peach State Lumber Products Inc.', 'Cobb County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(770) 428-3622</span></a>
+            <a class="bfi-contact-pill" href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'Peach State Lumber Products Inc.', 'Cobb County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Lumber &amp; Plywood Sheets ↗</span></a>
+          </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
               <thead>
                 <tr>
-                  <th style="width: 30%;">Species</th>
-                  <th style="width: 22%;">Thickness</th>
-                  <th style="width: 26%;">Grade / Milling</th>
-                  <th style="width: 22%;">Rate ($/BF)</th>
+                  <th style="width: 28%;">Species</th>
+                  <th style="width: 32%;">Grade / Milling</th>
+                  <th class="num" style="width: 20%;">4/4 ($/BF)</th>
+                  <th class="num" style="width: 20%;">8/4 ($/BF)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>White Oak</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$8.65 / $13.55</span></td></tr>
-                <tr><td><strong>Red Oak</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.75 / $5.75</span></td></tr>
-                <tr><td><strong>Yellow Poplar</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.20 / $3.55</span></td></tr>
-                <tr><td><strong>Black Walnut</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$12.75 / $15.15</span></td></tr>
-                <tr><td><strong>Hickory</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$3.40 / $6.40</span></td></tr>
-                <tr><td><strong>Hard Maple</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-live">$5.30 / $7.00</span></td></tr>
-                <tr><td><strong>Cherry</strong></td><td>4/4 &amp; 8/4</td><td>FAS Kiln-Dried</td><td class="price-cell"><span class="price-pending">See Price Sheet</span></td></tr>
-                <tr><td><strong>Cypress</strong></td><td>Call to Confirm</td><td>Not Indexed on Public Sheet</td><td class="price-cell"><span class="price-pending">Availability &amp; Price Unverified — Call Yard</span></td></tr>
+                <tr><td><strong>White Oak</strong></td><td>FAS Kiln-Dried</td><td class="price-cell num"><span class="price-live">$8.65</span></td><td class="price-cell num"><span class="price-live">$13.55</span></td></tr>
+                <tr><td><strong>Red Oak</strong></td><td>FAS Kiln-Dried</td><td class="price-cell num"><span class="price-live">$3.75</span></td><td class="price-cell num"><span class="price-live">$5.75</span></td></tr>
+                <tr><td><strong>Yellow Poplar</strong></td><td>FAS Kiln-Dried</td><td class="price-cell num"><span class="price-live">$3.20</span></td><td class="price-cell num"><span class="price-live">$3.55</span></td></tr>
+                <tr><td><strong>Black Walnut</strong></td><td>FAS Kiln-Dried</td><td class="price-cell num"><span class="price-live">$12.75</span></td><td class="price-cell num"><span class="price-live">$15.15</span></td></tr>
+                <tr><td><strong>Hickory</strong></td><td>FAS Kiln-Dried</td><td class="price-cell num"><span class="price-live">$3.40</span></td><td class="price-cell num"><span class="price-live">$6.40</span></td></tr>
+                <tr><td><strong>Hard Maple</strong></td><td>FAS Kiln-Dried</td><td class="price-cell num"><span class="price-live">$5.30</span></td><td class="price-cell num"><span class="price-live">$7.00</span></td></tr>
+                <tr><td><strong>Cherry</strong></td><td>FAS Kiln-Dried</td><td class="price-cell num"><span class="price-pending">See Sheet</span></td><td class="price-cell num"><span class="price-pending">See Sheet</span></td></tr>
+                <tr><td><strong>Cypress</strong></td><td>Not Indexed on Public Sheet</td><td class="price-cell num" colspan="2"><span class="price-pending">Availability &amp; Price Unverified — Call Yard</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1879,7 +1862,7 @@
       <div class="bigbox-grid">
 
         <!-- Plywood Card 1: The Wood Yard -->
-        <article class="mill-card">
+        <article class="mill-card bfi-sup-3a">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
@@ -1887,11 +1870,12 @@
                 <span class="badge badge-region">Pike County</span>
                 <span class="badge badge-verified">Price List · Dec 2026</span>
               </div>
-              <div class="mill-meta">
-                <span>122 Main St, Concord, GA 30206</span>
-                <span>• <a href="https://www.thewoodyard.com/current-pricing-list/" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'The Wood Yard Plywood', 'Pike County')">Price Sheet ↗</a></span>
-              </div>
+              
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.thewoodyard.com/current-pricing-list/" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_website_click', 'The Wood Yard Plywood', 'Pike County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Price Sheet ↗</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -1924,7 +1908,7 @@
         </article>
 
         <!-- Plywood Card 2: Peach State Lumber Products Inc. -->
-        <article class="mill-card">
+        <article class="mill-card bfi-sup-3a">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
@@ -1932,11 +1916,12 @@
                 <span class="badge badge-region">Cobb County</span>
                 <span class="badge badge-verified">Sheet Goods · Updated 6/3/2026</span>
               </div>
-              <div class="mill-meta">
-                <span>4000 Moon Station Rd NW, Kennesaw, GA 30144</span>
-                <span>• <a href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_plywood_sheet_click', 'Peach State Lumber Plywood', 'Cobb County')">Plywood Sheet ↗</a></span>
-              </div>
+              
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="https://www.peachstatelumber.com/pricing-info" target="_blank" rel="noopener noreferrer" onclick="trackMillClick('mill_plywood_sheet_click', 'Peach State Lumber Plywood', 'Cobb County')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Plywood Sheet ↗</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -1969,7 +1954,7 @@
         </article>
 
         <!-- Plywood Card 3: Lowe's -->
-        <article class="mill-card">
+        <article class="mill-card bfi-sup-3a">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
@@ -2003,7 +1988,7 @@
         </article>
 
         <!-- Plywood Card 4: The Home Depot -->
-        <article class="mill-card">
+        <article class="mill-card bfi-sup-3a">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
@@ -2049,18 +2034,19 @@
 
       <div class="bigbox-grid" id="bigbox-container">
 
-        <article class="mill-card">
+        <article class="mill-card bfi-sup-3a">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name" style="font-size: 19px;">Lowe's Home Improvement — Madison (#1958)</h3>
                 <span class="badge badge-retail">Madison, GA</span>
               </div>
-              <div class="mill-meta">
-                <span>1821 Eatonton Hwy, Madison, GA 30650</span>
-                <span>• <a href="tel:+17063430720" onclick="trackMillClick('bigbox_phone_click', 'Lowes Madison #1958', 'Madison, GA')">(706) 343-0720</a></span>
-              </div>
+              
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="tel:+17063430720" onclick="trackMillClick('bigbox_phone_click', 'Lowes Madison #1958', 'Madison, GA')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(706) 343-0720</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -2081,18 +2067,19 @@
           </div>
         </article>
 
-        <article class="mill-card">
+        <article class="mill-card bfi-sup-3a">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name" style="font-size: 19px;">The Home Depot — Covington (#0165)</h3>
                 <span class="badge badge-retail">Covington, GA</span>
               </div>
-              <div class="mill-meta">
-                <span>13171 Highway 142 NW, Covington, GA 30014</span>
-                <span>• <a href="tel:+17707840197" onclick="trackMillClick('bigbox_phone_click', 'Home Depot Covington #0165', 'Covington, GA')">(770) 784-0197</a></span>
-              </div>
+              
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="tel:+17707840197" onclick="trackMillClick('bigbox_phone_click', 'Home Depot Covington #0165', 'Covington, GA')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(770) 784-0197</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -2113,18 +2100,19 @@
           </div>
         </article>
 
-        <article class="mill-card">
+        <article class="mill-card bfi-sup-3a">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name" style="font-size: 19px;">Lowe's Home Improvement — McDonough (#1153)</h3>
                 <span class="badge badge-retail">McDonough, GA</span>
               </div>
-              <div class="mill-meta">
-                <span>101 Willow Ln, McDonough, GA 30253</span>
-                <span>• <a href="tel:+16784320311" onclick="trackMillClick('bigbox_phone_click', 'Lowes McDonough #1153', 'McDonough, GA')">(678) 432-0311</a></span>
-              </div>
+              
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="tel:+16784320311" onclick="trackMillClick('bigbox_phone_click', 'Lowes McDonough #1153', 'McDonough, GA')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(678) 432-0311</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -2145,18 +2133,19 @@
           </div>
         </article>
 
-        <article class="mill-card">
+        <article class="mill-card bfi-sup-3a">
           <div class="mill-card-header">
             <div>
               <div class="mill-title-row">
                 <h3 class="mill-name" style="font-size: 19px;">The Home Depot — McDonough (#0157)</h3>
                 <span class="badge badge-retail">McDonough, GA</span>
               </div>
-              <div class="mill-meta">
-                <span>1750 Jonesboro Rd, McDonough, GA 30253</span>
-                <span>• <a href="tel:+16784325827" onclick="trackMillClick('bigbox_phone_click', 'Home Depot McDonough #0157', 'McDonough, GA')">(678) 432-5827</a></span>
-              </div>
+              
             </div>
+          </div>
+          
+          <div class="bfi-contact-bar">
+            <a class="bfi-contact-pill" href="tel:+16784325827" onclick="trackMillClick('bigbox_phone_click', 'Home Depot McDonough #0157', 'McDonough, GA')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(678) 432-5827</span></a>
           </div>
           <div class="wood-table-wrap">
             <table class="wood-table">
@@ -2228,7 +2217,7 @@
         </div>
       </div>
 
-      <div class="guide-grid">
+      <div class="guide-grid" id="buyer-resources">
         <div class="card guide-card">
           <h3>Thickness &amp; Kerf</h3>
           <p>Quarter-inch stock (<strong>4/4</strong> = 1", <strong>8/4</strong> = 2") measures rough thickness before surfacing. Account for saw <strong>kerf</strong> and <strong>10%&ndash;20%</strong> waste when cutting parts to final size.</p>
@@ -2244,15 +2233,76 @@
       </div>
     </section>
 
+
+    <section class="section-block" id="supplier-participation" aria-label="Supplier Participation">
+      <div class="bfi-supplier-acq">
+        <div class="bfi-supplier-acq-copy">
+          <span class="bfi-acq-kicker">For Georgia Sawmills &amp; Hardwood Yards</span>
+          <h2>Get Your Mill Listed Free on BoardfootIndex.com</h2>
+          <p>Reach local Georgia woodworkers, cabinetmakers, and contractors actively pricing projects. Basic supplier listings are 100% free forever with direct calls, Google Maps directions, and price-sheet links.</p>
+          <ul class="bfi-benefit-list">
+            <li>&check; $0 Basic Listing Forever</li>
+            <li>&check; Direct Phone &amp; Directions Referrals</li>
+            <li>&check; Verified Price Sheet Updates Anytime</li>
+          </ul>
+        </div>
+        <div class="bfi-supplier-acq-actions">
+          <button type="button" class="btn btn-primary" onclick="openSubmissionModal('mill')">List Your Business &mdash; Free</button>
+          <button type="button" class="btn btn-outline" onclick="openSubmissionModal('price')">Submit Updated Prices</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="price-alerts" aria-label="Free Lumber Price Alerts">
+      <div class="bfi-alerts-section">
+        <div class="bfi-alerts-copy">
+          <h2>Free Georgia Lumber Price Alerts</h2>
+          <p>Get notified when verified Georgia mills post new $/BF price sheets or regional hardwood rates change across White Oak, Red Oak, Yellow Poplar, Black Walnut, and more.</p>
+        </div>
+        <form class="bfi-alerts-inline-form" onsubmit="event.preventDefault(); var cb=this.querySelector('.bfi-inline-optin'); var msg=this.querySelector('.bfi-inline-msg'); if(!cb.checked){msg.textContent='Please check the consent box above to opt in to price alerts.'; msg.style.display='block'; return;} msg.style.display='none'; var em=this.querySelector('input[type=email]').value.trim(); var modalEm=document.getElementById('alert-email'); if(modalEm && em){modalEm.value=em;} openAlertsModal();">
+          <div class="bfi-alerts-inputs">
+            <input type="email" placeholder="you@workshop.com" aria-label="Email address for price alerts" required />
+            <button type="submit" class="btn btn-brand">Get Free Price Alerts</button>
+          </div>
+          <label class="bfi-optin-label">
+            <input type="checkbox" class="bfi-inline-optin" />
+            <span>Yes, send me free BoardfootIndex.com lumber price update alerts (optional; unsubscribe anytime).</span>
+          </label>
+          <div class="bfi-inline-msg" style="display:none;font-size:12px;color:#A63A2B;font-weight:600;"></div>
+        </form>
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <strong style="color: #F7F4EE;">BoardfootIndex.com</strong> — Georgia Lumber Price Index &amp; Sawmill Directory
+    <footer class="bfi-site-footer">
+    <div class="container">
+      <div class="bfi-footer-grid">
+        <div>
+          <h4>BoardfootIndex.com</h4>
+          <p>Free regional lumber price index, board-foot takeoff calculator, and verified Georgia sawmill directory. Basic supplier listings and buyer tools are 100% free.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="bfi-footer-links">
+            <li><a href="/">Home &mdash; Regional Index</a></li>
+            <li><a href="/georgia/">Georgia Sawmill Directory</a></li>
+            <li><a href="/calculators/">Lumber &amp; Woodworking Calculators</a></li>
+            <li><button type="button" onclick="openAlertsModal()">Free Price Alerts</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>For Suppliers</h4>
+          <ul class="bfi-footer-links">
+            <li><button type="button" onclick="openSubmissionModal('mill')">List Your Business &mdash; Free</button></li>
+            <li><button type="button" onclick="openSubmissionModal('price')">Submit Updated Prices</button></li>
+            <li><a href="mailto:Brian@BoardfootIndex.com">Brian@BoardfootIndex.com</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        All business addresses and phone numbers verified against public directories. Retail store prices sync automatically; confirm current in-store stock before hauling.
+      <div class="bfi-footer-bottom">
+        <span>&copy; 2026 BoardfootIndex.com &middot; Georgia-First Lumber Index</span>
+        <span>All business addresses and phone numbers verified against public directories. Confirm live stock, grade, and milling state before hauling.</span>
       </div>
     </div>
   </footer>
@@ -3182,7 +3232,7 @@
           : "";
 
         return `
-          <article class="mill-card">
+          <article class="mill-card bfi-sup-3a">
             <div class="mill-card-header">
               <div>
                 <div class="mill-title-row">
