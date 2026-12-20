@@ -1162,7 +1162,7 @@
           <div>
             <h2>Georgia Cypress Board-Foot Takeoff Calculator</h2>
             <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 2px;">
-              Pre-set to the $5.50/BF Georgia 4/4 reference benchmark — enter your mill's live $/BF quote and board dimensions to calculate volume and estimated cost.
+              Enter your mill's live $/BF quote and board dimensions to calculate Cypress board-foot volume and estimated cost.
             </p>
           </div>
           <a href="/georgia/#calculator" class="btn btn-outline">Open Full Multi-Species Calculator →</a>
@@ -1170,16 +1170,15 @@
 
         <div class="estimator-row">
           <div class="field-group grow">
-            <label for="cy-source-select">Cypress Reference / Custom Quote</label>
+            <label for="cy-source-select">Cypress Stock / Custom Quote</label>
             <select id="cy-source-select" onchange="syncCyRate()">
-              <option value="Cypress 4/4 (GA Reference Benchmark)|5.50" selected>Cypress 4/4 — $5.50 / BF (GA Reference Benchmark)</option>
-              <option value="Cypress 4/4 — Custom Mill Quote|5.50">Cypress 4/4 — Custom Mill Quote (Enter $/BF)</option>
-              <option value="Cypress 8/4 — Custom Mill Quote|7.00">Cypress 8/4 — Custom Mill Quote (Enter $/BF)</option>
+              <option value="Cypress 4/4 — Custom Mill Quote|" selected>Cypress 4/4 — Call for Quote / Enter $/BF</option>
+              <option value="Cypress 8/4 — Custom Mill Quote|">Cypress 8/4 — Call for Quote / Enter $/BF</option>
             </select>
           </div>
           <div class="field-group small">
             <label for="cy-thickness">Thickness</label>
-            <select id="cy-thickness" onchange="updateCyCalc()">
+            <select id="cy-thickness" onchange="syncCyThickness()">
               <option value="1" selected>4/4 (1&quot;)</option>
               <option value="1.25">5/4 (1.25&quot;)</option>
               <option value="1.5">6/4 (1.5&quot;)</option>
@@ -1200,7 +1199,7 @@
           </div>
           <div class="field-group small">
             <label for="cy-rate">Quote ($/BF)</label>
-            <input type="number" id="cy-rate" min="0" step="0.05" value="5.50" oninput="updateCyCalc()" />
+            <input type="number" id="cy-rate" min="0" step="0.05" value="" placeholder="Enter quote" oninput="updateCyCalc()" />
           </div>
         </div>
 
@@ -1494,37 +1493,70 @@
         .replace(/"/g, "&quot;");
     }
 
+    function hasValidRate(val) {
+      if (val === undefined || val === null || val === "") return false;
+      const num = Number(val);
+      return Number.isFinite(num) && num > 0;
+    }
+
+    function formatCypressLabel(baseLabel, tLabel) {
+      const quarter = tLabel.split(" ")[0];
+      if (/\b(?:4|5|6|8|12)\/4\b/.test(baseLabel)) {
+        return baseLabel.replace(/\b(?:4|5|6|8|12)\/4\b/, quarter);
+      }
+      return `${baseLabel} (${quarter})`;
+    }
+
     function syncCyRate() {
       const val = document.getElementById("cy-source-select").value;
       const [, rateStr] = val.split("|");
-      document.getElementById("cy-rate").value = Number(rateStr || 5.50).toFixed(2);
+      const rateInput = document.getElementById("cy-rate");
+      rateInput.value = hasValidRate(rateStr) ? Number(rateStr).toFixed(2) : "";
       document.getElementById("cy-thickness").value = val.includes("8/4") ? "2" : "1";
       updateCyCalc();
     }
 
+    function syncCyThickness() {
+      const tVal = document.getElementById("cy-thickness").value;
+      const srcSelect = document.getElementById("cy-source-select");
+      const targetQuarter = tVal === "2" ? "8/4" : (tVal === "1" ? "4/4" : "");
+      if (targetQuarter) {
+        const match = Array.from(srcSelect.options).find(opt => opt.value.includes(targetQuarter));
+        if (match) srcSelect.value = match.value;
+      }
+      const [, rateStr] = srcSelect.value.split("|");
+      if (!targetQuarter || !hasValidRate(rateStr)) {
+        document.getElementById("cy-rate").value = "";
+      }
+      updateCyCalc();
+    }
+
     function getCyValues() {
-      const [sourceLabel] = document.getElementById("cy-source-select").value.split("|");
+      const [rawSourceLabel] = document.getElementById("cy-source-select").value.split("|");
       const tSelect = document.getElementById("cy-thickness");
       const t = parseFloat(tSelect.value) || 1;
       const tLabel = tSelect.options[tSelect.selectedIndex].text;
+      const sourceLabel = formatCypressLabel(rawSourceLabel, tLabel);
       const w = Math.max(0.25, parseFloat(document.getElementById("cy-width").value) || 0);
       const l = Math.max(0.5, parseFloat(document.getElementById("cy-length").value) || 0);
       const qty = Math.max(1, parseInt(document.getElementById("cy-qty").value, 10) || 1);
-      const rate = Math.max(0, parseFloat(document.getElementById("cy-rate").value) || 0);
+      const rawRate = document.getElementById("cy-rate").value;
+      const rate = hasValidRate(rawRate) ? Number(rawRate) : null;
 
       const bfPerPiece = (t * w * l) / 12;
       const totalBf = bfPerPiece * qty;
-      const lineCost = totalBf * rate;
+      const lineCost = rate !== null ? totalBf * rate : null;
 
       return { sourceLabel, tLabel, w, l, qty, rate, bfPerPiece, totalBf, lineCost };
     }
 
     function updateCyCalc() {
       const { bfPerPiece, totalBf, lineCost } = getCyValues();
+      const costText = lineCost !== null ? `$${lineCost.toFixed(2)}` : "Enter Quote / Call Mill";
       document.getElementById("cy-metrics").innerHTML = `
         <div><strong>Per Piece:</strong> ${bfPerPiece.toFixed(2)} BF</div>
         <div><strong>Total BF:</strong> ${totalBf.toFixed(2)} BF</div>
-        <div><strong>Line Est.:</strong> $${lineCost.toFixed(2)}</div>
+        <div><strong>Line Est.:</strong> ${costText}</div>
       `;
     }
 
@@ -1552,25 +1584,32 @@
 
       let netBf = 0;
       let subtotal = 0;
+      let hasUnpriced = false;
 
       const itemsHtml = cyTakeoffItems.map((entry, idx) => {
         const lineBf = entry.bfPerPiece * entry.qty;
-        const lineTotal = lineBf * entry.rate;
+        const validRate = hasValidRate(entry.rate);
+        const lineTotal = validRate ? lineBf * entry.rate : 0;
         netBf += lineBf;
         subtotal += lineTotal;
+        if (!validRate) hasUnpriced = true;
+        const rateMeta = validRate
+          ? `@ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc)`
+          : `Call for Quote (${entry.bfPerPiece.toFixed(2)} BF/pc)`;
+        const priceText = validRate ? `$${lineTotal.toFixed(2)}` : "Call for Quote";
 
         return `
           <div class="estimate-item">
             <div class="estimate-item-info">
               <strong>${escapeHtml(entry.name)}</strong>
               <div style="color: var(--ink-secondary); font-size: 0.88rem; margin-top: 2px;">
-                ${escapeHtml(entry.dimensions)} · @ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc) · <strong>${lineBf.toFixed(2)} BF</strong>
+                ${escapeHtml(entry.dimensions)} · ${rateMeta} · <strong>${lineBf.toFixed(2)} BF</strong>
               </div>
             </div>
             <div class="estimate-item-actions">
               <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
               <input type="number" min="1" step="1" value="${entry.qty}" onchange="updateCyRowQty(${idx}, this.value)" />
-              <strong class="price-cell" style="min-width: 78px; text-align: right;">$${lineTotal.toFixed(2)}</strong>
+              <strong class="price-cell" style="min-width: 78px; text-align: right;">${priceText}</strong>
               <button type="button" class="remove-btn" onclick="removeCyRow(${idx})" title="Remove line">&times;</button>
             </div>
           </div>
@@ -1580,6 +1619,10 @@
       const mult = 1 + cyWastePercent / 100;
       const totalBf = netBf * mult;
       const totalCost = subtotal * mult;
+      const totalCostText = hasUnpriced && totalCost === 0
+        ? "Call for Quote"
+        : `$${totalCost.toFixed(2)}${hasUnpriced ? " + Quote Items" : ""}`;
+      const netCostText = hasUnpriced && subtotal === 0 ? "Quote Required" : `$${subtotal.toFixed(2)}`;
 
       wrapper.innerHTML = `
         <div class="estimate-list">
@@ -1600,8 +1643,8 @@
               <button type="button" class="btn btn-outline" onclick="cyTakeoffItems = []; renderCyTakeoff();">Clear All</button>
             </div>
             <div class="total-box">
-              ${totalBf.toFixed(2)} BF · $${totalCost.toFixed(2)}
-              ${cyWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / $${subtotal.toFixed(2)})</small>` : ""}
+              ${totalBf.toFixed(2)} BF · ${totalCostText}
+              ${cyWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / ${netCostText})</small>` : ""}
             </div>
           </div>
         </div>
@@ -1699,7 +1742,7 @@
         supabaseClient
           .from("cutlist_leads")
           .insert({
-            email: contact.includes("@") ? contact : "boardfootindex@gmail.com",
+            email: contact.includes("@") ? contact : "Brian@BoardfootIndex.com",
             region: "Georgia",
             source_page: "/georgia/cypress/",
             takeoff_summary: `[CYPRESS PRICE UPDATE] ${company} (${city}) | Contact: ${contact} | ${details}`,

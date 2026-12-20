@@ -22,6 +22,7 @@ function isSafeUrl(url) {
 }
 
 function getItemPrice(item) {
+  if (!item) return null;
   const candidates = [item.unit_price, item.price, item.current_price];
   for (const val of candidates) {
     if (val !== undefined && val !== null && val !== "") {
@@ -29,20 +30,28 @@ function getItemPrice(item) {
       if (Number.isFinite(num) && num > 0) return num;
     }
   }
-  for (const val of candidates) {
-    if (val !== undefined && val !== null && val !== "") {
-      const num = Number(val);
-      if (Number.isFinite(num)) return num;
-    }
-  }
-  return 0;
+  return null;
+}
+
+function normalizeFractionChars(str) {
+  const map = {
+    "¼": " 1/4",
+    "½": " 1/2",
+    "¾": " 3/4",
+    "⅛": " 1/8",
+    "⅜": " 3/8",
+    "⅝": " 5/8",
+    "⅞": " 7/8",
+  };
+  return String(str || "").replace(/[¼½¾⅛⅜⅝⅞]/g, (ch) => map[ch] || ch);
 }
 
 function parseDimPart(part) {
-  const clean = String(part || "")
+  const clean = normalizeFractionChars(part)
     .trim()
     .replace(/["'′″]/g, "")
     .replace(/\b(?:in|inch|inches|ft|feet|foot)\b/gi, "")
+    .replace(/\s+/g, " ")
     .trim();
   if (!clean) return NaN;
 
@@ -97,14 +106,14 @@ function parseDimensionsToBf(dimensions) {
 
 function isSheetGood(item) {
   if (!item) return false;
+  const unit = String(item.pricing_unit || item.unit_type || "").trim().toLowerCase();
+  if (unit === "sheet" || unit === "per_sheet") {
+    return true;
+  }
   const cat = String(item.category || "").toLowerCase();
   if (/plywood|sheathing|subfloor|sheet/.test(cat)) return true;
   const name = String(item.material_name || "").toLowerCase();
   if (/\b(plywood|osb|mdf|subfloor|sheathing|panel)\b/.test(name)) return true;
-  const unit = String(item.pricing_unit || item.unit_type || "").trim().toLowerCase();
-  if ((unit === "sheet" || unit === "per_sheet") && parseDimensionsToBf(item.dimensions) <= 0) {
-    return true;
-  }
   return false;
 }
 
@@ -146,14 +155,15 @@ function getItemBf(item) {
 
 function renderRowHtml(item) {
   const priceNum = getItemPrice(item);
+  const validPrice = Number.isFinite(priceNum) && priceNum > 0;
   const sheet = isSheetGood(item);
   const directBf = isDirectPerBf(item);
   const bfNum = getItemBf(item);
   const storedBfPrice = Number(item.price_per_board_foot);
-  const priceText = priceNum <= 0 ? "Quote / Pending" : `$${priceNum.toFixed(2)}`;
+  const priceText = !validPrice ? "Quote / Pending" : `$${priceNum.toFixed(2)}`;
 
   let bfText;
-  if (priceNum <= 0) {
+  if (!validPrice) {
     bfText = "Quote / Pending";
   } else if (sheet) {
     bfText = "Per Sheet";
