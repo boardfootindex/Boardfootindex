@@ -1154,8 +1154,8 @@
             <select id="syp-preset-select" onchange="syncSypPreset()">
               <option value="Southern Yellow Pine 4/4 Mill Stock|1" selected>Southern Yellow Pine — 4/4 (1") Mill Stock</option>
               <option value="Southern Yellow Pine 8/4 Mill Stock|2">Southern Yellow Pine — 8/4 (2") Mill Stock</option>
-              <option value="Southern Yellow Pine 2x4x8 Stud (5.33 BF)|1.5">2" × 4" × 8' Stud Reference (5.33 BF)</option>
-              <option value="Southern Yellow Pine 2x6x8 Board (8.00 BF)|1.5">2" × 6" × 8' Board Reference (8.00 BF)</option>
+              <option value="Southern Yellow Pine 2x4x8 Stud (5.33 BF)|2">2" × 4" × 8' Stud Reference (5.33 BF)</option>
+              <option value="Southern Yellow Pine 2x6x8 Board (8.00 BF)|2">2" × 6" × 8' Board Reference (8.00 BF)</option>
             </select>
           </div>
           <div class="field-group small">
@@ -1172,7 +1172,7 @@
           </div>
           <div class="field-group small">
             <label for="syp-rate">Quote $/BF</label>
-            <input type="number" id="syp-rate" min="0" step="0.05" value="2.50" oninput="updateSypCalc()" />
+            <input type="number" id="syp-rate" min="0" step="0.05" value="" placeholder="Enter quote" oninput="updateSypCalc()" />
           </div>
         </div>
 
@@ -1390,37 +1390,45 @@
       updateSypCalc();
     }
 
+    function hasValidRate(val) {
+      if (val === undefined || val === null || val === "") return false;
+      const num = Number(val);
+      return Number.isFinite(num) && num > 0;
+    }
+
     function getSypValues() {
       const [label, tStr] = document.getElementById("syp-preset-select").value.split("|");
       const t = parseFloat(tStr) || 1;
       const w = Math.max(0.25, parseFloat(document.getElementById("syp-width").value) || 0);
       const l = Math.max(0.5, parseFloat(document.getElementById("syp-length").value) || 0);
       const qty = Math.max(1, parseInt(document.getElementById("syp-qty").value, 10) || 1);
-      const rate = Math.max(0, parseFloat(document.getElementById("syp-rate").value) || 0);
+      const rawRate = document.getElementById("syp-rate").value;
+      const rate = hasValidRate(rawRate) ? Number(rawRate) : null;
 
       const bfPerPiece = (t * w * l) / 12;
       const totalBf = bfPerPiece * qty;
-      const lineCost = totalBf * rate;
+      const lineCost = rate !== null ? totalBf * rate : null;
 
-      return { label, w, l, qty, rate, bfPerPiece, totalBf, lineCost };
+      return { label, t, w, l, qty, rate, bfPerPiece, totalBf, lineCost };
     }
 
     function updateSypCalc() {
       const { bfPerPiece, totalBf, lineCost } = getSypValues();
+      const costText = lineCost !== null ? `$${lineCost.toFixed(2)}` : "Enter Quote / Call Mill";
       document.getElementById("syp-metrics").innerHTML = `
         <div><strong>Per Piece:</strong> ${bfPerPiece.toFixed(2)} BF</div>
         <div><strong>Total BF:</strong> ${totalBf.toFixed(2)} BF</div>
-        <div><strong>Line Est.:</strong> $${lineCost.toFixed(2)}</div>
+        <div><strong>Line Est.:</strong> ${costText}</div>
       `;
     }
 
     function addSypToTakeoff() {
-      const { label, w, l, qty, rate, bfPerPiece } = getSypValues();
+      const { label, t, w, l, qty, rate, bfPerPiece } = getSypValues();
       if (bfPerPiece <= 0) return;
 
       sypTakeoffItems.push({
         name: label,
-        dimensions: `${w}" × ${l}'`,
+        dimensions: `${t}" × ${w}" × ${l}'`,
         qty,
         rate,
         bfPerPiece
@@ -1438,25 +1446,32 @@
 
       let netBf = 0;
       let subtotal = 0;
+      let hasUnpriced = false;
 
       const itemsHtml = sypTakeoffItems.map((entry, idx) => {
         const lineBf = entry.bfPerPiece * entry.qty;
-        const lineTotal = lineBf * entry.rate;
+        const validRate = hasValidRate(entry.rate);
+        const lineTotal = validRate ? lineBf * entry.rate : 0;
         netBf += lineBf;
         subtotal += lineTotal;
+        if (!validRate) hasUnpriced = true;
+        const rateMeta = validRate
+          ? `@ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc)`
+          : `Call for Quote (${entry.bfPerPiece.toFixed(2)} BF/pc)`;
+        const priceText = validRate ? `$${lineTotal.toFixed(2)}` : "Call for Quote";
 
         return `
           <div class="estimate-item">
             <div class="estimate-item-info">
               <strong>${escapeHtml(entry.name)}</strong>
               <div style="color: var(--ink-secondary); font-size: 0.88rem; margin-top: 2px;">
-                ${escapeHtml(entry.dimensions)} · @ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc) · <strong>${lineBf.toFixed(2)} BF</strong>
+                ${escapeHtml(entry.dimensions)} · ${rateMeta} · <strong>${lineBf.toFixed(2)} BF</strong>
               </div>
             </div>
             <div class="estimate-item-actions">
               <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
               <input type="number" min="1" step="1" value="${entry.qty}" onchange="updateSypRowQty(${idx}, this.value)" />
-              <strong class="price-cell" style="min-width: 78px; text-align: right;">$${lineTotal.toFixed(2)}</strong>
+              <strong class="price-cell" style="min-width: 78px; text-align: right;">${priceText}</strong>
               <button type="button" class="remove-btn" onclick="removeSypRow(${idx})" title="Remove line">×</button>
             </div>
           </div>
@@ -1466,6 +1481,10 @@
       const mult = 1 + sypWastePercent / 100;
       const totalBf = netBf * mult;
       const totalCost = subtotal * mult;
+      const totalCostText = hasUnpriced && totalCost === 0
+        ? "Call for Quote"
+        : `$${totalCost.toFixed(2)}${hasUnpriced ? " + Quote Items" : ""}`;
+      const netCostText = hasUnpriced && subtotal === 0 ? "Quote Required" : `$${subtotal.toFixed(2)}`;
 
       wrapper.innerHTML = `
         <div class="estimate-list">
@@ -1486,8 +1505,8 @@
               <button type="button" class="btn btn-outline" onclick="sypTakeoffItems = []; renderSypTakeoff();">Clear All</button>
             </div>
             <div class="total-box">
-              ${totalBf.toFixed(2)} BF · $${totalCost.toFixed(2)}
-              ${sypWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / $${subtotal.toFixed(2)})</small>` : ""}
+              ${totalBf.toFixed(2)} BF · ${totalCostText}
+              ${sypWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / ${netCostText})</small>` : ""}
             </div>
           </div>
         </div>
@@ -1580,7 +1599,7 @@
         supabaseClient
           .from("cutlist_leads")
           .insert({
-            email: contact.includes("@") ? contact : "boardfootindex@gmail.com",
+            email: contact.includes("@") ? contact : "Brian@BoardfootIndex.com",
             region: "Georgia",
             source_page: "/georgia/southern-yellow-pine/",
             takeoff_summary: `[SYP PRICE UPDATE] ${company} (${city}) | Contact: ${contact} | ${details}`,

@@ -1174,6 +1174,7 @@
             <label for="yp-source-select">Yellow Poplar Source / Rate</label>
             <select id="yp-source-select" onchange="syncYpRate()">
               <option value="Yellow Poplar 4/4 (GA Benchmark)|4.28" selected>Yellow Poplar 4/4 — $4.28 / BF (GA Benchmark)</option>
+              <option value="Yellow Poplar 8/4 (GA Benchmark)|4.63">Yellow Poplar 8/4 — $4.63 / BF (GA Benchmark)</option>
               <option value="Yellow Poplar 4/4 — Peach State Lumber|3.20">Yellow Poplar 4/4 — $3.20 / BF (Peach State Lumber)</option>
               <option value="Yellow Poplar 8/4 — Peach State Lumber|3.55">Yellow Poplar 8/4 — $3.55 / BF (Peach State Lumber)</option>
               <option value="Yellow Poplar 4/4 — The Wood Yard|5.35">Yellow Poplar 4/4 — $5.35 / BF (The Wood Yard)</option>
@@ -1182,7 +1183,7 @@
           </div>
           <div class="field-group small">
             <label for="yp-thickness">Thickness</label>
-            <select id="yp-thickness" onchange="updateYpCalc()">
+            <select id="yp-thickness" onchange="syncYpThickness()">
               <option value="1" selected>4/4 (1&quot;)</option>
               <option value="1.25">5/4 (1.25&quot;)</option>
               <option value="1.5">6/4 (1.5&quot;)</option>
@@ -1203,7 +1204,7 @@
           </div>
           <div class="field-group small">
             <label for="yp-rate">Rate ($/BF)</label>
-            <input type="number" id="yp-rate" min="0" step="0.05" value="4.28" oninput="updateYpCalc()" />
+            <input type="number" id="yp-rate" min="0" step="0.05" value="4.28" placeholder="Enter quote" oninput="updateYpCalc()" />
           </div>
         </div>
 
@@ -1491,40 +1492,88 @@
         .replace(/"/g, "&quot;");
     }
 
-    function syncYpRate() {
-      const [, rateStr] = document.getElementById("yp-source-select").value.split("|");
-      document.getElementById("yp-rate").value = Number(rateStr || 4.28).toFixed(2);
-      if (document.getElementById("yp-source-select").value.includes("8/4")) {
-        document.getElementById("yp-thickness").value = "2";
-      } else {
-        document.getElementById("yp-thickness").value = "1";
+    function hasValidRate(val) {
+      if (val === undefined || val === null || val === "") return false;
+      const num = Number(val);
+      return Number.isFinite(num) && num > 0;
+    }
+
+    function getSourceProvider(label) {
+      if (label.includes("Peach State Lumber")) return "Peach State Lumber";
+      if (label.includes("The Wood Yard")) return "The Wood Yard";
+      return "GA Benchmark";
+    }
+
+    function formatSpeciesLabel(baseLabel, tLabel) {
+      const quarter = tLabel.split(" ")[0];
+      if (/\b(?:4|5|6|8|12)\/4\b/.test(baseLabel)) {
+        return baseLabel.replace(/\b(?:4|5|6|8|12)\/4\b/, quarter);
       }
+      return `${baseLabel} (${quarter})`;
+    }
+
+    function syncYpRate() {
+      const val = document.getElementById("yp-source-select").value;
+      const [, rateStr] = val.split("|");
+      const rateInput = document.getElementById("yp-rate");
+      rateInput.value = hasValidRate(rateStr) ? Number(rateStr).toFixed(2) : "";
+      document.getElementById("yp-thickness").value = val.includes("8/4") ? "2" : "1";
+      updateYpCalc();
+    }
+
+    function syncYpThickness() {
+      const tVal = document.getElementById("yp-thickness").value;
+      const srcSelect = document.getElementById("yp-source-select");
+      const rateInput = document.getElementById("yp-rate");
+      const targetQuarter = tVal === "2" ? "8/4" : (tVal === "1" ? "4/4" : "");
+      const currentProvider = getSourceProvider(srcSelect.value.split("|")[0]);
+
+      if (targetQuarter) {
+        const match = Array.from(srcSelect.options).find(opt => {
+          const [lbl] = opt.value.split("|");
+          return lbl.includes(targetQuarter) && getSourceProvider(lbl) === currentProvider;
+        }) || Array.from(srcSelect.options).find(opt => opt.value.split("|")[0].includes(targetQuarter));
+
+        if (match) {
+          srcSelect.value = match.value;
+          const [, rateStr] = match.value.split("|");
+          rateInput.value = hasValidRate(rateStr) ? Number(rateStr).toFixed(2) : "";
+          updateYpCalc();
+          return;
+        }
+      }
+
+      // Never substitute a 4/4 rate for an unavailable thickness
+      rateInput.value = "";
       updateYpCalc();
     }
 
     function getYpValues() {
-      const [sourceLabel] = document.getElementById("yp-source-select").value.split("|");
+      const [rawSourceLabel] = document.getElementById("yp-source-select").value.split("|");
       const tSelect = document.getElementById("yp-thickness");
       const t = parseFloat(tSelect.value) || 1;
       const tLabel = tSelect.options[tSelect.selectedIndex].text;
+      const sourceLabel = formatSpeciesLabel(rawSourceLabel, tLabel);
       const w = Math.max(0.25, parseFloat(document.getElementById("yp-width").value) || 0);
       const l = Math.max(0.5, parseFloat(document.getElementById("yp-length").value) || 0);
       const qty = Math.max(1, parseInt(document.getElementById("yp-qty").value, 10) || 1);
-      const rate = Math.max(0, parseFloat(document.getElementById("yp-rate").value) || 0);
+      const rawRate = document.getElementById("yp-rate").value;
+      const rate = hasValidRate(rawRate) ? Number(rawRate) : null;
 
       const bfPerPiece = (t * w * l) / 12;
       const totalBf = bfPerPiece * qty;
-      const lineCost = totalBf * rate;
+      const lineCost = rate !== null ? totalBf * rate : null;
 
       return { sourceLabel, tLabel, w, l, qty, rate, bfPerPiece, totalBf, lineCost };
     }
 
     function updateYpCalc() {
       const { bfPerPiece, totalBf, lineCost } = getYpValues();
+      const costText = lineCost !== null ? `$${lineCost.toFixed(2)}` : "Enter Quote / Call Mill";
       document.getElementById("yp-metrics").innerHTML = `
         <div><strong>Per Piece:</strong> ${bfPerPiece.toFixed(2)} BF</div>
         <div><strong>Total BF:</strong> ${totalBf.toFixed(2)} BF</div>
-        <div><strong>Line Est.:</strong> $${lineCost.toFixed(2)}</div>
+        <div><strong>Line Est.:</strong> ${costText}</div>
       `;
     }
 
@@ -1552,25 +1601,32 @@
 
       let netBf = 0;
       let subtotal = 0;
+      let hasUnpriced = false;
 
       const itemsHtml = ypTakeoffItems.map((entry, idx) => {
         const lineBf = entry.bfPerPiece * entry.qty;
-        const lineTotal = lineBf * entry.rate;
+        const validRate = hasValidRate(entry.rate);
+        const lineTotal = validRate ? lineBf * entry.rate : 0;
         netBf += lineBf;
         subtotal += lineTotal;
+        if (!validRate) hasUnpriced = true;
+        const rateMeta = validRate
+          ? `@ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc)`
+          : `Call for Quote (${entry.bfPerPiece.toFixed(2)} BF/pc)`;
+        const priceText = validRate ? `$${lineTotal.toFixed(2)}` : "Call for Quote";
 
         return `
           <div class="estimate-item">
             <div class="estimate-item-info">
               <strong>${escapeHtml(entry.name)}</strong>
               <div style="color: var(--ink-secondary); font-size: 0.88rem; margin-top: 2px;">
-                ${escapeHtml(entry.dimensions)} · @ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc) · <strong>${lineBf.toFixed(2)} BF</strong>
+                ${escapeHtml(entry.dimensions)} · ${rateMeta} · <strong>${lineBf.toFixed(2)} BF</strong>
               </div>
             </div>
             <div class="estimate-item-actions">
               <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
               <input type="number" min="1" step="1" value="${entry.qty}" onchange="updateYpRowQty(${idx}, this.value)" />
-              <strong class="price-cell" style="min-width: 78px; text-align: right;">$${lineTotal.toFixed(2)}</strong>
+              <strong class="price-cell" style="min-width: 78px; text-align: right;">${priceText}</strong>
               <button type="button" class="remove-btn" onclick="removeYpRow(${idx})" title="Remove line">&times;</button>
             </div>
           </div>
@@ -1580,6 +1636,10 @@
       const mult = 1 + ypWastePercent / 100;
       const totalBf = netBf * mult;
       const totalCost = subtotal * mult;
+      const totalCostText = hasUnpriced && totalCost === 0
+        ? "Call for Quote"
+        : `$${totalCost.toFixed(2)}${hasUnpriced ? " + Quote Items" : ""}`;
+      const netCostText = hasUnpriced && subtotal === 0 ? "Quote Required" : `$${subtotal.toFixed(2)}`;
 
       wrapper.innerHTML = `
         <div class="estimate-list">
@@ -1600,8 +1660,8 @@
               <button type="button" class="btn btn-outline" onclick="ypTakeoffItems = []; renderYpTakeoff();">Clear All</button>
             </div>
             <div class="total-box">
-              ${totalBf.toFixed(2)} BF · $${totalCost.toFixed(2)}
-              ${ypWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / $${subtotal.toFixed(2)})</small>` : ""}
+              ${totalBf.toFixed(2)} BF · ${totalCostText}
+              ${ypWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / ${netCostText})</small>` : ""}
             </div>
           </div>
         </div>
@@ -1694,7 +1754,7 @@
         supabaseClient
           .from("cutlist_leads")
           .insert({
-            email: contact.includes("@") ? contact : "boardfootindex@gmail.com",
+            email: contact.includes("@") ? contact : "Brian@BoardfootIndex.com",
             region: "Georgia",
             source_page: "/georgia/yellow-poplar/",
             takeoff_summary: `[YELLOW POPLAR PRICE UPDATE] ${company} (${city}) | Contact: ${contact} | ${details}`,

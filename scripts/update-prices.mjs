@@ -96,27 +96,97 @@ function isValidPriceCandidate(num, currentPrice = null) {
   );
 }
 
+function normalizeFractionChars(str) {
+  const map = {
+    "¼": " 1/4",
+    "½": " 1/2",
+    "¾": " 3/4",
+    "⅛": " 1/8",
+    "⅜": " 3/8",
+    "⅝": " 5/8",
+    "⅞": " 7/8",
+  };
+  return String(str || "").replace(/[¼½¾⅛⅜⅝⅞]/g, (ch) => map[ch] || ch);
+}
+
+function parseDimPart(part) {
+  const clean = normalizeFractionChars(part)
+    .trim()
+    .replace(/["'′″]/g, "")
+    .replace(/\b(?:in|inch|inches|ft|feet|foot)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!clean) return NaN;
+
+  const mixed = clean.match(/^(\d+)\s*[-\s]\s*(\d+)\s*\/\s*(\d+)$/);
+  if (mixed) {
+    const den = Number(mixed[3]);
+    return den > 0 ? Number(mixed[1]) + Number(mixed[2]) / den : NaN;
+  }
+
+  const frac = clean.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (frac) {
+    const den = Number(frac[2]);
+    return den > 0 ? Number(frac[1]) / den : NaN;
+  }
+
+  if (/^\d+(?:\.\d+)?$/.test(clean)) {
+    return Number(clean);
+  }
+
+  return NaN;
+}
+
+function parseDimensionsToBf(dimensions) {
+  const dim = String(dimensions || "").replace(/\([^)]*\)/g, " ").trim();
+  if (!dim) return 0;
+
+  const parts = dim.split(/\s*[x×]\s*/i);
+  if (parts.length !== 3) return 0;
+
+  const thicknessIn = parseDimPart(parts[0]);
+  const widthIn = parseDimPart(parts[1]);
+  let lengthFt = parseDimPart(parts[2]);
+
+  if (
+    !Number.isFinite(thicknessIn) || thicknessIn <= 0 ||
+    !Number.isFinite(widthIn) || widthIn <= 0 ||
+    !Number.isFinite(lengthFt) || lengthFt <= 0
+  ) {
+    return 0;
+  }
+
+  const lenPart = parts[2];
+  if (
+    (/["″]|\bin(?:ch(?:es)?)?\b/i.test(lenPart)) &&
+    !(/['′]|\b(?:ft|feet|foot)\b/i.test(lenPart))
+  ) {
+    lengthFt = lengthFt / 12;
+  }
+
+  return (thicknessIn * widthIn * lengthFt) / 12;
+}
+
+function isSheetProduct(pricingUnit = "", materialName = "") {
+  const unit = String(pricingUnit || "").trim().toLowerCase();
+  if (unit === "sheet" || unit === "per_sheet") {
+    return true;
+  }
+  const name = String(materialName || "").toLowerCase();
+  if (/\b(plywood|osb|mdf|subfloor|sheathing|panel)\b/i.test(name)) {
+    return true;
+  }
+  return false;
+}
+
 function calculateNominalPricePerBf(unitPrice, dimensions = "", pricingUnit = "", materialName = "") {
   if (!Number.isFinite(unitPrice) || unitPrice <= 0) return null;
 
-  const unit = String(pricingUnit || "").toLowerCase();
-  const name = String(materialName || "").toLowerCase();
-  if (
-    unit === "per_sheet" ||
-    /plywood|osb|mdf|panel|subfloor|lvl/i.test(name)
-  ) {
+  if (isSheetProduct(pricingUnit, materialName)) {
     return null;
   }
 
-  const dim = String(dimensions || "").trim();
-  const match = dim.match(/^(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i);
-  if (!match) return null;
-
-  const thicknessIn = Number.parseFloat(match[1]);
-  const widthIn = Number.parseFloat(match[2]);
-  const lengthFt = Number.parseFloat(match[3]);
-  const boardFeet = (thicknessIn * widthIn * lengthFt) / 12;
-
+  const boardFeet = parseDimensionsToBf(dimensions);
   if (!Number.isFinite(boardFeet) || boardFeet <= 0) return null;
   return Number((unitPrice / boardFeet).toFixed(2));
 }

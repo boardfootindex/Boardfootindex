@@ -1,5 +1,33 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-20 — BFI-WEB-001 Website Accuracy Remediation (`ED-016` / `BFI-ORG-017`)
+
+### Scope
+- **In-Scope:**
+  - [index.html](../index.html)
+  - [georgia/index.html](../georgia/index.html)
+  - All 9 Georgia species pages: [georgia/southern-yellow-pine/index.html](../georgia/southern-yellow-pine/index.html), [georgia/cypress/index.html](../georgia/cypress/index.html), [georgia/white-oak/index.html](../georgia/white-oak/index.html), [georgia/black-walnut/index.html](../georgia/black-walnut/index.html), [georgia/red-oak/index.html](../georgia/red-oak/index.html), [georgia/yellow-poplar/index.html](../georgia/yellow-poplar/index.html), [georgia/hard-maple/index.html](../georgia/hard-maple/index.html), [georgia/hickory/index.html](../georgia/hickory/index.html), and [georgia/cherry/index.html](../georgia/cherry/index.html).
+  - [scripts/update-prices.mjs](../scripts/update-prices.mjs) and [scripts/render-homepage-snapshot.mjs](../scripts/render-homepage-snapshot.mjs).
+  - [docs/code-history.md](./code-history.md).
+- **Baseline:** `3849c6b` (dedicated feature branch `bfi-web-001/website-accuracy-remediation`).
+
+### What Changed & Why
+1. **`DEF-01` (SYP Nominal Board-Foot Calculations):** Corrected `2x4x8` and `2x6x8` nominal presets in `georgia/southern-yellow-pine/index.html` from `1.5"` dressed thickness to `2"` nominal thickness so 6 nominal `2×4×8` studs at `$2.50/BF` compute `32.00 BF` and `$80.00`.
+2. **`DEF-02` & `DEF-03` (Georgia Thickness-Specific Pricing & Species Page Sync):** Wired thickness changes in `georgia/index.html` (`syncGaBfRate`) and all 9 Georgia species pages (`sync*Thickness`) to verified 4/4 and 8/4 benchmarks (`GA_BENCHMARK_RATES` and `GA_MILL_WOODS.benchmark`), synchronized cut-list labels with selected thickness, and cleared rates for unavailable thicknesses rather than substituting 4/4 rates.
+3. **`DEF-04` (Consistent Offline Pricing):** Replaced stale hardcoded `FALLBACK_ITEMS` in `index.html` with DOM-derived snapshot parsing (`extractSnapshotItemsFromDom()`), removed invented `'Dec 11, 2026'` verification date fallback, and displayed explicit offline snapshot status when Supabase is unavailable.
+4. **`DEF-05` & `QA-NEW-04` (Unverified Defaults & Invalid Price Rendering):** Removed unsupported default rates in SYP, Cypress, and Georgia calculators; rejected zero, empty, negative, and nonnumeric prices across homepage, snapshot generator, and Georgia Big-Box sync (`Quote / Pending` or `Call for Quote` instead of `$0.00`/`$NaN`).
+5. **`DEF-06` (Unavailable Price Sorting):** Updated `renderPricesTable()` in `index.html` so unavailable, quote-only, and pending prices sort after valid prices in both ascending and descending price sorts.
+6. **`DEF-07`, `QA-NEW-01`, `QA-NEW-02` (Whole-Unit Purchase Quantities, Precision Rounding & Sheet-Only Presentation):** Added integer-scaled `calcPurchaseQty()` (eliminating floating-point ceiling drift such as `90 * 1.1` -> `99`, `100` -> `110`, `110` -> `121`) on `index.html` and `georgia/index.html`, distinguished required quantity, material allowance, and actual purchase quantity across UI, copy/email summaries, and yard-ready print sheets, preserved continuous BF for per-BF hardwood lines, and replaced misleading `0.00 BF` summaries on sheet-only takeoffs with whole-sheet purchase totals.
+7. **`DEF-08` & `QA-NEW-05` (Product Classification, Dimension Parsing & Sheet-Good Detection):** Updated `scripts/update-prices.mjs` (`parseDimPart`/`parseDimensionsToBf`/`isSheetProduct`) to fix overly broad `panel`/`lvl` exclusions, support mixed and Unicode fraction dimensions, and respect explicit `sheet`/`per_sheet` units unconditionally across `index.html`, `georgia/index.html`, `scripts/update-prices.mjs`, and `scripts/render-homepage-snapshot.mjs`.
+8. **`QA-NEW-03` (Big-Box Price Synchronization):** Updated `loadBigBoxStoresFromSupabase()` in `georgia/index.html` (`syncBigBoxPricesToCatalog()`) to sync valid updated Big-Box sheet prices into `GA_MILL_WOODS` while preserving material selection.
+9. **`QA-NEW-06` (Business Contact Standardization):** Replaced the personal email fallback in `georgia/index.html` and all 9 Georgia species submission handlers with `Brian@BoardfootIndex.com`.
+10. **Test A (Clickable Supplier Address Links):** Replaced the 7 separate `Directions ↗` links on Georgia sawmill cards in `georgia/index.html` with clickable street addresses linked to their existing Google Maps URLs, preserving `mill_directions_click` GA4 tracking, phone/website links, search/filter behavior, `PostalAddress` JSON-LD, and accessibility.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- Existing site branding, layout, CSS design, unrelated copy, `robots.txt`, `sitemap.xml`, `404.html`, `.github/workflows/update-prices.yml`, production Supabase database tables/data, live scraper runs, and `boardfootindex/boardfootindex-cbkr` (strictly isolated).
+
+---
+
 ## 2026-12-16 — Georgia Directory Data-Integrity Remediation (Contacts, Categories & Honest Verification Labels)
 
 ### Scope

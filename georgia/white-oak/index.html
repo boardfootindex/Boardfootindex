@@ -675,6 +675,7 @@
             <label for="wo-source-select">White Oak Source / Rate</label>
             <select id="wo-source-select" onchange="syncWoRate()">
               <option value="White Oak 4/4 (GA Benchmark)|9.33" selected>White Oak 4/4 — $9.33 / BF (GA Benchmark)</option>
+              <option value="White Oak 8/4 (GA Benchmark)|14.28">White Oak 8/4 — $14.28 / BF (GA Benchmark)</option>
               <option value="White Oak 4/4 — Peach State Lumber|8.65">White Oak 4/4 — $8.65 / BF (Peach State Lumber)</option>
               <option value="White Oak 8/4 — Peach State Lumber|13.55">White Oak 8/4 — $13.55 / BF (Peach State Lumber)</option>
               <option value="White Oak 4/4 — The Wood Yard|10.00">White Oak 4/4 — $10.00 / BF (The Wood Yard)</option>
@@ -683,7 +684,7 @@
           </div>
           <div class="field-group small">
             <label for="wo-thickness">Thickness</label>
-            <select id="wo-thickness" onchange="updateWoCalc()">
+            <select id="wo-thickness" onchange="syncWoThickness()">
               <option value="1" selected>4/4 (1&quot;)</option>
               <option value="1.25">5/4 (1.25&quot;)</option>
               <option value="1.5">6/4 (1.5&quot;)</option>
@@ -704,7 +705,7 @@
           </div>
           <div class="field-group small">
             <label for="wo-rate">Rate ($/BF)</label>
-            <input type="number" id="wo-rate" min="0" step="0.05" value="9.33" oninput="updateWoCalc()" />
+            <input type="number" id="wo-rate" min="0" step="0.05" value="9.33" placeholder="Enter quote" oninput="updateWoCalc()" />
           </div>
         </div>
 
@@ -988,37 +989,88 @@
         .replace(/"/g, "&quot;");
     }
 
+    function hasValidRate(val) {
+      if (val === undefined || val === null || val === "") return false;
+      const num = Number(val);
+      return Number.isFinite(num) && num > 0;
+    }
+
+    function getSourceProvider(label) {
+      if (label.includes("Peach State Lumber")) return "Peach State Lumber";
+      if (label.includes("The Wood Yard")) return "The Wood Yard";
+      return "GA Benchmark";
+    }
+
+    function formatSpeciesLabel(baseLabel, tLabel) {
+      const quarter = tLabel.split(" ")[0];
+      if (/\b(?:4|5|6|8|12)\/4\b/.test(baseLabel)) {
+        return baseLabel.replace(/\b(?:4|5|6|8|12)\/4\b/, quarter);
+      }
+      return `${baseLabel} (${quarter})`;
+    }
+
     function syncWoRate() {
       const val = document.getElementById("wo-source-select").value;
       const [, rateStr] = val.split("|");
-      document.getElementById("wo-rate").value = Number(rateStr || 9.33).toFixed(2);
+      const rateInput = document.getElementById("wo-rate");
+      rateInput.value = hasValidRate(rateStr) ? Number(rateStr).toFixed(2) : "";
       document.getElementById("wo-thickness").value = val.includes("8/4") ? "2" : "1";
       updateWoCalc();
     }
 
+    function syncWoThickness() {
+      const tVal = document.getElementById("wo-thickness").value;
+      const srcSelect = document.getElementById("wo-source-select");
+      const rateInput = document.getElementById("wo-rate");
+      const targetQuarter = tVal === "2" ? "8/4" : (tVal === "1" ? "4/4" : "");
+      const currentProvider = getSourceProvider(srcSelect.value.split("|")[0]);
+
+      if (targetQuarter) {
+        const match = Array.from(srcSelect.options).find(opt => {
+          const [lbl] = opt.value.split("|");
+          return lbl.includes(targetQuarter) && getSourceProvider(lbl) === currentProvider;
+        }) || Array.from(srcSelect.options).find(opt => opt.value.split("|")[0].includes(targetQuarter));
+
+        if (match) {
+          srcSelect.value = match.value;
+          const [, rateStr] = match.value.split("|");
+          rateInput.value = hasValidRate(rateStr) ? Number(rateStr).toFixed(2) : "";
+          updateWoCalc();
+          return;
+        }
+      }
+
+      // Never substitute a 4/4 rate for an unavailable thickness
+      rateInput.value = "";
+      updateWoCalc();
+    }
+
     function getWoValues() {
-      const [sourceLabel] = document.getElementById("wo-source-select").value.split("|");
+      const [rawSourceLabel] = document.getElementById("wo-source-select").value.split("|");
       const tSelect = document.getElementById("wo-thickness");
       const t = parseFloat(tSelect.value) || 1;
       const tLabel = tSelect.options[tSelect.selectedIndex].text;
+      const sourceLabel = formatSpeciesLabel(rawSourceLabel, tLabel);
       const w = Math.max(0.25, parseFloat(document.getElementById("wo-width").value) || 0);
       const l = Math.max(0.5, parseFloat(document.getElementById("wo-length").value) || 0);
       const qty = Math.max(1, parseInt(document.getElementById("wo-qty").value, 10) || 1);
-      const rate = Math.max(0, parseFloat(document.getElementById("wo-rate").value) || 0);
+      const rawRate = document.getElementById("wo-rate").value;
+      const rate = hasValidRate(rawRate) ? Number(rawRate) : null;
 
       const bfPerPiece = (t * w * l) / 12;
       const totalBf = bfPerPiece * qty;
-      const lineCost = totalBf * rate;
+      const lineCost = rate !== null ? totalBf * rate : null;
 
       return { sourceLabel, tLabel, w, l, qty, rate, bfPerPiece, totalBf, lineCost };
     }
 
     function updateWoCalc() {
       const { bfPerPiece, totalBf, lineCost } = getWoValues();
+      const costText = lineCost !== null ? `$${lineCost.toFixed(2)}` : "Enter Quote / Call Mill";
       document.getElementById("wo-metrics").innerHTML = `
         <div><strong>Per Piece:</strong> ${bfPerPiece.toFixed(2)} BF</div>
         <div><strong>Total BF:</strong> ${totalBf.toFixed(2)} BF</div>
-        <div><strong>Line Est.:</strong> $${lineCost.toFixed(2)}</div>
+        <div><strong>Line Est.:</strong> ${costText}</div>
       `;
     }
 
@@ -1046,25 +1098,32 @@
 
       let netBf = 0;
       let subtotal = 0;
+      let hasUnpriced = false;
 
       const itemsHtml = woTakeoffItems.map((entry, idx) => {
         const lineBf = entry.bfPerPiece * entry.qty;
-        const lineTotal = lineBf * entry.rate;
+        const validRate = hasValidRate(entry.rate);
+        const lineTotal = validRate ? lineBf * entry.rate : 0;
         netBf += lineBf;
         subtotal += lineTotal;
+        if (!validRate) hasUnpriced = true;
+        const rateMeta = validRate
+          ? `@ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc)`
+          : `Call for Quote (${entry.bfPerPiece.toFixed(2)} BF/pc)`;
+        const priceText = validRate ? `$${lineTotal.toFixed(2)}` : "Call for Quote";
 
         return `
           <div class="estimate-item">
             <div class="estimate-item-info">
               <strong>${escapeHtml(entry.name)}</strong>
               <div style="color: var(--ink-secondary); font-size: 0.88rem; margin-top: 2px;">
-                ${escapeHtml(entry.dimensions)} · @ $${entry.rate.toFixed(2)}/BF (${entry.bfPerPiece.toFixed(2)} BF/pc) · <strong>${lineBf.toFixed(2)} BF</strong>
+                ${escapeHtml(entry.dimensions)} · ${rateMeta} · <strong>${lineBf.toFixed(2)} BF</strong>
               </div>
             </div>
             <div class="estimate-item-actions">
               <label style="font-size: 0.85rem; color: var(--ink-secondary);">Qty:</label>
               <input type="number" min="1" step="1" value="${entry.qty}" onchange="updateWoRowQty(${idx}, this.value)" />
-              <strong class="price-cell" style="min-width: 78px; text-align: right;">$${lineTotal.toFixed(2)}</strong>
+              <strong class="price-cell" style="min-width: 78px; text-align: right;">${priceText}</strong>
               <button type="button" class="remove-btn" onclick="removeWoRow(${idx})" title="Remove line">&times;</button>
             </div>
           </div>
@@ -1074,6 +1133,10 @@
       const mult = 1 + woWastePercent / 100;
       const totalBf = netBf * mult;
       const totalCost = subtotal * mult;
+      const totalCostText = hasUnpriced && totalCost === 0
+        ? "Call for Quote"
+        : `$${totalCost.toFixed(2)}${hasUnpriced ? " + Quote Items" : ""}`;
+      const netCostText = hasUnpriced && subtotal === 0 ? "Quote Required" : `$${subtotal.toFixed(2)}`;
 
       wrapper.innerHTML = `
         <div class="estimate-list">
@@ -1094,8 +1157,8 @@
               <button type="button" class="btn btn-outline" onclick="woTakeoffItems = []; renderWoTakeoff();">Clear All</button>
             </div>
             <div class="total-box">
-              ${totalBf.toFixed(2)} BF · $${totalCost.toFixed(2)}
-              ${woWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / $${subtotal.toFixed(2)})</small>` : ""}
+              ${totalBf.toFixed(2)} BF · ${totalCostText}
+              ${woWastePercent > 0 ? `<small style="font-weight: 400; color: var(--ink-secondary); font-size: 0.85rem;">(Net ${netBf.toFixed(2)} BF / ${netCostText})</small>` : ""}
             </div>
           </div>
         </div>
@@ -1188,7 +1251,7 @@
         supabaseClient
           .from("cutlist_leads")
           .insert({
-            email: contact.includes("@") ? contact : "boardfootindex@gmail.com",
+            email: contact.includes("@") ? contact : "Brian@BoardfootIndex.com",
             region: "Georgia",
             source_page: "/georgia/white-oak/",
             takeoff_summary: `[WHITE OAK PRICE UPDATE] ${company} (${city}) | Contact: ${contact} | ${details}`,
