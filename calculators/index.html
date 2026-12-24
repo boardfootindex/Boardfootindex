@@ -12,7 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumber &amp; Woodworking Calculators | BoardfootIndex</title>
-  <meta name="description" content="Free Board Foot Calculator and Project Takeoff Calculator for woodworkers, contractors, and sawmills. Calculate board footage, optional custom $/BF rates, verified Georgia regional pricing, and yard-ready cut lists." />
+  <meta name="description" content="Free board foot, project takeoff, and wall and shiplap calculators. Estimate lumber, board footage, Georgia pricing, wall coverage, board quantities, waste, and material costs." />
   <link rel="canonical" href="https://boardfootindex.com/calculators/" />
   <link rel="icon" type="image/png" href="/logo-icon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://boardfootindex.com/calculators/" />
   <meta property="og:title" content="Lumber &amp; Woodworking Calculators | BoardfootIndex" />
-  <meta property="og:description" content="Free board-foot calculations, optional custom pricing, verified Georgia regional pricing, and multi-line project takeoffs." />
+  <meta property="og:description" content="Free board-foot calculations, project takeoffs, and wall and shiplap material estimates." />
 
   <script type="application/ld+json">
   {
@@ -31,7 +31,7 @@
         "@id": "https://boardfootindex.com/calculators/#webpage",
         "url": "https://boardfootindex.com/calculators/",
         "name": "Lumber & Woodworking Calculators | BoardfootIndex",
-        "description": "Free Board Foot Calculator and Project Takeoff Calculator with verified Georgia regional benchmarks and optional custom $/BF pricing.",
+        "description": "Free board foot, project takeoff, and wall and shiplap calculators with material estimates and optional custom pricing.",
         "breadcrumb": { "@id": "https://boardfootindex.com/calculators/#breadcrumb" }
       },
       {
@@ -1114,6 +1114,31 @@
         margin-bottom: 4px;
       }
     }
+
+    /* BFI wall material estimator — scoped to the third calculator. */
+    #panel-ga-wall .wall-layout { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:20px; align-items:start; }
+    #panel-ga-wall .wall-form, #panel-ga-wall .wall-results { min-width:0; }
+    #panel-ga-wall .wall-heading { font-size:1rem; font-weight:700; margin:0 0 10px; }
+    #panel-ga-wall .wall-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    #panel-ga-wall .wall-fields input, #panel-ga-wall .wall-fields select { width:100%; min-width:0; }
+    #panel-ga-wall .wall-row { border:1px solid var(--border-light); border-radius:var(--radius-md); padding:12px; margin-bottom:10px; background:#fff; }
+    #panel-ga-wall .wall-row-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    #panel-ga-wall .wall-row .wall-fields { grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; }
+    #panel-ga-wall .wall-remove { border:0; background:none; color:var(--pine-accent); font:inherit; font-size:.82rem; text-decoration:underline; cursor:pointer; }
+    #panel-ga-wall .wall-remove:disabled { opacity:.5; cursor:default; }
+    #panel-ga-wall .wall-note { font-size:.83rem; color:var(--ink-secondary); line-height:1.5; margin:10px 0; }
+    #panel-ga-wall .wall-results { padding:18px; background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-md); }
+    #panel-ga-wall .wall-hero-result { border-bottom:1px solid var(--border-strong); padding-bottom:14px; margin-bottom:12px; }
+    #panel-ga-wall .wall-hero-result strong { font-family:'Playfair Display',Georgia,serif; font-size:2.2rem; display:block; color:var(--pine-accent); line-height:1.2; }
+    #panel-ga-wall .wall-summary { display:grid; grid-template-columns:1fr 1fr; gap:1px; padding:1px; background:var(--border-light); border-radius:var(--radius-sm); overflow:hidden; }
+    #panel-ga-wall .wall-stat { padding:12px; background:#fff; min-width:0; }
+    #panel-ga-wall .wall-stat span { display:block; font-size:.76rem; color:var(--ink-secondary); }
+    #panel-ga-wall .wall-stat strong { display:block; font-size:1.05rem; overflow-wrap:anywhere; color:var(--forest-dark); }
+    #panel-ga-wall .wall-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    #panel-ga-wall .wall-error { color:#9b2c13; font-weight:600; font-size:.9rem; margin:10px 0; }
+    #panel-ga-wall [hidden] { display:none !important; }
+    @media(max-width:780px) { #panel-ga-wall .wall-layout { grid-template-columns:1fr; } }
+    @media(max-width:440px) { #panel-ga-wall .wall-row .wall-fields { grid-template-columns:1fr 1fr; } #panel-ga-wall .wall-row .wall-fields .field-group:last-child { grid-column:1/-1; } #panel-ga-wall .wall-results { padding:12px; } }
   </style>
   <link rel="stylesheet" href="/assets/bfi-design-system.css" />
 </head>
@@ -1148,7 +1173,7 @@
           <h1>Lumber &amp; Woodworking Calculators</h1>
           <div class="breadcrumb"><a href="/">Home</a> &rsaquo; Calculators</div>
         </div>
-        <p>Free board-foot calculations, optional custom pricing, verified Georgia regional pricing, and multi-line project takeoffs.</p>
+        <p>Free board-foot calculations, project takeoffs, and wall and shiplap material estimates.</p>
       </div>
     </div>
   </section>
@@ -1158,6 +1183,7 @@
     <div class="bfi-calc-switcher-2a" role="tablist" aria-label="Available Calculators">
       <button type="button" class="bfi-switch-btn-2a is-selected" id="calc-center-btn-bf" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/></svg><span>Board Foot Calculator</span></button>
       <button type="button" class="bfi-switch-btn-2a" id="calc-center-btn-takeoff" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg><span>Project Takeoff Calculator</span></button>
+      <button type="button" class="bfi-switch-btn-2a" id="calc-center-btn-wall" role="tab" aria-selected="false" aria-controls="panel-ga-wall"><span>Wall &amp; Shiplap Calculator</span></button>
     </div>
 
     <section id="calculator" class="section-block">
@@ -1265,6 +1291,55 @@
             </div>
           </div>
 
+
+          <!-- Mode 3: Wall & Shiplap calculator -->
+          <div id="panel-ga-wall" style="display:none;" role="tabpanel" aria-labelledby="calc-center-btn-wall">
+            <div class="wall-layout">
+              <div class="wall-form">
+                <h3 class="wall-heading">Wall measurements</h3>
+                <div class="wall-fields">
+                  <div class="field-group"><label for="wall-method">Measurement method</label><select id="wall-method"><option value="dimensions">Individual walls</option><option value="area">Known net square footage</option></select></div>
+                  <div class="field-group" id="wall-orientation-field"><label for="wall-orientation">Board direction</label><select id="wall-orientation"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></div>
+                </div>
+                <div id="wall-dimensions">
+                  <div id="wall-rows"></div>
+                  <button class="btn btn-outline" type="button" id="wall-add">+ Add Wall</button>
+                  <p class="wall-note">Enter feet as decimals (8 ft 6 in = 8.5 ft). Deduct total door and window area for each wall.</p>
+                </div>
+                <div class="field-group" id="wall-area-field" hidden><label for="wall-net-area">Net wall area (sq ft)</label><input type="number" id="wall-net-area" min="0.01" max="1000000" step="any" value="100"><p class="wall-note">Enter area after subtracting openings. Row count is not available without wall dimensions.</p></div>
+                <h3 class="wall-heading" style="margin-top:18px;">Material specifications</h3>
+                <div class="wall-fields">
+                  <div class="field-group"><label for="wall-profile">Material type</label><select id="wall-profile"><option>Shiplap</option><option>Tongue &amp; groove</option><option>Other linear wall boards</option></select></div>
+                  <div class="field-group"><label for="wall-coverage">Installed coverage (in)</label><input type="number" id="wall-coverage" value="5.5" min="0.25" max="24" step="any" required></div>
+                  <div class="field-group"><label for="wall-stock">Stock board length (ft)</label><input type="number" id="wall-stock" min="1" max="40" step="any" value="8" required></div>
+                  <div class="field-group"><label for="wall-waste">Waste allowance (%)</label><input type="number" id="wall-waste" min="0" max="100" step="any" value="10" required></div>
+                  <div class="field-group"><label for="wall-price">Price per board ($, optional)</label><input type="number" id="wall-price" min="0" max="1000000" step="0.01" placeholder="Enter supplier quote"></div>
+                  <div class="field-group"><label for="wall-pack">Boards per pack (optional)</label><input type="number" id="wall-pack" min="1" max="1000" step="1" value="1"></div>
+                </div>
+                <p class="wall-note">Use the manufacturer’s installed face coverage, not nominal board width. No shiplap pricing is assumed.</p>
+              </div>
+              <div class="wall-results">
+                <h3 class="wall-heading">Material estimate</h3>
+                <div id="wall-error" class="wall-error" role="alert" hidden></div>
+                <div id="wall-result-data" aria-live="polite">
+                  <div class="wall-hero-result"><strong id="wall-board-count">—</strong><span>Boards to purchase (including waste and pack rounding)</span></div>
+                  <div class="wall-summary">
+                    <div class="wall-stat"><span>Net wall area</span><strong id="wall-result-area">—</strong></div>
+                    <div class="wall-stat"><span>Estimated courses</span><strong id="wall-result-courses">—</strong></div>
+                    <div class="wall-stat"><span>Estimated linear feet</span><strong id="wall-result-linear">—</strong></div>
+                    <div class="wall-stat"><span>Packs to purchase</span><strong id="wall-result-packs">—</strong></div>
+                    <div class="wall-stat"><span>Board material cost</span><strong id="wall-result-cost">—</strong></div>
+                    <div class="wall-stat"><span>Purchased coverage</span><strong id="wall-result-purchased">—</strong></div>
+                  </div>
+                  <p class="wall-note" id="wall-course-detail"></p>
+                  <p class="wall-note">Planning estimate, not an optimized cut list. Openings are deducted by area; joints, trimming, defects and unusable offcuts can increase the required quantity. Cost excludes trim, fasteners, tax and labor.</p>
+                </div>
+                <div class="wall-actions"><button type="button" class="btn btn-primary" id="wall-copy">Copy Shopping List</button><button type="button" class="btn btn-outline" id="wall-reset">Reset</button></div>
+                <p class="wall-note" role="status" id="wall-copy-status"></p>
+                <a href="/georgia/#sawmills">Find Georgia lumber suppliers &rarr;</a>
+              </div>
+            </div>
+          </div>
           <!-- Shared Project Takeoff List (Print / Email Yard-Ready Cut List) -->
           <div id="ga-estimate-list-wrapper"></div>
         </div>
@@ -2505,6 +2580,9 @@
     (function() {
       const swBf = document.getElementById('calc-center-btn-bf');
       const swTakeoff = document.getElementById('calc-center-btn-takeoff');
+      const swWall = document.getElementById('calc-center-btn-wall');
+      const panelWall = document.getElementById('panel-ga-wall');
+      const takeoffList = document.getElementById('ga-estimate-list-wrapper');
       const titleEl = document.getElementById('calc-center-cap-title');
       const subEl = document.getElementById('calc-center-cap-sub');
       const panelCat = document.getElementById('panel-ga-catalog');
@@ -2516,20 +2594,28 @@
 
       function activateMode(mode) {
         const isBf = mode === 'bf';
+        const isTakeoff = mode === 'takeoff';
+        const isWall = mode === 'wall';
         if (panelBf) panelBf.style.display = isBf ? '' : 'none';
-        if (panelCat) panelCat.style.display = isBf ? 'none' : '';
+        if (panelCat) panelCat.style.display = isTakeoff ? '' : 'none';
+        if (panelWall) panelWall.style.display = isWall ? '' : 'none';
+        if (takeoffList) takeoffList.style.display = isWall ? 'none' : '';
         if (swBf) { swBf.classList.toggle('is-selected', isBf); swBf.setAttribute('aria-selected', String(isBf)); }
-        if (swTakeoff) { swTakeoff.classList.toggle('is-selected', !isBf); swTakeoff.setAttribute('aria-selected', String(!isBf)); }
+        if (swTakeoff) { swTakeoff.classList.toggle('is-selected', isTakeoff); swTakeoff.setAttribute('aria-selected', String(isTakeoff)); }
+        if (swWall) { swWall.classList.toggle('is-selected', isWall); swWall.setAttribute('aria-selected', String(isWall)); }
         if (tabBf) tabBf.classList.toggle('active', isBf);
-        if (tabCat) tabCat.classList.toggle('active', !isBf);
-        if (titleEl) titleEl.textContent = isBf ? 'Board Foot Calculator' : 'Project Takeoff Calculator';
-        if (subEl) subEl.textContent = isBf
-          ? 'Calculate generic board feet with optional custom $/BF pricing or verified Georgia regional species benchmarks.'
+        if (tabCat) tabCat.classList.toggle('active', isTakeoff);
+        if (titleEl) titleEl.textContent = isWall ? 'Wall & Shiplap Calculator' : isBf ? 'Board Foot Calculator' : 'Project Takeoff Calculator';
+        if (subEl) subEl.textContent = isWall
+          ? 'Estimate wall board quantities, installed coverage, waste, and material costs for shiplap and tongue-and-groove projects.'
+          : isBf ? 'Calculate generic board feet with optional custom $/BF pricing or verified Georgia regional species benchmarks.'
           : 'Choose a verified Georgia mill or store and build a multi-line lumber and plywood sheet takeoff.';
       }
 
       if (swBf) swBf.addEventListener('click', () => activateMode('bf'));
       if (swTakeoff) swTakeoff.addEventListener('click', () => activateMode('takeoff'));
+      if (swWall) swWall.addEventListener('click', () => activateMode('wall'));
+      window.addEventListener('hashchange', () => { if (location.hash === '#wall-calculator') activateMode('wall'); });
       if (spSel && rateIn) {
         spSel.addEventListener('change', () => {
           if (spSel.value === 'Generic / Custom Lumber') {
@@ -2538,7 +2624,104 @@
           }
         });
       }
-      activateMode('bf');
+      activateMode(location.hash === '#wall-calculator' ? 'wall' : 'bf');
+    })();
+
+    // Wall calculator math is isolated from the existing lumber takeoff.
+    function calculateWallMaterials(input) {
+      const {method, orientation, walls, netArea, coverage, stock, waste, price, pack} = input;
+      const finite = n => typeof n === 'number' && Number.isFinite(n);
+      if (!finite(coverage) || coverage < .25 || coverage > 24 || !finite(stock) || stock < 1 || stock > 40 ||
+          !finite(waste) || waste < 0 || waste > 100 || !Number.isInteger(pack) || pack < 1 || pack > 1000 ||
+          (price !== null && (!finite(price) || price < 0 || price > 1000000))) throw new Error('Enter valid coverage, board length, waste, price and pack size.');
+      const faceFt = coverage / 12;
+      let area = 0, linear = 0, courses = null;
+      const detail = [];
+      const ceil = n => Math.ceil(n - 1e-9);
+      if (method === 'area') {
+        if (!finite(netArea) || netArea < .01 || netArea > 1000000) throw new Error('Enter a positive net wall area.');
+        area = netArea;
+        linear = area / faceFt;
+      } else {
+        if (!walls.length) throw new Error('Add at least one wall.');
+        courses = 0;
+        walls.forEach((wall, i) => {
+          const {width,height,opening} = wall;
+          if (![width,height,opening].every(finite) || width < .01 || height < .01 || width > 1000 || height > 1000 || opening < 0 || opening >= width*height)
+            throw new Error('Check Wall ' + (i+1) + ': dimensions must be positive and openings smaller than the wall.');
+          const run = orientation === 'vertical' ? height : width;
+          const cross = orientation === 'vertical' ? width : height;
+          const count = ceil(cross / faceFt);
+          const finalFace = (cross - (count-1)*faceFt)*12;
+          const net = width*height - opening;
+          // Whole courses account for ripped edge boards. Opening deductions are area estimates.
+          const adjusted = Math.max(net / faceFt, count*run - opening / faceFt);
+          area += net;
+          linear += adjusted;
+          courses += count;
+          detail.push('Wall ' + (i+1) + ': ' + count + ' courses; final face ' + finalFace.toFixed(2) + ' in.');
+        });
+      }
+      const prePack = Math.max(1,ceil(linear*(1+waste/100)/stock));
+      const packs = ceil(prePack / pack);
+      const boards = packs*pack;
+      return {area, linear, courses, packs, boards, purchased:boards*stock*faceFt, cost:price===null?null:boards*price, detail};
+    }
+
+    (function initWallCalculator(){
+      const get = id => document.getElementById(id);
+      const panel = get('panel-ga-wall');
+      if (!panel) return;
+      let rowId = 0;
+      let shoppingList = '';
+      const val = id => get(id).value.trim() === '' ? NaN : Number(get(id).value);
+      const num = n => n.toLocaleString('en-US',{maximumFractionDigits:2});
+      function addWall(width=12,height=8,opening=0) {
+        if (get('wall-rows').children.length >= 30) return;
+        const id = ++rowId; const el = document.createElement('div');
+        el.className = 'wall-row';
+        el.innerHTML = '<div class="wall-row-top"><strong class="wall-row-name"></strong><button type="button" class="wall-remove">Remove</button></div>'+
+          '<div class="wall-fields">'+
+          '<div class="field-group"><label for="wall-width-'+id+'">Width (ft)</label><input id="wall-width-'+id+'" data-wall="width" type="number" min=".01" max="1000" step="any" value="'+width+'"></div>'+
+          '<div class="field-group"><label for="wall-height-'+id+'">Height (ft)</label><input id="wall-height-'+id+'" data-wall="height" type="number" min=".01" max="1000" step="any" value="'+height+'"></div>'+
+          '<div class="field-group"><label for="wall-opening-'+id+'">Openings (sq ft)</label><input id="wall-opening-'+id+'" data-wall="opening" type="number" min="0" step="any" value="'+opening+'"></div></div>';
+        el.querySelector('.wall-remove').addEventListener('click',()=>{el.remove(); renumber(); update();});
+        get('wall-rows').appendChild(el); renumber(); update();
+      }
+      function renumber(){
+        const rows=[...get('wall-rows').children];
+        rows.forEach((row,i)=>{row.querySelector('.wall-row-name').textContent='Wall '+(i+1); const button=row.querySelector('.wall-remove'); button.disabled=rows.length===1; button.setAttribute('aria-label','Remove wall '+(i+1));});
+        get('wall-add').disabled=rows.length>=30;
+      }
+      function update(){
+        const method=get('wall-method').value;
+        get('wall-dimensions').hidden=method==='area';
+        get('wall-orientation-field').hidden=method==='area';
+        get('wall-area-field').hidden=method!=='area';
+        get('wall-copy-status').textContent='';
+        const walls=[...get('wall-rows').children].map(row=>Object.fromEntries([...row.querySelectorAll('[data-wall]')].map(el=>[el.dataset.wall,el.value.trim()===''?NaN:Number(el.value)])));
+        const input={method, orientation:get('wall-orientation').value, walls, netArea:val('wall-net-area'), coverage:val('wall-coverage'), stock:val('wall-stock'), waste:val('wall-waste'), price:get('wall-price').value.trim()===''?null:val('wall-price'), pack:get('wall-pack').value.trim()===''?1:val('wall-pack')};
+        try {
+          const r=calculateWallMaterials(input);
+          get('wall-error').hidden=true; get('wall-result-data').hidden=false; get('wall-copy').disabled=false;
+          get('wall-board-count').textContent=num(r.boards);
+          get('wall-result-area').textContent=num(r.area)+' sq ft';
+          get('wall-result-courses').textContent=r.courses===null?'—':num(r.courses);
+          get('wall-result-linear').textContent=num(r.linear)+' ft';
+          get('wall-result-packs').textContent=input.pack===1?'Not packed':num(r.packs);
+          get('wall-result-cost').textContent=r.cost===null?'Enter price':r.cost.toLocaleString('en-US',{style:'currency',currency:'USD'});
+          get('wall-result-purchased').textContent=num(r.purchased)+' sq ft';
+          get('wall-course-detail').textContent=r.detail.join(' ');
+          shoppingList=['BoardfootIndex — Wall material estimate',get('wall-profile').value, 'Net wall area: '+num(r.area)+' sq ft','Purchase '+num(r.boards)+' boards, '+num(input.stock)+' ft long, '+num(input.coverage)+' in installed coverage', 'Waste: '+num(input.waste)+'%',input.pack>1?'Packs: '+num(r.packs)+' ('+input.pack+' boards each)':'Individual boards',r.cost===null?'Price: request quote':'Board cost: '+get('wall-result-cost').textContent,'Estimated quantities; confirm cuts and coverage with supplier.','https://boardfootindex.com/calculators/#wall-calculator'].join('\n');
+        } catch(error) {
+          get('wall-error').textContent=error.message; get('wall-error').hidden=false; get('wall-result-data').hidden=true; get('wall-copy').disabled=true; shoppingList='';
+        }
+      }
+      panel.addEventListener('input',update); panel.addEventListener('change',update);
+      get('wall-add').addEventListener('click',()=>addWall());
+      get('wall-copy').addEventListener('click',async()=>{try { await navigator.clipboard.writeText(shoppingList); get('wall-copy-status').textContent='Shopping list copied.'; } catch { get('wall-copy-status').textContent='Copy unavailable in this browser. Use the material estimate above.'; }});
+      get('wall-reset').addEventListener('click',()=>{get('wall-method').value='dimensions'; get('wall-orientation').value='horizontal'; get('wall-profile').selectedIndex=0; get('wall-net-area').value='100'; get('wall-coverage').value='5.5'; get('wall-stock').value='8'; get('wall-waste').value='10'; get('wall-price').value=''; get('wall-pack').value='1'; get('wall-rows').replaceChildren(); addWall();});
+      addWall();
     })();
   </script>
 </body>
