@@ -1,0 +1,182 @@
+/* Scoped styles shared by the standalone Species and Resources pages. */
+.bfi-info-page { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-page); color: var(--ink-primary); line-height: 1.55; -webkit-font-smoothing: antialiased; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --shadow-sm: 0 1px 3px rgba(21,33,28,.06); }
+:where(.bfi-info-page, .bfi-info-page *, .bfi-info-page *::before, .bfi-info-page *::after) { box-sizing: border-box; margin: 0; padding: 0; }
+.bfi-info-page .section-block {
+      margin-bottom: 42px;
+    }
+.bfi-info-page .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+.bfi-info-page .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      color: var(--ink-primary);
+    }
+.bfi-info-page .section-header p {
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+.bfi-info-page .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+    }
+.bfi-info-page .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+.bfi-info-page .guide-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+.bfi-info-page .guide-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+.bfi-info-page .species-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+.bfi-info-page .species-pill {
+      display: inline-block;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+.bfi-info-page .species-pill:hover {
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
+    }
+.bfi-info-page .benchmark-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+.bfi-info-page .wood-table-wrap {
+      overflow-x: auto;
+    }
+.bfi-info-page .wood-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+.bfi-info-page .wood-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 9px 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+.bfi-info-page .wood-table td {
+      padding: 11px 22px;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+.bfi-info-page .wood-table tr:last-child td {
+      border-bottom: none;
+    }
+.bfi-info-page .wood-table td a {
+      color: var(--pine-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+.bfi-info-page .wood-table td a:hover {
+      text-decoration: underline;
+    }
+.bfi-info-page .price-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+.bfi-info-page .price-live {
+      color: var(--pine-accent);
+      font-size: 15px;
+    }
+.bfi-info-page .price-pending {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+.bfi-info-page .price-benchmark {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand-orange-hover);
+      background: var(--brand-orange-bg);
+      border: 1px solid var(--brand-orange-border);
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+.bfi-info-page .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+.bfi-info-page .btn-primary {
+      background-color: var(--pine-accent);
+      color: #FFFFFF;
+      border-color: var(--pine-accent);
+    }
+.bfi-info-page .btn-primary:hover {
+      background-color: var(--pine-hover);
+    }
+.bfi-info-page .btn-outline {
+      background-color: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+.bfi-info-page .btn-outline:hover {
+      background-color: var(--bg-subtle);
+    }
+.bfi-info-page .bfi-info-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.bfi-info-page main a:not(.btn):not(.species-pill) { color: var(--pine-accent); }
+.bfi-info-page .wood-table { min-width: 520px; }
+.bfi-info-page .wood-table tbody tr:nth-child(even) { background: #FAF8F4; }
+.bfi-info-page .guide-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%,280px), 1fr)); }
+.bfi-info-page .bfi-page-banner h1 { white-space: normal; }
+.bfi-info-page a:focus-visible, .bfi-info-page .wood-table-wrap:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .bfi-info-page .wood-table th, .bfi-info-page .wood-table td { padding: 10px 12px; }
+  .bfi-info-page .card { padding: 18px; }
+}
