@@ -1,0 +1,36 @@
+:root{--bg-page:#f7f4ee;--bg-surface:#fcfbf8;--ink-primary:#1b2420;--ink-secondary:#4d5953;--forest-dark:#15211c;--pine-accent:#245740;--border-light:#dfd8ca;--brand-orange:#ea580c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-page);color:var(--ink-primary);font-family:Inter,Arial,sans-serif;line-height:1.55}.container{max-width:1140px;margin:auto;padding:0 20px}.calc-main{padding:30px 20px 56px}.calc-main h1,.calc-main h2,.calc-directory h2{font-family:Georgia,serif;line-height:1.2}.calc-main h1{font-size:clamp(28px,4vw,40px);margin:12px 0}.calc-main h2{font-size:23px;margin:0 0 12px}.calc-main p{margin:0 0 14px}.calc-main a,.calc-directory a{color:var(--pine-accent)}.calc-main .crumb{font-size:14px;color:var(--ink-secondary)}.calc-panel{background:var(--bg-surface);border:1px solid var(--border-light);border-radius:12px;margin:22px 0;padding:24px;box-shadow:0 1px 4px #15211c0d}.calc-instructions{padding-left:22px;margin:8px 0}.calc-instructions li{margin-bottom:5px}.calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 22px}.calc-field{min-width:0;display:flex;flex-direction:column;gap:5px}.calc-field label{font-weight:700;font-size:14px}.calc-field input,.calc-field select{width:100%;min-width:0;border:1px solid #a79e91;border-radius:6px;background:white;padding:11px;font:inherit;color:inherit}.calc-field small{color:#4d5953;font-size:13px;line-height:1.4}.calc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.calc-btn{background:#245740;color:#fff!important;border:1px solid #245740;padding:10px 18px;border-radius:6px;display:inline-block;font-weight:700;text-decoration:none;font:inherit;cursor:pointer}.calc-btn.secondary{background:white;color:#245740!important}.calc-results{background:#e8f2e9;border:1px solid #b9cfbe;border-radius:10px;padding:20px;margin-top:20px}.calc-results dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0}.calc-results dt{font-size:14px;color:#344b3d}.calc-results dd{font-size:clamp(20px,3vw,28px);font-weight:700;color:#245740;margin:2px 0;overflow-wrap:anywhere}.calc-error{color:#a22b1d;font-weight:600;margin-top:10px}.calc-links{display:flex;flex-wrap:wrap;gap:12px 24px;padding-left:20px}.calc-directory{margin:0 0 36px}.calc-directory h2{font-size:26px;margin:0 0 8px}.calc-directory p{margin:0 0 10px}.calc-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.calc-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px;background:#fcfbf8;border:1px solid #dfd8ca;border-top:3px solid #245740;border-radius:10px}.calc-card h3{font-family:Georgia,serif;font-size:20px;margin:0}.calc-card p{font-size:14px;color:#4d5953;flex:1;margin:0}.calc-card .calc-btn{margin-top:auto}.calc-note{font-size:14px;color:#4d5953}.calc-main :focus-visible,.calc-directory :focus-visible{outline:3px solid #ea580c;outline-offset:3px}.calc-source{font-size:14px}.calc-footer{background:#15211c;color:white;padding:24px 20px}.calc-footer a{color:white}.calc-footer p{margin:0}.calc-footer .container{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}@media(max-width:760px){.calc-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.calc-fields,.calc-card-grid{grid-template-columns:1fr}.calc-panel{padding:16px}.calc-main{padding:20px 14px 40px}.calc-results{padding:15px}.calc-results dl{gap:12px}}@media print{header,.calc-footer,.calc-actions,.calc-related,.crumb{display:none!important}.calc-main{padding:0}.calc-panel{break-inside:avoid}}
+
+/* Scoped print access and estimate format; legacy calculator CSS remains intact. */
+.bfi-print-dialog{border:1px solid #dfd8ca;border-top:4px solid #245740;border-radius:12px;width:min(460px,calc(100% - 32px));padding:24px;color:#1b2420;background:#fcfbf8;box-shadow:0 16px 50px #15211c40;max-height:90vh;overflow:auto}
+.bfi-print-dialog::backdrop{background:#15211c99}
+.bfi-print-dialog h2{font:700 24px/1.2 Georgia,serif;margin:0 0 12px}
+.bfi-print-dialog p{margin:0 0 14px;font:14px/1.5 Arial,sans-serif}
+.bfi-print-dialog label{display:block;font-weight:700;margin:0 0 5px}
+.bfi-print-dialog input{width:100%;padding:11px;border:1px solid #a79e91;border-radius:6px;background:#fff;color:#15211c;font:inherit}
+.bfi-print-dialog .bfi-print-note{margin-top:10px;color:#4d5953;font-size:13px}
+.bfi-print-note{margin-top:10px!important}
+.bfi-print-dialog a{color:#245740}
+.bfi-print-dialog .bfi-print-status{color:#a22b1d;font-weight:600}
+.bfi-print-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.bfi-print-buttons button{padding:10px 16px;border:1px solid #245740;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;background:white;color:#245740}
+.bfi-print-buttons .bfi-print-submit{background:#245740;color:white}
+.bfi-print-dialog :focus-visible{outline:3px solid #ea580c;outline-offset:2px}
+#print-calculation{width:auto}
+#print-calculation:disabled{opacity:.55;cursor:not-allowed}
+.bfi-print-sheet{display:none}
+@media print{
+  body.bfi-printing-estimate{background:#fff!important;color:#17221c!important}
+  body.bfi-printing-estimate > *:not(.bfi-print-sheet){display:none!important}
+  body.bfi-printing-estimate > .bfi-print-sheet:not([hidden]){display:block!important;padding:0;margin:0;font:10pt/1.4 Arial,sans-serif;color:#17221c}
+  .bfi-print-sheet img{width:190px;height:auto;max-height:56px;object-fit:contain;object-position:left center}
+  .bfi-print-sheet h1{font:700 19pt/1.2 Georgia,serif;border-top:2px solid #245740;padding-top:10px;margin:6px 0 4px}
+  .bfi-print-sheet h2{font:700 12pt/1.3 Georgia,serif;color:#245740;margin:14px 0 5px;break-after:avoid}
+  .bfi-print-sheet p{margin:6px 0}
+  .bfi-print-sheet .bfi-print-meta{color:#4d5953;font-size:9pt}
+  .bfi-print-sheet table{border-collapse:collapse;width:100%;table-layout:fixed}
+  .bfi-print-sheet tr{break-inside:avoid}
+  .bfi-print-sheet th,.bfi-print-sheet td{border-bottom:1px solid #d3d8d4;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .bfi-print-sheet th{width:54%;font-weight:600}
+  .bfi-print-sheet td{width:46%}
+}
