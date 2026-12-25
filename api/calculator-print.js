@@ -2,7 +2,7 @@
 // Vercel Node function. No secrets, email, or raw client IP in logs/responses.
 const {createHmac} = require('node:crypto');
 const {isIP} = require('node:net');
-const PATHS = new Set(['/calculators/board-foot/']);
+const PATHS = new Set(['/calculators/board-foot/','/calculators/lumber-cost/','/calculators/price-comparison/','/calculators/linear-feet/','/calculators/shiplap/','/calculators/project-estimator/']);
 const bodyLimit = 1024;
 function normalizedNetwork(raw) {
   // Vercel's single overwritten x-vercel-forwarded-for value only.
@@ -65,7 +65,7 @@ function createHandler({env=process.env,fetcher=globalThis.fetch,now=()=>new Dat
     try {
       const response=await fetcher(settings.url+'/rest/v1/rpc/bfi_prepare_calculator_print_v2',{
         method:'POST', headers, signal:abort.signal,
-        body:JSON.stringify({p_email:email,p_source_page:body.p_source_page,p_network_hash:networkHash})
+        body:JSON.stringify({p_email:email,p_source_page:body.p_source_page === '/calculators/project-estimator/' ? '/calculators/' : body.p_source_page,p_network_hash:networkHash})
       });
       if (!response.ok) return finish(503,false);
       const verdict=await response.json();
