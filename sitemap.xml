@@ -70,4 +70,28 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://boardfootindex.com/calculators/board-foot/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/calculators/lumber-cost/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/calculators/price-comparison/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/calculators/linear-feet/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/calculators/shiplap/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/calculators/project-estimator/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

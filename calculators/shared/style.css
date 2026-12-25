@@ -34,3 +34,6 @@
   .bfi-print-sheet th{width:54%;font-weight:600}
   .bfi-print-sheet td{width:46%}
 }
+
+/* Dedicated calculator navigation */
+.calc-back{display:inline-flex;align-items:center;color:#245740;font-size:14px;font-weight:700;text-decoration:none;padding:10px 0;margin-bottom:4px}.calc-back:hover{text-decoration:underline}.calc-back:focus-visible{outline:3px solid #ea580c;outline-offset:3px}.estimator-guide{margin-top:8px}.estimator-guide p{margin-top:12px}@media print{.calc-back{display:none!important}}

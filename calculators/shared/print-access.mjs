@@ -1,6 +1,6 @@
 // Shared first-use capture; never store an email in localStorage or send it to analytics.
 export const PRINT_KEY = 'bfi.calculatorPrintUnlocked.v1';
-export const PATHS = ['/calculators/','/calculators/board-foot/','/calculators/lumber-cost/','/calculators/price-comparison/','/calculators/linear-feet/','/calculators/shiplap/'];
+export const PATHS = ['/calculators/board-foot/','/calculators/lumber-cost/','/calculators/price-comparison/','/calculators/linear-feet/','/calculators/shiplap/','/calculators/project-estimator/'];
 const endpoint = '/api/calculator-print';
 export const normalizeEmail = raw => String(raw).trim().toLowerCase();
 export const validEmail = email => email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
