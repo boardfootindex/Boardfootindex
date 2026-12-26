@@ -283,3 +283,10 @@
 - Google Analytics (GA4 `gtag.js`) tracking script.
 - Footer markup and disclosure drawers (`drawer-methodology`, `drawer-affiliate`, `drawer-disclaimer`).
 - All other repository files (`scripts/update-prices.mjs`, `georgia/`, `sitemap.xml`, `robots.txt`, `404.html`, assets).
+
+## 2026-12-26 — Wood Products Phase 1 (draft review; not production)
+- Adds the Wood Products hub, Plywood & Sheet Goods and Dimensional Lumber using the approved Calculator Center styling and isolated solid-background product introduction. Adds a consistent Wood Products navigation item and three sitemap URLs.
+- Moves four existing plywood cards and Southern Oaks 1x/2x prices; moves retail dimensional rows. Keeps existing Southern Oaks beams, held/NA values, January 2026 pricing date, all eight local supplier profiles and other offerings in the directory. Old shared section/price anchors redirect to the new routes. Existing store-specific live read is split by product category; static snapshots stay in place on failed/incomplete reads.
+- `data/georgia-product-records.json` is the maintained source for the affected public supplier records, original price card markup and estimator references. Update it, then run `node scripts/render-wood-products.mjs`; `--check` and `node --test tests/wood-products.test.mjs` verify synchronized generated views. The shared generated estimator catalog preserves legacy values and supplies both estimator copies. Unrelated legacy species pages/benchmark pricing and the existing Supabase-backed homepage stay outside this migration.
+- No database schema or data mutation, price updater/workflow, calculator math, API or print-access changes. Retail hydration uses the established read-only table; production email and GA4 calls were not exercised in local tests.
+- Approval gate: review draft branch/preview, independent Gemini assessment, desktop and mobile visual checks and CEO merge authorization. Do not merge or deploy to production before those checks.

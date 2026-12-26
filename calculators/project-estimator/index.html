@@ -1110,6 +1110,7 @@
         <nav class="bfi-nav-row" aria-label="Primary Navigation">
           <a href="/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
           <a href="/georgia/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Find Suppliers</span></a>
+          <a href="/products/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg><span>Wood Products</span></a>
           <a href="/species/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15C7.5 15 5 11.5 5 7.5 5 4.5 7.5 2 12 2s7 2.5 7 5.5c0 4-2.5 7.5-7 7.5z"/><path d="M12 7v8"/></svg><span>Species</span></a>
           <a href="/calculators/" class="bfi-nav-btn active" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg><span>Calculators</span></a>
           <a href="/resources/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Resources</span></a>
@@ -1265,6 +1266,7 @@
           <ul class="bfi-footer-links">
             <li><a href="/">Home &mdash; Regional Index</a></li>
             <li><a href="/georgia/">Georgia Sawmill Directory</a></li>
+            <li><a href="/products/">Wood Products</a></li>
             <li><a href="/calculators/">Lumber &amp; Woodworking Calculators</a></li>
             <li><a href="/species/">Wood Species</a></li>
             <li><a href="/resources/">Buyer Resources</a></li>
@@ -1437,6 +1439,7 @@
     </div>
   </div>
 
+  <script src="/assets/ga-estimator-catalog.js"></script>
   <script>
     const SUPABASE_URL = 'https://atfzmiysioscncztytvu.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_K66EHMpK9sulhGWaHdhPSQ_rm0AvcZG';
@@ -1478,82 +1481,7 @@
       "Cypress": {}
     };
 
-    const GA_MILL_WOODS = {
-      benchmark: [
-        { label: "White Oak (4/4) — $9.33 / BF", name: "White Oak 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$9.33 / BF", rate: 9.33, unitType: "bf" },
-        { label: "White Oak (8/4) — $14.28 / BF", name: "White Oak 8/4 (GA Avg)", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$14.28 / BF", rate: 14.28, unitType: "bf" },
-        { label: "Red Oak (4/4) — $4.93 / BF", name: "Red Oak 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$4.93 / BF", rate: 4.93, unitType: "bf" },
-        { label: "Red Oak (8/4) — $6.60 / BF", name: "Red Oak 8/4 (GA Avg)", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$6.60 / BF", rate: 6.60, unitType: "bf" },
-        { label: "Yellow Poplar (4/4) — $4.28 / BF", name: "Yellow Poplar 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$4.28 / BF", rate: 4.28, unitType: "bf" },
-        { label: "Yellow Poplar (8/4) — $4.63 / BF", name: "Yellow Poplar 8/4 (GA Avg)", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$4.63 / BF", rate: 4.63, unitType: "bf" },
-        { label: "Black Walnut (4/4) — $14.63 / BF", name: "Black Walnut 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$14.63 / BF", rate: 14.63, unitType: "bf" },
-        { label: "Black Walnut (8/4) — $16.08 / BF", name: "Black Walnut 8/4 (GA Avg)", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$16.08 / BF", rate: 16.08, unitType: "bf" },
-        { label: "Hickory (4/4) — $4.70 / BF", name: "Hickory 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$4.70 / BF", rate: 4.70, unitType: "bf" },
-        { label: "Hickory (8/4) — $8.08 / BF", name: "Hickory 8/4 (GA Avg)", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$8.08 / BF", rate: 8.08, unitType: "bf" },
-        { label: "Hard Maple (4/4) — $6.83 / BF", name: "Hard Maple 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.83 / BF", rate: 6.83, unitType: "bf" },
-        { label: "Hard Maple (8/4) — $8.10 / BF", name: "Hard Maple 8/4 (GA Avg)", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$8.10 / BF", rate: 8.10, unitType: "bf" },
-        { label: "Cherry (4/4) — $6.75 / BF", name: "Cherry 4/4 (GA Avg)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.75 / BF", rate: 6.75, unitType: "bf" },
-        { label: "Cherry (8/4) — $8.70 / BF", name: "Cherry 8/4 (GA Avg)", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$8.70 / BF", rate: 8.70, unitType: "bf" },
-        { label: "Cypress (4/4) — Call for Quote", name: "Cypress 4/4 (Call for Quote)", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "Call for Quote", rate: null, unitType: "bf" }
-      ],
-      wood_yard: [
-        { label: "White Oak (4/4) — $10.00 / BF", name: "White Oak 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$10.00 / BF", rate: 10.00, unitType: "bf" },
-        { label: "White Oak (8/4) — $15.00 / BF", name: "White Oak 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$15.00 / BF", rate: 15.00, unitType: "bf" },
-        { label: "Red Oak (4/4) — $6.10 / BF", name: "Red Oak 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.10 / BF", rate: 6.10, unitType: "bf" },
-        { label: "Red Oak (8/4) — $7.45 / BF", name: "Red Oak 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$7.45 / BF", rate: 7.45, unitType: "bf" },
-        { label: "Yellow Poplar (4/4) — $5.35 / BF", name: "Yellow Poplar 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$5.35 / BF", rate: 5.35, unitType: "bf" },
-        { label: "Yellow Poplar (8/4) — $5.70 / BF", name: "Yellow Poplar 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$5.70 / BF", rate: 5.70, unitType: "bf" },
-        { label: "Black Walnut (4/4) — $16.50 / BF", name: "Black Walnut 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$16.50 / BF", rate: 16.50, unitType: "bf" },
-        { label: "Black Walnut (8/4) — $17.00 / BF", name: "Black Walnut 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$17.00 / BF", rate: 17.00, unitType: "bf" },
-        { label: "Hickory (4/4) — $6.00 / BF", name: "Hickory 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.00 / BF", rate: 6.00, unitType: "bf" },
-        { label: "Hickory (8/4) — $9.75 / BF", name: "Hickory 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$9.75 / BF", rate: 9.75, unitType: "bf" },
-        { label: "Hard Maple (4/4) — $8.35 / BF", name: "Hard Maple 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$8.35 / BF", rate: 8.35, unitType: "bf" },
-        { label: "Hard Maple (8/4) — $9.20 / BF", name: "Hard Maple 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$9.20 / BF", rate: 9.20, unitType: "bf" },
-        { label: "Cherry (4/4) — $6.75 / BF", name: "Cherry 4/4 — The Wood Yard", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$6.75 / BF", rate: 6.75, unitType: "bf" },
-        { label: "Cherry (8/4) — $8.70 / BF", name: "Cherry 8/4 — The Wood Yard", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$8.70 / BF", rate: 8.70, unitType: "bf" },
-        { label: 'Plywood: Baltic Birch 3/4" (18mm) — $98.00 / sheet', name: 'Baltic Birch Plywood 3/4" (18mm) — The Wood Yard', thicknessLabel: '3/4" (18mm)', thicknessIn: 0.75, rateDisplay: "$98.00 / sheet", rate: 98.00, unitType: "sheet" },
-        { label: 'Plywood: Baltic Birch 1/2" (12mm) — $79.00 / sheet', name: 'Baltic Birch Plywood 1/2" (12mm) — The Wood Yard', thicknessLabel: '1/2" (12mm)', thicknessIn: 0.5, rateDisplay: "$79.00 / sheet", rate: 79.00, unitType: "sheet" },
-        { label: 'Plywood: Baltic Birch 1/4" (6mm) — $58.00 / sheet', name: 'Baltic Birch Plywood 1/4" (6mm) — The Wood Yard', thicknessLabel: '1/4" (6mm)', thicknessIn: 0.25, rateDisplay: "$58.00 / sheet", rate: 58.00, unitType: "sheet" },
-        { label: 'Plywood: Birch 3/4" (18mm) — $95.00 / sheet', name: 'Birch Plywood 3/4" (18mm) — The Wood Yard', thicknessLabel: '3/4" (18mm)', thicknessIn: 0.75, rateDisplay: "$95.00 / sheet", rate: 95.00, unitType: "sheet" },
-        { label: 'Plywood: White Oak 3/4" (18mm) — $220.00 / sheet', name: 'White Oak Plywood 3/4" (18mm) — The Wood Yard', thicknessLabel: '3/4" (18mm)', thicknessIn: 0.75, rateDisplay: "$220.00 / sheet", rate: 220.00, unitType: "sheet" },
-        { label: 'Plywood: Red Oak 3/4" (18mm) — $159.00 / sheet', name: 'Red Oak Plywood 3/4" (18mm) — The Wood Yard', thicknessLabel: '3/4" (18mm)', thicknessIn: 0.75, rateDisplay: "$159.00 / sheet", rate: 159.00, unitType: "sheet" },
-        { label: 'Plywood: Walnut 3/4" (18mm) — $255.00 / sheet', name: 'Walnut Plywood 3/4" (18mm) — The Wood Yard', thicknessLabel: '3/4" (18mm)', thicknessIn: 0.75, rateDisplay: "$255.00 / sheet", rate: 255.00, unitType: "sheet" },
-        { label: 'Plywood: Maple 3/4" (18mm) — $167.00 / sheet', name: 'Maple Plywood 3/4" (18mm) — The Wood Yard', thicknessLabel: '3/4" (18mm)', thicknessIn: 0.75, rateDisplay: "$167.00 / sheet", rate: 167.00, unitType: "sheet" },
-        { label: 'Plywood: Cherry 3/4" (18mm) — $169.00 / sheet', name: 'Cherry Plywood 3/4" (18mm) — The Wood Yard', thicknessLabel: '3/4" (18mm)', thicknessIn: 0.75, rateDisplay: "$169.00 / sheet", rate: 169.00, unitType: "sheet" }
-      ],
-      peach_state: [
-        { label: "White Oak (4/4) — $8.65 / BF", name: "White Oak 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$8.65 / BF", rate: 8.65, unitType: "bf" },
-        { label: "White Oak (8/4) — $13.55 / BF", name: "White Oak 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$13.55 / BF", rate: 13.55, unitType: "bf" },
-        { label: "Red Oak (4/4) — $3.75 / BF", name: "Red Oak 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$3.75 / BF", rate: 3.75, unitType: "bf" },
-        { label: "Red Oak (8/4) — $5.75 / BF", name: "Red Oak 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$5.75 / BF", rate: 5.75, unitType: "bf" },
-        { label: "Yellow Poplar (4/4) — $3.20 / BF", name: "Yellow Poplar 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$3.20 / BF", rate: 3.20, unitType: "bf" },
-        { label: "Yellow Poplar (8/4) — $3.55 / BF", name: "Yellow Poplar 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$3.55 / BF", rate: 3.55, unitType: "bf" },
-        { label: "Black Walnut (4/4) — $12.75 / BF", name: "Black Walnut 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$12.75 / BF", rate: 12.75, unitType: "bf" },
-        { label: "Black Walnut (8/4) — $15.15 / BF", name: "Black Walnut 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$15.15 / BF", rate: 15.15, unitType: "bf" },
-        { label: "Hickory (4/4) — $3.40 / BF", name: "Hickory 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$3.40 / BF", rate: 3.40, unitType: "bf" },
-        { label: "Hickory (8/4) — $6.40 / BF", name: "Hickory 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$6.40 / BF", rate: 6.40, unitType: "bf" },
-        { label: "Hard Maple (4/4) — $5.30 / BF", name: "Hard Maple 4/4 — Peach State Lumber", thicknessLabel: '4/4 (1")', thicknessIn: 1, rateDisplay: "$5.30 / BF", rate: 5.30, unitType: "bf" },
-        { label: "Hard Maple (8/4) — $7.00 / BF", name: "Hard Maple 8/4 — Peach State Lumber", thicknessLabel: '8/4 (2")', thicknessIn: 2, rateDisplay: "$7.00 / BF", rate: 7.00, unitType: "bf" },
-        { label: 'Plywood: Baltic Birch 1" (4x8) — $165.00 / sheet', name: 'Baltic Birch Plywood 1" (4x8) — Peach State Lumber', thicknessLabel: '1" 4x8', thicknessIn: 1, rateDisplay: "$165.00 / sheet", rate: 165.00, unitType: "sheet" },
-        { label: 'Plywood: Baltic Birch 1/2" (4x8) — $80.25 / sheet', name: 'Baltic Birch Plywood 1/2" (4x8) — Peach State Lumber', thicknessLabel: '1/2" 4x8', thicknessIn: 0.5, rateDisplay: "$80.25 / sheet", rate: 80.25, unitType: "sheet" },
-        { label: 'Plywood: Baltic Birch 1/4" (4x8) — $49.00 / sheet', name: 'Baltic Birch Plywood 1/4" (4x8) — Peach State Lumber', thicknessLabel: '1/4" 4x8', thicknessIn: 0.25, rateDisplay: "$49.00 / sheet", rate: 49.00, unitType: "sheet" },
-        { label: 'Plywood: White Oak P/S 3/4" FC (4x8) — $133.00 / sheet', name: 'White Oak P/S Plywood 3/4" FC (4x8) — Peach State Lumber', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$133.00 / sheet", rate: 133.00, unitType: "sheet" },
-        { label: 'Plywood: Rift White Oak 3/4" FC (4x8) — $173.50 / sheet', name: 'Rift White Oak Plywood 3/4" FC (4x8) — Peach State Lumber', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$173.50 / sheet", rate: 173.50, unitType: "sheet" },
-        { label: 'Plywood: Red Oak 3/4" VC (4x8) — $111.00 / sheet', name: 'Red Oak Plywood 3/4" VC (4x8) — Peach State Lumber', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$111.00 / sheet", rate: 111.00, unitType: "sheet" },
-        { label: 'Plywood: Maple 3/4" FC (4x8) — $145.50 / sheet', name: 'Maple Plywood 3/4" FC (4x8) — Peach State Lumber', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$145.50 / sheet", rate: 145.50, unitType: "sheet" },
-        { label: 'Plywood: Walnut 3/4" FC (4x8) — $194.00 / sheet', name: 'Walnut Plywood 3/4" FC (4x8) — Peach State Lumber', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$194.00 / sheet", rate: 194.00, unitType: "sheet" },
-        { label: 'Plywood: Cherry 3/4" FC (4x8) — $154.25 / sheet', name: 'Cherry Plywood 3/4" FC (4x8) — Peach State Lumber', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$154.25 / sheet", rate: 154.25, unitType: "sheet" },
-        { label: 'Plywood: Hickory 3/4" VC (4x8) — $125.00 / sheet', name: 'Hickory Plywood 3/4" VC (4x8) — Peach State Lumber', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$125.00 / sheet", rate: 125.00, unitType: "sheet" }
-      ],
-      lowes_ga: [
-        { syncKey: "sanded_plywood_3_4", label: 'Plywood: 3/4" × 4\' × 8\' Sanded Plywood — $70.55 / sheet', name: '3/4" Sanded Plywood (4x8) — Lowe\'s GA', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$70.55 / sheet", rate: 70.55, unitType: "sheet" },
-        { syncKey: "osb_7_16", label: 'Panel: 7/16" × 4\' × 8\' OSB Sheathing — $12.58 / sheet', name: '7/16" OSB Sheathing (4x8) — Lowe\'s GA', thicknessLabel: '7/16" 4x8', thicknessIn: 0.4375, rateDisplay: "$12.58 / sheet", rate: 12.58, unitType: "sheet" }
-      ],
-      homedepot_ga: [
-        { syncKey: "sanded_plywood_3_4", label: 'Plywood: 3/4" × 4\' × 8\' Sandeply Hardwood — $70.55 / sheet', name: '3/4" Sandeply Hardwood Plywood (4x8) — Home Depot GA', thicknessLabel: '3/4" 4x8', thicknessIn: 0.75, rateDisplay: "$70.55 / sheet", rate: 70.55, unitType: "sheet" },
-        { syncKey: "osb_7_16", label: 'Panel: 7/16" × 4\' × 8\' OSB Sheathing — $13.63 / sheet', name: '7/16" OSB Sheathing (4x8) — Home Depot GA', thicknessLabel: '7/16" 4x8', thicknessIn: 0.4375, rateDisplay: "$13.63 / sheet", rate: 13.63, unitType: "sheet" }
-      ]
-    };
+    const GA_MILL_WOODS = window.BFI_GA_MILL_WOODS;
 
     function trackMillClick(eventName, millName, areaLabel) {
       if (typeof gtag === "function") {
@@ -2208,55 +2136,6 @@
       }
     }
 
-    function renderBigBoxCards(stores) {
-      const container = document.getElementById("bigbox-container");
-      if (!container) return;
-
-      container.innerHTML = stores.map(store => {
-        const rows = store.items.map(i => `
-          <tr>
-            <td><strong>${i.item}</strong></td>
-            <td>${i.unit}</td>
-            <td class="price-cell"><span class="price-benchmark">${i.price}</span></td>
-          </tr>
-        `).join("");
-
-        const phoneClean = (store.phone || "").replace(/[^0-9]/g, "");
-        const phoneHtml = store.phone
-          ? `<span>• <a href="tel:+1${phoneClean}" onclick="trackMillClick('bigbox_phone_click', '${store.name.replace(/'/g, "\\'")}', '${store.cityLabel.replace(/'/g, "\\'")}')">${store.phone}</a></span>`
-          : "";
-
-        return `
-          <article class="mill-card bfi-sup-3a">
-            <div class="mill-card-header">
-              <div>
-                <div class="mill-title-row">
-                  <h3 class="mill-name" style="font-size: 19px;">${store.name}</h3>
-                  <span class="badge badge-retail">${store.cityLabel}</span>
-                </div>
-                <div class="mill-meta">
-                  <span>${store.address}</span>
-                  ${phoneHtml}
-                </div>
-              </div>
-            </div>
-            <div class="wood-table-wrap">
-              <table class="wood-table">
-                <thead>
-                  <tr>
-                    <th style="width: 56%;">Construction Lumber / Panel</th>
-                    <th style="width: 20%;">Unit</th>
-                    <th style="width: 24%;">Store Price</th>
-                  </tr>
-                </thead>
-                <tbody>${rows}</tbody>
-              </table>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
     function syncBigBoxPricesToCatalog(rows) {
       if (!Array.isArray(rows) || rows.length === 0) return;
       const millSelect = document.getElementById("ga-mill-select");
@@ -2305,61 +2184,10 @@
 
     async function loadBigBoxStoresFromSupabase() {
       if (!supabaseClient) return;
-
       try {
         const { data, error } = await supabaseClient
-          .from("retail_store_prices")
-          .select("*")
-          .eq("state", "GA")
-          .order("id", { ascending: true });
-
-        if (error || !data || data.length === 0) {
-          return;
-        }
-
-        const groupedMap = new Map();
-        let latestSync = 0;
-
-        data.forEach(row => {
-          if (row.updated_at) {
-            const ts = Date.parse(row.updated_at);
-            if (!Number.isNaN(ts) && ts > latestSync) latestSync = ts;
-          }
-
-          if (!groupedMap.has(row.store_code)) {
-            groupedMap.set(row.store_code, {
-              storeCode: row.store_code,
-              name: row.store_name,
-              cityLabel: `${row.city}, ${row.state}`,
-              address: row.address,
-              phone: row.phone || "",
-              items: []
-            });
-          }
-
-          const validPrice = hasValidPrice(row.price);
-          groupedMap.get(row.store_code).items.push({
-            item: row.item_name,
-            unit: row.unit,
-            price: validPrice ? `$${Number(row.price).toFixed(2)}` : "Quote / Pending"
-          });
-        });
-
-        renderBigBoxCards(Array.from(groupedMap.values()));
-        syncBigBoxPricesToCatalog(data);
-
-        if (latestSync > 0) {
-          const dateLabel = new Date(latestSync).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric"
-          });
-          const subtitleEl = document.getElementById("bigbox-sync-subtitle");
-          if (subtitleEl) {
-            subtitleEl.textContent =
-              `Framing studs, OSB sheathing, sanded plywood, and pressure-treated dimensional lumber (Live store sync: ${dateLabel}).`;
-          }
-        }
+          .from("retail_store_prices").select("*").eq("state", "GA").order("id", { ascending: true });
+        if (!error && Array.isArray(data) && data.length) syncBigBoxPricesToCatalog(data);
       } catch (err) {
         console.warn("Using pre-rendered store benchmarks:", err);
       }

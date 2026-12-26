@@ -1,0 +1,870 @@
+{
+  "schema": 1,
+  "suppliers": {
+    "mill-southern-oaks-lumber": {
+      "directory": "<article class=\"mill-card bfi-sup-3a bfi-sol-listing\" id=\"mill-southern-oaks-lumber\" data-region=\"Middle Georgia\" data-county=\"Jasper County\" data-species=\"Pine,Yellow Poplar,White Oak\">\n          <div class=\"supplier-listing-stack\">\n            <!-- 1. SIMPLIFIED SUPPLIER HEADER -->\n        <header class=\"supplier-hero-card\">\n          <h3 class=\"mill-name sol-hero-title\">Southern Oaks Lumber</h3>\n          <div class=\"supplier-location-sub\">Monticello, Georgia</div>\n          <div class=\"supplier-meta-pills\">\n            <span class=\"hero-pill\">Middle Georgia</span>\n            <span class=\"hero-pill\">Jasper County</span>\n            <span class=\"hero-pill hero-pill-role\">Custom Sawmill &amp; Lumber Supplier</span>\n          </div>\n        </header>\n\n        <!-- 2. CONTACT & BUSINESS INFORMATION -->\n        <section class=\"section-card\" id=\"sol-contact-info\" aria-labelledby=\"sol-heading-contact\">\n          <div class=\"section-card-head\">\n            <h4 class=\"sol-sec-title\" id=\"sol-heading-contact\">Contact &amp; Business Information</h4>\n          </div>\n          <div class=\"contact-grid\">\n            <div class=\"contact-item\">\n              <span class=\"contact-label\">Location &amp; Directions</span>\n              <div>\n                <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=101+New+Hope+Church+Road%2C+Monticello%2C+GA+31064\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'Southern Oaks Lumber', 'Jasper County')\" aria-label=\"Directions to Southern Oaks Lumber, 101 New Hope Church Road, Monticello, GA 31064\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>101 New Hope Church Road, Monticello, GA 31064 ↗</span></a>\n              </div>\n            </div>\n            <div class=\"contact-item\">\n              <span class=\"contact-label\">Customer Inquiries</span>\n              <div class=\"contact-phones\">\n                <a class=\"bfi-contact-pill\" href=\"tel:+14785082864\" onclick=\"trackMillClick('mill_phone_click', 'Southern Oaks Lumber', 'Jasper County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>Davis Jones: 478-508-2864</span></a>\n                <a class=\"bfi-contact-pill\" href=\"tel:+14782563857\" onclick=\"trackMillClick('mill_phone_click', 'Southern Oaks Lumber', 'Jasper County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>Peter Jones: 478-256-3857</span></a>\n              </div>\n            </div>\n            <div class=\"contact-item\">\n              <span class=\"contact-label\">Hours of Operation</span>\n              <div class=\"contact-hours\">Monday–Thursday, 8:00 AM–4:00 PM</div>\n            </div>\n          </div>\n        </section>\n\n        <!-- 3. CONSOLIDATED PRICING & AVAILABILITY NOTICE -->\n        <div class=\"pricing-notice-box\" role=\"note\" id=\"pricing-availability-notice\">\n          <strong>Pricing &amp; Availability:</strong> Supplier-provided pricing — January 2026. Call to confirm current prices and availability before visiting.\n        </div>\n\n        <!-- 4. PRODUCTS & SERVICES OVERVIEW -->\n        <section class=\"section-card\" id=\"sol-products-services\" aria-labelledby=\"sol-heading-products\">\n          <div class=\"section-card-head\">\n            <h4 class=\"sol-sec-title\" id=\"sol-heading-products\">Products &amp; Services</h4>\n            <span class=\"section-card-sub\">Select a pricing link below to jump directly to the table</span>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"products-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 28%;\">Product</th>\n                  <th style=\"width: 44%;\">Specifications &amp; Offerings</th>\n                  <th style=\"width: 28%;\">Pricing</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr>\n                  <td><strong>Rough-Sawn Lumber</strong></td>\n                  <td>Custom rough-sawn 4/4, 6/4, 8/4 lumber; green or kiln-dried in 8', 12', and 16' lengths</td>\n                  <td>\n                    <span class=\"price-nav-group\">\n                      <a class=\"price-nav-link\" id=\"nav-1x\" href=\"#sol-pricing-1x\" onclick=\"openPricingSection('sol-details-1x', false); return false;\">View 1x Pricing</a>\n                      <span class=\"price-nav-sep\">|</span>\n                      <a class=\"price-nav-link\" id=\"nav-2x\" href=\"#sol-pricing-2x\" onclick=\"openPricingSection('sol-details-2x', false); return false;\">View 2x Pricing</a>\n                    </span>\n                  </td>\n                </tr>\n                <tr>\n                  <td><strong>Custom Pine Beams</strong></td>\n                  <td>Custom rough-sawn pine beams up to 24'; kiln-dried offered</td>\n                  <td><a class=\"price-nav-link\" id=\"nav-beams\" href=\"#sol-pricing-beams\" onclick=\"openPricingSection('sol-details-beams', false); return false;\">View Beam Pricing</a></td>\n                </tr>\n                <tr>\n                  <td><strong>S2S Pine &amp; Poplar</strong></td>\n                  <td>Surfaced two sides (S2S) pine and poplar; #2 and better</td>\n                  <td><a class=\"price-nav-link\" id=\"nav-s2s\" href=\"#sol-pricing-1x\" onclick=\"openPricingSection('sol-details-1x', true); return false;\">View S2S Pricing</a></td>\n                </tr>\n                <tr>\n                  <td><strong>Pine T&amp;G Flooring</strong></td>\n                  <td>Tongue-and-groove pine flooring; #2 and better</td>\n                  <td><span class=\"price-pending\">Call for Pricing</span></td>\n                </tr>\n                <tr>\n                  <td><strong>Paneling &amp; Shiplap</strong></td>\n                  <td>V-groove / nickel-gap shiplap (pine/poplar, possibly others; #2 and better)</td>\n                  <td><span class=\"price-pending\">Call for Pricing</span></td>\n                </tr>\n                <tr>\n                  <td><strong>White Oak Trailer Decking</strong></td>\n                  <td>Custom-sawn white oak trailer decking</td>\n                  <td><span class=\"price-pending\">Call for Pricing</span></td>\n                </tr>\n                <tr>\n                  <td><strong>Live-Edge Slabs &amp; Fireplace Mantels</strong></td>\n                  <td>Live-edge slabs (various species) and fireplace mantels</td>\n                  <td><span class=\"price-pending\">Call for Pricing</span></td>\n                </tr>\n              </tbody>\n            </table>\n          </div>\n        </section>\n\n        <!-- 5A. TABLE A: 1x DIMENSIONAL LUMBER -->\n        <section class=\"pricing-card\" id=\"sol-pricing-1x\" aria-labelledby=\"sol-heading-1x\">\n          <details id=\"sol-details-1x\" open>\n            <summary>\n              <span id=\"sol-heading-1x\">A. 1x Dimensional Lumber <span class=\"summary-meta\">Pine · Per-Piece Prices (USD) · 5 sizes (15 lengths)</span></span>\n              <span class=\"summary-toggle-label\"><span class=\"lbl-open\">Expand ▾</span><span class=\"lbl-close\">Collapse ▴</span></span>\n            </summary>\n            <div class=\"table-meta-bar\">\n              <span><strong>Wood Species:</strong> <span class=\"species-badge\">Pine</span></span>\n              <span><code>NA</code> = not listed (not $0)</span>\n            </div>\n            <div class=\"s2s-callout\" id=\"sol-s2s-callout\" role=\"status\">\n              Highlighted column: <strong>KD S2S</strong> (Surfaced Two Sides, Kiln-Dried) per-piece pricing.\n            </div>\n            <div class=\"scroll-hint\">Swipe horizontally to view all pricing columns →</div>\n            <div class=\"bfi-grouped-wrap\">\n              <table class=\"bfi-grouped-table cols-1x\" data-table=\"1x\">\n                <colgroup><col style=\"width: 11%;\" /><col style=\"width: 11%;\" /><col style=\"width: 26%;\" /><col style=\"width: 26%;\" /><col style=\"width: 26%;\" /></colgroup>\n                <thead>\n                  <tr>\n                    <th>Size</th>\n                    <th>Length</th>\n                    <th class=\"num col-green\">Green</th>\n                    <th class=\"num col-kd grp-sep\">KD</th>\n                    <th class=\"num col-s2s grp-sep col-s2s-header\" id=\"sol-th-kd-s2s\">KD S2S</th>\n                  </tr>\n                </thead>\n                <tbody><tr><td class=\"size-cell\"><strong>1x4</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$2.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$3.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$4.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div></div></td><td class=\"num grp-s2s grp-sep col-s2s-cell\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"call-pill\">Call for Pricing</span></div><div class=\"spec-line\"><span class=\"call-pill\">Call for Pricing</span></div><div class=\"spec-line\"><span class=\"call-pill\">Call for Pricing</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>1x6</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$3.75</span></div><div class=\"spec-line\"><span class=\"price-val\">$4.95</span></div><div class=\"spec-line\"><span class=\"price-val\">$6.50</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$5.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$7.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$10.00</span></div></div></td><td class=\"num grp-s2s grp-sep col-s2s-cell\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$6.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$9.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$12.80</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>1x8</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$4.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$6.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$8.80</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$6.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$10.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$13.30</span></div></div></td><td class=\"num grp-s2s grp-sep col-s2s-cell\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$8.53</span></div><div class=\"spec-line\"><span class=\"price-val\">$12.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$17.07</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>1x10</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$5.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$8.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$10.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$8.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$12.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$16.67</span></div></div></td><td class=\"num grp-s2s grp-sep col-s2s-cell\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$10.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$16.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$21.33</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>1x12</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$6.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$10.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$12.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$10.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$14.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$19.50</span></div></div></td><td class=\"num grp-s2s grp-sep col-s2s-cell\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$12.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$19.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$25.60</span></div></div></td></tr></tbody>\n              </table>\n            </div>\n            <div class=\"table-back-bar\">\n              <span>Per-piece USD · Supplier-provided pricing — January 2026</span>\n              <a class=\"back-to-products\" href=\"#sol-products-services\">↑ Back to Products</a>\n            </div>\n          </details>\n        </section>\n\n        <!-- 5B. TABLE B: 2x DIMENSIONAL LUMBER -->\n        <section class=\"pricing-card\" id=\"sol-pricing-2x\" aria-labelledby=\"sol-heading-2x\">\n          <details id=\"sol-details-2x\" open>\n            <summary>\n              <span id=\"sol-heading-2x\">B. 2x Dimensional Lumber <span class=\"summary-meta\">Pine · Per-Piece Prices (USD) · 5 sizes (25 lengths)</span></span>\n              <span class=\"summary-toggle-label\"><span class=\"lbl-open\">Expand ▾</span><span class=\"lbl-close\">Collapse ▴</span></span>\n            </summary>\n            <div class=\"table-meta-bar\">\n              <span><strong>Wood Species:</strong> <span class=\"species-badge\">Pine</span></span>\n              <span><code>NA</code> = not listed (not $0)</span>\n            </div>\n            <div class=\"scroll-hint\">Swipe horizontally to view all pricing columns →</div>\n            <div class=\"bfi-grouped-wrap\">\n              <table class=\"bfi-grouped-table cols-2x\" data-table=\"2x\">\n                <colgroup><col style=\"width: 10%;\" /><col style=\"width: 10%;\" /><col style=\"width: 20%;\" /><col style=\"width: 20%;\" /><col style=\"width: 20%;\" /><col style=\"width: 20%;\" /></colgroup>\n                <thead>\n                  <tr>\n                    <th>Size</th>\n                    <th>Length</th>\n                    <th class=\"num col-green\">Green 1.5\"</th>\n                    <th class=\"num col-green\">Green 2\"</th>\n                    <th class=\"num col-kd grp-sep\">KD 1.5\"</th>\n                    <th class=\"num col-kd\">KD 2\"</th>\n                  </tr>\n                </thead>\n                <tbody><tr><td class=\"size-cell\"><strong>2x4</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$3.30</span></div><div class=\"spec-line\"><span class=\"price-val\">$4.95</span></div><div class=\"spec-line\"><span class=\"price-val\">$6.60</span></div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$4.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$6.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$8.80</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div></div></td><td class=\"num grp-kd\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>2x6</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$4.95</span></div><div class=\"spec-line\"><span class=\"price-val\">$7.43</span></div><div class=\"spec-line\"><span class=\"price-val\">$9.90</span></div><div class=\"spec-line\"><span class=\"price-val\">$16.88</span></div><div class=\"spec-line\"><span class=\"price-val\">$18.75</span></div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$6.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$9.90</span></div><div class=\"spec-line\"><span class=\"price-val\">$13.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$22.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$25.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$7.26</span></div><div class=\"spec-line\"><span class=\"price-val\">$10.89</span></div><div class=\"spec-line\"><span class=\"price-val\">$14.52</span></div><div class=\"spec-line\"><span class=\"price-val\">$20.25</span></div><div class=\"spec-line\"><span class=\"price-val\">$22.50</span></div></div></td><td class=\"num grp-kd\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$9.68</span></div><div class=\"spec-line\"><span class=\"price-val\">$14.52</span></div><div class=\"spec-line\"><span class=\"price-val\">$19.36</span></div><div class=\"spec-line\"><span class=\"price-val\">$27.90</span></div><div class=\"spec-line\"><span class=\"price-val\">$30.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>2x8</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$6.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$9.90</span></div><div class=\"spec-line\"><span class=\"price-val\">$13.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$22.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$25.00</span></div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$8.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$13.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$17.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$30.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$33.33</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$9.68</span></div><div class=\"spec-line\"><span class=\"price-val\">$14.52</span></div><div class=\"spec-line\"><span class=\"price-val\">$19.36</span></div><div class=\"spec-line\"><span class=\"price-val\">$27.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$30.00</span></div></div></td><td class=\"num grp-kd\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$12.90</span></div><div class=\"spec-line\"><span class=\"price-val\">$19.36</span></div><div class=\"spec-line\"><span class=\"price-val\">$25.82</span></div><div class=\"spec-line\"><span class=\"price-val\">$36.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$40.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>2x10</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$8.25</span></div><div class=\"spec-line\"><span class=\"price-val\">$12.38</span></div><div class=\"spec-line\"><span class=\"price-val\">$16.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$28.12</span></div><div class=\"spec-line\"><span class=\"price-val\">$31.25</span></div><div class=\"spec-line\"><span class=\"price-val\">$37.50</span></div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$11.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$16.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$22.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$37.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$41.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$50.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$12.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$18.15</span></div><div class=\"spec-line\"><span class=\"price-val\">$24.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$33.75</span></div><div class=\"spec-line\"><span class=\"price-val\">$37.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$45.00</span></div></div></td><td class=\"num grp-kd\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$14.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$24.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$32.26</span></div><div class=\"spec-line\"><span class=\"price-val\">$45.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$50.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$60.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>2x12</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$9.90</span></div><div class=\"spec-line\"><span class=\"price-val\">$14.85</span></div><div class=\"spec-line\"><span class=\"price-val\">$19.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$33.75</span></div><div class=\"spec-line\"><span class=\"price-val\">$37.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$45.00</span></div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"call-pill\">Call for Pricing</span></div><div class=\"spec-line\"><span class=\"price-val\">$19.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$26.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$45.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$50.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$60.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$14.52</span></div><div class=\"spec-line\"><span class=\"price-val\">$21.78</span></div><div class=\"spec-line\"><span class=\"price-val\">$29.04</span></div><div class=\"spec-line\"><span class=\"price-val\">$40.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$45.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$54.00</span></div></div></td><td class=\"num grp-kd\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$19.36</span></div><div class=\"spec-line\"><span class=\"price-val\">$29.04</span></div><div class=\"spec-line\"><span class=\"price-val\">$38.72</span></div><div class=\"spec-line\"><span class=\"price-val\">$54.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$60.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$72.00</span></div></div></td></tr></tbody>\n              </table>\n            </div>\n            <div class=\"table-back-bar\">\n              <span>Per-piece USD · Supplier-provided pricing — January 2026</span>\n              <a class=\"back-to-products\" href=\"#sol-products-services\">↑ Back to Products</a>\n            </div>\n          </details>\n        </section>\n\n        <!-- 5C. TABLE C: BEAMS & TIMBERS -->\n        <section class=\"pricing-card\" id=\"sol-pricing-beams\" aria-labelledby=\"sol-heading-beams\">\n          <details id=\"sol-details-beams\">\n            <summary>\n              <span id=\"sol-heading-beams\">C. Beams &amp; Timbers <span class=\"summary-meta\">Pine · Per-Piece Prices (USD) · 15 sizes (90 lengths, up to 24')</span></span>\n              <span class=\"summary-toggle-label\"><span class=\"lbl-open\">Expand ▾</span><span class=\"lbl-close\">Collapse ▴</span></span>\n            </summary>\n            <div class=\"table-meta-bar\">\n              <span><strong>Wood Species:</strong> <span class=\"species-badge\">Pine</span></span>\n              <span><code>NA</code> = not listed (not $0)</span>\n            </div>\n            <div class=\"bfi-grouped-wrap\">\n              <table class=\"bfi-grouped-table cols-beams\" data-table=\"beams\">\n                <colgroup><col style=\"width: 14%;\" /><col style=\"width: 14%;\" /><col style=\"width: 36%;\" /><col style=\"width: 36%;\" /></colgroup>\n                <thead>\n                  <tr>\n                    <th>Size</th>\n                    <th>Length</th>\n                    <th class=\"num col-green\">Green</th>\n                    <th class=\"num col-kd grp-sep\">KD</th>\n                  </tr>\n                </thead>\n                <tbody><tr><td class=\"size-cell\"><strong>4x4</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$8.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$13.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$17.60</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$12.73</span></div><div class=\"spec-line\"><span class=\"price-val\">$18.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$24.47</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div><div class=\"spec-line\"><span class=\"na-pill\">NA</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>4x6</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$13.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$19.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$26.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$45.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$60.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$72.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$18.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$26.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$36.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$54.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$80.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$96.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>4x8</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$17.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$26.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$35.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$60.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$80.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$95.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$26.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$40.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$53.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$72.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$106.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$128.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>4x10</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$22.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$33.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$44.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$75.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$100.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$120.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$33.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$50.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$66.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$90.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$133.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$160.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>4x12</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$26.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$39.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$52.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$90.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$120.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$144.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$40.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$60.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$80.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$108.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$160.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$192.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>6x6</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$19.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$29.70</span></div><div class=\"spec-line\"><span class=\"price-val\">$39.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$67.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$90.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$108.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$27.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$41.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$53.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$81.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$120.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$144.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>6x8</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$26.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$39.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$52.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$90.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$120.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$144.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$40.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$60.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$80.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$108.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$160.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$192.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>6x10</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$33.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$49.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$66.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$112.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$150.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$180.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$50.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$75.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$100.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$135.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$200.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$240.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>6x12</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$39.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$59.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$79.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$135.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$180.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$216.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$60.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$90.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$120.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$162.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$240.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$288.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>8x8</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$35.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$52.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$70.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$120.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$160.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$192.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$53.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$86.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$106.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$144.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$213.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$256.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>8x10</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$58.66</span></div><div class=\"spec-line\"><span class=\"price-val\">$66.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$88.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$150.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$200.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$240.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$66.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$100.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$133.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$180.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$266.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$320.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>8x12</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$52.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$79.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$105.60</span></div><div class=\"spec-line\"><span class=\"price-val\">$180.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$240.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$288.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$80.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$120.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$160.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$216.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$320.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$384.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>10x10</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$55.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$82.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$110.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$187.50</span></div><div class=\"spec-line\"><span class=\"price-val\">$250.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$300.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$86.67</span></div><div class=\"spec-line\"><span class=\"price-val\">$130.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$173.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$225.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$333.33</span></div><div class=\"spec-line\"><span class=\"price-val\">$400.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>10x12</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$66.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$99.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$132.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$225.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$300.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$350.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$100.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$150.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$200.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$270.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$400.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$480.00</span></div></div></td></tr>\n<tr><td class=\"size-cell\"><strong>12x12</strong></td><td class=\"len-cell\"><div class=\"spec-stack\"><div class=\"spec-line spec-len\">8'</div><div class=\"spec-line spec-len\">12'</div><div class=\"spec-line spec-len\">16'</div><div class=\"spec-line spec-len\">18'</div><div class=\"spec-line spec-len\">20'</div><div class=\"spec-line spec-len\">24'</div></div></td><td class=\"num grp-green\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$79.20</span></div><div class=\"spec-line\"><span class=\"price-val\">$118.80</span></div><div class=\"spec-line\"><span class=\"price-val\">$158.40</span></div><div class=\"spec-line\"><span class=\"price-val\">$270.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$360.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$432.00</span></div></div></td><td class=\"num grp-kd grp-sep\"><div class=\"spec-stack\"><div class=\"spec-line\"><span class=\"price-val\">$120.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$216.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$288.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$324.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$480.00</span></div><div class=\"spec-line\"><span class=\"price-val\">$576.00</span></div></div></td></tr></tbody>\n              </table>\n            </div>\n            <div class=\"table-back-bar\">\n              <span>Sizes 4x4 through 12x12 in 8'–24' lengths · Supplier-provided pricing — January 2026</span>\n              <a class=\"back-to-products\" href=\"#sol-products-services\">↑ Back to Products</a>\n            </div>\n          </details>\n        </section>\n          </div>\n        </article>"
+    },
+    "mill-the-wood-yard-concord": {
+      "directory": "<article class=\"mill-card bfi-sup-3a\" id=\"mill-the-wood-yard-concord\" data-region=\"Middle Georgia\" data-county=\"Pike County\" data-species=\"White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\">The Wood Yard</h3>\n                <span class=\"badge badge-region\">Middle Georgia</span>\n                <span class=\"badge badge-region\">Pike County</span>\n                <span class=\"badge badge-verified\">Verified Price List · Dec 2026</span>\n              </div>\n              \n            </div>\n            <div class=\"mill-services\">\n              <span class=\"service-tag\">Domestic &amp; Exotic Hardwoods</span>\n              <span class=\"service-tag\">S3S Planks &amp; Slabs</span>\n              <span class=\"service-tag\">Custom Milling</span>\n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=The+Wood+Yard+122+Main+St+Concord+GA+30206\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'The Wood Yard', 'Pike County')\" aria-label=\"Directions to The Wood Yard, 122 Main St, Concord, GA 30206\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>122 Main St, Concord, GA 30206 ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"tel:+17704688588\" onclick=\"trackMillClick('mill_phone_click', 'The Wood Yard', 'Pike County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>(770) 468-8588</span></a>\n            <a class=\"bfi-contact-pill\" href=\"https://www.thewoodyard.com/current-pricing-list/\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'The Wood Yard', 'Pike County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg><span>Price Sheet ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 28%;\">Species</th>\n                  <th style=\"width: 32%;\">Grade / Milling</th>\n                  <th class=\"num\" style=\"width: 20%;\">4/4 ($/BF)</th>\n                  <th class=\"num\" style=\"width: 20%;\">8/4 ($/BF)</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>White Oak</strong></td><td>Retail Hardwood</td><td class=\"price-cell num\"><span class=\"price-live\">$10.00</span></td><td class=\"price-cell num\"><span class=\"price-live\">$15.00</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>Retail Hardwood</td><td class=\"price-cell num\"><span class=\"price-live\">$6.10</span></td><td class=\"price-cell num\"><span class=\"price-live\">$7.45</span></td></tr>\n                <tr><td><strong>Yellow Poplar</strong></td><td>Retail Hardwood</td><td class=\"price-cell num\"><span class=\"price-live\">$5.35</span></td><td class=\"price-cell num\"><span class=\"price-live\">$5.70</span></td></tr>\n                <tr><td><strong>Black Walnut</strong></td><td>Retail Hardwood</td><td class=\"price-cell num\"><span class=\"price-live\">$16.50</span></td><td class=\"price-cell num\"><span class=\"price-live\">$17.00</span></td></tr>\n                <tr><td><strong>Hickory</strong></td><td>Retail Hardwood</td><td class=\"price-cell num\"><span class=\"price-live\">$6.00</span></td><td class=\"price-cell num\"><span class=\"price-live\">$9.75</span></td></tr>\n                <tr><td><strong>Hard Maple</strong></td><td>Retail Hardwood</td><td class=\"price-cell num\"><span class=\"price-live\">$8.35</span></td><td class=\"price-cell num\"><span class=\"price-live\">$9.20</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>Retail Hardwood</td><td class=\"price-cell num\"><span class=\"price-live\">$6.75</span></td><td class=\"price-cell num\"><span class=\"price-live\">$8.70</span></td></tr>\n                <tr><td><strong>Cypress</strong></td><td>Not Indexed on Public Sheet</td><td class=\"price-cell num\" colspan=\"2\"><span class=\"price-pending\">Availability &amp; Price Unverified — Call Yard</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Mill price list last updated <strong>December 2026</strong> (in-store purchases) · Checked by BoardfootIndex Dec 4, 2026. Confirm live stock, grade, and milling state before hauling.</span>\n            <span><a href=\"#plywood-sheets\">Jump to Plywood Store Cards ↓</a></span>\n          </div>\n        </article>",
+      "plywood": "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">The Wood Yard — Concord, GA</h3>\n                <span class=\"badge badge-region\">Pike County</span>\n                <span class=\"badge badge-verified\">Price List · Dec 2026</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.thewoodyard.com/current-pricing-list/\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'The Wood Yard Plywood', 'Pike County')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path><polyline points=\"15 3 21 3 21 9\"></polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"></line></svg><span>Price Sheet ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 28%;\">Panel / Species</th>\n                  <th style=\"width: 44%;\">Thicknesses</th>\n                  <th style=\"width: 28%;\">Price / Sheet</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>Bendable</strong></td><td>3/8\" (9mm)</td><td class=\"price-cell\"><span class=\"price-live\">$75.00</span></td></tr>\n                <tr><td><strong>Baltic</strong></td><td>1/8\" (3mm) / 1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$40 / $58 / $79 / $98</span></td></tr>\n                <tr><td><strong>Birch</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$38.00 / $69.00 / $95.00</span></td></tr>\n                <tr><td><strong>Birch (Prefinished)</strong></td><td>1/4\" / 1/2\" / 3/4\" (prefinished)</td><td class=\"price-cell\"><span class=\"price-live\">$44 / $103 / $105</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>1/4\" (6mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$89.00 / $169.00</span></td></tr>\n                <tr><td><strong>MDF</strong></td><td>1/8\" (3mm) / 1/4\" (6mm)</td><td class=\"price-cell\"><span class=\"price-live\">$28.00 / $45.00</span></td></tr>\n                <tr><td><strong>Mahogany</strong></td><td>1/4\" (6mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$88.00 / $179.00</span></td></tr>\n                <tr><td><strong>Maple</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$75.00 / $88.00 / $167.00</span></td></tr>\n                <tr><td><strong>Marine Grade</strong></td><td>1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$90.00 / $160.00</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$79.00 / $134.00 / $159.00</span></td></tr>\n                <tr><td><strong>White Oak</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$133.00 / $189.00 / $220.00</span></td></tr>\n                <tr><td><strong>Walnut</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$150.00 / $180.00 / $255.00</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Updated <strong>December 2026</strong> · Checked Dec 4, 2026.</span>\n          </div>\n        </article>"
+    },
+    "mill-peach-state-lumber-kennesaw": {
+      "directory": "<article class=\"mill-card bfi-sup-3a\" id=\"mill-peach-state-lumber-kennesaw\" data-region=\"Metro Atlanta\" data-county=\"Cobb County\" data-species=\"White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\">Peach State Lumber Products Inc.</h3>\n                <span class=\"badge badge-region\">Metro Atlanta</span>\n                <span class=\"badge badge-region\">Cobb County</span>\n                <span class=\"badge badge-verified\">Verified Price Sheet · Sep 9, 2026</span>\n              </div>\n              \n            </div>\n            <div class=\"mill-services\">\n              <span class=\"service-tag\">Walk-In Hardwood Retail</span>\n              <span class=\"service-tag\">Kiln-Dried Domestic &amp; Exotics</span>\n              <span class=\"service-tag\">Live Edge Slabs &amp; Plywood</span>\n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Peach+State+Lumber+4000+Moon+Station+Rd+NW+Kennesaw+GA+30144\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'Peach State Lumber Products Inc.', 'Cobb County')\" aria-label=\"Directions to Peach State Lumber Products Inc., 4000 Moon Station Rd NW, Kennesaw, GA 30144\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>4000 Moon Station Rd NW, Kennesaw, GA 30144 ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"tel:+17704283622\" onclick=\"trackMillClick('mill_phone_click', 'Peach State Lumber Products Inc.', 'Cobb County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>(770) 428-3622</span></a>\n            <a class=\"bfi-contact-pill\" href=\"https://www.peachstatelumber.com/pricing-info\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'Peach State Lumber Products Inc.', 'Cobb County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg><span>Lumber &amp; Plywood Sheets ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 28%;\">Species</th>\n                  <th style=\"width: 32%;\">Grade / Milling</th>\n                  <th class=\"num\" style=\"width: 20%;\">4/4 ($/BF)</th>\n                  <th class=\"num\" style=\"width: 20%;\">8/4 ($/BF)</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>White Oak</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$8.65</span></td><td class=\"price-cell num\"><span class=\"price-live\">$13.55</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$3.75</span></td><td class=\"price-cell num\"><span class=\"price-live\">$5.75</span></td></tr>\n                <tr><td><strong>Yellow Poplar</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$3.20</span></td><td class=\"price-cell num\"><span class=\"price-live\">$3.55</span></td></tr>\n                <tr><td><strong>Black Walnut</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$12.75</span></td><td class=\"price-cell num\"><span class=\"price-live\">$15.15</span></td></tr>\n                <tr><td><strong>Hickory</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$3.40</span></td><td class=\"price-cell num\"><span class=\"price-live\">$6.40</span></td></tr>\n                <tr><td><strong>Hard Maple</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$5.30</span></td><td class=\"price-cell num\"><span class=\"price-live\">$7.00</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-pending\">See Sheet</span></td><td class=\"price-cell num\"><span class=\"price-pending\">See Sheet</span></td></tr>\n                <tr><td><strong>Cypress</strong></td><td>Not Indexed on Public Sheet</td><td class=\"price-cell num\" colspan=\"2\"><span class=\"price-pending\">Availability &amp; Price Unverified — Call Yard</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Lumber sheet dated <strong>9/9/2026</strong> · Plywood sheet dated <strong>6/3/2026</strong> · Checked by BoardfootIndex Dec 4, 2026. Confirm live stock, grade, and milling state before hauling.</span>\n            <span><a href=\"#plywood-sheets\">See Peach State Plywood Card ↓</a></span>\n          </div>\n        </article>",
+      "plywood": "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">Peach State Lumber Products Inc. — Kennesaw, GA</h3>\n                <span class=\"badge badge-region\">Cobb County</span>\n                <span class=\"badge badge-verified\">Sheet Goods · Updated 6/3/2026</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.peachstatelumber.com/pricing-info\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_plywood_sheet_click', 'Peach State Lumber Plywood', 'Cobb County')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path><polyline points=\"15 3 21 3 21 9\"></polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"></line></svg><span>Plywood Sheet ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 30%;\">Panel / Species</th>\n                  <th style=\"width: 42%;\">Common Sizes &amp; Grades</th>\n                  <th style=\"width: 28%;\">Price / Sheet</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>White Birch VC (Import)</strong></td><td>3/4\" · 1/2\" · 1/4\" (4×8, C-2 &amp; PF)</td><td class=\"price-cell\"><span class=\"price-pending\">Call for Price</span></td></tr>\n                <tr><td><strong>Baltic Birch</strong></td><td>1\" (4×8) · 1/2\" (4×8) · 1/4\" (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$165.00 / $80.25 / $49.00</span></td></tr>\n                <tr><td><strong>Baltic Birch (5×5)</strong></td><td>1/2\" (12mm) · 3/8\" (9mm) · 1/4\" (6mm)</td><td class=\"price-cell\"><span class=\"price-live\">$54.00 / $44.00 / $33.00</span></td></tr>\n                <tr><td><strong>White Oak (P/S)</strong></td><td>3/4\" FC · 3/4\" VC · 1/2\" VC · 1/4\" FC (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$133 / $127 / $89.75 / $93.25</span></td></tr>\n                <tr><td><strong>Rift White Oak</strong></td><td>3/4\" (4×10 FC) · 3/4\" (4×8 VC/FC) · 1/4\" FC</td><td class=\"price-cell\"><span class=\"price-live\">$230.50 / $173.50 / $108.00</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>3/4\" VC · 1/2\" VC · 1/4\" FC (4×8, B-2)</td><td class=\"price-cell\"><span class=\"price-live\">$111.00 / $111.00 / $95.00</span></td></tr>\n                <tr><td><strong>Maple (Domestic)</strong></td><td>3/4\" FC · 3/4\" B-2 VC · 1/2\" VC · 1/4\" FC (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$145.50 / $110 / $81 / $63.25</span></td></tr>\n                <tr><td><strong>Maple (Shop &amp; Prefinished)</strong></td><td>3/4\" D-3 VC · 3/4\" PF 1-Side / 2-Sides (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$63.25 / $86.00 / $92.00</span></td></tr>\n                <tr><td><strong>Walnut</strong></td><td>3/4\" (4×10 FC / 4×8 FC / 4×8 VC) · 1/4\" FC</td><td class=\"price-cell\"><span class=\"price-live\">$249.25 / $194 / $203 / $101.25</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>3/4\" (4×10 FC / 4×8 FC / 4×8 VC) · 1/2\" · 1/4\"</td><td class=\"price-cell\"><span class=\"price-live\">$204 / $154.25 / $118 / $102 / $80.25</span></td></tr>\n                <tr><td><strong>Hickory</strong></td><td>3/4\" VC · 1/4\" FC (4×8, B-2)</td><td class=\"price-cell\"><span class=\"price-live\">$125.00 / $68.50</span></td></tr>\n                <tr><td><strong>MDF &amp; HDF</strong></td><td>3/4\" Elite / 3/4\" A-Grade / 1/2\" A-Grade / 3/4\" HDF</td><td class=\"price-cell\"><span class=\"price-live\">$41 / $35 / $28.25 / $55</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Peach State Sheet Goods sheet (Last Updated <strong>6/3/2026</strong>) · 3/4\" &amp; 5/8\" 18mm/15mm Baltic Birch &amp; Meranti listed as N/A.</span>\n          </div>\n        </article>"
+    },
+    "mill-jasper-county-lumber": {
+      "directory": "<article class=\"mill-card bfi-sup-3a\" id=\"mill-jasper-county-lumber\" data-region=\"Middle Georgia\" data-county=\"Jasper County\" data-species=\"Southern Yellow Pine,White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\">Jasper County Lumber Company</h3>\n                <span class=\"badge badge-region\">Middle Georgia</span>\n                <span class=\"badge badge-region\">Jasper County</span>\n                <span class=\"badge badge-quote\">Call to Confirm Stock &amp; Quote</span>\n              </div>\n              \n            </div>\n            <div class=\"mill-services\">\n              <span class=\"service-tag\">Local Lumber &amp; Building Materials Yard</span>\n              <span class=\"service-tag\">Dimensional Lumber &amp; Hardware</span>\n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Jasper+County+Lumber+Company+262+Southern+Ave+Monticello+GA+31064\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'Jasper County Lumber Company', 'Jasper County')\" aria-label=\"Directions to Jasper County Lumber Company, 262 Southern Ave, Monticello, GA 31064\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>262 Southern Ave, Monticello, GA 31064 ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"tel:+17064686444\" onclick=\"trackMillClick('mill_phone_click', 'Jasper County Lumber Company', 'Jasper County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>(706) 468-6444</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 30%;\">Inventory Scope</th>\n                  <th style=\"width: 22%;\">Thickness / Milling</th>\n                  <th style=\"width: 26%;\">Verification Note</th>\n                  <th style=\"width: 22%;\">Pricing Status</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>Dimensional Lumber &amp; Building Materials</strong></td><td>Call to Confirm</td><td>Local Lumber &amp; Building Materials Yard</td><td class=\"price-cell\"><span class=\"price-pending\">No Public Price Sheet — Call Yard</span></td></tr>\n                <tr><td><strong>Hardwood / Specialty Species</strong></td><td>Call to Confirm</td><td>Species Stock Unverified</td><td class=\"price-cell\"><span class=\"price-pending\">Stock &amp; Price Unverified — Call Yard</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Verification Note:</strong> Contact details verified Dec 2026; no public $/BF price sheet published. Call ahead to confirm live stock, grade, and moisture/milling state before hauling.</span>\n          </div>\n        </article>"
+    },
+    "lowes": {
+      "plywood": "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">Lowe's — Madison (#1958) &amp; McDonough (#1153)</h3>\n                <span class=\"badge badge-retail\">Big-Box Panels</span>\n              </div>\n              <div class=\"mill-meta\">\n                <span>1821 Eatonton Hwy, Madison, GA · 101 Willow Ln, McDonough, GA</span>\n              </div>\n            </div>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 52%;\">Plywood / Sheet Panel</th>\n                  <th style=\"width: 24%;\">Store Set</th>\n                  <th style=\"width: 24%;\">Price / Sheet</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Sanded Plywood Panel</strong></td><td>Madison #1958</td><td class=\"price-cell\"><span class=\"price-benchmark\">$70.55</span></td></tr>\n                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Corry PRO-Panel Sanded Plywood</strong></td><td>McDonough #1153</td><td class=\"price-cell\"><span class=\"price-benchmark\">$70.55</span></td></tr>\n                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Madison &amp; McDonough</td><td class=\"price-cell\"><span class=\"price-benchmark\">$12.58</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Retail store benchmark · Confirm in-store stock before pickup.</span>\n          </div>\n        </article>",
+      "dimensionalStores": [
+        "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">Lowe's Home Improvement — Madison (#1958)</h3>\n                <span class=\"badge badge-retail\">Madison, GA</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"tel:+17063430720\" onclick=\"trackMillClick('bigbox_phone_click', 'Lowes Madison #1958', 'Madison, GA')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"></path></svg><span>(706) 343-0720</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 56%;\">Construction Lumber</th>\n                  <th style=\"width: 20%;\">Unit</th>\n                  <th style=\"width: 24%;\">Store Price</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>2 in. x 4 in. x 8 ft. #2 Prime KD Framing Stud</strong></td><td>Per Stud</td><td class=\"price-cell\"><span class=\"price-benchmark\">$4.65</span></td></tr>\n                \n                <tr><td><strong>2 in. x 6 in. x 8 ft. #2 Prime Pressure-Treated SYP</strong></td><td>Per Board</td><td class=\"price-cell\"><span class=\"price-benchmark\">$9.68</span></td></tr>\n                \n              </tbody>\n            </table>\n          </div>\n        </article>",
+        "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">Lowe's Home Improvement — McDonough (#1153)</h3>\n                <span class=\"badge badge-retail\">McDonough, GA</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"tel:+16784320311\" onclick=\"trackMillClick('bigbox_phone_click', 'Lowes McDonough #1153', 'McDonough, GA')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"></path></svg><span>(678) 432-0311</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 56%;\">Construction Lumber</th>\n                  <th style=\"width: 20%;\">Unit</th>\n                  <th style=\"width: 24%;\">Store Price</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>2 in. x 4 in. x 8 ft. #2 Prime KD Framing Stud</strong></td><td>Per Stud</td><td class=\"price-cell\"><span class=\"price-benchmark\">$4.65</span></td></tr>\n                \n                <tr><td><strong>2 in. x 6 in. x 8 ft. #2 Prime Pressure-Treated SYP</strong></td><td>Per Board</td><td class=\"price-cell\"><span class=\"price-benchmark\">$9.68</span></td></tr>\n                \n              </tbody>\n            </table>\n          </div>\n        </article>"
+      ]
+    },
+    "home_depot": {
+      "plywood": "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">The Home Depot — Covington (#0165) &amp; McDonough (#0157)</h3>\n                <span class=\"badge badge-retail\">Big-Box Panels</span>\n              </div>\n              <div class=\"mill-meta\">\n                <span>13171 Highway 142 NW, Covington, GA 30014 · 1750 Jonesboro Rd, McDonough, GA</span>\n              </div>\n            </div>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 52%;\">Plywood / Sheet Panel</th>\n                  <th style=\"width: 24%;\">Store Set</th>\n                  <th style=\"width: 24%;\">Price / Sheet</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>3/4 in. x 4 ft. x 8 ft. Sandeply Hardwood Plywood</strong></td><td>Covington &amp; McDonough</td><td class=\"price-cell\"><span class=\"price-benchmark\">$70.55</span></td></tr>\n                <tr><td><strong>7/16 in. x 4 ft. x 8 ft. OSB Sheathing Panel</strong></td><td>Covington &amp; McDonough</td><td class=\"price-cell\"><span class=\"price-benchmark\">$13.63</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Retail store benchmark · Confirm in-store stock before pickup.</span>\n          </div>\n        </article>",
+      "dimensionalStores": [
+        "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">The Home Depot — Covington (#0165)</h3>\n                <span class=\"badge badge-retail\">Covington, GA</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"tel:+17707840197\" onclick=\"trackMillClick('bigbox_phone_click', 'Home Depot Covington #0165', 'Covington, GA')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"></path></svg><span>(770) 784-0197</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 56%;\">Construction Lumber</th>\n                  <th style=\"width: 20%;\">Unit</th>\n                  <th style=\"width: 24%;\">Store Price</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>2 in. x 4 in. x 96 in. #2 Premium KD-HT Stud</strong></td><td>Per Stud</td><td class=\"price-cell\"><span class=\"price-benchmark\">$3.98</span></td></tr>\n                \n                <tr><td><strong>2 in. x 6 in. x 8 ft. #2 Prime Ground Contact PT SYP</strong></td><td>Per Board</td><td class=\"price-cell\"><span class=\"price-benchmark\">$9.68</span></td></tr>\n                \n              </tbody>\n            </table>\n          </div>\n        </article>",
+        "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">The Home Depot — McDonough (#0157)</h3>\n                <span class=\"badge badge-retail\">McDonough, GA</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"tel:+16784325827\" onclick=\"trackMillClick('bigbox_phone_click', 'Home Depot McDonough #0157', 'McDonough, GA')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"></path></svg><span>(678) 432-5827</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 56%;\">Construction Lumber</th>\n                  <th style=\"width: 20%;\">Unit</th>\n                  <th style=\"width: 24%;\">Store Price</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>2 in. x 4 in. x 96 in. #2 Premium KD-HT Stud</strong></td><td>Per Stud</td><td class=\"price-cell\"><span class=\"price-benchmark\">$3.98</span></td></tr>\n                \n                <tr><td><strong>2 in. x 6 in. x 8 ft. #2 Prime Ground Contact PT SYP</strong></td><td>Per Board</td><td class=\"price-cell\"><span class=\"price-benchmark\">$9.68</span></td></tr>\n                \n              </tbody>\n            </table>\n          </div>\n        </article>"
+      ]
+    }
+  },
+  "estimatorCatalog": {
+    "benchmark": [
+      {
+        "label": "White Oak (4/4) — $9.33 / BF",
+        "name": "White Oak 4/4 (GA Avg)",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "rateDisplay": "$9.33 / BF",
+        "rate": 9.33,
+        "unitType": "bf"
+      },
+      {
+        "label": "White Oak (8/4) — $14.28 / BF",
+        "name": "White Oak 8/4 (GA Avg)",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "rateDisplay": "$14.28 / BF",
+        "rate": 14.28,
+        "unitType": "bf"
+      },
+      {
+        "label": "Red Oak (4/4) — $4.93 / BF",
+        "name": "Red Oak 4/4 (GA Avg)",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "rateDisplay": "$4.93 / BF",
+        "rate": 4.93,
+        "unitType": "bf"
+      },
+      {
+        "label": "Red Oak (8/4) — $6.60 / BF",
+        "name": "Red Oak 8/4 (GA Avg)",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "rateDisplay": "$6.60 / BF",
+        "rate": 6.6,
+        "unitType": "bf"
+      },
+      {
+        "label": "Yellow Poplar (4/4) — $4.28 / BF",
+        "name": "Yellow Poplar 4/4 (GA Avg)",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "rateDisplay": "$4.28 / BF",
+        "rate": 4.28,
+        "unitType": "bf"
+      },
+      {
+        "label": "Yellow Poplar (8/4) — $4.63 / BF",
+        "name": "Yellow Poplar 8/4 (GA Avg)",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "rateDisplay": "$4.63 / BF",
+        "rate": 4.63,
+        "unitType": "bf"
+      },
+      {
+        "label": "Black Walnut (4/4) — $14.63 / BF",
+        "name": "Black Walnut 4/4 (GA Avg)",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "rateDisplay": "$14.63 / BF",
+        "rate": 14.63,
+        "unitType": "bf"
+      },
+      {
+        "label": "Black Walnut (8/4) — $16.08 / BF",
+        "name": "Black Walnut 8/4 (GA Avg)",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "rateDisplay": "$16.08 / BF",
+        "rate": 16.08,
+        "unitType": "bf"
+      },
+      {
+        "label": "Hickory (4/4) — $4.70 / BF",
+        "name": "Hickory 4/4 (GA Avg)",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "rateDisplay": "$4.70 / BF",
+        "rate": 4.7,
+        "unitType": "bf"
+      },
+      {
+        "label": "Hickory (8/4) — $8.08 / BF",
+        "name": "Hickory 8/4 (GA Avg)",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "rateDisplay": "$8.08 / BF",
+        "rate": 8.08,
+        "unitType": "bf"
+      },
+      {
+        "label": "Hard Maple (4/4) — $6.83 / BF",
+        "name": "Hard Maple 4/4 (GA Avg)",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "rateDisplay": "$6.83 / BF",
+        "rate": 6.83,
+        "unitType": "bf"
+      },
+      {
+        "label": "Hard Maple (8/4) — $8.10 / BF",
+        "name": "Hard Maple 8/4 (GA Avg)",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "rateDisplay": "$8.10 / BF",
+        "rate": 8.1,
+        "unitType": "bf"
+      },
+      {
+        "label": "Cherry (4/4) — $6.75 / BF",
+        "name": "Cherry 4/4 (GA Avg)",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "rateDisplay": "$6.75 / BF",
+        "rate": 6.75,
+        "unitType": "bf"
+      },
+      {
+        "label": "Cherry (8/4) — $8.70 / BF",
+        "name": "Cherry 8/4 (GA Avg)",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "rateDisplay": "$8.70 / BF",
+        "rate": 8.7,
+        "unitType": "bf"
+      },
+      {
+        "label": "Cypress (4/4) — Call for Quote",
+        "name": "Cypress 4/4 (Call for Quote)",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "rateDisplay": "Call for Quote",
+        "rate": null,
+        "unitType": "bf"
+      }
+    ],
+    "wood_yard": [
+      {
+        "label": "White Oak (4/4) — {{rate}} / BF",
+        "name": "White Oak 4/4 — The Wood Yard",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 0,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "White Oak (8/4) — {{rate}} / BF",
+        "name": "White Oak 8/4 — The Wood Yard",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 0,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Red Oak (4/4) — {{rate}} / BF",
+        "name": "Red Oak 4/4 — The Wood Yard",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 1,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Red Oak (8/4) — {{rate}} / BF",
+        "name": "Red Oak 8/4 — The Wood Yard",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 1,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Yellow Poplar (4/4) — {{rate}} / BF",
+        "name": "Yellow Poplar 4/4 — The Wood Yard",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 2,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Yellow Poplar (8/4) — {{rate}} / BF",
+        "name": "Yellow Poplar 8/4 — The Wood Yard",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 2,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Black Walnut (4/4) — {{rate}} / BF",
+        "name": "Black Walnut 4/4 — The Wood Yard",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 3,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Black Walnut (8/4) — {{rate}} / BF",
+        "name": "Black Walnut 8/4 — The Wood Yard",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 3,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Hickory (4/4) — {{rate}} / BF",
+        "name": "Hickory 4/4 — The Wood Yard",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 4,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Hickory (8/4) — {{rate}} / BF",
+        "name": "Hickory 8/4 — The Wood Yard",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 4,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Hard Maple (4/4) — {{rate}} / BF",
+        "name": "Hard Maple 4/4 — The Wood Yard",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 5,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Hard Maple (8/4) — {{rate}} / BF",
+        "name": "Hard Maple 8/4 — The Wood Yard",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 5,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Cherry (4/4) — {{rate}} / BF",
+        "name": "Cherry 4/4 — The Wood Yard",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 6,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Cherry (8/4) — {{rate}} / BF",
+        "name": "Cherry 8/4 — The Wood Yard",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "directory",
+          "row": 6,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Plywood: Baltic Birch 3/4\" (18mm) — {{rate}} / sheet",
+        "name": "Baltic Birch Plywood 3/4\" (18mm) — The Wood Yard",
+        "thicknessLabel": "3/4\" (18mm)",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 1,
+          "column": 2,
+          "index": 3
+        }
+      },
+      {
+        "label": "Plywood: Baltic Birch 1/2\" (12mm) — {{rate}} / sheet",
+        "name": "Baltic Birch Plywood 1/2\" (12mm) — The Wood Yard",
+        "thicknessLabel": "1/2\" (12mm)",
+        "thicknessIn": 0.5,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 1,
+          "column": 2,
+          "index": 2
+        }
+      },
+      {
+        "label": "Plywood: Baltic Birch 1/4\" (6mm) — {{rate}} / sheet",
+        "name": "Baltic Birch Plywood 1/4\" (6mm) — The Wood Yard",
+        "thicknessLabel": "1/4\" (6mm)",
+        "thicknessIn": 0.25,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 1,
+          "column": 2,
+          "index": 1
+        }
+      },
+      {
+        "label": "Plywood: Birch 3/4\" (18mm) — {{rate}} / sheet",
+        "name": "Birch Plywood 3/4\" (18mm) — The Wood Yard",
+        "thicknessLabel": "3/4\" (18mm)",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 2,
+          "column": 2,
+          "index": 2
+        }
+      },
+      {
+        "label": "Plywood: White Oak 3/4\" (18mm) — {{rate}} / sheet",
+        "name": "White Oak Plywood 3/4\" (18mm) — The Wood Yard",
+        "thicknessLabel": "3/4\" (18mm)",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 10,
+          "column": 2,
+          "index": 2
+        }
+      },
+      {
+        "label": "Plywood: Red Oak 3/4\" (18mm) — {{rate}} / sheet",
+        "name": "Red Oak Plywood 3/4\" (18mm) — The Wood Yard",
+        "thicknessLabel": "3/4\" (18mm)",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 9,
+          "column": 2,
+          "index": 2
+        }
+      },
+      {
+        "label": "Plywood: Walnut 3/4\" (18mm) — {{rate}} / sheet",
+        "name": "Walnut Plywood 3/4\" (18mm) — The Wood Yard",
+        "thicknessLabel": "3/4\" (18mm)",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 11,
+          "column": 2,
+          "index": 2
+        }
+      },
+      {
+        "label": "Plywood: Maple 3/4\" (18mm) — {{rate}} / sheet",
+        "name": "Maple Plywood 3/4\" (18mm) — The Wood Yard",
+        "thicknessLabel": "3/4\" (18mm)",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 7,
+          "column": 2,
+          "index": 2
+        }
+      },
+      {
+        "label": "Plywood: Cherry 3/4\" (18mm) — {{rate}} / sheet",
+        "name": "Cherry Plywood 3/4\" (18mm) — The Wood Yard",
+        "thicknessLabel": "3/4\" (18mm)",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-the-wood-yard-concord",
+          "view": "plywood",
+          "row": 4,
+          "column": 2,
+          "index": 1
+        }
+      }
+    ],
+    "peach_state": [
+      {
+        "label": "White Oak (4/4) — {{rate}} / BF",
+        "name": "White Oak 4/4 — Peach State Lumber",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 0,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "White Oak (8/4) — {{rate}} / BF",
+        "name": "White Oak 8/4 — Peach State Lumber",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 0,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Red Oak (4/4) — {{rate}} / BF",
+        "name": "Red Oak 4/4 — Peach State Lumber",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 1,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Red Oak (8/4) — {{rate}} / BF",
+        "name": "Red Oak 8/4 — Peach State Lumber",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 1,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Yellow Poplar (4/4) — {{rate}} / BF",
+        "name": "Yellow Poplar 4/4 — Peach State Lumber",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 2,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Yellow Poplar (8/4) — {{rate}} / BF",
+        "name": "Yellow Poplar 8/4 — Peach State Lumber",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 2,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Black Walnut (4/4) — {{rate}} / BF",
+        "name": "Black Walnut 4/4 — Peach State Lumber",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 3,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Black Walnut (8/4) — {{rate}} / BF",
+        "name": "Black Walnut 8/4 — Peach State Lumber",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 3,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Hickory (4/4) — {{rate}} / BF",
+        "name": "Hickory 4/4 — Peach State Lumber",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 4,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Hickory (8/4) — {{rate}} / BF",
+        "name": "Hickory 8/4 — Peach State Lumber",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 4,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Hard Maple (4/4) — {{rate}} / BF",
+        "name": "Hard Maple 4/4 — Peach State Lumber",
+        "thicknessLabel": "4/4 (1\")",
+        "thicknessIn": 1,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 5,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Hard Maple (8/4) — {{rate}} / BF",
+        "name": "Hard Maple 8/4 — Peach State Lumber",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "directory",
+          "row": 5,
+          "column": 3,
+          "index": 0
+        }
+      },
+      {
+        "label": "Plywood: Baltic Birch 1\" (4x8) — {{rate}} / sheet",
+        "name": "Baltic Birch Plywood 1\" (4x8) — Peach State Lumber",
+        "thicknessLabel": "1\" 4x8",
+        "thicknessIn": 1,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 1,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Plywood: Baltic Birch 1/2\" (4x8) — {{rate}} / sheet",
+        "name": "Baltic Birch Plywood 1/2\" (4x8) — Peach State Lumber",
+        "thicknessLabel": "1/2\" 4x8",
+        "thicknessIn": 0.5,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 1,
+          "column": 2,
+          "index": 1
+        }
+      },
+      {
+        "label": "Plywood: Baltic Birch 1/4\" (4x8) — {{rate}} / sheet",
+        "name": "Baltic Birch Plywood 1/4\" (4x8) — Peach State Lumber",
+        "thicknessLabel": "1/4\" 4x8",
+        "thicknessIn": 0.25,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 1,
+          "column": 2,
+          "index": 2
+        }
+      },
+      {
+        "label": "Plywood: White Oak P/S 3/4\" FC (4x8) — {{rate}} / sheet",
+        "name": "White Oak P/S Plywood 3/4\" FC (4x8) — Peach State Lumber",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 3,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Plywood: Rift White Oak 3/4\" FC (4x8) — {{rate}} / sheet",
+        "name": "Rift White Oak Plywood 3/4\" FC (4x8) — Peach State Lumber",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 4,
+          "column": 2,
+          "index": 1
+        }
+      },
+      {
+        "label": "Plywood: Red Oak 3/4\" VC (4x8) — {{rate}} / sheet",
+        "name": "Red Oak Plywood 3/4\" VC (4x8) — Peach State Lumber",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 5,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Plywood: Maple 3/4\" FC (4x8) — {{rate}} / sheet",
+        "name": "Maple Plywood 3/4\" FC (4x8) — Peach State Lumber",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 6,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "label": "Plywood: Walnut 3/4\" FC (4x8) — {{rate}} / sheet",
+        "name": "Walnut Plywood 3/4\" FC (4x8) — Peach State Lumber",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 8,
+          "column": 2,
+          "index": 1
+        }
+      },
+      {
+        "label": "Plywood: Cherry 3/4\" FC (4x8) — {{rate}} / sheet",
+        "name": "Cherry Plywood 3/4\" FC (4x8) — Peach State Lumber",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 9,
+          "column": 2,
+          "index": 1
+        }
+      },
+      {
+        "label": "Plywood: Hickory 3/4\" VC (4x8) — {{rate}} / sheet",
+        "name": "Hickory Plywood 3/4\" VC (4x8) — Peach State Lumber",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "mill-peach-state-lumber-kennesaw",
+          "view": "plywood",
+          "row": 10,
+          "column": 2,
+          "index": 0
+        }
+      }
+    ],
+    "lowes_ga": [
+      {
+        "syncKey": "sanded_plywood_3_4",
+        "label": "Plywood: 3/4\" × 4' × 8' Sanded Plywood — {{rate}} / sheet",
+        "name": "3/4\" Sanded Plywood (4x8) — Lowe's GA",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "lowes",
+          "view": "plywood",
+          "row": 0,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "syncKey": "osb_7_16",
+        "label": "Panel: 7/16\" × 4' × 8' OSB Sheathing — {{rate}} / sheet",
+        "name": "7/16\" OSB Sheathing (4x8) — Lowe's GA",
+        "thicknessLabel": "7/16\" 4x8",
+        "thicknessIn": 0.4375,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "lowes",
+          "view": "plywood",
+          "row": 2,
+          "column": 2,
+          "index": 0
+        }
+      }
+    ],
+    "homedepot_ga": [
+      {
+        "syncKey": "sanded_plywood_3_4",
+        "label": "Plywood: 3/4\" × 4' × 8' Sandeply Hardwood — {{rate}} / sheet",
+        "name": "3/4\" Sandeply Hardwood Plywood (4x8) — Home Depot GA",
+        "thicknessLabel": "3/4\" 4x8",
+        "thicknessIn": 0.75,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "home_depot",
+          "view": "plywood",
+          "row": 0,
+          "column": 2,
+          "index": 0
+        }
+      },
+      {
+        "syncKey": "osb_7_16",
+        "label": "Panel: 7/16\" × 4' × 8' OSB Sheathing — {{rate}} / sheet",
+        "name": "7/16\" OSB Sheathing (4x8) — Home Depot GA",
+        "thicknessLabel": "7/16\" 4x8",
+        "thicknessIn": 0.4375,
+        "unitType": "sheet",
+        "priceRef": {
+          "supplier": "home_depot",
+          "view": "plywood",
+          "row": 1,
+          "column": 2,
+          "index": 0
+        }
+      }
+    ]
+  }
+}

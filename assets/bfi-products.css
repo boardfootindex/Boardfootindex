@@ -1,0 +1,88 @@
+/* Wood Products uses the Calculator Center photographs and card system.
+   Product photos live in an isolated panel; copy has a single opaque surface. */
+.wood-products-hub .tool-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;margin:auto}
+@media(max-width:560px){.wood-products-hub .tool-card-grid{grid-template-columns:1fr}}
+.product-intro{border:1px solid var(--border-light);border-top:4px solid var(--brand-orange);border-radius:13px;overflow:hidden;margin:28px 0 32px;box-shadow:0 2px 7px #15211c0b}
+.product-intro-copy{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.product-intro h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.25}
+.product-intro p,.product-intro li{color:var(--ink-secondary);font-size:14px;line-height:1.55}
+.product-intro ul{padding-left:20px}
+.tool-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+.bfi-page-banner h1{white-space:normal}
+
+/* V2 — isolated photo panel. The image cannot size or paint into the copy. */
+.product-intro {
+  display: flex !important;
+  flex-direction: row;
+  align-items: stretch;
+  background: #FCFBF8;
+  overflow: hidden;
+  isolation: isolate;
+}
+.product-intro .product-intro-image-panel {
+  flex: 0 0 34%;
+  width: 34%;
+  max-width: 34%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #EFECE4;
+  border-right: 1px solid #DFD8CA;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.product-intro .intro-photo {
+  display: block;
+  flex: 0 0 auto;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 2;
+  align-self: center;
+  background-size: 300% auto;
+  border-radius: 7px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.product-intro .product-intro-copy {
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  max-width: 100%;
+  padding: 24px 28px;
+  position: relative;
+  z-index: 1;
+  background-color: #FCFBF8 !important;
+  box-sizing: border-box;
+}
+.product-intro .product-intro-copy h2,
+.product-intro .product-intro-copy p,
+.product-intro .product-intro-copy li {
+  overflow-wrap: break-word;
+}
+.product-intro .tool-links .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .product-intro { flex-direction: column; }
+  .product-intro .product-intro-image-panel {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid #DFD8CA;
+    padding: 14px;
+  }
+  .product-intro .intro-photo { width: 100% !important; max-width: 440px !important; }
+  .product-intro .product-intro-copy {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 20px;
+  }
+}

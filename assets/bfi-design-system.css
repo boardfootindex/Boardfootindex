@@ -822,3 +822,9 @@ footer.bfi-site-footer {
     display: none !important;
   }
 }
+
+/* Seven-item primary navigation, matching the approved Wood Products preview. */
+.bfi-nav-btn{min-width:0}
+.bfi-nav-row .cta-alerts{flex:1.25}
+@media(max-width:990px) and (min-width:701px){.bfi-nav-row{flex-wrap:wrap}.bfi-nav-btn{flex:1 1 22%}}
+@media(max-width:700px){.bfi-nav-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.bfi-nav-row .cta-alerts{grid-column:1/-1;flex-direction:row;min-height:32px}}
