@@ -94,4 +94,16 @@
     <loc>https://boardfootindex.com/calculators/project-estimator/</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://boardfootindex.com/products/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/products/plywood/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/products/dimensional-lumber/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

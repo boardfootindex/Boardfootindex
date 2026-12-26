@@ -1,0 +1,11 @@
+/* Shared product links, also used in the streamlined Georgia directory. */
+.related-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product-quick-link{position:relative;display:flex;flex-direction:column;gap:3px;padding:16px 44px 16px 18px;background:#fff;border:1px solid var(--border-light);border-radius:9px;color:var(--forest-dark);text-decoration:none}
+.product-quick-link strong{color:var(--pine-accent);font-size:16px}
+.product-quick-link span{font-size:13px;color:var(--ink-secondary)}
+.product-quick-link b{position:absolute;right:17px;top:50%;transform:translateY(-50%);color:var(--pine-accent)}
+.product-quick-link:hover,.product-quick-link:focus-visible{border-color:var(--pine-accent)}
+.product-crosslink{padding:14px 16px;background:var(--bg-surface);border:1px solid var(--border-light);border-radius:9px}
+.product-crosslink a{color:var(--pine-accent);font-weight:600;font-size:14px}
+.mill-card,.pricing-card{scroll-margin-top:16px}
+@media(max-width:700px){.related-strip{grid-template-columns:1fr}}
