@@ -51,3 +51,22 @@ test('23 unique sitemap URLs and all three product pages',()=>{
    assert.ok(fs.readFileSync(route+'index.html','utf8').includes('href="https://boardfootindex.com/'+route+'"'));
  }
 });
+
+test('product-page leads retain the actual originating pathname and pages are printable',()=>{
+ for(const page of ['products/index.html','products/plywood/index.html','products/dimensional-lumber/index.html']){
+   const html=fs.readFileSync(page,'utf8');
+   assert.equal((html.match(/source_page:\s*window\.location\.pathname/g)||[]).length,2,page);
+   assert.ok(!/source_page:\s*["']\/calculators\//.test(html),page);
+   assert.ok(!html.includes('body > *:not(.print-cutlist-sheet)'),page);
+ }
+});
+
+test('Georgia legacy fallback anchors are unique and point directly to product pages',()=>{
+ const html=fs.readFileSync('georgia/index.html','utf8');
+ for(const [id,route] of [['plywood-sheets','/products/plywood/'],['construction-lumber','/products/dimensional-lumber/']]){
+   assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+   assert.ok(html.includes('id="'+id+'" href="'+route+'"'),id);
+   assert.ok(html.includes("'#"+id+"': '"+route+"'"),id);
+   assert.ok(fs.readFileSync(route.slice(1)+'index.html','utf8').includes('id="'+id+'"'),id);
+ }
+});

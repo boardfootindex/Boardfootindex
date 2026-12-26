@@ -1073,26 +1073,6 @@
       }
     }
 
-    @media print {
-      body > *:not(.print-cutlist-sheet) {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF;
-        color: #000000;
-      }
-      .print-cutlist-sheet {
-        display: block !important;
-        padding: 20px;
-        font-family: 'Inter', sans-serif;
-      }
-      .print-cutlist-sheet h1 {
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: 22px;
-        margin-bottom: 4px;
-      }
-    }
-
     /* Scoped Southern Oaks Lumber Listing Layout (BFI-MKT-004) */
     .mill-card.bfi-sol-listing { background: transparent; border: none; box-shadow: none; overflow: visible; }
     .mill-card.bfi-sol-listing:hover { box-shadow: none; }
@@ -1789,7 +1769,7 @@
           region,
           species,
           target_max_price: targetMaxPrice,
-          source_page: "/calculators/",
+          source_page: window.location.pathname,
           is_active: true
         });
 
@@ -1847,7 +1827,7 @@
           .insert({
             email: contact.includes("@") ? contact : "Brian@BoardfootIndex.com",
             region: "Georgia",
-            source_page: "/calculators/",
+            source_page: window.location.pathname,
             takeoff_summary: `[${type.toUpperCase()} SUBMISSION] ${company} (${city}) | Contact: ${contact} | ${details}`,
             waste_percent: 0,
             delivery_status: "submission_captured"
