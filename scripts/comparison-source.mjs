@@ -1,6 +1,6 @@
 // Extract product offers from the existing canonical public supplier records.
 // No prices are copied into a second maintained file. Positional estimator refs are untouched.
-import {panelFamily,boardFamily,makeOffer,retailOffer,thicknessKey,orderedGroups} from '../products/comparison-model.mjs';
+import {panelFamily,boardFamily,makeOffer,retailOffer,thicknessKey,orderedGroups,offerPresentation,sizeGroups} from '../products/comparison-model.mjs';
 const decode=s=>String(s).replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 const rawRows=s=>[...s.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g)].flatMap(m=>[...m[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map(r=>[...r[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map(c=>c[1])));
 const rows=s=>rawRows(s).map(r=>r.map(decode));
@@ -88,14 +88,22 @@ export function buildComparison(records,category){
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(href,label,attr='')=>'<a href="'+esc(href)+'" '+attr+'>'+esc(label)+'</a>';
-export function renderOffer(o){
-  const supplier=o.profile?link(o.profile,o.supplier):esc(o.supplier);
-  const phoneLink=o.phone?link('tel:'+o.phone.replace(/[^+\d]/g,''),'Call store','data-call="true"'):'';
-  const priceLink=o.sourceUrl?link(o.sourceUrl,'Price sheet ↗','target="_blank" rel="noopener noreferrer" data-price-sheet="true"'):'';
-  return '<tr data-offer-id="'+esc(o.id)+'" data-supplier="'+esc(o.supplierKey)+'" data-supplier-id="'+esc(o.supplierId)+'" data-sort="'+esc(o.sort)+'"'+(o.retail?' data-retail="true"':'')+'><td class="pc-spec"><strong>'+esc(o.variant)+'</strong>'+(o.spec?'<small>'+esc(o.spec)+'</small>':'')+(o.listedSpec?'<details class="pc-source-spec"><summary>Supplier-listed options</summary><small>'+esc(o.listedSpec)+'</small></details>':'')+'</td><td class="pc-supplier"><strong>'+supplier+'</strong><small>'+esc(o.location)+'</small>'+(o.address?'<small>'+esc(o.address)+'</small>':'')+'<small>'+esc(o.source)+'</small>'+(phoneLink||priceLink?'<div class="pc-contact">'+phoneLink+priceLink+'</div>':'')+'</td><td class="pc-price">'+o.prices.map(p=>'<div class="pc-price-line"><span>'+esc(p.label)+'</span><strong class="'+(/^\$/.test(p.value)?'pc-value':'pc-pending')+'">'+esc(p.value)+'</strong></div>').join('')+'</td></tr>';
+export function renderOffer(o,category){
+  const v=offerPresentation(o,category), supplier=o.profile?link(o.profile,v.supplierName,'title="'+esc(o.supplier)+'"'):esc(v.supplierName);
+  const phoneLink=o.phone?link('tel:'+o.phone.replace(/[^+\d]/g,''),'Call','data-call="true" aria-label="Call '+esc(o.supplier)+'"'):'';
+  const priceLink=o.sourceUrl?link(o.sourceUrl,'Price sheet','target="_blank" rel="noopener noreferrer" data-price-sheet="true"'):'';
+  const attrs={'offer-id':o.id,supplier:o.supplierKey,'supplier-id':o.supplierId,'supplier-name':o.supplier,location:o.location,sort:o.sort,'size-key':v.sizeKey,'size-label':v.sizeLabel,'size-sort':v.sizeSort,'variant-text':v.detail,'search-text':[v.rawSpec,o.supplier,o.location,o.address,o.source,...o.prices.map(p=>p.label+' '+p.value)].filter(Boolean).join(' ')};
+  const source=[o.supplier,o.location,o.address,o.source,v.rawSpec].filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('');
+  return '<tr '+Object.entries(attrs).map(([k,x])=>'data-'+k+'="'+esc(x)+'"').join(' ')+(o.retail?' data-retail="true"':'')+'><td class="pc-supplier"><strong>'+supplier+'</strong><small class="pc-supplier-line">'+esc(v.shortLocation)+(phoneLink||priceLink?' <span aria-hidden="true">·</span> '+phoneLink+priceLink:'')+'</small></td><td class="pc-price">'+o.prices.map(p=>'<div class="pc-price-line"><span>'+esc(p.label)+'</span><strong class="'+(/^\$/.test(p.value)?'pc-value':'pc-pending')+'">'+esc(p.value)+'</strong></div>').join('')+'<details class="pc-source-detail"><summary>Source &amp; details</summary><div class="pc-source-content">'+source+'</div></details></td></tr>';
+}
+export function renderSizeGroup(g,category){
+  const variants=new Map();
+  for(const {o,v} of g.offers){if(!variants.has(v.detail))variants.set(v.detail,[]);variants.get(v.detail).push(o);}
+  const shared=variants.size===1?[...variants.keys()][0]:'';
+  return '<tbody class="pc-size-group" data-size-key="'+esc(g.key)+'" data-size-sort="'+g.order+'"><tr class="pc-size-heading"><th colspan="2" scope="rowgroup"><span>'+esc(g.label)+'</span>'+(shared?'<small>'+esc(shared)+'</small>':'')+'</th></tr>'+[...variants].map(([detail,offers])=>(variants.size>1?'<tr class="pc-variant-heading" data-variant-text="'+esc(detail)+'"><th colspan="2">'+esc(detail||'No further specification listed')+'</th></tr>':'')+offers.map(o=>renderOffer(o,category)).join('')).join('')+'</tbody>';
 }
 export function renderComparison(groups,category){
-  const cards=groups.map((g,i)=>'<details class="pc-card" id="product-'+esc(g.key)+'" data-product-key="'+esc(g.key)+'"'+(i<2?' open':'')+'><summary><h3>'+esc(g.title)+'</h3><span class="pc-count">'+g.offers.length+' offers</span></summary><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th scope="col">Specification</th><th scope="col">Supplier</th><th scope="col">'+(category==='sheet'?'Price / sheet':'Price / piece')+'</th></tr></thead><tbody>'+g.offers.map(renderOffer).join('\n')+'</tbody></table></div></details>').join('\n');
+  const cards=groups.map((g,i)=>'<details class="pc-card" id="product-'+esc(g.key)+'" data-product-key="'+esc(g.key)+'"'+(i<2?' open':'')+'><summary><h3>'+esc(g.title)+'</h3><span class="pc-count">'+g.offers.length+' offers</span></summary><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th scope="col">Supplier</th><th scope="col">'+(category==='sheet'?'Price / sheet':'Price / piece')+'</th></tr></thead>'+sizeGroups(g.offers,category).map(s=>renderSizeGroup(s,category)).join('')+'</table></div></details>').join('\n');
   const notes=[...new Set(groups.flatMap(g=>g.offers).filter(o=>o.sourceNote&&o.sourceNote!==o.source).map(o=>o.supplier+': '+o.sourceNote))];
   return cards+notes.map(n=>'<p class="pc-source-note">'+esc(n)+'</p>').join('');
 }

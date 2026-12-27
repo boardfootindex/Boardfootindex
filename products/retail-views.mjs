@@ -1,7 +1,7 @@
 /* Retail product-specific views use the same read-only retail_store_prices source
  * as the existing Georgia estimator. Keep the static, crawlable fallback when
  * the remote read fails or is incomplete. Do not interpolate database text into HTML. */
-import {retailOffer,orderedGroups} from "./comparison-model.mjs";
+import {retailOffer,orderedGroups,offerPresentation} from "./comparison-model.mjs";
 
 export function productClass(row) {
   const name=String(row.item_name||'').toLowerCase(),unit=String(row.unit||'').toLowerCase();
@@ -31,22 +31,51 @@ export function completeSnapshot(stores,category){
 }
 
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;};
-function liveRow(o){
- const tr=make('tr');tr.dataset.offerId=o.id;tr.dataset.supplier=o.supplierKey;tr.dataset.supplierId=o.supplierId;tr.dataset.sort=o.sort;tr.dataset.retail='true';
- const spec=make('td','pc-spec');spec.append(make('strong','',o.variant));if(o.spec)spec.append(make('small','',o.spec));
- const supplier=make('td','pc-supplier');supplier.append(make('strong','',o.supplier),make('small','',o.location));if(o.address)supplier.append(make('small','',o.address));supplier.append(make('small','',o.source));
+function liveRow(o,category){
+ const v=offerPresentation(o,category),tr=make('tr');
+ Object.assign(tr.dataset,{offerId:o.id,supplier:o.supplierKey,supplierId:o.supplierId,supplierName:o.supplier,location:o.location,sort:o.sort,retail:'true',sizeKey:v.sizeKey,sizeLabel:v.sizeLabel,sizeSort:v.sizeSort,variantText:v.detail,searchText:[v.rawSpec,o.supplier,o.location,o.address,o.source,...o.prices.map(p=>p.label+' '+p.value)].filter(Boolean).join(' ')});
+ const supplier=make('td','pc-supplier'),name=make('strong','',v.supplierName),line=make('small','pc-supplier-line',v.shortLocation);name.title=o.supplier;
  const rawPhone=o.phone.replace(/\D/g,'');const tel=rawPhone.length===10?'1'+rawPhone:rawPhone;
- if(tel.length===11&&tel.startsWith('1')){const a=make('a','','Call store');a.href='tel:+'+tel;a.dataset.call='true';const contact=make('div','pc-contact');contact.append(a);supplier.append(contact);}
+ if(tel.length===11&&tel.startsWith('1')){const a=make('a','','Call');a.href='tel:+'+tel;a.dataset.call='true';a.setAttribute('aria-label','Call '+o.supplier+' in '+o.location);const dot=make('span','','·');dot.setAttribute('aria-hidden','true');line.append(' ',dot,' ',a);}
+ supplier.append(name,line);
  const price=make('td','pc-price');
  for(const p of o.prices){const line=make('div','pc-price-line');line.append(make('span','',p.label),make('strong',/^\$/.test(p.value)?'pc-value':'pc-pending',p.value));price.append(line);}
- tr.append(spec,supplier,price);return tr;
+ const source=make('details','pc-source-detail'),content=make('div','pc-source-content');
+ for(const val of [o.supplier,o.location,o.address,o.source,v.rawSpec].filter(Boolean))content.append(make('p','',val));
+ source.append(make('summary','','Source & details'),content);price.append(source);
+ tr.append(supplier,price);return tr;
 }
 function newProductCard(g,category){
  const card=make('details','pc-card');card.id='product-'+g.key;card.dataset.productKey=g.key;
  const summary=make('summary');summary.append(make('h3','',g.title),make('span','pc-count','0 offers'));card.append(summary);
  const wrap=make('div','pc-table-wrap'),table=make('table','pc-table'),head=make('thead'),row=make('tr');
- for(const title of ['Specification','Supplier',category==='sheet'?'Price / sheet':'Price / piece']){const th=make('th','',title);th.scope='col';row.append(th);}
- head.append(row);table.append(head,make('tbody'));wrap.append(table);card.append(wrap);return card;
+ for(const title of ['Supplier',category==='sheet'?'Price / sheet':'Price / piece']){const th=make('th','',title);th.scope='col';row.append(th);}
+ head.append(row);table.append(head);wrap.append(table);card.append(wrap);return card;
+}
+function rebuildSizes(table,rows){
+ const sizes=new Map();
+ for(const row of rows.sort((a,b)=>a.dataset.sort.localeCompare(b.dataset.sort)||a.dataset.offerId.localeCompare(b.dataset.offerId))){
+  const d=row.dataset;
+  if(!sizes.has(d.sizeKey))sizes.set(d.sizeKey,{key:d.sizeKey,label:d.sizeLabel,order:Number(d.sizeSort),variants:new Map()});
+  const variants=sizes.get(d.sizeKey).variants;
+  if(!variants.has(d.variantText))variants.set(d.variantText,[]);
+  variants.get(d.variantText).push(row);
+ }
+ const section=(cls,text)=>{const row=make('tr',cls),th=make('th','');th.colSpan=2;th.append(make('span','',text));row.append(th);return {row,th};};
+ const bodies=[];
+ for(const g of [...sizes.values()].sort((a,b)=>a.order-b.order)){
+  const body=make('tbody','pc-size-group');body.dataset.sizeKey=g.key;body.dataset.sizeSort=g.order;
+  const {row,th}=section('pc-size-heading',g.label);th.scope='rowgroup';
+  if(g.variants.size===1){const common=[...g.variants.keys()][0];if(common)th.append(make('small','',common));}
+  body.append(row);
+  for(const [detail,offers] of g.variants){
+   if(g.variants.size>1){const {row}=section('pc-variant-heading',detail||'No further specification listed');row.dataset.variantText=detail;body.append(row);}
+   body.append(...offers);
+  }
+  bodies.push(body);
+ }
+ for(const body of [...table.tBodies])body.remove();
+ table.append(...bodies);
 }
 export async function hydrateRetail(container,client){
  if(!container||!client)return false;
@@ -62,17 +91,15 @@ export async function hydrateRetail(container,client){
   const byKey=new Map([...container.querySelectorAll('.pc-card')].map(g=>[g.dataset.productKey,g]));
   const pending=groups.map(g=>{
    const card=byKey.get(g.key)||newProductCard(g,category);
-   return {g,card,body:card.querySelector('tbody'),nodes:g.offers.map(liveRow)};
+   return {g,card,table:card.querySelector('table'),nodes:g.offers.map(o=>liveRow(o,category))};
   });
-  if(pending.some(x=>!x.body))return false;
+  if(pending.some(x=>!x.table))return false;
   const liveKeys=new Set(groups.map(g=>g.key));
   // Preserve the whole fallback if an existing category disappears unexpectedly.
   if([...container.querySelectorAll('tr[data-retail]')].some(r=>!liveKeys.has(r.closest('.pc-card')?.dataset.productKey)))return false;
-  for(const row of container.querySelectorAll('tr[data-retail]'))row.remove();
-  for(const {g,card,body,nodes} of pending){
+  for(const {g,card,table,nodes} of pending){
    if(!byKey.has(g.key))container.append(card);
-   body.append(...nodes);
-   const ordered=[...body.rows].sort((a,b)=>a.dataset.sort.localeCompare(b.dataset.sort)||a.dataset.offerId.localeCompare(b.dataset.offerId));body.append(...ordered);
+   rebuildSizes(table,[...table.querySelectorAll('tr[data-offer-id]:not([data-retail])'),...nodes]);
   }
   const status=document.getElementById('retail-status');
   if(status)status.textContent='Store-specific prices from the regional retail price index. Check each store for current availability.';
@@ -98,14 +125,19 @@ function setupComparison(container){
   let groups=0,offers=0;const active=Boolean(search.value.trim()||supplier.value);
   for(const card of container.querySelectorAll('.pc-card')){
    const product=card.querySelector('h3').textContent;let visible=0;
-   for(const row of card.querySelectorAll('tbody tr')){
-    row.hidden=!matchesOffer(search.value,supplier.value,product,row.textContent,row.dataset.supplier,row.dataset.supplierId);
-    if(!row.hidden)visible++;
+   for(const body of card.querySelectorAll('.pc-size-group')){
+    let sizeVisible=0;const variantVisibility=new Set();
+    for(const row of body.querySelectorAll('tr[data-offer-id]')){
+     row.hidden=!matchesOffer(search.value,supplier.value,product,row.dataset.searchText+' '+row.dataset.sizeLabel+' '+row.dataset.variantText,row.dataset.supplier,row.dataset.supplierId);
+     if(!row.hidden){visible++;sizeVisible++;variantVisibility.add(row.dataset.variantText);}
+    }
+    body.hidden=!sizeVisible;
+    for(const row of body.querySelectorAll('.pc-variant-heading'))row.hidden=!variantVisibility.has(row.dataset.variantText);
    }
    card.hidden=!visible;if(visible){groups++;offers+=visible;if(active)card.open=true;}
    card.querySelector('.pc-count').textContent=visible+' '+(visible===1?'offer':'offers');
   }
-  if(count)count.textContent=groups+' product groups · '+offers+' listed offers';
+  if(count)count.textContent=groups+' product '+(groups===1?'group':'groups')+' · '+offers+' listed '+(offers===1?'offer':'offers');
   if(empty)empty.hidden=offers!==0;
  };
  const oldLink=()=>{const selected=legacy[location.hash.slice(1)];if(selected&&[...supplier.options].some(o=>o.value===selected)){supplier.value=selected;search.value='';apply();}};
@@ -115,8 +147,8 @@ function setupComparison(container){
  window.addEventListener('hashchange',oldLink);
  container.addEventListener('click',event=>{
   const a=event.target.closest('a[data-call],a[data-price-sheet]');if(!a||typeof trackMillClick!=='function')return;
-  const row=a.closest('tr'),label=row?.querySelector('.pc-supplier strong')?.textContent||'Supplier',key=row?.dataset.supplier;
-  trackMillClick(a.hasAttribute('data-call')?(row?.dataset.retail?'bigbox_phone_click':'mill_phone_click'):(key==='peach-state'?'mill_plywood_sheet_click':'mill_website_click'),label,row?.querySelector('.pc-supplier small')?.textContent||'Georgia');
+  const row=a.closest('tr'),label=row?.dataset.supplierName||'Supplier',key=row?.dataset.supplier;
+  trackMillClick(a.hasAttribute('data-call')?(row?.dataset.retail?'bigbox_phone_click':'mill_phone_click'):(key==='peach-state'?'mill_plywood_sheet_click':'mill_website_click'),label,row?.dataset.location||'Georgia');
  });
  apply();oldLink();
 }

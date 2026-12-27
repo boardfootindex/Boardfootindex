@@ -50,3 +50,48 @@ export function retailOffer(row,category,{snapshot=false}={}){
   const date=Date.parse(row.updated_at);
   return makeOffer({product,variant:name,spec:'',measure:category==='sheet'?thicknessKey(name):lengthKey(name),supplierId:String(row.store_code),supplierKey:/lowe/i.test(company)?'lowes':/home depot/i.test(company)?'home-depot':slug(company),supplier:company,location:city+', '+state,address:String(row.address||''),phone:String(row.phone||''),retail:true,prices:[{label:row.unit||'Confirm unit',value:snapshot?row.displayPrice:money(row.price)}],source:snapshot?'Retail benchmark • confirm current price':Number.isFinite(date)?'Updated '+new Date(date).toISOString().slice(0,10):'Retail index • date not supplied'});
 }
+
+// Group by nominal thickness or board length. A common size is not a claim
+// that grades, cores, treatment, or exact dimensions are equivalent.
+const fractions=new Map([[.125,'1/8'],[.25,'1/4'],[.375,'3/8'],[.4375,'7/16'],[.5,'1/2'],[.625,'5/8'],[.75,'3/4'],[1,'1']]);
+const clean=s=>String(s||'').trim().replace(/^\s*[·;:,-]+\s*|\s*[·;:,-]+\s*$/g,'').trim();
+const reEscape=s=>s.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&');
+export function offerPresentation(o,category){
+  const measure=Number(o.measure||0);
+  const sizePrefix=/^\s*\d+(?:\s*\/\s*\d+|\.\d+)?\s*(?:in\.?\s*|["″]\s*)?/i;
+  const multi=category==='sheet'&&!o.retail&&(/["″]\s*·\s*\d/.test(o.spec)&&/["″]\s*·\s*\d/.test(o.spec.slice(o.spec.indexOf('·')+1))||/\d+\/\d+["″]\s*·\s*\d+\/\d+["″]/.test(o.spec));
+  const sizeKey=multi?'multiple':measure>0?'size-'+String(measure):'unspecified';
+  const sizeLabel=multi?'Multiple listed thicknesses':measure>0?(category==='sheet'?(fractions.get(measure)||String(measure))+' in. thick':measure+' ft. length'):'Size not specified';
+  let detail='';
+  if(o.retail){
+    if(category==='sheet'){
+      detail=clean(o.variant.replace(sizePrefix,'').replace(/^\s*[x×]\s*/i,''));
+      // Retain sheet dimensions and maker-specific material/grade distinctions.
+      detail=clean(detail.replace(new RegExp('\\b'+reEscape(o.product)+'\\b','i'),'').replace(/\s+/g,' '));
+    }else{
+      detail=clean(o.variant.replace(/^\s*\d+\s*(?:in\.?\s*)?[x×]\s*\d+\s*(?:in\.?\s*)?[x×]\s*\d+(?:\.\d+)?\s*(?:ft\.?|in\.?|')\s*/i,''));
+    }
+  }else if(category==='sheet'){
+    let label=clean(o.variant.replace(new RegExp('^'+reEscape(o.product)+'(?:\\s+|$)','i'),''));
+    // Shorter supplier family names that are already in the section header.
+    if(o.key==='baltic-baltic-birch')label=clean(o.variant.replace(/^Baltic(?: Birch)?\b/i,''));
+    if(o.key==='bendable-plywood'&&o.variant==='Bendable')label='';
+    if(o.key==='marine-grade-plywood'&&o.variant==='Marine Grade')label='';
+    let spec=multi?o.spec:clean(o.spec.replace(sizePrefix,''));
+    detail=[label,spec].filter(Boolean).join(' · ');
+  }else if(measure>0){
+    detail=[clean(o.variant.replace(/^\s*\d+(?:\.\d+)?\s*'\s*[·•]?\s*/,'')),clean(o.spec.replace(/^Supplier-listed\s+\d+x\d+;\s*/i,''))].filter(Boolean).join(' · ');
+  }else detail=[o.variant,o.spec].filter(Boolean).join(' · ');
+  const names={'lowes':'Lowe’s','home-depot':'The Home Depot','wood-yard':'The Wood Yard','peach-state':'Peach State Lumber','jasper':'Jasper County Lumber','southern-oaks':'Southern Oaks Lumber'};
+  const supplierName=names[o.supplierKey]||o.supplier;
+  return {sizeKey,sizeLabel,sizeSort:multi?999999:measure>0?measure*1000:999998,detail,supplierName,shortLocation:o.location.replace(/,\s*GA$/i,''),rawSpec:[o.variant,o.spec,o.listedSpec].filter(Boolean).join(' · ')};
+}
+export function sizeGroups(offers,category){
+  const groups=new Map();
+  for(const o of offers){
+    const v=offerPresentation(o,category);
+    if(!groups.has(v.sizeKey))groups.set(v.sizeKey,{key:v.sizeKey,label:v.sizeLabel,order:v.sizeSort,offers:[]});
+    groups.get(v.sizeKey).offers.push({o,v});
+  }
+  return [...groups.values()].sort((a,b)=>a.order-b.order).map(g=>({...g,common:g.offers.every(x=>x.v.detail===g.offers[0].v.detail)?g.offers[0].v.detail:''}));
+}

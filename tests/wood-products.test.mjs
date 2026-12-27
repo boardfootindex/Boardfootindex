@@ -146,3 +146,26 @@ test('source views are grouped by product and legacy supplier anchors remain',()
   assert.ok(html.includes('id="pc-search"')&&html.includes('id="pc-supplier"'));
  }
 });
+
+test('nominal size sections share exact specifications without altering source labels or prices',async()=>{
+ const {sizeGroups,offerPresentation}=await import('../products/comparison-model.mjs');
+ const {renderComparison}=await import('../scripts/comparison-source.mjs');
+ const sheet=buildComparison(records,'sheet'), dim=buildComparison(records,'dimensional');
+ const osb=sizeGroups(sheet.find(g=>g.key==='osb-sheathing').offers,'sheet');
+ assert.equal(osb.length,1);assert.equal(osb[0].offers.length,4);assert.equal(osb[0].label,'7/16 in. thick');
+ assert.ok(osb[0].common.includes('4 ft. x 8 ft.'));
+ const board=sizeGroups(dim.find(g=>g.key==='2-4-lumber').offers,'dimensional');
+ assert.equal(board[0].label,'8 ft. length');assert.equal(board[0].offers.length,5);
+ assert.equal(new Set(board[0].offers.map(x=>x.v.detail)).size,3);
+ assert.ok(board[0].offers.some(x=>x.v.detail.includes('KD-HT')));
+ assert.ok(board[0].offers.some(x=>x.v.detail.includes('rough-sawn')));
+ const multi=sizeGroups(sheet.find(g=>g.key==='birch').offers,'sheet').find(s=>s.key==='multiple');
+ assert.equal(multi.offers.length,1);assert.ok(multi.offers[0].v.rawSpec.includes('3/4" · 1/2" · 1/4"'));
+ for(const [groups,category] of [[sheet,'sheet'],[dim,'dimensional']]){
+  const markup=renderComparison(groups,category),offers=groups.flatMap(g=>g.offers);
+  assert.equal((markup.match(/data-offer-id=/g)||[]).length,offers.length);
+  assert.equal((markup.match(/class="pc-source-detail"/g)||[]).length,offers.length);
+  assert.equal((markup.match(/class="pc-supplier-line"/g)||[]).length,offers.length);
+  for(const o of offers){const v=offerPresentation(o,category);assert.ok(v.rawSpec);assert.ok(v.supplierName.length<=22);}
+ }
+});
