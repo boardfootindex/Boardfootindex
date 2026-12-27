@@ -45,9 +45,9 @@ test('failed retail response preserves the static snapshot',async()=>{
  assert.equal(await hydrateRetail(container,client),false);
  assert.equal(changed,false);
 });
-test('23 unique sitemap URLs and all three product pages',()=>{
+test('29 unique sitemap URLs and all three product pages',()=>{
  const urls=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.equal(new Set(urls).size,23);assert.equal(urls.length,23);
+ assert.equal(new Set(urls).size,29);assert.equal(urls.length,29);
  for(const route of ['products/','products/plywood/','products/dimensional-lumber/']){
    assert.ok(urls.includes('https://boardfootindex.com/'+route));
    assert.ok(fs.readFileSync(route+'index.html','utf8').includes('href="https://boardfootindex.com/'+route+'"'));

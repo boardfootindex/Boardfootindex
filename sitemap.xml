@@ -106,4 +106,28 @@
     <loc>https://boardfootindex.com/products/dimensional-lumber/</loc>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://boardfootindex.com/projects/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/projects/shiplap/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/projects/fireplace-mantels/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/projects/live-edge-slabs/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/projects/hardwood-shelving/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://boardfootindex.com/projects/tongue-and-groove-flooring/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
