@@ -1,0 +1,39 @@
+name: SEO Phase 3 read-only viewport QA
+on:
+  push:
+    branches: ["qa/seo-phase3-viewports"]
+permissions:
+  contents: read
+jobs:
+  exact-viewport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Automated SEO, product and wood application tests
+        run: node --test tests/*.test.mjs
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps chromium
+      - name: Exact viewports on isolated checkout
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/bfi-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break; sleep 1; done
+          python tests/wood-applications-viewport-qa.py
+      - name: Retain QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-phase3-qa-evidence
+          path: seo-phase3-evidence/
+          retention-days: 3
+          if-no-files-found: warn
