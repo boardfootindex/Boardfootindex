@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {buildComparison,renderComparison} from './comparison-source.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=(p)=>fs.readFileSync(path.join(root,p),'utf8');
 const data=JSON.parse(read('data/georgia-product-records.json'));
@@ -31,19 +32,12 @@ function update(p,blocks){
  save(p,text);
 }
 const ids={southern:'mill-southern-oaks-lumber',wood:'mill-the-wood-yard-concord',peach:'mill-peach-state-lumber-kennesaw',jasper:'mill-jasper-county-lumber'};
-const section=(s,id)=>{
- const pattern=new RegExp('<section\\b[^>]*\\bid="'+id+'"[^>]*>[\\s\\S]*?</section>');
- if(!pattern.test(s)) throw Error('Missing section: '+id);
- return s.replace(pattern,'');
-};
 const insertFooter=(s,link)=>s.replace(/(<div class="mill-card-footer">[\s\S]*?)(<\/div>)/,(_,a,b)=>a+'\n<span>'+link+'</span>\n'+b);
 const link=(href,label)=>'<a href="'+href+'">'+label+'</a>';
-const setId=(s,id)=>s.replace(/<article\b([^>]*)>/,(_,attrs)=>'<article'+attrs.replace(/\s+id="[^"]*"/,'')+' id="'+id+'">');
 const southern=records[ids.southern].directory;
 // The directory must remain a complete supplier profile. Both public views
 // render the same canonical pricing markup; do not maintain independent prices.
 const dir=southern;
-const profileLink=(id)=>link('/georgia/#'+id,'Full supplier profile →');
 const plywoodDir=(id,slug)=>records[id].directory.replace(/href="#plywood-sheets">[^<]*<\/a>/g,'href="/products/plywood/#'+slug+'">View plywood &amp; sheet goods pricing →</a>');
 const jasper=records[ids.jasper].directory;
 const jasperDir=insertFooter(jasper,link('/products/dimensional-lumber/#dimensional-jasper','View dimensional lumber supplier card →'));
@@ -53,17 +47,9 @@ update('georgia/index.html',{
  [ids.peach]:plywoodDir(ids.peach,'plywood-peach-state'),
  [ids.jasper]:jasperDir,
 });
-let dim=section(section(southern,'sol-products-services'),'sol-pricing-beams');
-dim=setId(dim,'dimensional-southern-oaks').replace(/href="#sol-products-services">↑ Back to Products/g,'href="/georgia/#sol-products-services">↑ Back to supplier products')
- .replace(/(<details id="sol-details-2x") open>/,'$1>');
-dim=dim.replace(/(\s*<\/div>\s*<\/article>)\s*$/,'<div class="product-crosslink">'+link('/georgia/#'+ids.southern,'See full Southern Oaks Lumber profile and beam pricing →')+'</div>$1');
-let jdim=setId(jasper,'dimensional-jasper').replace(/<tr>\s*<td><strong>Hardwood \/ Specialty Species<\/strong>[\s\S]*?<\/tr>/,'');
-jdim=insertFooter(jdim,profileLink(ids.jasper));
-const retail=records.lowes.dimensionalStores.flatMap((s,i)=>[s,records.home_depot.dimensionalStores[i]]).map((s,i)=>setId(s,'dimensional-store-'+(i+1))).join('\n');
-update('products/dimensional-lumber/index.html',{'dimensional-local':dim+'\n'+jdim,'dimensional-retail':retail});
-const ply=insertFooter(setId(records[ids.wood].plywood,'plywood-wood-yard'),profileLink(ids.wood))+'\n'+insertFooter(setId(records[ids.peach].plywood,'plywood-peach-state'),profileLink(ids.peach));
-const plyRetail=setId(records.lowes.plywood,'plywood-lowes')+'\n'+setId(records.home_depot.plywood,'plywood-home-depot');
-update('products/plywood/index.html',{'plywood-suppliers':ply,'plywood-retail':plyRetail});
+// Product-first static cards and the runtime retail view share the same semantic model.
+update('products/plywood/index.html',{'product-comparison':renderComparison(buildComparison(records,'sheet'),'sheet')});
+update('products/dimensional-lumber/index.html',{'product-comparison':renderComparison(buildComparison(records,'dimensional'),'dimensional')});
 // Resolve estimator values from the corresponding canonical price cells.  The pre-
  // existing benchmark entries retain their existing values.  Never infer held/NA rates.
 function price(ref){
