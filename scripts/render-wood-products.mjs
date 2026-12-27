@@ -40,9 +40,9 @@ const insertFooter=(s,link)=>s.replace(/(<div class="mill-card-footer">[\s\S]*?)
 const link=(href,label)=>'<a href="'+href+'">'+label+'</a>';
 const setId=(s,id)=>s.replace(/<article\b([^>]*)>/,(_,attrs)=>'<article'+attrs.replace(/\s+id="[^"]*"/,'')+' id="'+id+'">');
 const southern=records[ids.southern].directory;
-let dir=section(section(southern,'sol-pricing-1x'),'sol-pricing-2x');
-dir=dir.replace(/href="#sol-pricing-(1x|2x)" onclick="openPricingSection\('[^']+', (?:false|true)\); return false;"/g,(m,which)=>'href="/products/dimensional-lumber/#sol-pricing-'+which+'"')
- .replace(/id="nav-s2s" href="\/products\/dimensional-lumber\/#sol-pricing-1x"/,'id="nav-s2s" href="/products/dimensional-lumber/#sol-s2s-callout"');
+// The directory must remain a complete supplier profile. Both public views
+// render the same canonical pricing markup; do not maintain independent prices.
+const dir=southern;
 const profileLink=(id)=>link('/georgia/#'+id,'Full supplier profile →');
 const plywoodDir=(id,slug)=>records[id].directory.replace(/href="#plywood-sheets">[^<]*<\/a>/g,'href="/products/plywood/#'+slug+'">View plywood &amp; sheet goods pricing →</a>');
 const jasper=records[ids.jasper].directory;
