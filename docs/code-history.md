@@ -310,3 +310,9 @@
 ### Wood Products — product-first visual refinement (CEO review)
 - Distinct branded product headers and nominal-size sections; exact matching listed specifications appear once above their supplier offers, without asserting that different grades, treatments or panel cores are interchangeable.
 - Compact two-line supplier presentation (short supplier name; city/contact action). Original supplier names, dates, addresses, exact source specifications and options remain in the per-offer source disclosure. Existing pricing, links, filters, fallback, and canonical SSOT are unchanged.
+
+## 2026-12-26 — SEO Phase 2: 23-page metadata and buyer paths (draft)
+- Introduce an editorial-only `data/seo-pages.json` manifest and deterministic `scripts/render-seo-pages.mjs --check` renderer. Improve titles and descriptions for existing buyer-intent routes, align Open Graph and page schema, retain established Georgia/species titles, and avoid embedding volatile benchmark prices in snippets.
+- Add structured breadcrumbs matching the existing on-page breadcrumbs for the five standalone calculators that lacked them. Preserve the homepage WebSite identity and all existing Organization, Dataset, ItemList and BreadcrumbList entities. Add crawlable, contextual related-product, calculator and supplier links on all 23 existing routes.
+- No price changes, supplier data changes, route or sitemap changes, new analytics, database/API changes, workflow changes, calculator or estimator logic changes. Generated Wood Products sections and single-source price records remain unchanged. Future SEO changes should update the manifest and rerun both generator checks and tests.
+- Preview and visual QA required before independent CEO publication authorization.

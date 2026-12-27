@@ -1,0 +1,512 @@
+{
+  "/": {
+    "title": "Regional Lumber Prices & Board Foot Calculator | BoardfootIndex",
+    "description": "Compare regional lumber and sheet-good price benchmarks, estimate board feet and material costs, and find Georgia sawmills and hardwood suppliers.",
+    "related": {
+      "heading": "Compare prices and plan a project",
+      "copy": "Browse Georgia product prices, then calculate the quantity or cost of the material you need.",
+      "links": [
+        {
+          "href": "/products/plywood/",
+          "label": "Georgia plywood and OSB prices"
+        },
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Georgia dimensional lumber prices"
+        },
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        }
+      ]
+    }
+  },
+  "/georgia/": {
+    "title": "Georgia Lumber Prices & Sawmill Directory | BoardfootIndex",
+    "description": "Find Georgia sawmills and hardwood yards, compare published board-foot price sheets and quotes, and estimate lumber costs before contacting a supplier.",
+    "related": {
+      "heading": "Plan your lumber purchase",
+      "copy": "Compare wood species by board-foot price or calculate the material cost of a supplier quote.",
+      "links": [
+        {
+          "href": "/species/",
+          "label": "Georgia hardwood and pine price guide"
+        },
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Calculate board feet"
+        },
+        {
+          "href": "/calculators/price-comparison/",
+          "label": "Compare two lumber quotes"
+        }
+      ]
+    }
+  },
+  "/products/": {
+    "title": "Georgia Lumber & Wood Product Prices | BoardfootIndex",
+    "description": "Compare Georgia plywood, OSB, sheet goods and dimensional lumber by product, specification and supplier. Use free tools to plan your materials.",
+    "related": {
+      "heading": "Estimate materials before you buy",
+      "copy": "Work out sheet or board quantities and the cost of a project before checking a supplier’s stock.",
+      "links": [
+        {
+          "href": "/calculators/project-estimator/",
+          "label": "Project material estimator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/resources/",
+          "label": "Lumber buying guide"
+        }
+      ]
+    }
+  },
+  "/products/plywood/": {
+    "title": "Georgia Plywood & OSB Prices by Sheet | BoardfootIndex",
+    "description": "Compare Georgia plywood, OSB and hardwood panel prices by thickness, grade and supplier. View listed per-sheet prices and check availability with the yard.",
+    "related": {
+      "heading": "Plan a panel or cabinet project",
+      "copy": "Estimate sheet quantities first. If your project also needs solid hardwood or framing, compare the relevant material prices.",
+      "links": [
+        {
+          "href": "/calculators/project-estimator/",
+          "label": "Plywood and project material estimator"
+        },
+        {
+          "href": "/species/",
+          "label": "Compare solid hardwood lumber prices"
+        },
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Dimensional lumber prices"
+        }
+      ]
+    }
+  },
+  "/products/dimensional-lumber/": {
+    "title": "Georgia Dimensional Lumber & Stud Prices | BoardfootIndex",
+    "description": "Compare Georgia 2x4, 2x6 and other pine board prices by length, grade, treatment and supplier. View rough-sawn and retail framing price listings.",
+    "related": {
+      "heading": "Plan your lumber order",
+      "copy": "Use the length and quoted price units to estimate project costs, then confirm size, grade and treatment with your supplier.",
+      "links": [
+        {
+          "href": "/calculators/linear-feet/",
+          "label": "Linear feet calculator"
+        },
+        {
+          "href": "/calculators/price-comparison/",
+          "label": "Compare lumber quotes"
+        },
+        {
+          "href": "/georgia/southern-yellow-pine/",
+          "label": "Southern Yellow Pine price guide"
+        }
+      ]
+    }
+  },
+  "/calculators/": {
+    "title": "Free Lumber & Woodworking Calculators | BoardfootIndex",
+    "description": "Use free board foot, linear feet, shiplap, lumber cost, quote comparison and project material calculators. Plan amounts and estimated costs.",
+    "related": {
+      "heading": "Find prices for your calculations",
+      "copy": "After measuring your project, compare the Georgia product listings to choose a price for your estimate.",
+      "links": [
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Dimensional lumber prices"
+        },
+        {
+          "href": "/products/plywood/",
+          "label": "Plywood and OSB prices"
+        },
+        {
+          "href": "/species/",
+          "label": "Hardwood price benchmarks"
+        }
+      ]
+    }
+  },
+  "/calculators/board-foot/": {
+    "title": "Board Foot Calculator – Board Feet & Cost | BoardfootIndex",
+    "description": "Calculate board feet using thickness, width, length and quantity. Enter a price per board foot to estimate lumber cost for your woodworking project.",
+    "related": {
+      "heading": "Find board-foot prices",
+      "copy": "Use supplier-listed board-foot pricing in your estimate. Compare milling and drying conditions as well as price.",
+      "links": [
+        {
+          "href": "/species/",
+          "label": "Georgia lumber prices by species"
+        },
+        {
+          "href": "/georgia/white-oak/",
+          "label": "White Oak board-foot prices"
+        },
+        {
+          "href": "/georgia/black-walnut/",
+          "label": "Black Walnut board-foot prices"
+        }
+      ]
+    }
+  },
+  "/calculators/linear-feet/": {
+    "title": "Linear Feet Calculator – Lumber Length & Cost | BoardfootIndex",
+    "description": "Calculate total linear feet from board lengths and quantity, estimate surface coverage, and calculate cost using a price per linear foot.",
+    "related": {
+      "heading": "Compare board and panel prices",
+      "copy": "Once you know the total length, compare lumber specifications and use the supplier’s quoted unit in your cost estimate.",
+      "links": [
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Dimensional lumber prices by length"
+        },
+        {
+          "href": "/calculators/shiplap/",
+          "label": "Shiplap wall coverage calculator"
+        },
+        {
+          "href": "/resources/",
+          "label": "Nominal and actual lumber sizes"
+        }
+      ]
+    }
+  },
+  "/calculators/lumber-cost/": {
+    "title": "Lumber Cost Calculator – Board, BF & Linear Foot | BoardfootIndex",
+    "description": "Estimate lumber cost from quantity and price per board, board foot or linear foot. Compare material-cost estimates before buying wood.",
+    "related": {
+      "heading": "Find a material price",
+      "copy": "Choose a listed price with the correct unit, grade and dimensions for your project. Confirm stock and current prices with the supplier.",
+      "links": [
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Per-piece lumber prices"
+        },
+        {
+          "href": "/species/",
+          "label": "Board-foot lumber price benchmarks"
+        },
+        {
+          "href": "/products/plywood/",
+          "label": "Per-sheet plywood prices"
+        }
+      ]
+    }
+  },
+  "/calculators/price-comparison/": {
+    "title": "Lumber Price Comparison Calculator | BoardfootIndex",
+    "description": "Compare two lumber quotes for matching board dimensions and quantities, including per-board, per-board-foot and per-linear-foot pricing.",
+    "related": {
+      "heading": "Find comparable supplier quotes",
+      "copy": "Choose a matching specification and the quoted pricing unit; a lower price for a different grade or milling condition may not be comparable.",
+      "links": [
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Dimensional lumber supplier prices"
+        },
+        {
+          "href": "/georgia/",
+          "label": "Georgia sawmills and hardwood yards"
+        },
+        {
+          "href": "/resources/",
+          "label": "Lumber grades and pricing units"
+        }
+      ]
+    }
+  },
+  "/calculators/project-estimator/": {
+    "title": "Project Material Estimator & Cut List | BoardfootIndex",
+    "description": "Estimate lumber and sheet goods using Georgia supplier prices or custom rates, add a waste allowance, and prepare printable or emailed cut lists.",
+    "related": {
+      "heading": "Compare materials for your takeoff",
+      "copy": "Check product dimensions, thickness and prices before selecting your materials or entering custom rates.",
+      "links": [
+        {
+          "href": "/products/plywood/",
+          "label": "Plywood and sheet goods pricing"
+        },
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Dimensional lumber pricing"
+        },
+        {
+          "href": "/georgia/",
+          "label": "Find Georgia suppliers"
+        }
+      ]
+    }
+  },
+  "/calculators/shiplap/": {
+    "title": "Shiplap Calculator – Wall Coverage & Cost | BoardfootIndex",
+    "description": "Calculate shiplap boards for a rectangular wall, installed coverage, waste allowance for cuts and estimated material cost from your board price.",
+    "related": {
+      "heading": "Choose material for your wall",
+      "copy": "Confirm the board’s actual installed face width and length before using a supplier quote for your wall estimate.",
+      "links": [
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Compare available board sizes and prices"
+        },
+        {
+          "href": "/calculators/linear-feet/",
+          "label": "Linear feet calculator"
+        },
+        {
+          "href": "/resources/",
+          "label": "Lumber dimensions and milling guide"
+        }
+      ]
+    }
+  },
+  "/species/": {
+    "title": "Wood Species & Georgia Lumber Prices | BoardfootIndex",
+    "description": "Explore Georgia hardwood and pine species, compare dated board-foot price benchmarks and read guides on buying each type of lumber.",
+    "related": {
+      "heading": "Estimate and compare related materials",
+      "copy": "Use the price per board foot for solid wood estimates and per-sheet prices for panel goods.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/products/plywood/",
+          "label": "Hardwood plywood prices"
+        },
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Dimensional lumber prices"
+        }
+      ]
+    }
+  },
+  "/resources/": {
+    "title": "Lumber Buying Guide – Sizes, Grades & Prices | BoardfootIndex",
+    "description": "Learn nominal and actual lumber sizes, milling, drying, grades and pricing units before comparing supplier quotes or planning a woodworking project.",
+    "related": {
+      "heading": "Put the buying guide into practice",
+      "copy": "Use the correct price unit and dimensions when comparing materials or estimating a project.",
+      "links": [
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Compare dimensional lumber prices"
+        },
+        {
+          "href": "/products/plywood/",
+          "label": "Compare plywood and OSB prices"
+        },
+        {
+          "href": "/calculators/price-comparison/",
+          "label": "Compare lumber quotes"
+        }
+      ]
+    }
+  },
+  "/georgia/black-walnut/": {
+    "title": "Georgia Black Walnut Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "Compare Georgia Black Walnut 4/4 and 8/4 board-foot price listings, hardwood yard sources, milling notes and a free board-foot cost estimator.",
+    "related": {
+      "heading": "Plan your project with Black Walnut",
+      "copy": "Planning a project with Black Walnut? Calculate solid lumber by board foot or compare per-sheet pricing for related panel materials. Confirm species, grade and stock.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/products/plywood/#product-walnut",
+          "label": "Walnut plywood prices"
+        }
+      ]
+    }
+  },
+  "/georgia/white-oak/": {
+    "title": "Georgia White Oak Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "Compare Georgia White Oak board-foot price listings, hardwood yards and notes on milling and selecting stock. Estimate material cost for your project.",
+    "related": {
+      "heading": "Plan your project with White Oak",
+      "copy": "Planning a project with White Oak? Calculate solid lumber by board foot or compare per-sheet pricing for related panel materials. Confirm species, grade and stock.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/products/plywood/#product-white-oak",
+          "label": "White Oak plywood prices"
+        }
+      ]
+    }
+  },
+  "/georgia/red-oak/": {
+    "title": "Georgia Red Oak Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "Find Georgia Red Oak price sheets and board-foot benchmarks, hardwood yard listings and buying notes. Calculate lumber quantities and costs.",
+    "related": {
+      "heading": "Plan your project with Red Oak",
+      "copy": "Planning a project with Red Oak? Calculate solid lumber by board foot or compare per-sheet pricing for related panel materials. Confirm species, grade and stock.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/products/plywood/#product-red-oak",
+          "label": "Red Oak plywood prices"
+        }
+      ]
+    }
+  },
+  "/georgia/yellow-poplar/": {
+    "title": "Georgia Yellow Poplar Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "Review Georgia Yellow Poplar board-foot prices, hardwood supplier listings and milling guidance. Estimate project wood volume and cost.",
+    "related": {
+      "heading": "Plan your project with Yellow Poplar",
+      "copy": "Calculate the board feet or cost of Yellow Poplar before contacting a supplier. If planning a wall, use the installed board width to estimate coverage.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/calculators/shiplap/",
+          "label": "Shiplap wall calculator"
+        }
+      ]
+    }
+  },
+  "/georgia/hard-maple/": {
+    "title": "Georgia Hard Maple Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "Compare Georgia Hard Maple board-foot price listings and hardwood yards, with buying and milling guidance for project estimates.",
+    "related": {
+      "heading": "Plan your project with Hard Maple",
+      "copy": "Planning a project with Hard Maple? Calculate solid lumber by board foot or compare per-sheet pricing for related panel materials. Confirm species, grade and stock.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/products/plywood/#product-maple",
+          "label": "Maple plywood prices"
+        }
+      ]
+    }
+  },
+  "/georgia/cherry/": {
+    "title": "Georgia Cherry Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "Review Georgia Cherry board-foot price listings, hardwood supplier information and milling notes. Calculate project lumber quantities and costs.",
+    "related": {
+      "heading": "Plan your project with Cherry",
+      "copy": "Planning a project with Cherry? Calculate solid lumber by board foot or compare per-sheet pricing for related panel materials. Confirm species, grade and stock.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/products/plywood/#product-cherry",
+          "label": "Cherry plywood prices"
+        }
+      ]
+    }
+  },
+  "/georgia/hickory/": {
+    "title": "Georgia Hickory Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "Compare Georgia Hickory board-foot prices, hardwood yard listings and buying advice, and calculate the lumber quantity and estimated cost.",
+    "related": {
+      "heading": "Plan your project with Hickory",
+      "copy": "Planning a project with Hickory? Calculate solid lumber by board foot or compare per-sheet pricing for related panel materials. Confirm species, grade and stock.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/products/plywood/#product-hickory",
+          "label": "Hickory plywood prices"
+        }
+      ]
+    }
+  },
+  "/georgia/cypress/": {
+    "title": "Georgia Cypress Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "View Georgia Cypress reference board-foot pricing, regional yard listings and buying notes. Contact suppliers to confirm stock and individual quotes.",
+    "related": {
+      "heading": "Plan your project with Cypress",
+      "copy": "Calculate the board feet or cost of Cypress before contacting a supplier. If planning a wall, use the installed board width to estimate coverage.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/calculators/shiplap/",
+          "label": "Shiplap wall calculator"
+        }
+      ]
+    }
+  },
+  "/georgia/southern-yellow-pine/": {
+    "title": "Georgia Southern Yellow Pine Lumber Prices & Suppliers | BoardfootIndex",
+    "description": "Compare Southern Yellow Pine framing and pressure-treated price benchmarks in Georgia. Find regional lumber suppliers and estimate project costs.",
+    "related": {
+      "heading": "Plan your project with Southern Yellow Pine",
+      "copy": "Calculate solid lumber by board foot, or compare pine board lengths, grades and per-piece prices for a framing project.",
+      "links": [
+        {
+          "href": "/calculators/board-foot/",
+          "label": "Board foot calculator"
+        },
+        {
+          "href": "/calculators/lumber-cost/",
+          "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Pine dimensional lumber prices"
+        }
+      ]
+    }
+  }
+}
