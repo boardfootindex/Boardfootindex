@@ -70,3 +70,22 @@ test('Georgia legacy fallback anchors are unique and point directly to product p
    assert.ok(fs.readFileSync(route.slice(1)+'index.html','utf8').includes('id="'+id+'"'),id);
  }
 });
+
+test('Southern Oaks directory contains all three canonical pricing sections and local links',()=>{
+ const html=fs.readFileSync('georgia/index.html','utf8');
+ const dim=fs.readFileSync('products/dimensional-lumber/index.html','utf8');
+ const record=JSON.parse(fs.readFileSync('data/georgia-product-records.json','utf8')).suppliers['mill-southern-oaks-lumber'].directory;
+ const table=(markup,kind)=>markup.match(new RegExp('<table[^>]*data-table="'+kind+'"[^>]*>[\\s\\S]*?</table>'))?.[0];
+ for(const kind of ['1x','2x','beams']){
+   const source=table(record,kind);
+   assert.ok(source,kind);
+   assert.equal(table(html,kind),source,kind);
+   assert.equal((html.match(new RegExp('id="sol-pricing-'+kind+'"','g'))||[]).length,1,kind);
+   assert.ok(html.includes('href="#sol-pricing-'+kind+'" onclick="openPricingSection(\'sol-details-'+kind+'\', false); return false;"'),kind);
+   if(kind!=='beams') assert.equal(table(dim,kind),source,kind);
+ }
+ assert.ok(html.includes('id="nav-s2s" href="#sol-pricing-1x" onclick="openPricingSection(\'sol-details-1x\', true); return false;"'));
+ for(const id of ['pricing-1x','pricing-2x','details-1x','details-2x','s2s-callout','heading-1x','heading-2x']){
+   assert.ok(!html.includes("'#sol-"+id+"': '/products/dimensional-lumber/'"),id);
+ }
+});

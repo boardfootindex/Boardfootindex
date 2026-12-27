@@ -1481,10 +1481,10 @@
   <link rel="stylesheet" href="/assets/bfi-design-system.css" />
   <link rel="stylesheet" href="/assets/bfi-products-links.css" />
   <script>
-    // Keep previously shared Georgia section links working after the content move.
+    // Redirect only sections that still live on dedicated pages. Southern Oaks pricing is local.
     (function () {
       function redirectMovedSection() {
-        var destinations = { '#statewide-index': '/species/', '#buyer-resources': '/resources/', '#plywood-sheets': '/products/plywood/', '#construction-lumber': '/products/dimensional-lumber/', '#sol-pricing-1x': '/products/dimensional-lumber/', '#sol-pricing-2x': '/products/dimensional-lumber/', '#sol-details-1x': '/products/dimensional-lumber/', '#sol-details-2x': '/products/dimensional-lumber/', '#sol-s2s-callout': '/products/dimensional-lumber/', '#sol-heading-1x': '/products/dimensional-lumber/', '#sol-heading-2x': '/products/dimensional-lumber/' };
+        var destinations = { '#statewide-index': '/species/', '#buyer-resources': '/resources/', '#plywood-sheets': '/products/plywood/', '#construction-lumber': '/products/dimensional-lumber/' };
         var destination = destinations[location.hash];
         if (typeof destination === 'string') location.replace(destination + location.search + location.hash);
       }
@@ -1762,9 +1762,9 @@
                   <td>Custom rough-sawn 4/4, 6/4, 8/4 lumber; green or kiln-dried in 8', 12', and 16' lengths</td>
                   <td>
                     <span class="price-nav-group">
-                      <a class="price-nav-link" id="nav-1x" href="/products/dimensional-lumber/#sol-pricing-1x">View 1x Pricing</a>
+                      <a class="price-nav-link" id="nav-1x" href="#sol-pricing-1x" onclick="openPricingSection('sol-details-1x', false); return false;">View 1x Pricing</a>
                       <span class="price-nav-sep">|</span>
-                      <a class="price-nav-link" id="nav-2x" href="/products/dimensional-lumber/#sol-pricing-2x">View 2x Pricing</a>
+                      <a class="price-nav-link" id="nav-2x" href="#sol-pricing-2x" onclick="openPricingSection('sol-details-2x', false); return false;">View 2x Pricing</a>
                     </span>
                   </td>
                 </tr>
@@ -1776,7 +1776,7 @@
                 <tr>
                   <td><strong>S2S Pine &amp; Poplar</strong></td>
                   <td>Surfaced two sides (S2S) pine and poplar; #2 and better</td>
-                  <td><a class="price-nav-link" id="nav-s2s" href="/products/dimensional-lumber/#sol-s2s-callout">View S2S Pricing</a></td>
+                  <td><a class="price-nav-link" id="nav-s2s" href="#sol-pricing-1x" onclick="openPricingSection('sol-details-1x', true); return false;">View S2S Pricing</a></td>
                 </tr>
                 <tr>
                   <td><strong>Pine T&amp;G Flooring</strong></td>
@@ -1804,10 +1804,84 @@
         </section>
 
         <!-- 5A. TABLE A: 1x DIMENSIONAL LUMBER -->
-
+        <section class="pricing-card" id="sol-pricing-1x" aria-labelledby="sol-heading-1x">
+          <details id="sol-details-1x" open>
+            <summary>
+              <span id="sol-heading-1x">A. 1x Dimensional Lumber <span class="summary-meta">Pine · Per-Piece Prices (USD) · 5 sizes (15 lengths)</span></span>
+              <span class="summary-toggle-label"><span class="lbl-open">Expand ▾</span><span class="lbl-close">Collapse ▴</span></span>
+            </summary>
+            <div class="table-meta-bar">
+              <span><strong>Wood Species:</strong> <span class="species-badge">Pine</span></span>
+              <span><code>NA</code> = not listed (not $0)</span>
+            </div>
+            <div class="s2s-callout" id="sol-s2s-callout" role="status">
+              Highlighted column: <strong>KD S2S</strong> (Surfaced Two Sides, Kiln-Dried) per-piece pricing.
+            </div>
+            <div class="scroll-hint">Swipe horizontally to view all pricing columns →</div>
+            <div class="bfi-grouped-wrap">
+              <table class="bfi-grouped-table cols-1x" data-table="1x">
+                <colgroup><col style="width: 11%;" /><col style="width: 11%;" /><col style="width: 26%;" /><col style="width: 26%;" /><col style="width: 26%;" /></colgroup>
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Length</th>
+                    <th class="num col-green">Green</th>
+                    <th class="num col-kd grp-sep">KD</th>
+                    <th class="num col-s2s grp-sep col-s2s-header" id="sol-th-kd-s2s">KD S2S</th>
+                  </tr>
+                </thead>
+                <tbody><tr><td class="size-cell"><strong>1x4</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$2.00</span></div><div class="spec-line"><span class="price-val">$3.00</span></div><div class="spec-line"><span class="price-val">$4.00</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="na-pill">NA</span></div><div class="spec-line"><span class="na-pill">NA</span></div><div class="spec-line"><span class="na-pill">NA</span></div></div></td><td class="num grp-s2s grp-sep col-s2s-cell"><div class="spec-stack"><div class="spec-line"><span class="call-pill">Call for Pricing</span></div><div class="spec-line"><span class="call-pill">Call for Pricing</span></div><div class="spec-line"><span class="call-pill">Call for Pricing</span></div></div></td></tr>
+<tr><td class="size-cell"><strong>1x6</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$3.75</span></div><div class="spec-line"><span class="price-val">$4.95</span></div><div class="spec-line"><span class="price-val">$6.50</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="price-val">$5.00</span></div><div class="spec-line"><span class="price-val">$7.50</span></div><div class="spec-line"><span class="price-val">$10.00</span></div></div></td><td class="num grp-s2s grp-sep col-s2s-cell"><div class="spec-stack"><div class="spec-line"><span class="price-val">$6.40</span></div><div class="spec-line"><span class="price-val">$9.60</span></div><div class="spec-line"><span class="price-val">$12.80</span></div></div></td></tr>
+<tr><td class="size-cell"><strong>1x8</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$4.40</span></div><div class="spec-line"><span class="price-val">$6.60</span></div><div class="spec-line"><span class="price-val">$8.80</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="price-val">$6.67</span></div><div class="spec-line"><span class="price-val">$10.00</span></div><div class="spec-line"><span class="price-val">$13.30</span></div></div></td><td class="num grp-s2s grp-sep col-s2s-cell"><div class="spec-stack"><div class="spec-line"><span class="price-val">$8.53</span></div><div class="spec-line"><span class="price-val">$12.80</span></div><div class="spec-line"><span class="price-val">$17.07</span></div></div></td></tr>
+<tr><td class="size-cell"><strong>1x10</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$5.50</span></div><div class="spec-line"><span class="price-val">$8.00</span></div><div class="spec-line"><span class="price-val">$10.00</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="price-val">$8.33</span></div><div class="spec-line"><span class="price-val">$12.50</span></div><div class="spec-line"><span class="price-val">$16.67</span></div></div></td><td class="num grp-s2s grp-sep col-s2s-cell"><div class="spec-stack"><div class="spec-line"><span class="price-val">$10.67</span></div><div class="spec-line"><span class="price-val">$16.00</span></div><div class="spec-line"><span class="price-val">$21.33</span></div></div></td></tr>
+<tr><td class="size-cell"><strong>1x12</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$6.60</span></div><div class="spec-line"><span class="price-val">$10.00</span></div><div class="spec-line"><span class="price-val">$12.00</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="price-val">$10.00</span></div><div class="spec-line"><span class="price-val">$14.50</span></div><div class="spec-line"><span class="price-val">$19.50</span></div></div></td><td class="num grp-s2s grp-sep col-s2s-cell"><div class="spec-stack"><div class="spec-line"><span class="price-val">$12.80</span></div><div class="spec-line"><span class="price-val">$19.50</span></div><div class="spec-line"><span class="price-val">$25.60</span></div></div></td></tr></tbody>
+              </table>
+            </div>
+            <div class="table-back-bar">
+              <span>Per-piece USD · Supplier-provided pricing — January 2026</span>
+              <a class="back-to-products" href="#sol-products-services">↑ Back to Products</a>
+            </div>
+          </details>
+        </section>
 
         <!-- 5B. TABLE B: 2x DIMENSIONAL LUMBER -->
-
+        <section class="pricing-card" id="sol-pricing-2x" aria-labelledby="sol-heading-2x">
+          <details id="sol-details-2x" open>
+            <summary>
+              <span id="sol-heading-2x">B. 2x Dimensional Lumber <span class="summary-meta">Pine · Per-Piece Prices (USD) · 5 sizes (25 lengths)</span></span>
+              <span class="summary-toggle-label"><span class="lbl-open">Expand ▾</span><span class="lbl-close">Collapse ▴</span></span>
+            </summary>
+            <div class="table-meta-bar">
+              <span><strong>Wood Species:</strong> <span class="species-badge">Pine</span></span>
+              <span><code>NA</code> = not listed (not $0)</span>
+            </div>
+            <div class="scroll-hint">Swipe horizontally to view all pricing columns →</div>
+            <div class="bfi-grouped-wrap">
+              <table class="bfi-grouped-table cols-2x" data-table="2x">
+                <colgroup><col style="width: 10%;" /><col style="width: 10%;" /><col style="width: 20%;" /><col style="width: 20%;" /><col style="width: 20%;" /><col style="width: 20%;" /></colgroup>
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Length</th>
+                    <th class="num col-green">Green 1.5"</th>
+                    <th class="num col-green">Green 2"</th>
+                    <th class="num col-kd grp-sep">KD 1.5"</th>
+                    <th class="num col-kd">KD 2"</th>
+                  </tr>
+                </thead>
+                <tbody><tr><td class="size-cell"><strong>2x4</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$3.30</span></div><div class="spec-line"><span class="price-val">$4.95</span></div><div class="spec-line"><span class="price-val">$6.60</span></div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$4.40</span></div><div class="spec-line"><span class="price-val">$6.60</span></div><div class="spec-line"><span class="price-val">$8.80</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="na-pill">NA</span></div><div class="spec-line"><span class="na-pill">NA</span></div><div class="spec-line"><span class="na-pill">NA</span></div></div></td><td class="num grp-kd"><div class="spec-stack"><div class="spec-line"><span class="na-pill">NA</span></div><div class="spec-line"><span class="na-pill">NA</span></div><div class="spec-line"><span class="na-pill">NA</span></div></div></td></tr>
+<tr><td class="size-cell"><strong>2x6</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div><div class="spec-line spec-len">18'</div><div class="spec-line spec-len">20'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$4.95</span></div><div class="spec-line"><span class="price-val">$7.43</span></div><div class="spec-line"><span class="price-val">$9.90</span></div><div class="spec-line"><span class="price-val">$16.88</span></div><div class="spec-line"><span class="price-val">$18.75</span></div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$6.60</span></div><div class="spec-line"><span class="price-val">$9.90</span></div><div class="spec-line"><span class="price-val">$13.20</span></div><div class="spec-line"><span class="price-val">$22.50</span></div><div class="spec-line"><span class="price-val">$25.00</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="price-val">$7.26</span></div><div class="spec-line"><span class="price-val">$10.89</span></div><div class="spec-line"><span class="price-val">$14.52</span></div><div class="spec-line"><span class="price-val">$20.25</span></div><div class="spec-line"><span class="price-val">$22.50</span></div></div></td><td class="num grp-kd"><div class="spec-stack"><div class="spec-line"><span class="price-val">$9.68</span></div><div class="spec-line"><span class="price-val">$14.52</span></div><div class="spec-line"><span class="price-val">$19.36</span></div><div class="spec-line"><span class="price-val">$27.90</span></div><div class="spec-line"><span class="price-val">$30.00</span></div></div></td></tr>
+<tr><td class="size-cell"><strong>2x8</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div><div class="spec-line spec-len">18'</div><div class="spec-line spec-len">20'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$6.60</span></div><div class="spec-line"><span class="price-val">$9.90</span></div><div class="spec-line"><span class="price-val">$13.20</span></div><div class="spec-line"><span class="price-val">$22.50</span></div><div class="spec-line"><span class="price-val">$25.00</span></div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$8.80</span></div><div class="spec-line"><span class="price-val">$13.20</span></div><div class="spec-line"><span class="price-val">$17.60</span></div><div class="spec-line"><span class="price-val">$30.00</span></div><div class="spec-line"><span class="price-val">$33.33</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="price-val">$9.68</span></div><div class="spec-line"><span class="price-val">$14.52</span></div><div class="spec-line"><span class="price-val">$19.36</span></div><div class="spec-line"><span class="price-val">$27.00</span></div><div class="spec-line"><span class="price-val">$30.00</span></div></div></td><td class="num grp-kd"><div class="spec-stack"><div class="spec-line"><span class="price-val">$12.90</span></div><div class="spec-line"><span class="price-val">$19.36</span></div><div class="spec-line"><span class="price-val">$25.82</span></div><div class="spec-line"><span class="price-val">$36.00</span></div><div class="spec-line"><span class="price-val">$40.00</span></div></div></td></tr>
+<tr><td class="size-cell"><strong>2x10</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div><div class="spec-line spec-len">18'</div><div class="spec-line spec-len">20'</div><div class="spec-line spec-len">24'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$8.25</span></div><div class="spec-line"><span class="price-val">$12.38</span></div><div class="spec-line"><span class="price-val">$16.50</span></div><div class="spec-line"><span class="price-val">$28.12</span></div><div class="spec-line"><span class="price-val">$31.25</span></div><div class="spec-line"><span class="price-val">$37.50</span></div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$11.00</span></div><div class="spec-line"><span class="price-val">$16.50</span></div><div class="spec-line"><span class="price-val">$22.00</span></div><div class="spec-line"><span class="price-val">$37.50</span></div><div class="spec-line"><span class="price-val">$41.67</span></div><div class="spec-line"><span class="price-val">$50.00</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="price-val">$12.00</span></div><div class="spec-line"><span class="price-val">$18.15</span></div><div class="spec-line"><span class="price-val">$24.00</span></div><div class="spec-line"><span class="price-val">$33.75</span></div><div class="spec-line"><span class="price-val">$37.50</span></div><div class="spec-line"><span class="price-val">$45.00</span></div></div></td><td class="num grp-kd"><div class="spec-stack"><div class="spec-line"><span class="price-val">$14.67</span></div><div class="spec-line"><span class="price-val">$24.00</span></div><div class="spec-line"><span class="price-val">$32.26</span></div><div class="spec-line"><span class="price-val">$45.00</span></div><div class="spec-line"><span class="price-val">$50.00</span></div><div class="spec-line"><span class="price-val">$60.00</span></div></div></td></tr>
+<tr><td class="size-cell"><strong>2x12</strong></td><td class="len-cell"><div class="spec-stack"><div class="spec-line spec-len">8'</div><div class="spec-line spec-len">12'</div><div class="spec-line spec-len">16'</div><div class="spec-line spec-len">18'</div><div class="spec-line spec-len">20'</div><div class="spec-line spec-len">24'</div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="price-val">$9.90</span></div><div class="spec-line"><span class="price-val">$14.85</span></div><div class="spec-line"><span class="price-val">$19.80</span></div><div class="spec-line"><span class="price-val">$33.75</span></div><div class="spec-line"><span class="price-val">$37.50</span></div><div class="spec-line"><span class="price-val">$45.00</span></div></div></td><td class="num grp-green"><div class="spec-stack"><div class="spec-line"><span class="call-pill">Call for Pricing</span></div><div class="spec-line"><span class="price-val">$19.80</span></div><div class="spec-line"><span class="price-val">$26.40</span></div><div class="spec-line"><span class="price-val">$45.00</span></div><div class="spec-line"><span class="price-val">$50.00</span></div><div class="spec-line"><span class="price-val">$60.00</span></div></div></td><td class="num grp-kd grp-sep"><div class="spec-stack"><div class="spec-line"><span class="price-val">$14.52</span></div><div class="spec-line"><span class="price-val">$21.78</span></div><div class="spec-line"><span class="price-val">$29.04</span></div><div class="spec-line"><span class="price-val">$40.50</span></div><div class="spec-line"><span class="price-val">$45.00</span></div><div class="spec-line"><span class="price-val">$54.00</span></div></div></td><td class="num grp-kd"><div class="spec-stack"><div class="spec-line"><span class="price-val">$19.36</span></div><div class="spec-line"><span class="price-val">$29.04</span></div><div class="spec-line"><span class="price-val">$38.72</span></div><div class="spec-line"><span class="price-val">$54.00</span></div><div class="spec-line"><span class="price-val">$60.00</span></div><div class="spec-line"><span class="price-val">$72.00</span></div></div></td></tr></tbody>
+              </table>
+            </div>
+            <div class="table-back-bar">
+              <span>Per-piece USD · Supplier-provided pricing — January 2026</span>
+              <a class="back-to-products" href="#sol-products-services">↑ Back to Products</a>
+            </div>
+          </details>
+        </section>
 
         <!-- 5C. TABLE C: BEAMS & TIMBERS -->
         <section class="pricing-card" id="sol-pricing-beams" aria-labelledby="sol-heading-beams">
@@ -3281,6 +3355,19 @@
       const section = det.closest('section');
       if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    // Previously shared Southern Oaks links now open the restored local pricing.
+    function openSouthernOaksPricingHash() {
+      const hash = window.location.hash;
+      const match = /^#sol-(?:pricing|details|heading)-(1x|2x|beams)$/.exec(hash);
+      if (match) openPricingSection('sol-details-' + match[1], false);
+      else if (hash === '#sol-s2s-callout') openPricingSection('sol-details-1x', true);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', openSouthernOaksPricingHash);
+    } else {
+      openSouthernOaksPricingHash();
+    }
+    window.addEventListener('hashchange', openSouthernOaksPricingHash);
   </script>
 
 </body>
