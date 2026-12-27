@@ -21,6 +21,10 @@
         {
           "href": "/calculators/lumber-cost/",
           "label": "Lumber cost calculator"
+        },
+        {
+          "href": "/projects/",
+          "label": "Wood applications and buying guides"
         }
       ]
     }
@@ -65,6 +69,10 @@
         {
           "href": "/resources/",
           "label": "Lumber buying guide"
+        },
+        {
+          "href": "/projects/",
+          "label": "Wood applications and buying guides"
         }
       ]
     }
@@ -87,6 +95,10 @@
         {
           "href": "/products/dimensional-lumber/",
           "label": "Dimensional lumber prices"
+        },
+        {
+          "href": "/projects/hardwood-shelving/",
+          "label": "Hardwood shelving material guide"
         }
       ]
     }
@@ -109,6 +121,10 @@
         {
           "href": "/georgia/southern-yellow-pine/",
           "label": "Southern Yellow Pine price guide"
+        },
+        {
+          "href": "/projects/shiplap/",
+          "label": "Shiplap and wall paneling buying guide"
         }
       ]
     }
@@ -131,6 +147,10 @@
         {
           "href": "/species/",
           "label": "Hardwood price benchmarks"
+        },
+        {
+          "href": "/projects/",
+          "label": "Choose wood by application"
         }
       ]
     }
@@ -263,6 +283,10 @@
         {
           "href": "/resources/",
           "label": "Lumber dimensions and milling guide"
+        },
+        {
+          "href": "/projects/shiplap/",
+          "label": "Shiplap material buying guide"
         }
       ]
     }
@@ -285,6 +309,10 @@
         {
           "href": "/products/dimensional-lumber/",
           "label": "Dimensional lumber prices"
+        },
+        {
+          "href": "/projects/",
+          "label": "Wood applications and buying guides"
         }
       ]
     }
@@ -293,9 +321,13 @@
     "title": "Lumber Buying Guide – Sizes, Grades & Prices | BoardfootIndex",
     "description": "Learn nominal and actual lumber sizes, milling, drying, grades and pricing units before comparing supplier quotes or planning a woodworking project.",
     "related": {
-      "heading": "Put the buying guide into practice",
+      "heading": "Explore wood buying guides and compare quotes",
       "copy": "Use the correct price unit and dimensions when comparing materials or estimating a project.",
       "links": [
+        {
+          "href": "/projects/",
+          "label": "Wood applications and buying guides"
+        },
         {
           "href": "/products/dimensional-lumber/",
           "label": "Compare dimensional lumber prices"
@@ -329,6 +361,10 @@
         {
           "href": "/products/plywood/#product-walnut",
           "label": "Walnut plywood prices"
+        },
+        {
+          "href": "/projects/live-edge-slabs/",
+          "label": "Live-edge slab buying guide"
         }
       ]
     }
@@ -351,6 +387,10 @@
         {
           "href": "/products/plywood/#product-white-oak",
           "label": "White Oak plywood prices"
+        },
+        {
+          "href": "/projects/hardwood-shelving/",
+          "label": "Hardwood shelving material guide"
         }
       ]
     }
@@ -505,6 +545,158 @@
         {
           "href": "/products/dimensional-lumber/",
           "label": "Pine dimensional lumber prices"
+        },
+        {
+          "href": "/projects/tongue-and-groove-flooring/",
+          "label": "Tongue-and-groove flooring guide"
+        }
+      ]
+    }
+  },
+  "/projects/": {
+    "title": "Wood Applications & Buying Guides | BoardfootIndex",
+    "description": "Choose wood for shiplap, fireplace mantels, live-edge slabs, hardwood shelving and tongue-and-groove flooring. Compare materials and find Georgia suppliers.",
+    "related": {
+      "heading": "Use the free buyer tools",
+      "copy": "Compare current product specifications and price listings, then estimate the material quantities or contact a supplier.",
+      "links": [
+        {
+          "href": "/products/",
+          "label": "Compare wood product prices"
+        },
+        {
+          "href": "/calculators/",
+          "label": "Free lumber and woodworking calculators"
+        },
+        {
+          "href": "/georgia/",
+          "label": "Find Georgia lumber suppliers"
+        }
+      ]
+    }
+  },
+  "/projects/shiplap/": {
+    "title": "Shiplap Buying Guide & Georgia Suppliers | BoardfootIndex",
+    "description": "Compare shiplap and wall paneling options, exposed board coverage, lumber quotes and Georgia suppliers. Estimate quantities with free calculators.",
+    "related": {
+      "heading": "Explore related wood and buying guides",
+      "copy": "Use these resources to compare material options and plan your next purchase. Species prices are for lumber, not a finished specialty product.",
+      "links": [
+        {
+          "href": "/products/dimensional-lumber/",
+          "label": "Compare plain dimensional lumber"
+        },
+        {
+          "href": "/georgia/southern-yellow-pine/",
+          "label": "Southern Yellow Pine guide"
+        },
+        {
+          "href": "/projects/",
+          "label": "Browse all wood buying guides"
+        }
+      ]
+    }
+  },
+  "/projects/fireplace-mantels/": {
+    "title": "Wood Fireplace Mantel Buying Guide | BoardfootIndex",
+    "description": "Compare solid wood, oak, walnut, pine and live-edge mantels. Learn what dimensions, drying and finish to confirm and find Georgia wood suppliers.",
+    "related": {
+      "heading": "Explore related wood and buying guides",
+      "copy": "Use these resources to compare material options and plan your next purchase. Species prices are for lumber, not a finished specialty product.",
+      "links": [
+        {
+          "href": "/georgia/white-oak/",
+          "label": "White Oak price guide"
+        },
+        {
+          "href": "/georgia/black-walnut/",
+          "label": "Black Walnut price guide"
+        },
+        {
+          "href": "/projects/live-edge-slabs/",
+          "label": "Live-edge slab buying guide"
+        },
+        {
+          "href": "/projects/",
+          "label": "Browse all wood buying guides"
+        }
+      ]
+    }
+  },
+  "/projects/live-edge-slabs/": {
+    "title": "Live-Edge Wood Slabs & Georgia Suppliers | BoardfootIndex",
+    "description": "Compare live-edge slab species, usable measurements, moisture, milling and supplier quotes. Find Georgia sawmills and estimate board footage.",
+    "related": {
+      "heading": "Explore related wood and buying guides",
+      "copy": "Use these resources to compare material options and plan your next purchase. Species prices are for lumber, not a finished specialty product.",
+      "links": [
+        {
+          "href": "/georgia/black-walnut/",
+          "label": "Black Walnut price guide"
+        },
+        {
+          "href": "/species/",
+          "label": "Compare wood species"
+        },
+        {
+          "href": "/projects/fireplace-mantels/",
+          "label": "Fireplace mantel buying guide"
+        },
+        {
+          "href": "/projects/",
+          "label": "Browse all wood buying guides"
+        }
+      ]
+    }
+  },
+  "/projects/hardwood-shelving/": {
+    "title": "Hardwood Shelving Wood Buying Guide | BoardfootIndex",
+    "description": "Compare solid hardwood and plywood for shelving, estimate material quantities, and find Georgia hardwood and sheet-good prices and suppliers.",
+    "related": {
+      "heading": "Explore related wood and buying guides",
+      "copy": "Use these resources to compare material options and plan your next purchase. Species prices are for lumber, not a finished specialty product.",
+      "links": [
+        {
+          "href": "/products/plywood/",
+          "label": "Compare plywood and sheet goods"
+        },
+        {
+          "href": "/species/",
+          "label": "Compare hardwood species prices"
+        },
+        {
+          "href": "/georgia/white-oak/",
+          "label": "White Oak price guide"
+        },
+        {
+          "href": "/projects/",
+          "label": "Browse all wood buying guides"
+        }
+      ]
+    }
+  },
+  "/projects/tongue-and-groove-flooring/": {
+    "title": "Tongue-and-Groove Wood Flooring Buying Guide | BoardfootIndex",
+    "description": "Compare pine and hardwood flooring profiles, exposed coverage, grade, moisture and supplier quotes. Find Georgia flooring material suppliers.",
+    "related": {
+      "heading": "Explore related wood and buying guides",
+      "copy": "Use these resources to compare material options and plan your next purchase. Species prices are for lumber, not a finished specialty product.",
+      "links": [
+        {
+          "href": "/georgia/southern-yellow-pine/",
+          "label": "Southern Yellow Pine guide"
+        },
+        {
+          "href": "/georgia/white-oak/",
+          "label": "White Oak price guide"
+        },
+        {
+          "href": "/projects/shiplap/",
+          "label": "Shiplap and paneling buying guide"
+        },
+        {
+          "href": "/projects/",
+          "label": "Browse all wood buying guides"
         }
       ]
     }

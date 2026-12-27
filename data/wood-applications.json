@@ -1,0 +1,407 @@
+{
+  "shiplap": {
+    "name": "Shiplap & Wall Paneling",
+    "alt": "White horizontal shiplap wall with natural wood trim",
+    "photo": 0,
+    "summary": "Compare pine, poplar, hardwood and paint-ready paneling by exposed coverage, profile and finish before buying.",
+    "intro": "Start with the look you want and the square footage you need to cover. Shiplap is an overlapping board profile; nickel-gap and tongue-and-groove paneling produce a different joint. Confirm which profile is actually offered before comparing price.",
+    "materials": [
+      [
+        "Natural pine",
+        "A visible-knot or clear-grain look, often suitable for a rustic finish.",
+        "Ask for grade, drying, profile and exposed face width."
+      ],
+      [
+        "Poplar",
+        "A paint-grade solid wood option when you want a smoother painted finish. Natural color can vary.",
+        "Ask about painted vs. natural grade and availability of the exact profile."
+      ],
+      [
+        "Primed wood",
+        "A paint-ready option when the face and finish suit the room.",
+        "Compare primer, knots, actual installed width and whether edges need sealing."
+      ],
+      [
+        "MDF or engineered panels",
+        "An alternative for a painted, uniform interior finish. Not equivalent to solid lumber.",
+        "Confirm suitability for humidity, specific room and manufacturer guidance."
+      ]
+    ],
+    "checks": [
+      "Exact profile: shiplap, nickel gap, V-groove or tongue and groove.",
+      "Exposed coverage per board, not the nominal width or full board width.",
+      "Finished thickness, lengths available, grade, milling and moisture.",
+      "Painted, primed or unfinished stock; indoor suitability and finish requirements.",
+      "Piece, linear-foot, bundle or square-foot price; confirm trim and shipping separately."
+    ],
+    "estimate": {
+      "heading": "Estimate the board quantity",
+      "inputs": "Example: a 12 ft × 8 ft rectangular wall; a board with 5.5 in of exposed coverage.",
+      "steps": [
+        "Wall area = 12 × 8 = 96 sq ft.",
+        "Coverage per linear foot = 5.5 ÷ 12 ≈ 0.458 sq ft.",
+        "96 ÷ (5.5 ÷ 12) ≈ 209.5 linear ft before cuts.",
+        "With an illustrative 10% planning allowance, allow about 231 linear ft. Actual whole-board quantities depend on length, seams, openings and layout."
+      ],
+      "note": "Use the shiplap calculator for a rectangular wall and chosen stock lengths. Treat waste as a planning assumption, not a universal rule. For multiple walls, measure each wall separately."
+    },
+    "tools": [
+      {
+        "href": "/calculators/shiplap/",
+        "label": "Shiplap & wall coverage calculator"
+      },
+      {
+        "href": "/calculators/linear-feet/",
+        "label": "Linear feet calculator"
+      },
+      {
+        "href": "/calculators/lumber-cost/",
+        "label": "Lumber cost calculator"
+      }
+    ],
+    "pricing": "Compare quotes using the same installed coverage and stock length. A per-linear-foot quote divided by exposed width in feet gives a comparable material price per square foot. Dimensional lumber prices are useful context only; plain boards do not include the cost of machining a shiplap profile.",
+    "suppliers": [
+      {
+        "href": "/georgia/#mill-southern-oaks-lumber",
+        "label": "Southern Oaks Lumber — Monticello",
+        "note": "The directory lists pine/poplar V-groove or nickel-gap paneling and shiplap; call to confirm exact profile, availability and pricing."
+      }
+    ],
+    "sources": [
+      {
+        "label": "USDA Forest Products Laboratory — wood drying and moisture control",
+        "href": "https://research.fs.usda.gov/treesearch/62261"
+      }
+    ],
+    "caution": "Check the product’s indoor use and finish requirements. This buying guide does not specify installation, fasteners or building assemblies."
+  },
+  "fireplace-mantels": {
+    "name": "Fireplace Mantels",
+    "alt": "Natural oak mantel over a stone fireplace",
+    "photo": 1,
+    "summary": "Compare solid wood beams, boxed mantels and live-edge pieces by finished size, grain, moisture and quotes.",
+    "intro": "A mantel can be a solid timber, a natural-edge slab or a fabricated hollow piece. Choose the finished dimensions and appearance first, then request a quote for that actual piece. Wood near a fireplace requires a separate clearance and mounting review.",
+    "materials": [
+      [
+        "White oak",
+        "Light brown tones with visible grain; a strong visual choice for natural or stained wood.",
+        "Ask for actual finished dimensions, grain orientation, drying and surfacing."
+      ],
+      [
+        "Walnut",
+        "Darker brown tones and striking grain, often selected as a statement piece.",
+        "Ask about sapwood, edge condition, checks and whether the quoted dimensions are rough or finished."
+      ],
+      [
+        "Pine",
+        "Often selected for rustic, painted or distressed-looking mantels.",
+        "Confirm knots, resin pockets, drying, finish and whether it is sold as a beam or a finished mantel."
+      ],
+      [
+        "Reclaimed or boxed wood",
+        "A reclaimed face can have unique character; a hollow mantel is a different build and quote from a solid beam.",
+        "Ask about provenance, embedded metal, coatings, construction and finished weight."
+      ]
+    ],
+    "checks": [
+      "Finished length, depth, thickness or height; exact model and fireplace location.",
+      "Solid, boxed, reclaimed or live-edge construction; determine actual material included.",
+      "Drying history, moisture reading, checking, knots and acceptable defects.",
+      "Unfinished vs. finished, surfacing, edge treatment and custom-cut fees.",
+      "Get the actual quote, lead time, piece weight and pickup/delivery details."
+    ],
+    "estimate": {
+      "heading": "Estimate rough wood volume",
+      "inputs": "Example: a rectangular rough blank measuring 6 in thick × 8 in deep × 6 ft long.",
+      "steps": [
+        "Board feet = thickness (in) × width (in) × length (ft) ÷ 12.",
+        "6 × 8 × 6 ÷ 12 = 24 board feet.",
+        "If a supplier quotes by board foot, multiply that quoted rate by its stated tally. A finished custom mantel may instead have a per-piece quote."
+      ],
+      "note": "This is a quantity example only, not a sizing recommendation. Confirm fireplace-safe dimensions before ordering. A boxed mantel or irregular live edge requires a different material estimate."
+    },
+    "tools": [
+      {
+        "href": "/calculators/board-foot/",
+        "label": "Board foot calculator"
+      },
+      {
+        "href": "/calculators/lumber-cost/",
+        "label": "Lumber cost calculator"
+      },
+      {
+        "href": "/calculators/price-comparison/",
+        "label": "Compare lumber quotes"
+      }
+    ],
+    "pricing": "Beam price sheets and hardwood rates are context, not finished mantel prices. Ask whether the quote includes drying, flattening, surfacing, finish, custom cutting and delivery; do not compare raw-board rates to finished mantel prices without adjusting scope.",
+    "suppliers": [
+      {
+        "href": "/georgia/#mill-southern-oaks-lumber",
+        "label": "Southern Oaks Lumber — Monticello",
+        "note": "The directory lists fireplace mantels, live-edge slabs and custom pine beams. Mantels are call for pricing; the beam table is not a finished mantel quote."
+      },
+      {
+        "href": "/georgia/#mill-peach-state-lumber-kennesaw",
+        "label": "Peach State Lumber — Kennesaw",
+        "note": "The directory lists live-edge slabs and kiln-dried hardwoods. Ask whether it can supply a suitable mantel blank; no mantel availability or quote is implied."
+      }
+    ],
+    "sources": [
+      {
+        "label": "USDA Forest Products Laboratory — wood drying and moisture control",
+        "href": "https://research.fs.usda.gov/treesearch/62261"
+      }
+    ],
+    "caution": "Fireplace mantel dimensions and combustible clearances depend on the fireplace, its manufacturer instructions and applicable local requirements. Have a qualified fireplace installer verify approved clearances, attachment and load support before purchase or installation. The pictured mantel is illustrative, not a clearance or mounting example."
+  },
+  "live-edge-slabs": {
+    "name": "Live-Edge Slabs",
+    "alt": "Wide walnut live-edge slab resting on woodworking trestles",
+    "photo": 2,
+    "summary": "Find Georgia slab suppliers and compare species, usable size, drying, flattening and per-slab quotes.",
+    "intro": "A live-edge slab retains some of the tree’s natural outline. Slabs are individual pieces, so two with the same nominal size may differ greatly in usable width, grain, checks, voids and milling. Ask for photographs and measurements of the exact slab.",
+    "materials": [
+      [
+        "Black walnut",
+        "Dark heartwood and contrasting lighter sapwood.",
+        "Ask about sapwood width, existing checks and drying history."
+      ],
+      [
+        "White oak",
+        "Light-to-medium brown tones with a distinctive open grain.",
+        "Ask about finished usable thickness and drying checks."
+      ],
+      [
+        "Other local hardwoods",
+        "Maple, cherry and other species offer different grain and color.",
+        "Confirm identification, character, availability and suitable moisture."
+      ],
+      [
+        "Natural vs. flattened slab",
+        "An unflattened slab may need substantial milling; a surfaced slab may offer greater usable clarity.",
+        "Confirm remaining thickness, bark treatment, voids and service fees."
+      ]
+    ],
+    "checks": [
+      "Photographs of both faces, end grain and natural edges; inspect cracks, voids and insect damage.",
+      "Minimum and maximum width; usable width after trimming and flattening.",
+      "Rough thickness, expected finished thickness, length and piece weight.",
+      "Drying method, moisture reading and conditions for storage before use.",
+      "Ask whether bark removal, flattening, finishing and delivery are included."
+    ],
+    "estimate": {
+      "heading": "Estimate a slab’s approximate board footage",
+      "inputs": "Example: a 2 in thick, 6 ft long slab with an illustrative average usable width of 20 in.",
+      "steps": [
+        "2 × 20 × 6 ÷ 12 = approximately 20 board feet.",
+        "An irregular slab may be billed on a different width convention or by the entire piece.",
+        "Use the mill’s measured tally for cost comparison and ask how unusable edges or defects are handled."
+      ],
+      "note": "The simplified rectangular approximation is for budgeting, not an exact slab tally. Confirm actual measured volume, saleable width and milling allowance."
+    },
+    "tools": [
+      {
+        "href": "/calculators/board-foot/",
+        "label": "Board foot calculator"
+      },
+      {
+        "href": "/calculators/price-comparison/",
+        "label": "Compare lumber quotes"
+      },
+      {
+        "href": "/calculators/project-estimator/",
+        "label": "Project material estimator"
+      }
+    ],
+    "pricing": "Compare actual slab dimensions and usable yield, not just price per board foot. A lower-priced rough slab may require more flattening or removal of defects. Request the quote for the exact slab; generic species benchmarks are not live-edge prices.",
+    "suppliers": [
+      {
+        "href": "/georgia/#mill-southern-oaks-lumber",
+        "label": "Southern Oaks Lumber — Monticello",
+        "note": "The directory lists live-edge slabs and fireplace mantels; call for exact pieces and prices."
+      },
+      {
+        "href": "/georgia/#mill-peach-state-lumber-kennesaw",
+        "label": "Peach State Lumber — Kennesaw",
+        "note": "The directory lists live-edge slabs and kiln-dried hardwoods; contact the yard about current inventory."
+      },
+      {
+        "href": "/georgia/#mill-pcw-milling-bogart",
+        "label": "PCW Milling — Bogart",
+        "note": "The directory lists kiln-dried hardwoods and slabs, plus custom milling; confirm current stock and a quote."
+      },
+      {
+        "href": "/georgia/#mill-woodpecker-sawmill-covington",
+        "label": "Woodpecker Sawmill — Covington",
+        "note": "The directory lists slabs and custom sawmilling; call to confirm species, dimensions and drying."
+      }
+    ],
+    "sources": [
+      {
+        "label": "USDA Forest Products Laboratory — wood drying and moisture control",
+        "href": "https://research.fs.usda.gov/treesearch/62261"
+      }
+    ],
+    "caution": "A slab’s species or thickness alone does not establish its structural capacity. Verify the exact piece, support system and intended use with the relevant professional."
+  },
+  "hardwood-shelving": {
+    "name": "Hardwood Shelving",
+    "alt": "Natural wood shelves with books and pottery",
+    "photo": 3,
+    "summary": "Compare solid hardwood, glued-up panels and hardwood plywood for shelf stock, finish and material costs.",
+    "intro": "Shelf material can be a solid board, an edge-glued panel or a hardwood-faced plywood sheet. Compare the finished dimensions you need, the visible face and edge, and the number of usable parts each board or sheet yields.",
+    "materials": [
+      [
+        "White oak or maple",
+        "Natural wood grain and light-to-medium tones.",
+        "Confirm finished width, thickness, grain and the number of clear pieces."
+      ],
+      [
+        "Walnut or cherry",
+        "Natural color and grain suited to visible finished shelving.",
+        "Compare heartwood, sapwood, finish and clear yield from each board."
+      ],
+      [
+        "Poplar",
+        "A candidate for painted solid-wood shelving.",
+        "Ask about color variation, grade and surfacing."
+      ],
+      [
+        "Hardwood plywood",
+        "Veneered sheets can yield several matching panels, with edges that need separate treatment.",
+        "Confirm face grade, core, actual thickness, sheet size and edge material."
+      ]
+    ],
+    "checks": [
+      "Finished shelf length, depth, thickness and quantity.",
+      "Required support spacing and loads, which must be checked separately from price.",
+      "Board widths and clear yield; whether edge-gluing or edging is required.",
+      "Plywood face grade, core quality, thickness and usable sheet size.",
+      "Confirm whether the quote is per board foot, panel, sheet or finished shelf."
+    ],
+    "estimate": {
+      "heading": "Estimate solid wood or plywood needs",
+      "inputs": "Example: four rectangular shelves, each 1 in thick × 10 in deep × 3 ft long (finished measurements for budgeting).",
+      "steps": [
+        "For a solid-wood rectangular estimate: 1 × 10 × 3 ÷ 12 = 2.5 board feet each.",
+        "Four shelves = 10 board feet of finished volume, before rough-stock yield and trimming.",
+        "For plywood, the four faces occupy 4 × (10 ÷ 12) × 3 = 10 sq ft. A 4 × 8 sheet has 32 sq ft, but a layout and saw kerf determine actual parts per sheet."
+      ],
+      "note": "These examples only estimate material. Rough dimensions, cut directions, kerf, edge treatment and defects affect the order. Check shelf loads and attachment separately."
+    },
+    "tools": [
+      {
+        "href": "/calculators/project-estimator/",
+        "label": "Project material estimator"
+      },
+      {
+        "href": "/calculators/board-foot/",
+        "label": "Board foot calculator"
+      },
+      {
+        "href": "/calculators/lumber-cost/",
+        "label": "Lumber cost calculator"
+      }
+    ],
+    "pricing": "Compare total material cost for the same number of usable shelves. Board-foot hardwood prices and per-sheet plywood prices are not directly interchangeable. Include milling, edge banding, cut charges and waste in supplier quotes.",
+    "suppliers": [
+      {
+        "href": "/georgia/#mill-the-wood-yard-concord",
+        "label": "The Wood Yard — Concord",
+        "note": "The directory lists domestic/exotic hardwoods and links to its sheet-goods offers; compare matching usable stock."
+      },
+      {
+        "href": "/georgia/#mill-peach-state-lumber-kennesaw",
+        "label": "Peach State Lumber — Kennesaw",
+        "note": "The directory lists hardwoods and plywood; confirm the exact face grade, thickness and stock."
+      }
+    ],
+    "sources": [
+      {
+        "label": "USDA Forest Products Laboratory — wood drying and moisture control",
+        "href": "https://research.fs.usda.gov/treesearch/62261"
+      }
+    ],
+    "caution": "Material selection and pricing do not establish safe shelf capacity. Confirm spans, brackets, attachment and expected loading with the manufacturer or qualified professional."
+  },
+  "tongue-and-groove-flooring": {
+    "name": "Tongue-and-Groove Flooring",
+    "alt": "Natural hardwood flooring boards showing tongue-and-groove edges",
+    "photo": 4,
+    "summary": "Compare pine and hardwood flooring by exposed coverage, grade, profile, finish and jobsite compatibility.",
+    "intro": "Tongue-and-groove describes how adjacent boards interlock, not whether a board is a finished flooring product. Confirm the specific flooring profile, intended application, grade and coverage. Plain dimension lumber and wall paneling are not automatically suitable for flooring.",
+    "materials": [
+      [
+        "Solid pine flooring",
+        "Pine can create a warmer, more rustic-looking floor.",
+        "Confirm flooring grade, profile, finished thickness, knots and expected wear."
+      ],
+      [
+        "Solid hardwood flooring",
+        "Oak and other hardwoods are sold in multiple widths, grades and appearance options.",
+        "Ask for flooring-milled stock, matching profile, finish and actual coverage."
+      ],
+      [
+        "Engineered wood flooring",
+        "A layered wood product with a real wood surface; different manufacturers specify different use conditions.",
+        "Confirm veneer/wear-layer details, approved applications and installation requirements."
+      ],
+      [
+        "Prefinished vs. unfinished",
+        "Prefinished boards arrive with a factory finish; unfinished flooring requires a separate finishing scope.",
+        "Compare the complete quote, including finish system and applicable warranty."
+      ]
+    ],
+    "checks": [
+      "Flooring-specific profile, exposed face width, stock lengths and package coverage.",
+      "Solid or engineered construction, species, grade and finish.",
+      "Manufacturer-specified room conditions, subfloor suitability and moisture testing.",
+      "Bundle or square-foot price; minimum order and trim, transitions, delivery and finishing costs.",
+      "Check stock lot, color/grade match and return policy before committing."
+    ],
+    "estimate": {
+      "heading": "Estimate flooring coverage",
+      "inputs": "Example: a 12 ft × 15 ft rectangular room (180 sq ft).",
+      "steps": [
+        "12 × 15 = 180 sq ft of planned floor area.",
+        "An illustrative 10% allowance gives 180 × 1.10 = 198 sq ft.",
+        "If quoted in 20 sq ft cartons, round 198 ÷ 20 up to 10 cartons (200 sq ft)."
+      ],
+      "note": "The allowance is only an example. Layout, board lengths, grade, obstructions, package quantities and manufacturer or installer recommendations determine actual quantity. Use the project estimator or linear-foot tool with confirmed units."
+    },
+    "tools": [
+      {
+        "href": "/calculators/linear-feet/",
+        "label": "Linear feet calculator"
+      },
+      {
+        "href": "/calculators/project-estimator/",
+        "label": "Project material estimator"
+      },
+      {
+        "href": "/calculators/price-comparison/",
+        "label": "Compare lumber quotes"
+      }
+    ],
+    "pricing": "Compare the same exposed square-foot coverage and product specification. For a linear-foot quote, divide the rate by exposed width in feet before comparing with a per-square-foot price. Hardwood board-foot benchmarks and raw dimensional lumber prices are not finished flooring quotes.",
+    "suppliers": [
+      {
+        "href": "/georgia/#mill-southern-oaks-lumber",
+        "label": "Southern Oaks Lumber — Monticello",
+        "note": "The directory lists tongue-and-groove pine flooring, #2 and better, with call-for-pricing status. Confirm the actual flooring profile and stock."
+      }
+    ],
+    "sources": [
+      {
+        "label": "USDA Forest Products Laboratory — wood drying and moisture control",
+        "href": "https://research.fs.usda.gov/treesearch/62261"
+      },
+      {
+        "label": "National Wood Flooring Association — installation guidelines",
+        "href": "https://nwfa.org/wp-content/uploads/2026/02/NWFA-Installation-Guidelines.pdf"
+      }
+    ],
+    "caution": "Check product-specific requirements for the room and subfloor, including moisture and acclimation. Do not purchase or install over a known moisture problem without qualified evaluation. Follow manufacturer and applicable professional guidance; this is a buying guide, not an installation specification."
+  }
+}
