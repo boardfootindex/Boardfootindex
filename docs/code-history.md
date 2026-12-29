@@ -323,3 +323,6 @@ Added the approved client-side sheet planner, Calculator Center entry and sitema
 
 ## 2026-12-29 — Hamsley Hardwood
 Added Hawkinsville directory card, ItemList entry 25 and five species links via Georgia records. Source https://hamsleyhardwood.com/visit-us and March 2026 supplier sheet. No numeric price republication, benchmark, database, priceRef, calculator or updater changes.
+
+## 2026-12-29 — Hamsley published sheet
+Display March 2026 supplier PDF rates in the directory and five matching species tables from one record. Keep generic maple and poplar unclassified. No benchmark, updater, estimator, or database changes.
