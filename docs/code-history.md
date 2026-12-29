@@ -316,3 +316,6 @@
 - Add structured breadcrumbs matching the existing on-page breadcrumbs for the five standalone calculators that lacked them. Preserve the homepage WebSite identity and all existing Organization, Dataset, ItemList and BreadcrumbList entities. Add crawlable, contextual related-product, calculator and supplier links on all 23 existing routes.
 - No price changes, supplier data changes, route or sitemap changes, new analytics, database/API changes, workflow changes, calculator or estimator logic changes. Generated Wood Products sections and single-source price records remain unchanged. Future SEO changes should update the manifest and rerun both generator checks and tests.
 - Preview and visual QA required before independent CEO publication authorization.
+
+## Phase 1 sheet cutlist optimizer
+Added the approved client-side sheet planner, Calculator Center entry and sitemap URL. The release includes stock and kerf presets, fixed and automatic sheet counts, and printable cut layouts keyed by matching dimensions.

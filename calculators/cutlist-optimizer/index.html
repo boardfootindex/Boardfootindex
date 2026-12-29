@@ -1,0 +1,1035 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2D Sheet Cutlist Optimizer | BoardfootIndex</title><style>/* ==========================================================================
+   BoardfootIndex.com — BFI-WEB-002 Approved Design System (Phases 1A–1D)
+   - Phase 1A: Prototype C Branding, 600px/270px Logo & 6-Button Nav Dock
+   - Phase 1B: Option 1A-Modified Calculator & Layout 2A Calculator Center
+               + 28px Desktop / 24px Mobile Cream Gap Below Page Banner
+   - Phase 1C: Option 3A-Modified Supplier Cards (Top Burnt-Orange Accent,
+               Enhanced Contact Pills, Separate 4/4 & 8/4 Columns)
+   - Phase 1D: Visitor Price Alerts & Supplier Participation Sections + Footer
+   ========================================================================== */
+
+:root {
+  --bg-page: #F7F4EE;
+  --bg-surface: #FCFBF8;
+  --bg-subtle: #EFECE4;
+  --ink-primary: #1B2420;
+  --ink-secondary: #4D5953;
+  --ink-muted: #707C76;
+  --forest-dark: #15211C;
+  --forest-mid: #1F322A;
+  --pine-accent: #245740;
+  --pine-hover: #1B4331;
+  --brand-orange: #EA580C;
+  --brand-orange-hover: #C2410C;
+  --brand-orange-bg: #FFF3E6;
+  --brand-orange-border: #FDBA74;
+  --border-light: #DFD8CA;
+  --border-strong: #C6BCAE;
+}
+
+.container {
+  max-width: 1180px !important;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   PHASE 1A: PROTOTYPE C HEADER & 6-BUTTON NAVIGATION DOCK
+   ========================================================================== */
+.bfi-site-header {
+  background: var(--bg-surface);
+  border-top: 5px solid var(--forest-dark);
+}
+
+.bfi-brand-stage {
+  padding: 9px 0 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.bfi-brand-stage-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.bfi-logo-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.bfi-logo-img {
+  width: 600px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bfi-nav-dock {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 7px 0;
+}
+
+.bfi-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.bfi-nav-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 14.2px;
+  font-weight: 600;
+  color: var(--forest-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 2px rgba(21, 33, 28, 0.05);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.bfi-nav-btn svg {
+  width: 16.5px;
+  height: 16.5px;
+  flex-shrink: 0;
+  color: var(--pine-accent);
+}
+
+.bfi-nav-btn:hover {
+  border-color: var(--forest-dark);
+  background: var(--bg-surface);
+}
+
+.bfi-nav-btn.active {
+  background: var(--forest-dark);
+  color: #FFFFFF;
+  border-color: var(--forest-dark);
+}
+
+.bfi-nav-btn.active svg {
+  color: #FDBA74;
+}
+
+.bfi-nav-btn.cta-alerts {
+  flex: 1.18;
+  background: var(--brand-orange);
+  color: #FFFFFF;
+  border-color: var(--brand-orange-hover);
+  box-shadow: 0 2px 4px rgba(234, 88, 12, 0.22);
+}
+
+.bfi-nav-btn.cta-alerts svg {
+  color: #FFFFFF;
+}
+
+.bfi-nav-btn.cta-alerts:hover {
+  background: var(--brand-orange-hover);
+}
+
+/* Compact Forest-Green Page Banner + Burnt-Orange Vertical Accent */
+.bfi-page-banner {
+  background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+  color: #F7F4EE;
+  padding: 13px 0 15px;
+  border-bottom: none;
+}
+
+.bfi-page-banner-inner {
+  border-left: 4px solid var(--brand-orange);
+  padding-left: 14px;
+}
+
+.bfi-banner-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bfi-page-banner h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 27px;
+  line-height: 1.18;
+  color: #FFFFFF;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.bfi-page-banner .breadcrumb {
+  font-size: 12px;
+  color: #B6C2BC;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.bfi-page-banner .breadcrumb a {
+  color: #FDBA74;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.bfi-page-banner .breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.bfi-page-banner p {
+  color: #D5DDD9;
+  font-size: 13.5px;
+  margin-top: 3px;
+  max-width: 880px;
+}
+
+/* ==========================================================================
+   APPROVED VERTICAL SEPARATION: 28px DESKTOP / 24px MOBILE CREAM GAP
+   Specificity (0,1,1) overrides .container padding shorthand cleanly.
+   ========================================================================== */
+main.container {
+  padding-top: 28px !important;
+  padding-bottom: 48px;
+  background-color: var(--bg-page);
+}
+
+/* ==========================================================================
+   PHASE 1B: OPTION 1A-MODIFIED CALCULATOR PRESENTATION
+   Forest-green title bar, burnt-orange accent BELOW title bar, white interior
+   ========================================================================== */
+.estimator-card.bfi-calc-1a {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(21, 33, 28, 0.09);
+  padding: 0;
+  overflow: hidden;
+}
+
+.bfi-calc-1a-cap {
+  background: var(--forest-dark);
+  color: #F7F4EE;
+  border-bottom: 3px solid var(--brand-orange);
+  padding: 13px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bfi-calc-1a-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bfi-calc-1a-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: rgba(234, 88, 12, 0.2);
+  border: 1px solid rgba(253, 186, 116, 0.45);
+  color: #FDBA74;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bfi-calc-1a-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bfi-calc-1a-cap h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.bfi-calc-1a-cap p {
+  font-size: 12.5px;
+  color: #C7D1CC;
+  margin: 2px 0 0;
+}
+
+.bfi-calc-1a-cap .tab-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #E7ECE9;
+  font-weight: 600;
+}
+
+.bfi-calc-1a-cap .tab-btn.active {
+  background: #FFFFFF;
+  color: var(--forest-dark);
+  border-color: #FFFFFF;
+}
+
+.bfi-calc-1a-body {
+  padding: 18px 22px 20px;
+  background: #FFFFFF;
+}
+
+/* Layout 2A Dedicated Calculator Center Switcher */
+.bfi-calc-switcher-2a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bfi-switch-btn-2a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--forest-dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bfi-switch-btn-2a svg {
+  width: 16px;
+  height: 16px;
+  color: var(--pine-accent);
+}
+
+.bfi-switch-btn-2a.is-selected {
+  background: var(--forest-dark);
+  color: #FFFFFF;
+  border-color: var(--forest-dark);
+}
+
+.bfi-switch-btn-2a.is-selected svg {
+  color: #FDBA74;
+}
+
+/* ==========================================================================
+   PHASE 1C: OPTION 3A-MODIFIED SUPPLIER CARDS
+   Thin burnt-orange accent ACROSS THE TOP of compact forest-green header,
+   larger Option 3B-style clickable contact pills, clean zebra pricing tables
+   ========================================================================== */
+.mill-card.bfi-sup-3a {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-top: 3.5px solid var(--brand-orange);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(21, 33, 28, 0.06);
+}
+
+.mill-card.bfi-sup-3a .mill-card-header {
+  background: var(--forest-dark);
+  color: #F7F4EE;
+  border-bottom: none;
+  padding: 13px 18px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mill-card.bfi-sup-3a .mill-name {
+  color: #FFFFFF;
+  font-size: 20.5px;
+  line-height: 1.2;
+}
+
+.mill-card.bfi-sup-3a .badge-region {
+  background: rgba(255, 255, 255, 0.1);
+  color: #DCE4DF;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mill-card.bfi-sup-3a .badge-verified {
+  background: var(--pine-accent);
+  color: #E7F3ED;
+  border: 1px solid #3C8061;
+}
+
+.mill-card.bfi-sup-3a .badge-retail {
+  background: rgba(234, 88, 12, 0.22);
+  color: #FDBA74;
+  border: 1px solid rgba(253, 186, 116, 0.45);
+}
+
+.mill-card.bfi-sup-3a .badge-quote {
+  background: rgba(255, 255, 255, 0.08);
+  color: #EFE8DB;
+  border: 1px dashed rgba(255, 255, 255, 0.38);
+}
+
+.mill-card.bfi-sup-3a .service-tag {
+  background: rgba(255, 255, 255, 0.07);
+  color: #C7D1CC;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mill-card.bfi-sup-3a .mill-meta {
+  color: #D5DDD9;
+}
+
+.mill-card.bfi-sup-3a .mill-meta a {
+  color: #FDBA74;
+}
+
+.mill-card.bfi-sup-3a .mill-meta a:hover {
+  color: #FFFFFF;
+}
+
+.bfi-contact-bar {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+  padding: 9px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.bfi-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  color: var(--pine-accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(21, 33, 28, 0.04);
+  transition: all 0.14s ease;
+}
+
+.bfi-contact-pill:hover {
+  border-color: var(--pine-accent);
+  background: #F1F8F4;
+  text-decoration: none;
+}
+
+.bfi-contact-pill svg {
+  width: 14.5px;
+  height: 14.5px;
+  flex-shrink: 0;
+}
+
+.mill-card.bfi-sup-3a .wood-table th {
+  background: var(--bg-surface);
+  padding: 8px 18px;
+}
+
+.mill-card.bfi-sup-3a .wood-table td {
+  padding: 9px 18px;
+}
+
+.mill-card.bfi-sup-3a .wood-table tbody tr:nth-child(even) {
+  background: #FAF8F4;
+}
+
+.mill-card.bfi-sup-3a .wood-table th.num,
+.mill-card.bfi-sup-3a .wood-table td.num {
+  text-align: right;
+}
+
+.mill-card.bfi-sup-3a .mill-card-footer {
+  background: var(--bg-page);
+  padding: 9px 18px;
+}
+
+/* Species Page Yard Cards Top Accent */
+.yard-card {
+  border-top: 3px solid var(--brand-orange) !important;
+}
+
+/* ==========================================================================
+   PHASE 1D: SUPPLIER ACQUISITION & VISITOR FREE PRICE ALERTS + FOOTER
+   ========================================================================== */
+.bfi-supplier-acq {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-left: 5px solid var(--pine-accent);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 1px 3px rgba(21, 33, 28, 0.06);
+}
+
+.bfi-supplier-acq-copy {
+  flex: 1;
+  min-width: 280px;
+}
+
+.bfi-acq-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--pine-accent);
+  background: #E7F3ED;
+  border: 1px solid #B9DEC9;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.bfi-supplier-acq h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: var(--forest-dark);
+  margin: 0 0 5px;
+}
+
+.bfi-supplier-acq p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0 0 8px;
+}
+
+.bfi-benefit-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  font-weight: 500;
+  padding: 0;
+  margin: 0;
+}
+
+.bfi-supplier-acq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bfi-alerts-section {
+  background: var(--brand-orange-bg);
+  border: 1.5px solid var(--brand-orange-border);
+  border-left: 5px solid var(--brand-orange);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.bfi-alerts-copy {
+  flex: 1;
+  min-width: 270px;
+}
+
+.bfi-alerts-copy h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  color: var(--forest-dark);
+  margin: 0 0 4px;
+}
+
+.bfi-alerts-copy p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.bfi-alerts-inline-form {
+  flex: 1.1;
+  min-width: 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bfi-alerts-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bfi-alerts-inputs input[type="email"] {
+  flex: 1;
+  min-width: 190px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--ink-primary);
+}
+
+.bfi-optin-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.bfi-optin-label input {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Unified Site Footer */
+footer.bfi-site-footer {
+  background: var(--forest-dark);
+  color: #C7D1CC;
+  border-top: 3px solid var(--brand-orange);
+  padding: 28px 0 24px;
+  font-size: 13px;
+}
+
+.bfi-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.bfi-footer-grid h4 {
+  color: #FFFFFF;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.bfi-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+}
+
+.bfi-footer-links a,
+.bfi-footer-links button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #D5DDD9;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bfi-footer-links a:hover,
+.bfi-footer-links button:hover {
+  color: #FDBA74;
+  text-decoration: underline;
+}
+
+.bfi-footer-bottom {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #9AA8A1;
+}
+
+/* Homepage Georgia Spotlight Card */
+.bfi-ga-spotlight {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-left: 5px solid var(--pine-accent);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(21, 33, 28, 0.06);
+}
+
+.bfi-ga-spotlight h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  color: var(--forest-dark);
+  margin-bottom: 4px;
+}
+
+.bfi-ga-spotlight p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  max-width: 720px;
+}
+
+/* ==========================================================================
+   MOBILE PRESENTATION (<= 640px / 390px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .bfi-brand-stage {
+    padding: 8px 0 7px;
+  }
+
+  .bfi-brand-stage-inner {
+    justify-content: center;
+  }
+
+  .bfi-logo-img {
+    width: 270px;
+  }
+
+  .bfi-nav-dock {
+    padding: 7px 0;
+  }
+
+  .bfi-nav-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .bfi-nav-btn {
+    flex: initial;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 4px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .bfi-nav-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .bfi-page-banner {
+    padding: 11px 0 13px;
+  }
+
+  .bfi-page-banner-inner {
+    padding-left: 10px;
+  }
+
+  .bfi-page-banner h1 {
+    font-size: 20px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .bfi-page-banner p {
+    font-size: 12.5px;
+  }
+
+  /* Approved 24px Mobile Cream Gap Below Page Banner */
+  main.container {
+    padding-top: 24px !important;
+    padding-bottom: 36px;
+  }
+
+  .bfi-calc-1a-cap {
+    padding: 11px 14px;
+  }
+
+  .bfi-calc-1a-cap h2 {
+    font-size: 17px;
+  }
+
+  .bfi-calc-1a-body {
+    padding: 13px;
+  }
+
+  .mill-card.bfi-sup-3a .mill-card-header {
+    padding: 11px 13px;
+  }
+
+  .mill-card.bfi-sup-3a .mill-name {
+    font-size: 18px;
+  }
+
+  .bfi-contact-bar {
+    padding: 8px 13px;
+    gap: 6px;
+  }
+
+  .bfi-contact-pill {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+
+  .mill-card.bfi-sup-3a .wood-table th,
+  .mill-card.bfi-sup-3a .wood-table td {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .bfi-supplier-acq,
+  .bfi-alerts-section {
+    padding: 15px;
+  }
+
+  .bfi-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bfi-switch-btn-2a {
+    flex: 1;
+    justify-content: center;
+    font-size: 12.5px;
+    padding: 8px 10px;
+  }
+}
+
+@media print {
+  .bfi-site-header,
+  .bfi-page-banner,
+  .bfi-supplier-acq,
+  .bfi-alerts-section,
+  .bfi-site-footer {
+    display: none !important;
+  }
+}
+
+:root{--bg-page:#f7f4ee;--bg-surface:#fcfbf8;--ink-primary:#1b2420;--ink-secondary:#4d5953;--forest-dark:#15211c;--pine-accent:#245740;--border-light:#dfd8ca;--brand-orange:#ea580c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-page);color:var(--ink-primary);font-family:Inter,Arial,sans-serif;line-height:1.55}.container{max-width:1140px;margin:auto;padding:0 20px}.calc-main{padding:30px 20px 56px}.calc-main h1,.calc-main h2,.calc-directory h2{font-family:Georgia,serif;line-height:1.2}.calc-main h1{font-size:clamp(28px,4vw,40px);margin:12px 0}.calc-main h2{font-size:23px;margin:0 0 12px}.calc-main p{margin:0 0 14px}.calc-main a,.calc-directory a{color:var(--pine-accent)}.calc-main .crumb{font-size:14px;color:var(--ink-secondary)}.calc-panel{background:var(--bg-surface);border:1px solid var(--border-light);border-radius:12px;margin:22px 0;padding:24px;box-shadow:0 1px 4px #15211c0d}.calc-instructions{padding-left:22px;margin:8px 0}.calc-instructions li{margin-bottom:5px}.calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 22px}.calc-field{min-width:0;display:flex;flex-direction:column;gap:5px}.calc-field label{font-weight:700;font-size:14px}.calc-field input,.calc-field select{width:100%;min-width:0;border:1px solid #a79e91;border-radius:6px;background:white;padding:11px;font:inherit;color:inherit}.calc-field small{color:#4d5953;font-size:13px;line-height:1.4}.calc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.calc-btn{background:#245740;color:#fff!important;border:1px solid #245740;padding:10px 18px;border-radius:6px;display:inline-block;font-weight:700;text-decoration:none;font:inherit;cursor:pointer}.calc-btn.secondary{background:white;color:#245740!important}.calc-results{background:#e8f2e9;border:1px solid #b9cfbe;border-radius:10px;padding:20px;margin-top:20px}.calc-results dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0}.calc-results dt{font-size:14px;color:#344b3d}.calc-results dd{font-size:clamp(20px,3vw,28px);font-weight:700;color:#245740;margin:2px 0;overflow-wrap:anywhere}.calc-error{color:#a22b1d;font-weight:600;margin-top:10px}.calc-links{display:flex;flex-wrap:wrap;gap:12px 24px;padding-left:20px}.calc-directory{margin:0 0 36px}.calc-directory h2{font-size:26px;margin:0 0 8px}.calc-directory p{margin:0 0 10px}.calc-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.calc-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px;background:#fcfbf8;border:1px solid #dfd8ca;border-top:3px solid #245740;border-radius:10px}.calc-card h3{font-family:Georgia,serif;font-size:20px;margin:0}.calc-card p{font-size:14px;color:#4d5953;flex:1;margin:0}.calc-card .calc-btn{margin-top:auto}.calc-note{font-size:14px;color:#4d5953}.calc-main :focus-visible,.calc-directory :focus-visible{outline:3px solid #ea580c;outline-offset:3px}.calc-source{font-size:14px}.calc-footer{background:#15211c;color:white;padding:24px 20px}.calc-footer a{color:white}.calc-footer p{margin:0}.calc-footer .container{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}@media(max-width:760px){.calc-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.calc-fields,.calc-card-grid{grid-template-columns:1fr}.calc-panel{padding:16px}.calc-main{padding:20px 14px 40px}.calc-results{padding:15px}.calc-results dl{gap:12px}}@media print{header,.calc-footer,.calc-actions,.calc-related,.crumb{display:none!important}.calc-main{padding:0}.calc-panel{break-inside:avoid}}
+
+/* Scoped print access and estimate format; legacy calculator CSS remains intact. */
+.bfi-print-dialog{border:1px solid #dfd8ca;border-top:4px solid #245740;border-radius:12px;width:min(460px,calc(100% - 32px));padding:24px;color:#1b2420;background:#fcfbf8;box-shadow:0 16px 50px #15211c40;max-height:90vh;overflow:auto}
+.bfi-print-dialog::backdrop{background:#15211c99}
+.bfi-print-dialog h2{font:700 24px/1.2 Georgia,serif;margin:0 0 12px}
+.bfi-print-dialog p{margin:0 0 14px;font:14px/1.5 Arial,sans-serif}
+.bfi-print-dialog label{display:block;font-weight:700;margin:0 0 5px}
+.bfi-print-dialog input{width:100%;padding:11px;border:1px solid #a79e91;border-radius:6px;background:#fff;color:#15211c;font:inherit}
+.bfi-print-dialog .bfi-print-note{margin-top:10px;color:#4d5953;font-size:13px}
+.bfi-print-note{margin-top:10px!important}
+.bfi-print-dialog a{color:#245740}
+.bfi-print-dialog .bfi-print-status{color:#a22b1d;font-weight:600}
+.bfi-print-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.bfi-print-buttons button{padding:10px 16px;border:1px solid #245740;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;background:white;color:#245740}
+.bfi-print-buttons .bfi-print-submit{background:#245740;color:white}
+.bfi-print-dialog :focus-visible{outline:3px solid #ea580c;outline-offset:2px}
+#print-calculation{width:auto}
+#print-calculation:disabled{opacity:.55;cursor:not-allowed}
+.bfi-print-sheet{display:none}
+@media print{
+  body.bfi-printing-estimate{background:#fff!important;color:#17221c!important}
+  body.bfi-printing-estimate > *:not(.bfi-print-sheet){display:none!important}
+  body.bfi-printing-estimate > .bfi-print-sheet:not([hidden]){display:block!important;padding:0;margin:0;font:10pt/1.4 Arial,sans-serif;color:#17221c}
+  .bfi-print-sheet img{width:190px;height:auto;max-height:56px;object-fit:contain;object-position:left center}
+  .bfi-print-sheet h1{font:700 19pt/1.2 Georgia,serif;border-top:2px solid #245740;padding-top:10px;margin:6px 0 4px}
+  .bfi-print-sheet h2{font:700 12pt/1.3 Georgia,serif;color:#245740;margin:14px 0 5px;break-after:avoid}
+  .bfi-print-sheet p{margin:6px 0}
+  .bfi-print-sheet .bfi-print-meta{color:#4d5953;font-size:9pt}
+  .bfi-print-sheet table{border-collapse:collapse;width:100%;table-layout:fixed}
+  .bfi-print-sheet tr{break-inside:avoid}
+  .bfi-print-sheet th,.bfi-print-sheet td{border-bottom:1px solid #d3d8d4;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .bfi-print-sheet th{width:54%;font-weight:600}
+  .bfi-print-sheet td{width:46%}
+}
+
+/* Dedicated calculator navigation */
+.calc-back{display:inline-flex;align-items:center;color:#245740;font-size:14px;font-weight:700;text-decoration:none;padding:10px 0;margin-bottom:4px}.calc-back:hover{text-decoration:underline}.calc-back:focus-visible{outline:3px solid #ea580c;outline-offset:3px}.estimator-guide{margin-top:8px}.estimator-guide p{margin-top:12px}@media print{.calc-back{display:none!important}}
+
+fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;padding:12px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}fieldset label{flex:1 1 90px;min-width:0}fieldset input:not([type=checkbox]){display:block;width:100%;padding:8px}legend{font-weight:bold}.diagram{width:min(100%,680px);position:relative;background:#faf7ef;border:1px solid #384639}.diagram span{position:absolute;background:#cee1cb;color:#193f27;border:1px solid #4e6d51;overflow:hidden;text-align:center;box-sizing:border-box}.sheet{margin:20px 0}.sheet li{overflow-wrap:anywhere}[hidden]{display:none!important}
+@media print{body,main,#results,.sheet,.diagram{visibility:visible!important}#form,header,.crumb,.calc-back,.links,#print,.intro{display:none!important}main,#results,.sheet{display:block!important;position:static!important}.diagram{max-width:15cm;break-inside:avoid}.sheet h3{break-after:avoid}.sheet{break-before:page}.diagram span{border:1px solid black}#results[hidden]{display:none!important}}
+
+.diagram span{display:grid;place-content:center;font-weight:700;line-height:1.15}
+@media print{@page{margin:.48in}main.calc-main{margin:0!important;padding:0!important}main h1:before{content:'BoardfootIndex';display:block;font:700 12pt sans-serif;color:#26513c;margin-bottom:4pt}#results{border:none;padding:0;box-shadow:none}.sheet{break-before:auto!important;break-inside:avoid;margin:12pt 0}.sheet h3{margin:0 0 4pt}.diagram{width:4.3in;max-width:100%;print-color-adjust:exact}.sheet li{font-size:10pt}.sheet ol{margin:4pt 0}.diagram span{font-size:10pt}}
+.diagram span{overflow:visible;display:grid;place-items:center}.piece-id{font:700 11px/1 system-ui;color:#111;background:#fffffff2;border-radius:3px;padding:1px 2px;z-index:1}.sheet ol{list-style:none;padding-left:0}.key{display:inline-block;text-align:center;min-width:1.6em;margin-right:.55em;border:1px solid #555;font-weight:bold;color:#111}.diagram,.key{print-color-adjust:exact;-webkit-print-color-adjust:exact}#form>section:first-child{border-top:5px solid var(--pine-accent)}#form>section+section{border-top:5px solid var(--brand-orange);margin-top:1.5rem}.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:33rem;margin:1rem 0}.preset-grid button{font:inherit;color:var(--ink-primary);background:var(--bg-surface);border:1px solid #748779;border-radius:.5rem;padding:.65rem .2rem;cursor:pointer}.preset-grid button[aria-pressed=true]{color:white;background:var(--forest-mid);box-shadow:inset 0 0 0 2px var(--pine-accent)}.preset-grid small{display:block}.preset-grid button:focus-visible{outline:3px solid var(--brand-orange);outline-offset:2px}</style><link rel="canonical" href="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta name="description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."></head><body><header class="bfi-site-header" id="top">
+    <div class="bfi-brand-stage">
+      <div class="container bfi-brand-stage-inner">
+        <a href="https://boardfootindex.com/" class="bfi-logo-link" title="BoardfootIndex.com Home">
+          <img src="data:image/png;base64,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" alt="BoardfootIndex.com" class="bfi-logo-img" />
+        </a>
+      </div>
+    </div>
+    <div class="bfi-nav-dock">
+      <div class="container">
+        <nav class="bfi-nav-row" aria-label="Primary Navigation">
+          <a href="https://boardfootindex.com/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
+          <a href="https://boardfootindex.com/georgia/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Find Suppliers</span></a>
+          <a href="https://boardfootindex.com/species/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15C7.5 15 5 11.5 5 7.5 5 4.5 7.5 2 12 2s7 2.5 7 5.5c0 4-2.5 7.5-7 7.5z"/><path d="M12 7v8"/></svg><span>Species</span></a>
+          <a href="https://boardfootindex.com/calculators/" class="bfi-nav-btn active" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg><span>Calculators</span></a>
+          <a href="https://boardfootindex.com/resources/" class="bfi-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Resources</span></a>
+          <a class="bfi-nav-btn cta-alerts" href="https://boardfootindex.com/calculators/#price-alerts">Free Price Alerts</a>
+        </nav>
+      </div>
+    </div>
+  </header><main class="container calc-main"><p class="crumb"><a href="https://boardfootindex.com/">Home</a> › <a href="https://boardfootindex.com/calculators/">Calculators</a> › Cutlist Optimizer</p><h1>2D Sheet Cutlist Optimizer</h1><p class="intro">Plan rectangular cuts in inches. Enter fractions or decimals. Measurements round to the nearest 1/128 inch. Disable rotation to preserve grain direction.</p><form id="form"><section class="calc-panel"><h2>Stock sheets</h2><p>Choose the sheet you’re starting with, or enter its measured dimensions below.</p><div id="presets" class="preset-grid" role="group" aria-label="Stock sheet size"><button type="button" data-width="48" data-height="96" aria-pressed="false"><strong>Full</strong><small>48 × 96 in</small></button><button type="button" data-width="48" data-height="48" aria-pressed="false"><strong>Half</strong><small>48 × 48 in</small></button><button type="button" data-width="24" data-height="48" aria-pressed="false"><strong>Quarter</strong><small>24 × 48 in</small></button></div><div class="calc-fields"><div class="calc-field"><label for="width">Sheet width (in)</label><input id="width" value="46"></div><div class="calc-field"><label for="height">Sheet length (in)</label><input id="height" value="26"></div><div class="calc-field"><label for="stock">Stock quantity (blank = auto)</label><input id="stock" value="1"></div><div class="calc-field"><label for="trim">Trim per edge (in)</label><input id="trim" value="0"></div></div><small>Edge trim is the total material removed per side, including the trim cut.</small><h3>Saw kerf</h3><div class="preset-grid" id="kerf-presets" role="group" aria-label="Saw kerf"><button type="button" data-kerf="0" aria-pressed="false"><strong>Zero</strong><small>0 in</small></button><button type="button" data-kerf="3/32" aria-pressed="false"><strong>Thin</strong><small>3/32 in</small></button><button type="button" data-kerf="1/8" aria-pressed="false"><strong>Full</strong><small>1/8 in</small></button></div><div class="calc-field"><label for="kerf">Cut width (in)</label><input id="kerf" value="0"><small>Choose a preset or enter your blade’s measured cut width.</small></div></section><section class="calc-panel"><h2>Pieces to cut</h2><p>Enter the finished size and quantity of each piece you need from the stock sheets.</p><div id="parts"></div><div class="calc-actions"><button id="add" class="calc-btn secondary" type="button">Add another cut</button><button class="calc-btn">Optimize layout</button></div><p id="error" role="alert"></p></section></form><section class="calc-panel" id="results" hidden><h2>Optimized results</h2><p aria-live="polite" id="summary"></p><p class="links"><a href="https://boardfootindex.com/calculators/board-foot/">Board-Foot Takeoff Calculator</a> · <a href="https://boardfootindex.com/georgia/">Georgia Supplier Directory</a></p><div id="missing"></div><p>Suggested straight-cut layout. Coordinates are inches from the upper-left factory corner. Other layouts may use fewer sheets.</p><button id="print" class="calc-btn" type="button">Print cut plan</button><div id="layouts"></div></section></main><script>'use strict';
+// Integer ticks keep all placements on the same 1/128-inch grid.
+function ticks(input) {
+  const s = String(input).trim();
+  const f = s.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
+  const n = f ? Number(f[1] || 0) + Number(f[2])/Number(f[3]) : /^\d*\.?\d+$/.test(s) ? Number(s) : NaN;
+  if (!Number.isFinite(n) || n > 10000) throw Error('Enter inches from 0 to 10,000 as a decimal or fraction.');
+  return Math.round(n*128);
+}
+function pack(parts,W,H,trim,kerf,limit) {
+  const width=W-2*trim, height=H-2*trim;
+  if(width<=0 || height<=0) throw Error('Trim consumes the entire sheet.');
+  const sheets=[],left=[];
+  for(const p of [...parts].sort((a,b)=>b.w*b.h-a.w*a.h)){
+    const rotations=[[p.w,p.h]];
+    if(p.rotate && p.w!==p.h) rotations.push([p.h,p.w]);
+    let best;
+    function consider(sheet){
+      sheet.free.forEach((r,i)=>{
+        for(const [w,h] of rotations){
+          if(w>r.w || h>r.h) continue;
+          const score=r.w*r.h-w*h;
+          if(!best || score<best.score) best={sheet,r,i,w,h,score};
+        }
+      });
+    }
+    for(const sheet of sheets) consider(sheet);
+    if(!best && sheets.length<limit){
+      const sheet={free:[{x:trim,y:trim,w:width,h:height}],placed:[]};
+      consider(sheet);
+      if(best) sheets.push(sheet);
+    }
+    if(!best){left.push(p);continue;}
+    const {sheet,r,i,w,h}=best;
+    sheet.free.splice(i,1);
+    sheet.placed.push({...p,x:r.x,y:r.y,w,h});
+    // Split along a full straight cut first. Kerf consumes only the offcut.
+    const dw=r.w-w-kerf, dh=r.h-h-kerf;
+    const rightFull=dw*r.h >= dh*r.w;
+    if(dw>0) sheet.free.push({x:r.x+w+kerf,y:r.y,w:dw,h:rightFull?r.h:h});
+    if(dh>0) sheet.free.push({x:r.x,y:r.y+h+kerf,w:rightFull?w:r.w,h:dh});
+  }
+  return {sheets,left};
+}
+const byId=id=>document.getElementById(id);
+function pieceLetter(index){
+  let code='';
+  for(let n=index+1;n>0;n=Math.floor((n-1)/26)) code=String.fromCharCode(65+(n-1)%26)+code;
+  return code;
+}
+function pieceColor(index){return 'hsl('+((index*137.508+32)%360)+' 60% 76%)'}
+function row(label='',width='',height='',qty=1){
+  const group=document.createElement('fieldset');
+  group.innerHTML='<legend>Part</legend><label>Name<input class="name" maxlength="64"></label><label>Width (in)<input class="w" required></label><label>Length (in)<input class="h" required></label><label>Quantity<input class="q" type="number" min="1" max="500" required></label><label><input type="checkbox" class="rot" checked> Allow rotation</label><button class="calc-btn secondary" type="button">Remove</button>';
+  for(const [key,value] of Object.entries({name:label,w:width,h:height,q:qty})) group.querySelector('.'+key).value=value;
+  group.querySelector('button').onclick=()=>{group.remove();clearResults()};
+  byId('parts').append(group);
+}
+function clearResults(){byId('results').hidden=true;byId('error').textContent=''}
+function el(tag,txt,parent){const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
+function count(n){if(!Number.isInteger(n)||n<1||n>500)throw Error('Enter whole quantities from 1 to 500.');return n}
+function run(){
+  clearResults();
+  try{
+    const [W,H,trim,k]=['width','height','trim','kerf'].map(id=>ticks(byId(id).value));
+    const limit=byId('stock').value.trim()===''?Infinity:count(Number(byId('stock').value));
+    const parts=[];
+    const cutTypes=new Map();
+    for(const [i,g] of [...byId('parts').children].entries()){
+      const val=cls=>g.querySelector('.'+cls).value;
+      const w=ticks(val('w')),h=ticks(val('h')),q=count(Number(val('q')));
+      if(!w||!h)throw Error('Part dimensions must be at least 1/128 inch.');
+      if(q+parts.length>500)throw Error('Use up to 500 pieces per plan.');
+      const rotate=g.querySelector('.rot').checked;
+      const dimensions=rotate?[Math.min(w,h),Math.max(w,h)]:[w,h];
+      const key=JSON.stringify([rotate,...dimensions]);
+      if(!cutTypes.has(key)) cutTypes.set(key,cutTypes.size);
+      const type=cutTypes.get(key);
+      for(let j=0;j<q;j++)parts.push({letter:pieceLetter(type),color:pieceColor(type),id:i+1,name:val('name').trim()||'Part '+(i+1),w,h,rotate:g.querySelector('.rot').checked});
+    }
+    if(!parts.length)throw Error('Add at least one part.');
+    const {sheets,left}=pack(parts,W,H,trim,k,limit);
+    const fmt=n=>(n/16384).toLocaleString('en-US',{maximumFractionDigits:3});
+    const requested=parts.reduce((n,p)=>n+p.w*p.h,0),available=(limit===Infinity?sheets.length:limit)*(W-2*trim)*(H-2*trim);
+    byId('summary').textContent=(limit===Infinity?'Auto stock':'Fixed stock')+' · '+sheets.length+(sheets.length===1?' sheet':' sheets')+' used · '+(parts.length-left.length)+' of '+parts.length+' pieces placed. Requested: '+fmt(requested)+' sq in. Usable stock: '+fmt(available)+' sq in.';
+    const missing=byId('missing');missing.replaceChildren();
+    if(left.length){el('h3','Pieces unable to fit',missing);const counts=new Map();for(const p of left)counts.set(p.id,(counts.get(p.id)||0)+1);for(const [id,q] of counts){const p=left.find(v=>v.id===id);el('p',q+' × '+p.name+' ('+p.w/128+' × '+p.h/128+' in)',missing)}}
+    const layouts=byId('layouts');layouts.replaceChildren();
+    sheets.forEach((s,i)=>{
+      const card=el('section','',layouts);card.className='sheet';el('h3','Sheet '+(i+1)+' · '+W/128+' × '+H/128+' in',card);
+      const diagram=el('div','',card);diagram.className='diagram';diagram.style.aspectRatio=W+'/'+H;
+      for(const p of s.placed){
+        const box=el('span','',diagram);
+        box.style.backgroundColor=p.color;
+        box.title=p.letter+' · '+p.name+' · '+p.w/128+' × '+p.h/128+' in';
+        const badge=el('b',p.letter,box);
+        badge.className='piece-id';
+        Object.assign(box.style,{left:100*p.x/W+'%',top:100*p.y/H+'%',width:100*p.w/W+'%',height:100*p.h/H+'%'});
+      }
+      const list=el('ol','',card);
+      for(const p of s.placed){const item=el('li',p.name+' — '+p.w/128+' × '+p.h/128+' in at ('+p.x/128+', '+p.y/128+')',list);const key=el('b',p.letter,item);key.className='key';key.style.backgroundColor=p.color;item.prepend(key)}
+    });
+    byId('results').hidden=false;
+  }catch(e){byId('error').textContent=e.message}
+}
+const kerfInput=byId('kerf');
+const kerfButtons=document.querySelectorAll('#kerf-presets button');
+function markKerf(){
+  let value;
+  try { value=ticks(kerfInput.value); } catch { value=null; }
+  for(const button of kerfButtons) button.setAttribute('aria-pressed',String(value===ticks(button.dataset.kerf)));
+}
+for(const button of kerfButtons){
+  button.onclick=()=>{
+    kerfInput.value=button.dataset.kerf;
+    kerfInput.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+}
+kerfInput.addEventListener('input',markKerf);
+markKerf();
+const presets=document.querySelectorAll('#presets button');
+function markPreset(){
+  for(const button of presets){
+    const selected=Number(byId('width').value)===Number(button.dataset.width)
+      && Number(byId('height').value)===Number(button.dataset.height);
+    button.setAttribute('aria-pressed',String(selected));
+  }
+}
+for(const button of presets){
+  button.onclick=()=>{
+    byId('width').value=button.dataset.width;
+    byId('height').value=button.dataset.height;
+    markPreset();
+    clearResults();
+  };
+}
+byId('width').addEventListener('input',markPreset);
+byId('height').addEventListener('input',markPreset);
+markPreset();
+byId('add').onclick=()=>{row();clearResults()};
+byId('form').oninput=clearResults;
+byId('form').onsubmit=e=>{e.preventDefault();run()};
+byId('print').onclick=()=>window.print();
+row('Panel',23,26,2);row('Strip',37,1);run();
+</script></body></html>
