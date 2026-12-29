@@ -1406,9 +1406,10 @@
           <label for="sub-contact">Your Name &amp; Email or Phone (for verification)</label>
           <input type="text" id="sub-contact" class="calc-input" required placeholder="Name / email or phone" />
         </div>
+        <div id="submission-status" class="cutlist-status" role="status" aria-live="polite"></div>
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
           <button type="button" class="btn btn-outline" onclick="closeSubmissionModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Submission</button>
+          <button type="submit" id="submit-submission-btn" class="btn btn-primary">Save Submission</button>
         </div>
       </form>
     </div>
@@ -1490,10 +1491,22 @@
       document.getElementById("alerts-form").reset();
     }
 
+    let submissionInFlight = false;
+
     function openSubmissionModal(type) {
       trackMillClick("submission_modal_open", type, "Georgia");
       const modal = document.getElementById("submission-modal");
       document.getElementById("submission-type").value = type;
+      const statusEl = document.getElementById("submission-status");
+      if (statusEl) {
+        statusEl.className = "cutlist-status";
+        statusEl.textContent = "";
+      }
+      const submitBtn = document.getElementById("submit-submission-btn");
+      if (submitBtn && !submissionInFlight) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Save Submission";
+      }
       if (type === "price") {
         document.getElementById("modal-title").textContent = "Submit a Price Update";
         document.getElementById("label-company").textContent = "Sawmill / Lumber Yard Name";
@@ -1514,15 +1527,42 @@
 
     async function handleSubmission(event) {
       event.preventDefault();
+      if (submissionInFlight) return;
+
       const type = document.getElementById("submission-type").value;
       const company = document.getElementById("sub-company").value.trim();
       const city = document.getElementById("sub-city").value.trim();
       const details = document.getElementById("sub-details").value.trim();
       const contact = document.getElementById("sub-contact").value.trim();
+      const statusEl = document.getElementById("submission-status");
+      const submitBtn = document.getElementById("submit-submission-btn");
 
-      trackMillClick("submission_form_submit", company, city);
+      submissionInFlight = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving Submission...";
+      }
+      if (statusEl) {
+        statusEl.className = "cutlist-status";
+        statusEl.textContent = "";
+      }
 
-      if (!supabaseClient) { alert("Submission could not be saved. Please try again shortly."); return; }
+      trackMillClick("submission_form_attempt", company, city);
+
+      if (!supabaseClient) {
+        trackMillClick("submission_form_error", company, city);
+        if (statusEl) {
+          statusEl.className = "cutlist-status error";
+          statusEl.textContent = "Database connection unavailable right now. Your entered details have been preserved—please try again shortly.";
+        }
+        submissionInFlight = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Save Submission";
+        }
+        return;
+      }
+
       try {
         const { error } = await supabaseClient
           .from("cutlist_leads")
@@ -1534,11 +1574,35 @@
             waste_percent: 0,
             delivery_status: "submission_captured"
           });
-        if (error) { alert("Submission could not be saved. Please try again shortly."); return; }
-      } catch { alert("Submission could not be saved. Please try again shortly."); return; }
 
-      alert(`Submission recorded for ${company} (${city}).`);
-      closeSubmissionModal();
+        if (error) {
+          trackMillClick("submission_form_error", company, city);
+          if (statusEl) {
+            statusEl.className = "cutlist-status error";
+            statusEl.textContent = `Could not save submission: ${error.message || "Database error"}. Your entered details have been preserved—please try again.`;
+          }
+          return;
+        }
+
+        trackMillClick("submission_form_saved", company, city);
+        if (statusEl) {
+          statusEl.className = "cutlist-status success";
+          statusEl.textContent = `Submission saved for ${company} (${city}). Thank you—our team will verify and update the Georgia directory.`;
+        }
+        document.getElementById("submission-form").reset();
+      } catch (err) {
+        trackMillClick("submission_form_error", company, city);
+        if (statusEl) {
+          statusEl.className = "cutlist-status error";
+          statusEl.textContent = "Submission could not be saved due to a network error. Your entered details have been preserved—please try again.";
+        }
+      } finally {
+        submissionInFlight = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Save Submission";
+        }
+      }
     }
 
 

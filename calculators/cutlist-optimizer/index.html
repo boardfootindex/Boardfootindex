@@ -985,7 +985,16 @@ function row(label='',width='',height='',qty=1){
 function clearResults(){byId('results').hidden=true;byId('error').textContent=''}
 function el(tag,txt,parent){const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
 function count(n){if(!Number.isInteger(n)||n<1||n>500)throw Error('Enter whole quantities from 1 to 500.');return n}
-function run(){
+let lastTrackedPlanKey='';
+let cutlistPrintPending=false;
+function trackCutlistEvent(eventName,params){
+  try{
+    if(typeof window.gtag==='function'){
+      window.gtag('event',eventName,{calculator_page:'/calculators/cutlist-optimizer/',page_path:window.location.pathname,...params});
+    }
+  }catch{/* analytics must never interrupt layout or printing */}
+}
+function run(userTriggered=false){
   clearResults();
   try{
     const [W,H,trim,k]=['width','height','trim','kerf'].map(id=>ticks(byId(id).value));
@@ -1027,6 +1036,18 @@ function run(){
       for(const p of s.placed){const item=el('li',p.name+' — '+p.w/128+' × '+p.h/128+' in at ('+p.x/128+', '+p.y/128+')',list);const key=el('b',p.letter,item);key.className='key';key.style.backgroundColor=p.color;item.prepend(key)}
     });
     byId('results').hidden=false;
+    if(userTriggered){
+      const planKey=JSON.stringify([W,H,trim,k,limit===Infinity?'auto':limit,sheets.length,parts.length-left.length,parts.length,parts.map(p=>[p.w,p.h,p.rotate?1:0])]);
+      if(planKey!==lastTrackedPlanKey){
+        lastTrackedPlanKey=planKey;
+        trackCutlistEvent('cutlist_plan_generated',{
+          stock_mode:limit===Infinity?'auto':'fixed',
+          sheets_used:sheets.length,
+          pieces_placed:parts.length-left.length,
+          pieces_total:parts.length
+        });
+      }
+    }
   }catch(e){byId('error').textContent=e.message}
 }
 const kerfInput=byId('kerf');
@@ -1065,7 +1086,14 @@ byId('height').addEventListener('input',markPreset);
 markPreset();
 byId('add').onclick=()=>{row();clearResults()};
 byId('form').oninput=clearResults;
-byId('form').onsubmit=e=>{e.preventDefault();run()};
-byId('print').onclick=()=>window.print();
-row('Panel',23,26,2);row('Strip',37,1);run();
+byId('form').onsubmit=e=>{e.preventDefault();run(true)};
+window.addEventListener('afterprint',()=>{cutlistPrintPending=false});
+byId('print').onclick=()=>{
+  if(cutlistPrintPending) return;
+  cutlistPrintPending=true;
+  trackCutlistEvent('cutlist_print_requested',{sheets_used:byId('layouts').children.length});
+  setTimeout(()=>{cutlistPrintPending=false},1500);
+  window.print();
+};
+row('Panel',23,26,2);row('Strip',37,1);run(false);
 </script></body></html>

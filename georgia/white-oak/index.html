@@ -965,6 +965,28 @@
         padding: 10px 14px;
       }
     }
+  
+    .cutlist-status {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .cutlist-status.success {
+      display: block;
+      background: #E8F3EC;
+      border: 1px solid #B7DEC5;
+      color: #1A5C38;
+    }
+    .cutlist-status.error {
+      display: block;
+      background: #FDECEC;
+      border: 1px solid #F5B5B5;
+      color: #9B1C1C;
+    }
   </style>
   <link rel="stylesheet" href="/assets/bfi-design-system.css" />
 </head>
@@ -1508,9 +1530,10 @@
           <label for="sub-contact">Your Name &amp; Email or Phone</label>
           <input type="text" id="sub-contact" class="calc-input" required placeholder="Name / email or phone" />
         </div>
+        <div id="submission-status" class="cutlist-status" role="status" aria-live="polite"></div>
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
           <button type="button" class="btn btn-outline" onclick="closeSubmissionModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Submission</button>
+          <button type="submit" id="submit-submission-btn" class="btn btn-primary">Save Submission</button>
         </div>
       </form>
     </div>
@@ -1777,7 +1800,32 @@
       document.getElementById("alerts-form").reset();
     }
 
+    let submissionInFlight = false;
+
+    function trackSubmissionEvent(eventName, company, city) {
+      if (typeof trackMillClick === "function") {
+        trackMillClick(eventName, company, city);
+      } else if (typeof gtag === "function") {
+        gtag("event", eventName, {
+          mill_name: company,
+          area: city,
+          page_path: window.location.pathname
+        });
+      }
+    }
+
     function openSubmissionModal() {
+      trackSubmissionEvent("submission_modal_open", "price", "Georgia");
+      const statusEl = document.getElementById("submission-status");
+      if (statusEl) {
+        statusEl.className = "cutlist-status";
+        statusEl.textContent = "";
+      }
+      const submitBtn = document.getElementById("submit-submission-btn");
+      if (submitBtn && !submissionInFlight) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Save Submission";
+      }
       document.getElementById("submission-modal").classList.add("open");
     }
 
@@ -1785,15 +1833,45 @@
       document.getElementById("submission-modal").classList.remove("open");
     }
 
-    function handleSubmission(event) {
+    async function handleSubmission(event) {
       event.preventDefault();
+      if (submissionInFlight) return;
+
       const company = document.getElementById("sub-company").value.trim();
       const city = document.getElementById("sub-city").value.trim();
       const details = document.getElementById("sub-details").value.trim();
       const contact = document.getElementById("sub-contact").value.trim();
+      const statusEl = document.getElementById("submission-status");
+      const submitBtn = document.getElementById("submit-submission-btn");
 
-      if (supabaseClient) {
-        supabaseClient
+      submissionInFlight = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving Submission...";
+      }
+      if (statusEl) {
+        statusEl.className = "cutlist-status";
+        statusEl.textContent = "";
+      }
+
+      trackSubmissionEvent("submission_form_attempt", company, city);
+
+      if (!supabaseClient) {
+        trackSubmissionEvent("submission_form_error", company, city);
+        if (statusEl) {
+          statusEl.className = "cutlist-status error";
+          statusEl.textContent = "Database connection unavailable right now. Your entered details have been preserved—please try again shortly.";
+        }
+        submissionInFlight = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Save Submission";
+        }
+        return;
+      }
+
+      try {
+        const { error } = await supabaseClient
           .from("cutlist_leads")
           .insert({
             email: contact.includes("@") ? contact : "Brian@BoardfootIndex.com",
@@ -1802,12 +1880,36 @@
             takeoff_summary: `[WHITE OAK PRICE UPDATE] ${company} (${city}) | Contact: ${contact} | ${details}`,
             waste_percent: 0,
             delivery_status: "submission_captured"
-          })
-          .then(() => {});
-      }
+          });
 
-      alert(`Submission recorded for ${company} (${city}).`);
-      closeSubmissionModal();
+        if (error) {
+          trackSubmissionEvent("submission_form_error", company, city);
+          if (statusEl) {
+            statusEl.className = "cutlist-status error";
+            statusEl.textContent = `Could not save submission: ${error.message || "Database error"}. Your entered details have been preserved—please try again.`;
+          }
+          return;
+        }
+
+        trackSubmissionEvent("submission_form_saved", company, city);
+        if (statusEl) {
+          statusEl.className = "cutlist-status success";
+          statusEl.textContent = `Submission saved for ${company} (${city}). Thank you—our team will verify and update the Georgia directory.`;
+        }
+        document.getElementById("submission-form").reset();
+      } catch (err) {
+        trackSubmissionEvent("submission_form_error", company, city);
+        if (statusEl) {
+          statusEl.className = "cutlist-status error";
+          statusEl.textContent = "Submission could not be saved due to a network error. Your entered details have been preserved—please try again.";
+        }
+      } finally {
+        submissionInFlight = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Save Submission";
+        }
+      }
     }
 
     updateWoCalc();
