@@ -326,3 +326,6 @@ Added Hawkinsville directory card, ItemList entry 25 and five species links via 
 
 ## 2026-12-29 — Hamsley published sheet
 Display March 2026 supplier PDF rates in the directory and five matching species tables from one record. Keep generic maple and poplar unclassified. No benchmark, updater, estimator, or database changes.
+
+## 2026-12-29 — Social link previews
+Set a shared 1200 × 630 PNG and Open Graph / Twitter Card metadata for all 24 sitemap pages. Original logo centered inside the square crop. Existing page titles, canonical URLs, layouts, pricing, tracking and calculator logic unchanged.
