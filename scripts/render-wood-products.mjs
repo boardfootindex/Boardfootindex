@@ -32,8 +32,32 @@ function update(p,blocks){
  save(p,text);
 }
 const hamsley=records['mill-hamsley-hardwood-hawkinsville'];
-update('georgia/index.html',{hamsley:hamsley.directory});
-for(const slug of hamsley.species) update('georgia/'+slug+'/index.html',{hamsley:hamsley.speciesRow});
+function renderHamsley(h){
+ if(h.publish_allowed!==true) throw Error('Hamsley pricing needs publication approval');
+ const sizes=['4/4','5/4','6/4','8/4'];
+ const price=v=>Array.isArray(v)?v.map(price).join('–'):'$'+v.toFixed(2);
+ const cell=v=>'<td class="price-cell num">'+(v==null?'—':'<span class="price-live">'+price(v)+'</span>')+'</td>';
+ const table=(label,headers,body)=>'<div class="wood-table-wrap"><table class="wood-table" aria-label="'+label+'"><thead><tr>'+headers.map((t,i)=>'<th scope="col"'+(i&&t.includes('$')?' class="num"':'')+'>'+t+'</th>').join('')+'</tr></thead><tbody>\n'+body.join('\n')+'\n</tbody></table></div>';
+ const boards=Object.entries(h.boards).map(([name,rates])=>'<tr><td><strong>'+name+'</strong></td>'+rates.map(cell).join('')+'</tr>');
+ const other=h.special.map(([name,cut,v])=>'<tr><td><strong>'+name+'</strong></td><td>'+cut+'</td>'+cell(v)+'</tr>');
+ const prices=[
+ '<p><strong>Kiln-dried lumber · S2S</strong> (surfaced on two sides). March 2026 prices per board foot. A dash means no listed price.</p>',
+ table('Hamsley Hardwood lumber',['Species',...sizes.map(t=>t+' ($/BF)')],boards),
+ '<p><strong>Specialty cuts, slabs &amp; mantels</strong></p>',
+ table('Hamsley Hardwood specialty pricing',['Species','Cut / Milling','$/BF'],other),
+ '<p>Stock 9 inches or wider may add $1.00–$1.50/BF. Call for custom sawing, planing, jointing and slab flattening.</p>'
+ ].join('\n');
+ const rows={};
+ for(const slug of h.species){
+  const name=slug==='black-walnut'?'Walnut':slug.replaceAll('-',' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
+  const offers=h.boards[name].flatMap((v,i)=>v==null?[]:[[sizes[i],price(v)]]);
+  rows[slug]='<tr><td><a href="/georgia/#mill-hamsley-hardwood-hawkinsville">'+h.profile.name+'</a></td><td>'+h.profile.address.addressLocality+', GA</td><td>'+offers.map(x=>x[0]).join(' / ')+'</td><td>Kiln-dried · S2S (March 2026)</td><td class="price-cell"><span class="price-live">'+offers.map(x=>x[1]).join(' / ')+'</span></td></tr>';
+ }
+ return {directory:h.directory.replace('<!-- prices -->',prices),rows};
+}
+const renderedHamsley=renderHamsley(hamsley);
+update('georgia/index.html',{hamsley:renderedHamsley.directory});
+for(const slug of hamsley.species) update('georgia/'+slug+'/index.html',{hamsley:renderedHamsley.rows[slug]});
 const ids={southern:'mill-southern-oaks-lumber',wood:'mill-the-wood-yard-concord',peach:'mill-peach-state-lumber-kennesaw',jasper:'mill-jasper-county-lumber'};
 const insertFooter=(s,link)=>s.replace(/(<div class="mill-card-footer">[\s\S]*?)(<\/div>)/,(_,a,b)=>a+'\n<span>'+link+'</span>\n'+b);
 const link=(href,label)=>'<a href="'+href+'">'+label+'</a>';
