@@ -897,13 +897,14 @@ function ticks(input) {
   if (!Number.isFinite(n) || n > 10000) throw Error('Enter inches from 0 to 10,000 as a decimal or fraction.');
   return Math.round(n*128);
 }
-function pack(parts,W,H,trim,kerf,limit) {
+function packOrdered(parts,W,H,trim,kerf,limit,turnedFirst) {
   const width=W-2*trim, height=H-2*trim;
   if(width<=0 || height<=0) throw Error('Trim consumes the entire sheet.');
   const sheets=[],left=[];
-  for(const p of [...parts].sort((a,b)=>b.w*b.h-a.w*a.h)){
+  for(const p of parts){
     const rotations=[[p.w,p.h]];
     if(p.rotate && p.w!==p.h) rotations.push([p.h,p.w]);
+    if(turnedFirst) rotations.reverse();
     let best;
     function consider(sheet){
       sheet.free.forEach((r,i)=>{
@@ -931,6 +932,22 @@ function pack(parts,W,H,trim,kerf,limit) {
     if(dh>0) sheet.free.push({x:r.x,y:r.y+h+kerf,w:rightFull?w:r.w,h:dh});
   }
   return {sheets,left};
+}
+
+function pack(parts,W,H,trim,kerf,limit) {
+  const byArea=(a,b)=>b.w*b.h-a.w*a.h;
+  const byLength=(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||byArea(a,b);
+  let best;
+  for(const compare of [byArea,byLength]){
+    const ordered=[...parts].sort(compare);
+    for(const turnedFirst of [false,true]){
+      const plan=packOrdered(ordered,W,H,trim,kerf,limit,turnedFirst);
+      if(!best || plan.left.length<best.left.length ||
+         (plan.left.length===best.left.length && plan.sheets.length<best.sheets.length)) best=plan;
+      if(!best.left.length && best.sheets.length===1) return best;
+    }
+  }
+  return best;
 }
 const byId=id=>document.getElementById(id);
 function pieceLetter(index){
