@@ -508,5 +508,27 @@
         }
       ]
     }
+  },
+  "/calculators/cutlist-optimizer/": {
+    "title": "2D Sheet Cutlist Optimizer | BoardfootIndex",
+    "description": "Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts.",
+    "related": {
+      "heading": "Compare sheet goods prices",
+      "copy": "Check Georgia plywood, OSB and panel prices before buying sheets for your cut plan.",
+      "links": [
+        {
+          "href": "/products/plywood/",
+          "label": "Georgia plywood and OSB prices"
+        },
+        {
+          "href": "/calculators/project-estimator/",
+          "label": "Project material estimator"
+        },
+        {
+          "href": "/georgia/",
+          "label": "Georgia sawmills and suppliers"
+        }
+      ]
+    }
   }
 }
