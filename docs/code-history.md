@@ -319,3 +319,7 @@
 
 ## Phase 1 sheet cutlist optimizer
 Added the approved client-side sheet planner, Calculator Center entry and sitemap URL. The release includes stock and kerf presets, fixed and automatic sheet counts, and printable cut layouts keyed by matching dimensions.
+
+
+## 2026-12-29 — Hamsley Hardwood
+Added Hawkinsville directory card, ItemList entry 25 and five species links via Georgia records. Source https://hamsleyhardwood.com/visit-us and March 2026 supplier sheet. No numeric price republication, benchmark, database, priceRef, calculator or updater changes.
