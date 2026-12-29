@@ -31,6 +31,9 @@ function update(p,blocks){
  }
  save(p,text);
 }
+const hamsley=records['mill-hamsley-hardwood-hawkinsville'];
+update('georgia/index.html',{hamsley:hamsley.directory});
+for(const slug of hamsley.species) update('georgia/'+slug+'/index.html',{hamsley:hamsley.speciesRow});
 const ids={southern:'mill-southern-oaks-lumber',wood:'mill-the-wood-yard-concord',peach:'mill-peach-state-lumber-kennesaw',jasper:'mill-jasper-county-lumber'};
 const insertFooter=(s,link)=>s.replace(/(<div class="mill-card-footer">[\s\S]*?)(<\/div>)/,(_,a,b)=>a+'\n<span>'+link+'</span>\n'+b);
 const link=(href,label)=>'<a href="'+href+'">'+label+'</a>';
