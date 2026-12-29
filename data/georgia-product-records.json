@@ -30,8 +30,7 @@
       ]
     },
     "mill-hamsley-hardwood-hawkinsville": {
-      "directory": "<article class=\"mill-card bfi-sup-3a\" id=\"mill-hamsley-hardwood-hawkinsville\" data-region=\"Middle Georgia\" data-county=\"Houston County\" data-species=\"Black Walnut,White Oak,Red Oak,Cherry,Hickory,Ash,Pecan,Poplar\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\">Hamsley Hardwood</h3>\n                <span class=\"badge badge-region\">Middle Georgia</span>\n                <span class=\"badge badge-region\">Houston County</span>\n                <span class=\"badge badge-quote\">Call to Confirm Stock &amp; Quote</span>\n              </div>\n            </div>\n            <div class=\"mill-services\">\n              <span class=\"service-tag\">Kiln-dried hardwoods &amp; slabs</span>\n              <span class=\"service-tag\">Custom sawing, planing &amp; jointing</span>\n            </div>\n          </div>\n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=710+Grovania+Road+Hawkinsville+GA+31036\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'Hamsley Hardwood', 'Houston County')\" aria-label=\"Directions to Hamsley Hardwood, 710 Grovania Road, Hawkinsville, GA 31036\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>710 Grovania Road, Hawkinsville, GA 31036 ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"tel:+14788673775\" onclick=\"trackMillClick('mill_phone_click', 'Hamsley Hardwood', 'Houston County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>(478) 867-3775</span></a>\n            <a class=\"bfi-contact-pill\" href=\"mailto:rhamsley@hamsleyhardwood.com\" onclick=\"trackMillClick('mill_email_click', 'Hamsley Hardwood', 'Houston County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg><span>rhamsley@hamsleyhardwood.com</span></a>\n            <a class=\"bfi-contact-pill\" href=\"https://hamsleyhardwood.com/\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'Hamsley Hardwood', 'Houston County')\"><span>Website ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"https://static1.squarespace.com/static/64efa80cc377125164562c7c/t/69b9ea7f2dcafe16f6b87a8a/1773791871808/hamsley_hardwood_price_list.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'Hamsley Hardwood', 'Houston County')\"><span>Price sheet · March 2026 ↗</span></a>\n          </div>\n          <p><strong>Hardwoods:</strong> Black walnut, white oak, red oak, cherry, hickory, ash, pecan and poplar. Ask about 4/4 and 8/4 boards surfaced on two sides (S2S).</p>\n          <div class=\"mill-card-footer\">\n            <span><strong>Pickup:</strong> Saturday 9 am–noon. Other days by appointment. Call ahead to confirm stock, grade and current price per board foot. No minimum order.</span>\n          </div>\n        </article>",
-      "speciesRow": "<tr>\n                <td><a href=\"/georgia/#mill-hamsley-hardwood-hawkinsville\">Hamsley Hardwood</a></td>\n                <td>Hawkinsville, GA</td>\n                <td>4/4 &amp; 8/4</td>\n                <td>Kiln-dried · S2S</td>\n                <td><a href=\"/georgia/#mill-hamsley-hardwood-hawkinsville\">March 2026 price sheet · Call for current quote</a></td>\n              </tr>",
+      "directory": "<article class=\"mill-card bfi-sup-3a\" id=\"mill-hamsley-hardwood-hawkinsville\" data-region=\"Middle Georgia\" data-county=\"Houston County\" data-species=\"Black Walnut,White Oak,Red Oak,Cherry,Hickory,Ash,Pecan,Poplar,Maple,Cedar,Persimmon,Sweetgum,Magnolia\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\">Hamsley Hardwood</h3>\n                <span class=\"badge badge-region\">Middle Georgia</span>\n                <span class=\"badge badge-region\">Houston County</span>\n                <span class=\"badge badge-verified\">Published price sheet · March 2026</span>\n              </div>\n            </div>\n            <div class=\"mill-services\">\n              <span class=\"service-tag\">Kiln-dried hardwoods &amp; slabs</span>\n              <span class=\"service-tag\">Custom sawing, planing &amp; jointing</span>\n            </div>\n          </div>\n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=710+Grovania+Road+Hawkinsville+GA+31036\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'Hamsley Hardwood', 'Houston County')\" aria-label=\"Directions to Hamsley Hardwood, 710 Grovania Road, Hawkinsville, GA 31036\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>710 Grovania Road, Hawkinsville, GA 31036 ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"tel:+14788673775\" onclick=\"trackMillClick('mill_phone_click', 'Hamsley Hardwood', 'Houston County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>(478) 867-3775</span></a>\n            <a class=\"bfi-contact-pill\" href=\"mailto:rhamsley@hamsleyhardwood.com\" onclick=\"trackMillClick('mill_email_click', 'Hamsley Hardwood', 'Houston County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg><span>rhamsley@hamsleyhardwood.com</span></a>\n            <a class=\"bfi-contact-pill\" href=\"https://hamsleyhardwood.com/\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'Hamsley Hardwood', 'Houston County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg><span>Website ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"https://static1.squarespace.com/static/64efa80cc377125164562c7c/t/69b9ea7f2dcafe16f6b87a8a/1773791871808/hamsley_hardwood_price_list.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'Hamsley Hardwood', 'Houston County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg><span>Price sheet · March 2026 ↗</span></a>\n          </div>\n          <!-- prices -->\n          <div class=\"mill-card-footer\">\n            <span><strong>Pickup:</strong> Saturday 9 am–noon. Other days by appointment. Call ahead to confirm stock, grade and current price per board foot. No minimum order.</span>\n          </div>\n        </article>",
       "species": [
         "black-walnut",
         "white-oak",
@@ -56,8 +55,136 @@
       },
       "source": "https://hamsleyhardwood.com/visit-us",
       "priceSheet": "https://static1.squarespace.com/static/64efa80cc377125164562c7c/t/69b9ea7f2dcafe16f6b87a8a/1773791871808/hamsley_hardwood_price_list.pdf",
-      "publish_allowed": false,
-      "last_verified": "2026-12-29"
+      "publish_allowed": true,
+      "last_verified": "2026-12-29",
+      "pricing_basis": "Public March 2026 PDF, not a live quote or supplier endorsement",
+      "boards": {
+        "Ash": [
+          8,
+          null,
+          null,
+          11
+        ],
+        "Cedar": [
+          7.5,
+          null,
+          null,
+          9
+        ],
+        "Cherry": [
+          8.5,
+          null,
+          null,
+          11
+        ],
+        "Hickory": [
+          8,
+          null,
+          null,
+          10.5
+        ],
+        "Maple": [
+          9,
+          null,
+          10,
+          12
+        ],
+        "Pecan": [
+          8,
+          null,
+          null,
+          10
+        ],
+        "Poplar": [
+          5.5,
+          null,
+          6.5,
+          7
+        ],
+        "Red Oak": [
+          6.5,
+          6.5,
+          null,
+          8.5
+        ],
+        "Walnut": [
+          16,
+          17,
+          null,
+          20
+        ],
+        "White Oak": [
+          11,
+          12,
+          null,
+          14
+        ]
+      },
+      "special": [
+        [
+          "Cedar",
+          "4/4 rough, air-dried",
+          5
+        ],
+        [
+          "Red Oak",
+          "4/4 quartersawn S2S",
+          8.5
+        ],
+        [
+          "White Oak",
+          "4/4 quartersawn S2S",
+          15
+        ],
+        [
+          "White Oak",
+          "5/4 quartersawn S2S",
+          16
+        ],
+        [
+          "Persimmon",
+          "All cuts",
+          [
+            13,
+            15
+          ]
+        ],
+        [
+          "Sweetgum",
+          "6/4 S2S",
+          8
+        ],
+        [
+          "Magnolia slab",
+          "6/4 S2S",
+          9
+        ],
+        [
+          "Magnolia slab",
+          "8/4 S2S",
+          11
+        ],
+        [
+          "Red Oak",
+          "Mantel",
+          14
+        ],
+        [
+          "Pine",
+          "Mantel",
+          6
+        ],
+        [
+          "Poplar",
+          "Mantel",
+          8
+        ],
+        [
+          "Walnut",
+          "Mantel",
+          28
+        ]
+      ]
     }
   },
   "estimatorCatalog": {
