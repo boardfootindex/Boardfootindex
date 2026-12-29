@@ -12,16 +12,16 @@ const doc = route => fs.readFileSync(path.join(root,route.slice(1),'index.html')
 const decode = s => s.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>');
 const schema = html => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>{const p=JSON.parse(m[1]);return p['@graph']||[p]});
 
-test('SEO manifest exactly covers all 23 canonical sitemap URLs', () => {
+test('SEO manifest exactly covers all 24 canonical sitemap URLs', () => {
   const urls = [...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(urls.length,23);
+  assert.equal(urls.length,24);
   assert.deepEqual(new Set(urls),new Set(Object.keys(routes).map(r=>origin+r)));
 });
 
 test('unique, synchronized HTML title, snippet, social metadata and self canonical', () => {
   const values = Object.values(routes);
-  assert.equal(new Set(values.map(v=>v.title)).size,23);
-  assert.equal(new Set(values.map(v=>v.description)).size,23);
+  assert.equal(new Set(values.map(v=>v.title)).size,24);
+  assert.equal(new Set(values.map(v=>v.description)).size,24);
   for(const [route,seo] of Object.entries(routes)){
     const html=doc(route);
     const title=[...html.matchAll(/<title>([^<]*)<\/title>/g)];
