@@ -1216,7 +1216,7 @@
           <h2>Georgia Yards — Verified Price Sheets &amp; Regional Mills</h2>
           <p>Verified public price sheets are listed first; regional yards below do not publish public price sheets — call ahead to confirm live White Oak stock, grade, moisture/milling state, and quote.</p>
         </div>
-        <button type="button" class="btn btn-outline" onclick="openSubmissionModal()">Submit a White Oak Price Update</button>
+        <button type="button" class="btn btn-outline" onclick="openSubmissionModal('price_update')">Submit a White Oak Price Update</button>
       </div>
 
       <div class="yards-grid">
@@ -1394,8 +1394,8 @@
           </ul>
         </div>
         <div class="bfi-supplier-acq-actions">
-          <a href="/georgia/#supplier-participation" class="btn btn-primary">List Your Business &mdash; Free</a>
-          <button type="button" class="btn btn-outline" onclick="openSubmissionModal()">Submit Updated Prices</button>
+          <button type="button" class="btn btn-primary" onclick="openSubmissionModal('new_supplier')">List Your Business &mdash; Free</button>
+          <button type="button" class="btn btn-outline" onclick="openSubmissionModal('price_update')">Submit Updated Prices</button>
         </div>
       </div>
     </section>
@@ -1444,8 +1444,8 @@
         <div>
           <h4>For Suppliers</h4>
           <ul class="bfi-footer-links">
-            <li><button type="button" onclick="openSubmissionModal()">List Your Business &mdash; Free</button></li>
-            <li><button type="button" onclick="openSubmissionModal()">Submit Updated Prices</button></li>
+            <li><button type="button" onclick="openSubmissionModal('new_supplier')">List Your Business &mdash; Free</button></li>
+            <li><button type="button" onclick="openSubmissionModal('price_update')">Submit Updated Prices</button></li>
             <li><a href="mailto:Brian@BoardfootIndex.com">Brian@BoardfootIndex.com</a></li>
           </ul>
         </div>
@@ -1514,8 +1514,9 @@
         <button type="button" class="modal-close" onclick="closeSubmissionModal()" aria-label="Close">×</button>
       </div>
       <form id="submission-form" onsubmit="handleSubmission(event)">
+        <input type="hidden" id="submission-type" value="price_update" />
         <div class="form-field">
-          <label for="sub-company">Sawmill / Lumber Yard Name</label>
+          <label for="sub-company" id="label-company">Sawmill / Lumber Yard Name</label>
           <input type="text" id="sub-company" class="calc-input" required placeholder="e.g., The Wood Yard" />
         </div>
         <div class="form-field">
@@ -1523,7 +1524,7 @@
           <input type="text" id="sub-city" class="calc-input" required placeholder="e.g., Concord, GA" />
         </div>
         <div class="form-field">
-          <label for="sub-details">Thickness, Surfacing/Grade &amp; Price ($/BF)</label>
+          <label for="sub-details" id="label-details">Thickness, Surfacing/Grade &amp; Price ($/BF)</label>
           <textarea id="sub-details" required placeholder="e.g., 4/4 Kiln-Dried White Oak - $9.00/BF; 8/4 - $14.00/BF"></textarea>
         </div>
         <div class="form-field">
@@ -1801,21 +1802,32 @@
     }
 
     let submissionInFlight = false;
+    const PAGE_SPECIES_LABEL = 'White Oak';
+    const PAGE_SPECIES_TAG = 'WHITE OAK';
+    const PRICE_MODAL_TITLE = 'Submit a White Oak Price Update';
+    const PRICE_DETAILS_PLACEHOLDER = 'e.g., 4/4 Kiln-Dried White Oak - $9.00/BF; 8/4 - $14.00/BF';
 
-    function trackSubmissionEvent(eventName, company, city) {
-      if (typeof trackMillClick === "function") {
-        trackMillClick(eventName, company, city);
-      } else if (typeof gtag === "function") {
+    function normalizeSubmissionType(type) {
+      return (type === "mill" || type === "new_supplier") ? "new_supplier" : "price_update";
+    }
+
+    function trackSubmissionEvent(eventName, submissionType) {
+      if (typeof gtag === "function") {
         gtag("event", eventName, {
-          mill_name: company,
-          area: city,
+          submission_type: normalizeSubmissionType(submissionType),
+          species: PAGE_SPECIES_LABEL,
+          area: "Georgia",
           page_path: window.location.pathname
         });
       }
     }
 
-    function openSubmissionModal() {
-      trackSubmissionEvent("submission_modal_open", "price", "Georgia");
+    function openSubmissionModal(type = "price_update") {
+      const submissionType = normalizeSubmissionType(type);
+      trackSubmissionEvent("submission_modal_open", submissionType);
+      const modal = document.getElementById("submission-modal");
+      const typeInput = document.getElementById("submission-type");
+      if (typeInput) typeInput.value = submissionType;
       const statusEl = document.getElementById("submission-status");
       if (statusEl) {
         statusEl.className = "cutlist-status";
@@ -1826,7 +1838,22 @@
         submitBtn.disabled = false;
         submitBtn.textContent = "Save Submission";
       }
-      document.getElementById("submission-modal").classList.add("open");
+      const titleEl = document.getElementById("sub-modal-title");
+      const companyLabelEl = document.getElementById("label-company");
+      const detailsLabelEl = document.getElementById("label-details");
+      const detailsInputEl = document.getElementById("sub-details");
+      if (submissionType === "new_supplier") {
+        if (titleEl) titleEl.textContent = "Submit a Mill Listing";
+        if (companyLabelEl) companyLabelEl.textContent = "New Sawmill / Yard Business Name";
+        if (detailsLabelEl) detailsLabelEl.textContent = "Street Address, Phone, Website & Stocked Woods";
+        if (detailsInputEl) detailsInputEl.placeholder = "Street address, phone number, services (kiln drying, S2S, slabs), and primary species stocked.";
+      } else {
+        if (titleEl) titleEl.textContent = PRICE_MODAL_TITLE;
+        if (companyLabelEl) companyLabelEl.textContent = "Sawmill / Lumber Yard Name";
+        if (detailsLabelEl) detailsLabelEl.textContent = "Thickness, Surfacing/Grade & Price ($/BF)";
+        if (detailsInputEl) detailsInputEl.placeholder = PRICE_DETAILS_PLACEHOLDER;
+      }
+      modal.classList.add("open");
     }
 
     function closeSubmissionModal() {
@@ -1837,6 +1864,8 @@
       event.preventDefault();
       if (submissionInFlight) return;
 
+      const typeInput = document.getElementById("submission-type");
+      const submissionType = normalizeSubmissionType(typeInput ? typeInput.value : "price_update");
       const company = document.getElementById("sub-company").value.trim();
       const city = document.getElementById("sub-city").value.trim();
       const details = document.getElementById("sub-details").value.trim();
@@ -1854,10 +1883,10 @@
         statusEl.textContent = "";
       }
 
-      trackSubmissionEvent("submission_form_attempt", company, city);
+      trackSubmissionEvent("submission_form_attempt", submissionType);
 
       if (!supabaseClient) {
-        trackSubmissionEvent("submission_form_error", company, city);
+        trackSubmissionEvent("submission_form_error", submissionType);
         if (statusEl) {
           statusEl.className = "cutlist-status error";
           statusEl.textContent = "Database connection unavailable right now. Your entered details have been preserved—please try again shortly.";
@@ -1870,6 +1899,10 @@
         return;
       }
 
+      const summaryPrefix = submissionType === "new_supplier"
+        ? `[NEW SUPPLIER SUBMISSION | ${PAGE_SPECIES_LABEL}]`
+        : `[${PAGE_SPECIES_TAG} PRICE UPDATE]`;
+
       try {
         const { error } = await supabaseClient
           .from("cutlist_leads")
@@ -1877,13 +1910,13 @@
             email: contact.includes("@") ? contact : "Brian@BoardfootIndex.com",
             region: "Georgia",
             source_page: "/georgia/white-oak/",
-            takeoff_summary: `[WHITE OAK PRICE UPDATE] ${company} (${city}) | Contact: ${contact} | ${details}`,
+            takeoff_summary: `${summaryPrefix} ${company} (${city}) | Contact: ${contact} | ${details}`,
             waste_percent: 0,
             delivery_status: "submission_captured"
           });
 
         if (error) {
-          trackSubmissionEvent("submission_form_error", company, city);
+          trackSubmissionEvent("submission_form_error", submissionType);
           if (statusEl) {
             statusEl.className = "cutlist-status error";
             statusEl.textContent = `Could not save submission: ${error.message || "Database error"}. Your entered details have been preserved—please try again.`;
@@ -1891,14 +1924,15 @@
           return;
         }
 
-        trackSubmissionEvent("submission_form_saved", company, city);
+        trackSubmissionEvent("submission_form_saved", submissionType);
         if (statusEl) {
           statusEl.className = "cutlist-status success";
           statusEl.textContent = `Submission saved for ${company} (${city}). Thank you—our team will verify and update the Georgia directory.`;
         }
         document.getElementById("submission-form").reset();
+        if (typeInput) typeInput.value = submissionType;
       } catch (err) {
-        trackSubmissionEvent("submission_form_error", company, city);
+        trackSubmissionEvent("submission_form_error", submissionType);
         if (statusEl) {
           statusEl.className = "cutlist-status error";
           statusEl.textContent = "Submission could not be saved due to a network error. Your entered details have been preserved—please try again.";

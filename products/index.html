@@ -1493,10 +1493,25 @@
 
     let submissionInFlight = false;
 
+    function normalizeSubmissionType(type) {
+      return (type === "mill" || type === "new_supplier") ? "new_supplier" : "price_update";
+    }
+
+    function trackSubmissionEvent(eventName, submissionType) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, {
+          submission_type: normalizeSubmissionType(submissionType),
+          area: "Georgia",
+          page_path: window.location.pathname
+        });
+      }
+    }
+
     function openSubmissionModal(type) {
-      trackMillClick("submission_modal_open", type, "Georgia");
+      const submissionType = normalizeSubmissionType(type);
+      trackSubmissionEvent("submission_modal_open", submissionType);
       const modal = document.getElementById("submission-modal");
-      document.getElementById("submission-type").value = type;
+      document.getElementById("submission-type").value = submissionType;
       const statusEl = document.getElementById("submission-status");
       if (statusEl) {
         statusEl.className = "cutlist-status";
@@ -1507,7 +1522,7 @@
         submitBtn.disabled = false;
         submitBtn.textContent = "Save Submission";
       }
-      if (type === "price") {
+      if (submissionType === "price_update") {
         document.getElementById("modal-title").textContent = "Submit a Price Update";
         document.getElementById("label-company").textContent = "Sawmill / Lumber Yard Name";
         document.getElementById("label-details").textContent = "Species, Thickness, Grade & Price ($/BF)";
@@ -1529,7 +1544,8 @@
       event.preventDefault();
       if (submissionInFlight) return;
 
-      const type = document.getElementById("submission-type").value;
+      const typeInput = document.getElementById("submission-type");
+      const submissionType = normalizeSubmissionType(typeInput ? typeInput.value : "price_update");
       const company = document.getElementById("sub-company").value.trim();
       const city = document.getElementById("sub-city").value.trim();
       const details = document.getElementById("sub-details").value.trim();
@@ -1547,10 +1563,10 @@
         statusEl.textContent = "";
       }
 
-      trackMillClick("submission_form_attempt", company, city);
+      trackSubmissionEvent("submission_form_attempt", submissionType);
 
       if (!supabaseClient) {
-        trackMillClick("submission_form_error", company, city);
+        trackSubmissionEvent("submission_form_error", submissionType);
         if (statusEl) {
           statusEl.className = "cutlist-status error";
           statusEl.textContent = "Database connection unavailable right now. Your entered details have been preserved—please try again shortly.";
@@ -1563,6 +1579,8 @@
         return;
       }
 
+      const summaryTag = submissionType === "new_supplier" ? "NEW SUPPLIER" : "PRICE UPDATE";
+
       try {
         const { error } = await supabaseClient
           .from("cutlist_leads")
@@ -1570,13 +1588,13 @@
             email: contact.includes("@") ? contact : "Brian@BoardfootIndex.com",
             region: "Georgia",
             source_page: window.location.pathname,
-            takeoff_summary: `[${type.toUpperCase()} SUBMISSION] ${company} (${city}) | Contact: ${contact} | ${details}`,
+            takeoff_summary: `[${summaryTag} SUBMISSION] ${company} (${city}) | Contact: ${contact} | ${details}`,
             waste_percent: 0,
             delivery_status: "submission_captured"
           });
 
         if (error) {
-          trackMillClick("submission_form_error", company, city);
+          trackSubmissionEvent("submission_form_error", submissionType);
           if (statusEl) {
             statusEl.className = "cutlist-status error";
             statusEl.textContent = `Could not save submission: ${error.message || "Database error"}. Your entered details have been preserved—please try again.`;
@@ -1584,14 +1602,15 @@
           return;
         }
 
-        trackMillClick("submission_form_saved", company, city);
+        trackSubmissionEvent("submission_form_saved", submissionType);
         if (statusEl) {
           statusEl.className = "cutlist-status success";
           statusEl.textContent = `Submission saved for ${company} (${city}). Thank you—our team will verify and update the Georgia directory.`;
         }
         document.getElementById("submission-form").reset();
+        if (typeInput) typeInput.value = submissionType;
       } catch (err) {
-        trackMillClick("submission_form_error", company, city);
+        trackSubmissionEvent("submission_form_error", submissionType);
         if (statusEl) {
           statusEl.className = "cutlist-status error";
           statusEl.textContent = "Submission could not be saved due to a network error. Your entered details have been preserved—please try again.";
