@@ -50,15 +50,23 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function isGenericOrCategoryUrl(url = "") {
+// Only direct retailer product pages may consume scraper credits.
+function isRetailProductUrl(url) {
   try {
     const parsed = new URL(url);
-    const path = parsed.pathname.toLowerCase();
-    if (!path || path === "/") return true;
-    if (/^\/(b|c|s|pl|browse|category|categories|search)\b/.test(path)) return true;
-    return false;
+    if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.port) return false;
+    switch (parsed.hostname) {
+      case "www.homedepot.com":
+      case "homedepot.com":
+        return /^\/p\/(?:[^/]+\/)?\d+\/?$/.test(parsed.pathname);
+      case "www.lowes.com":
+      case "lowes.com":
+        return /^\/pd\/(?:[^/]+\/)?\d+\/?$/.test(parsed.pathname);
+      default:
+        return false;
+    }
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -389,7 +397,16 @@ function isRetryableError(err) {
   );
 }
 
+// Share the fetch (including bounded retries), never a row's price decision.
+const pages = new Map();
 async function fetchPageHtml(targetUrl, renderJs = false) {
+  if (!isRetailProductUrl(targetUrl)) throw new Error("Unsupported retailer product URL");
+  const key = JSON.stringify([targetUrl, renderJs]);
+  if (!pages.has(key)) pages.set(key, requestPageHtml(targetUrl, renderJs));
+  return pages.get(key);
+}
+
+async function requestPageHtml(targetUrl, renderJs) {
   const fetchUrl = SCRAPER_API_KEY
     ? `https://api.scraperapi.com?api_key=${encodeURIComponent(SCRAPER_API_KEY)}&url=${encodeURIComponent(targetUrl)}${renderJs ? "&render=true" : ""}`
     : targetUrl;
@@ -444,7 +461,7 @@ function auditPageTitle(row, title) {
 }
 
 async function evaluateUrlCandidate(url, row) {
-  if (!url || isGenericOrCategoryUrl(url)) {
+  if (!url || !isRetailProductUrl(url)) {
     return { status: "invalid", reason: "Missing or generic URL" };
   }
 
@@ -471,7 +488,7 @@ async function processRow(row) {
   const label = `"${row.material_name}" (${row.state || "US"})`;
   const nowIso = new Date().toISOString();
 
-  if (!row.source_url || isGenericOrCategoryUrl(row.source_url)) {
+  if (!row.source_url || !isRetailProductUrl(row.source_url)) {
     report.urlAudits.push({
       id: row.id,
       state: row.state,
@@ -493,7 +510,7 @@ async function processRow(row) {
         state: row.state,
         material: row.material_name,
         reason: result.reason,
-        hasBackup: Boolean(row.backup_url && row.backup_url !== row.source_url),
+        hasBackup: Boolean(isRetailProductUrl(row.backup_url) && row.backup_url !== row.source_url),
       });
       console.log(`📦 Out of stock on primary URL for ${label}: ${result.reason}`);
     }
@@ -502,7 +519,7 @@ async function processRow(row) {
     const hasDistinctBackup =
       row.backup_url &&
       row.backup_url.trim() !== row.source_url.trim() &&
-      !isGenericOrCategoryUrl(row.backup_url);
+      isRetailProductUrl(row.backup_url);
 
     if ((primaryOutOfStock || result.status === "unparsed") && hasDistinctBackup) {
       try {
@@ -724,8 +741,8 @@ async function main() {
     process.exit(1);
   }
 
-  const catalog = (rows || []).filter((r) => Boolean(r.source_url));
-  console.log(`Found ${catalog.length} rows with source URLs.`);
+  const catalog = (rows || []).filter((r) => isRetailProductUrl(r.source_url));
+  console.log(`Found ${catalog.length} eligible retailer rows out of ${rows?.length ?? 0}.`);
 
   await runWithConcurrency(catalog, CONCURRENCY, processRow);
   await sendWebhookIfNeeded();
