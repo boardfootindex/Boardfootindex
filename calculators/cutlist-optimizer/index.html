@@ -863,18 +863,52 @@ footer.bfi-site-footer {
 /* Dedicated calculator navigation */
 .calc-back{display:inline-flex;align-items:center;color:#245740;font-size:14px;font-weight:700;text-decoration:none;padding:10px 0;margin-bottom:4px}.calc-back:hover{text-decoration:underline}.calc-back:focus-visible{outline:3px solid #ea580c;outline-offset:3px}.estimator-guide{margin-top:8px}.estimator-guide p{margin-top:12px}@media print{.calc-back{display:none!important}}
 
-fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;padding:12px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}fieldset label{flex:1 1 90px;min-width:0}fieldset input:not([type=checkbox]){display:block;width:100%;padding:8px}legend{font-weight:bold}.diagram{width:min(100%,680px);position:relative;background:#faf7ef;border:1px solid #384639}.diagram span{position:absolute;background:#cee1cb;color:#193f27;border:1px solid #4e6d51;overflow:hidden;text-align:center;box-sizing:border-box}.sheet{margin:20px 0}.sheet li{overflow-wrap:anywhere}[hidden]{display:none!important}
-@media print{body,main,#results,.sheet,.diagram{visibility:visible!important}#form,header,.crumb,.calc-back,.links,#print,.intro{display:none!important}main,#results,.sheet{display:block!important;position:static!important}.diagram{max-width:15cm;break-inside:avoid}.sheet h3{break-after:avoid}.sheet{break-before:page}.diagram span{border:1px solid black}#results[hidden]{display:none!important}}
-
-.diagram span{display:grid;place-content:center;font-weight:700;line-height:1.15}
-@media print{@page{margin:.48in}main.calc-main{margin:0!important;padding:0!important}main h1:before{content:'BoardfootIndex';display:block;font:700 12pt sans-serif;color:#26513c;margin-bottom:4pt}#results{border:none;padding:0;box-shadow:none}.sheet{break-before:auto!important;break-inside:avoid;margin:12pt 0}.sheet h3{margin:0 0 4pt}.diagram{width:4.3in;max-width:100%;print-color-adjust:exact}.sheet li{font-size:10pt}.sheet ol{margin:4pt 0}.diagram span{font-size:10pt}}
-.diagram span{overflow:visible;display:grid;place-items:center}.piece-id{font:700 11px/1 system-ui;color:#111;background:#fffffff2;border-radius:3px;padding:1px 2px;z-index:1}.sheet ol{list-style:none;padding-left:0}.key{display:inline-block;text-align:center;min-width:1.6em;margin-right:.55em;border:1px solid #555;font-weight:bold;color:#111}.diagram,.key{print-color-adjust:exact;-webkit-print-color-adjust:exact}#form>section:first-child{border-top:5px solid var(--pine-accent)}#form>section+section{border-top:5px solid var(--brand-orange);margin-top:1.5rem}.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:33rem;margin:1rem 0}.preset-grid button{font:inherit;color:var(--ink-primary);background:var(--bg-surface);border:1px solid #748779;border-radius:.5rem;padding:.65rem .2rem;cursor:pointer}.preset-grid button[aria-pressed=true]{color:white;background:var(--forest-mid);box-shadow:inset 0 0 0 2px var(--pine-accent)}.preset-grid small{display:block}.preset-grid button:focus-visible{outline:3px solid var(--brand-orange);outline-offset:2px}.bfi-related-paths{margin:28px 0;padding:20px 22px;background:var(--bg-surface);border:1px solid var(--border-light);border-top:3px solid var(--pine-accent);border-radius:12px}.bfi-related-paths h2{font-size:20px;line-height:1.35;margin:0 0 8px;color:var(--forest-mid)}.bfi-related-paths p{margin:0 0 12px;font-size:15px;line-height:1.55;color:var(--ink-secondary)}.bfi-related-paths ul{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding-left:20px}.bfi-related-paths li{min-width:0;margin:0;line-height:1.55}.bfi-related-paths a{color:var(--pine-accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}.bfi-related-paths a:hover,.bfi-related-paths a:focus-visible{color:var(--brand-orange-hover)}@media(max-width:640px){.bfi-related-paths{margin:22px 0;padding:16px}.bfi-related-paths h2{font-size:18px}.bfi-related-paths ul{display:grid;gap:8px}}@media print{.bfi-related-paths{display:none!important}}</style><meta name="description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."><link rel="canonical" href="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta property="og:title" content="2D Sheet Cutlist Optimizer | BoardfootIndex"><meta property="og:description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."><meta property="og:url" content="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta property="og:type" content="website"><link rel="icon" href="/logo-icon.png"><!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B761GN92RN"></script>
+fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;padding:12px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}fieldset label{flex:1 1 90px;min-width:0}fieldset input:not([type=checkbox]){display:block;width:100%;padding:8px}legend{font-weight:bold}.sheet{margin:24px 0;padding:18px;background:#fff;border:1px solid var(--border-light);border-radius:10px}.sheet li{overflow-wrap:anywhere}[hidden]{display:none!important}
+.piece-id{font:700 11px/1 system-ui;color:#111;background:#fffffff2;border-radius:3px;padding:1px 2px;z-index:1}.sheet ol{list-style:none;padding-left:0}.key{display:inline-block;text-align:center;min-width:1.6em;margin-right:.55em;border:1px solid #555;border-radius:3px;font-weight:bold;color:#111;padding:0 3px}.sheet-svg,.key{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#form>section:first-child{border-top:5px solid var(--pine-accent)}#form>section+section{border-top:5px solid var(--brand-orange);margin-top:1.5rem}
+.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:33rem;margin:1rem 0}.preset-grid button{font:inherit;color:var(--ink-primary);background:var(--bg-surface);border:1px solid #748779;border-radius:.5rem;padding:.65rem .35rem;cursor:pointer;text-align:center}.preset-grid button[aria-pressed=true]{color:white;background:var(--forest-mid);box-shadow:inset 0 0 0 2px var(--pine-accent)}.preset-grid small{display:block;font-size:12px;opacity:.9}.preset-grid button:focus-visible{outline:3px solid var(--brand-orange);outline-offset:2px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.85rem 0 .65rem}.mode-btn{font:inherit;text-align:left;padding:.75rem .85rem;border-radius:8px;border:1.5px solid #8a9b8e;background:var(--bg-surface);color:var(--ink-primary);cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:all .14s ease}.mode-btn strong{font-size:14.5px;color:var(--forest-dark)}.mode-btn small{font-size:12px;color:var(--ink-secondary);line-height:1.35}.mode-btn[aria-pressed=true]{background:var(--forest-mid);color:#fff;border-color:var(--forest-dark);box-shadow:0 2px 6px rgba(21,33,28,.16)}.mode-btn[aria-pressed=true] strong{color:#fff}.mode-btn[aria-pressed=true] small{color:#d5ddd9}.mode-btn:focus-visible{outline:3px solid var(--brand-orange);outline-offset:2px}.mode-explainer{margin:.4rem 0 0;padding:10px 13px;background:#eef5f0;border-left:4px solid var(--pine-accent);border-radius:6px;font-size:13.5px;color:var(--ink-primary)}
+.results-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}.results-toolbar-actions{display:flex;flex-wrap:wrap;gap:10px}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.metric-card{background:#fff;border:1px solid var(--border-light);border-top:3px solid var(--pine-accent);border-radius:8px;padding:10px 12px}.metric-card.accent-orange{border-top-color:var(--brand-orange)}.metric-label{font-size:12px;color:var(--ink-secondary);font-weight:600;text-transform:uppercase;letter-spacing:.35px}.metric-val{font-size:20px;font-weight:700;color:var(--forest-dark);line-height:1.25;margin-top:2px}.metric-sub{font-size:12px;color:var(--ink-secondary);margin-top:2px;line-height:1.35}
+.opt-notice{padding:10px 14px;border-radius:8px;font-size:13.5px;margin:10px 0;background:#fff8eb;border:1px solid #f5c97a;color:#4a2c04}.opt-notice-info{background:#eef5f0;border-color:#b9cfbe;color:var(--forest-dark)}
+.compare-panel{margin:16px 0;padding:16px;background:var(--bg-page);border:1.5px solid var(--border-strong);border-radius:10px}.compare-panel h3{margin:0 0 6px;font-family:Georgia,serif;font-size:19px;color:var(--forest-dark)}.compare-panel>p{margin:0 0 12px;font-size:13.5px;color:var(--ink-secondary)}.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.compare-card{background:#fff;border:1.5px solid var(--border-strong);border-radius:9px;padding:14px;display:flex;flex-direction:column;gap:8px}.compare-card.is-selected{border-color:var(--pine-accent);box-shadow:0 0 0 2px rgba(36,87,64,.2)}.compare-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.compare-card h4{margin:0;font-size:16px;color:var(--forest-dark)}.compare-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e8f2e9;color:var(--pine-accent);white-space:nowrap}.compare-badge.active{background:var(--brand-orange);color:#fff}.compare-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;font-size:12.5px;margin:0;padding:8px 0;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light)}.compare-stats dt{color:var(--ink-secondary)}.compare-stats dd{margin:0;font-weight:700;color:var(--forest-dark)}.compare-tradeoff{font-size:12.5px;color:var(--ink-secondary);line-height:1.45;margin:0;flex:1}.compare-card button{width:100%}
+.sheet-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-light)}.sheet-header h3{margin:0;font-family:Georgia,serif;font-size:19px;color:var(--forest-dark)}.sheet-meta{font-size:13px;color:var(--ink-secondary)}
+.sheet-body{display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:20px;align-items:start}
+.diagram-wrap{display:flex;flex-direction:column;gap:8px}.sheet-svg{width:100%;height:auto;max-height:760px;display:block;background:#f7f4ee;border:1.5px solid #2c3a32;border-radius:4px}.diagram-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink-secondary)}.legend-item{display:inline-flex;align-items:center;gap:5px}.legend-swatch{width:14px;height:10px;display:inline-block;border:1px solid #444;border-radius:2px}
+.cut-sections h4{margin:0 0 8px;font-size:14.5px;color:var(--forest-dark);text-transform:uppercase;letter-spacing:.35px}.cut-sections h4+p{font-size:12.5px;color:var(--ink-secondary);margin:-4px 0 8px}.cut-list{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:5px}.cut-step-item{display:flex;align-items:flex-start;gap:8px;padding:6px 9px;border-radius:6px;background:var(--bg-surface);border:1px solid var(--border-light);font-size:13px;line-height:1.4;cursor:pointer}.cut-step-item:hover,.cut-step-item.is-active{border-color:var(--brand-orange);background:#fff7ed}.cut-num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;font-size:11.5px;font-weight:700;color:#fff;background:var(--forest-dark);flex-shrink:0}.cut-num.rip{background:#c2410c}.cut-num.cross{background:#1e5b43}.cut-num.trim{background:#5c6962}
+.cut-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;margin-right:4px;text-transform:uppercase}.cut-tag-rip{background:#ffedd5;color:#9a3412}.cut-tag-cross{background:#dcfce7;color:#166534}.cut-tag-fullrip{background:#fee2e2;color:#991b1b}.cut-tag-trim{background:#e5e7eb;color:#374151}
+.part-key-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:5px;font-size:13px}.offcut-list{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}.offcut-pill{font-size:12.5px;padding:4px 9px;border-radius:6px;background:#e8f2e9;border:1px dashed var(--pine-accent);color:var(--forest-dark);font-weight:600}
+.bfi-related-paths{margin:28px 0;padding:20px 22px;background:var(--bg-surface);border:1px solid var(--border-light);border-top:3px solid var(--pine-accent);border-radius:12px}.bfi-related-paths h2{font-size:20px;line-height:1.35;margin:0 0 8px;color:var(--forest-mid)}.bfi-related-paths p{margin:0 0 12px;font-size:15px;line-height:1.55;color:var(--ink-secondary)}.bfi-related-paths ul{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding-left:20px}.bfi-related-paths li{min-width:0;margin:0;line-height:1.55}.bfi-related-paths a{color:var(--pine-accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}.bfi-related-paths a:hover,.bfi-related-paths a:focus-visible{color:var(--brand-orange-hover)}
+@media(max-width:860px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-body{grid-template-columns:1fr}.sheet-svg{max-height:560px}}
+@media(max-width:640px){.mode-grid{grid-template-columns:1fr}.bfi-related-paths{margin:22px 0;padding:16px}.bfi-related-paths h2{font-size:18px}.bfi-related-paths ul{display:grid;gap:8px}}
+@media print{
+  @page{margin:.45in}
+  body,main,#results,.sheet,.sheet-svg{visibility:visible!important}
+  #form,header,.crumb,.calc-back,.links,#print,#toggle-compare,.intro,.bfi-related-paths,.calc-footer,.compare-panel,.results-toolbar-actions{display:none!important}
+  main.calc-main{margin:0!important;padding:0!important;max-width:none!important}
+  main h1:before{content:'BoardfootIndex.com — Cutlist Plan';display:block;font:700 11pt sans-serif;color:#245740;margin-bottom:3pt}
+  #results{border:none;padding:0;margin:0;box-shadow:none;background:#fff}
+  #results[hidden]{display:none!important}
+  .metrics-grid{grid-template-columns:repeat(4,1fr);gap:6pt;margin:8pt 0}
+  .metric-card{padding:6pt;border:1px solid #bbb}
+  .metric-val{font-size:12pt}
+  .sheet{border:none;padding:0;margin:10pt 0;break-inside:avoid}
+  .sheet-body{grid-template-columns:3.2in 1fr;gap:14pt}
+  .sheet-svg{max-height:none;width:3.2in}
+  .cut-step-item{padding:3pt 5pt;font-size:9pt;border-color:#ccc}
+  .part-key-list li{font-size:9pt}
+}</style><meta name="description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."><link rel="canonical" href="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta property="og:title" content="2D Sheet Cutlist Optimizer | BoardfootIndex"><meta property="og:description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."><meta property="og:url" content="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta property="og:type" content="website"><link rel="icon" href="/logo-icon.png"><!-- Google tag (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-B761GN92RN');
+    if (/^(?:www\.)?boardfootindex\.com$/i.test(window.location.hostname)) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-B761GN92RN';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-B761GN92RN');
+    }
   </script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"2D Sheet Cutlist Optimizer","description":"Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts.","url":"https://boardfootindex.com/calculators/cutlist-optimizer/","@id":"https://boardfootindex.com/calculators/cutlist-optimizer/#webpage","breadcrumb":{"@id":"https://boardfootindex.com/calculators/cutlist-optimizer/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://boardfootindex.com/calculators/cutlist-optimizer/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://boardfootindex.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://boardfootindex.com/calculators/"},{"@type":"ListItem","position":3,"name":"Cutlist Optimizer","item":"https://boardfootindex.com/calculators/cutlist-optimizer/"}]}]}</script>  <meta property="og:image" content="https://boardfootindex.com/assets/boardfootindex-share-v1.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
@@ -904,7 +938,7 @@ fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;pa
         </nav>
       </div>
     </div>
-  </header><main class="container calc-main"><p class="crumb"><a href="/">Home</a> › <a href="/calculators/">Calculators</a> › <span aria-current="page">Cutlist Optimizer</span></p><h1>2D Sheet Cutlist Optimizer</h1><p class="intro">Plan rectangular cuts in inches. Enter fractions or decimals. Measurements round to the nearest 1/128 inch. Disable rotation to preserve grain direction.</p><form id="form"><section class="calc-panel"><h2>Stock sheets</h2><p>Choose the sheet you’re starting with, or enter its measured dimensions below.</p><div id="presets" class="preset-grid" role="group" aria-label="Stock sheet size"><button type="button" data-width="48" data-height="96" aria-pressed="false"><strong>Full</strong><small>48 × 96 in</small></button><button type="button" data-width="48" data-height="48" aria-pressed="false"><strong>Half</strong><small>48 × 48 in</small></button><button type="button" data-width="24" data-height="48" aria-pressed="false"><strong>Quarter</strong><small>24 × 48 in</small></button></div><div class="calc-fields"><div class="calc-field"><label for="width">Sheet width (in)</label><input id="width" value="46"></div><div class="calc-field"><label for="height">Sheet length (in)</label><input id="height" value="26"></div><div class="calc-field"><label for="stock">Stock quantity (blank = auto)</label><input id="stock" value="1"></div><div class="calc-field"><label for="trim">Trim per edge (in)</label><input id="trim" value="0"></div></div><small>Edge trim is the total material removed per side, including the trim cut.</small><h3>Saw kerf</h3><div class="preset-grid" id="kerf-presets" role="group" aria-label="Saw kerf"><button type="button" data-kerf="0" aria-pressed="false"><strong>Zero</strong><small>0 in</small></button><button type="button" data-kerf="3/32" aria-pressed="false"><strong>Thin</strong><small>3/32 in</small></button><button type="button" data-kerf="1/8" aria-pressed="false"><strong>Full</strong><small>1/8 in</small></button></div><div class="calc-field"><label for="kerf">Cut width (in)</label><input id="kerf" value="0"><small>Choose a preset or enter your blade’s measured cut width.</small></div></section><section class="calc-panel"><h2>Pieces to cut</h2><p>Enter the finished size and quantity of each piece you need from the stock sheets.</p><div id="parts"></div><div class="calc-actions"><button id="add" class="calc-btn secondary" type="button">Add another cut</button><button class="calc-btn">Optimize layout</button></div><p id="error" role="alert"></p></section></form><section class="calc-panel" id="results" hidden><h2>Optimized results</h2><p aria-live="polite" id="summary"></p><p class="links"><a href="/calculators/board-foot/">Board-Foot Takeoff Calculator</a> · <a href="/georgia/">Georgia Supplier Directory</a></p><div id="missing"></div><p>Suggested straight-cut layout. Coordinates are inches from the upper-left factory corner. Other layouts may use fewer sheets.</p><button id="print" class="calc-btn" type="button">Print cut plan</button><div id="layouts"></div></section><!-- BFI:SEO-LINKS:START -->
+  </header><main class="container calc-main"><p class="crumb"><a href="/">Home</a> › <a href="/calculators/">Calculators</a> › <span aria-current="page">Cutlist Optimizer</span></p><h1>2D Sheet Cutlist Optimizer</h1><p class="intro">Plan straight-cut sheet goods layouts in inches (fractions or decimals, 1/128-inch precision). Sheet length is the default grain axis; uncheck rotation to preserve grain direction.</p><form id="form"><section class="calc-panel"><h2>Stock sheets &amp; cutting preference</h2><p>Choose the sheet you’re starting with, or enter its measured dimensions below.</p><div id="presets" class="preset-grid" role="group" aria-label="Stock sheet size"><button type="button" data-width="48" data-height="96" aria-pressed="false"><strong>Full</strong><small>48 × 96 in</small></button><button type="button" data-width="48" data-height="48" aria-pressed="false"><strong>Half</strong><small>48 × 48 in</small></button><button type="button" data-width="24" data-height="48" aria-pressed="false"><strong>Quarter</strong><small>24 × 48 in</small></button></div><div class="calc-fields"><div class="calc-field"><label for="width">Sheet width (in)</label><input id="width" value="46"></div><div class="calc-field"><label for="height">Sheet length / grain axis (in)</label><input id="height" value="26"></div><div class="calc-field"><label for="stock">Stock quantity (blank = auto)</label><input id="stock" value="1"></div><div class="calc-field"><label for="trim">Trim per edge (in)</label><input id="trim" value="0"></div></div><small>Edge trim is the total material removed per side, including the trim cut.</small><h3>Saw kerf</h3><div class="preset-grid" id="kerf-presets" role="group" aria-label="Saw kerf"><button type="button" data-kerf="0" aria-pressed="false"><strong>Zero</strong><small>0 in</small></button><button type="button" data-kerf="3/32" aria-pressed="false"><strong>Thin</strong><small>3/32 in</small></button><button type="button" data-kerf="1/8" aria-pressed="false"><strong>Full</strong><small>1/8 in</small></button></div><div class="calc-field"><label for="kerf">Cut width (in)</label><input id="kerf" value="0"><small>Choose a preset or enter your blade’s measured cut width.</small></div><h3>Optimization mode</h3><div class="mode-grid" id="mode-selector" role="group" aria-label="Optimization mode"><button type="button" class="mode-btn" data-mode="best_yield" aria-pressed="true"><strong>Best Material Yield</strong><small>Minimizes irrecoverable scrap &amp; preserves large reusable offcuts.</small></button><button type="button" class="mode-btn" data-mode="small_shop" aria-pressed="false"><strong>Small Shop Mode</strong><small>Avoids full-length 96&quot; rips; prefers shorter crosscut-first breakdown.</small></button><button type="button" class="mode-btn" data-mode="fewest_cuts" aria-pressed="false"><strong>Fewest Cuts</strong><small>Minimizes total production saw passes and cut distance.</small></button></div><p class="mode-explainer" id="mode-explainer"></p></section><section class="calc-panel"><h2>Pieces to cut</h2><p>Enter the finished width × length and quantity of each piece. Uncheck “Allow rotation” to lock grain direction along the sheet length.</p><div id="parts"></div><div class="calc-actions"><button id="add" class="calc-btn secondary" type="button">Add another cut</button><button class="calc-btn" type="submit">Optimize layout</button></div><p id="error" role="alert" class="calc-error"></p></section></form><section class="calc-panel" id="results" hidden><div class="results-toolbar"><div><h2 style="margin:0">Optimized cut plan</h2><p aria-live="polite" id="summary" style="margin:4px 0 0"></p></div><div class="results-toolbar-actions"><button id="toggle-compare" class="calc-btn secondary" type="button" aria-expanded="false">Compare layouts</button><button id="print" class="calc-btn" type="button">Print cut plan</button></div></div><div id="notices"></div><div id="metrics" class="metrics-grid"></div><p class="mode-explainer" id="active-mode-note"></p><div id="compare-container" class="compare-panel" hidden><h3>Compare feasible layouts</h3><p>Side-by-side comparison of verified cutting plans for your exact parts and stock. Select any layout to inspect its numbered cut sequence and print it.</p><div id="compare-grid" class="compare-grid"></div></div><div id="missing"></div><p class="links"><a href="/calculators/board-foot/">Board-Foot Takeoff Calculator</a> · <a href="/georgia/">Georgia Supplier Directory</a></p><div id="layouts"></div></section><!-- BFI:SEO-LINKS:START -->
 <section class="bfi-related-paths" id="related-resources" aria-labelledby="related-resources-heading">
   <h2 id="related-resources-heading">Compare sheet goods prices</h2>
   <p>Check Georgia plywood, OSB and panel prices before buying sheets for your cut plan.</p>
@@ -915,193 +949,787 @@ fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;pa
   </ul>
 </section>
 <!-- BFI:SEO-LINKS:END -->
-</main><footer class="calc-footer"><div class="container"><p>BoardfootIndex.com · Free buyer tools and supplier listings.</p><a href="/resources/">Buyer resources</a></div></footer><script>'use strict';
-// Integer ticks keep all placements on the same 1/128-inch grid.
-function ticks(input) {
-  const s = String(input).trim();
-  const f = s.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
-  const n = f ? Number(f[1] || 0) + Number(f[2])/Number(f[3]) : /^\d*\.?\d+$/.test(s) ? Number(s) : NaN;
-  if (!Number.isFinite(n) || n > 10000) throw Error('Enter inches from 0 to 10,000 as a decimal or fraction.');
-  return Math.round(n*128);
-}
-function packOrdered(parts,W,H,trim,kerf,limit,turnedFirst) {
-  const width=W-2*trim, height=H-2*trim;
-  if(width<=0 || height<=0) throw Error('Trim consumes the entire sheet.');
-  const sheets=[],left=[];
-  for(const p of parts){
-    const rotations=[[p.w,p.h]];
-    if(p.rotate && p.w!==p.h) rotations.push([p.h,p.w]);
-    if(turnedFirst) rotations.reverse();
-    let best;
-    function consider(sheet){
-      sheet.free.forEach((r,i)=>{
-        for(const [w,h] of rotations){
-          if(w>r.w || h>r.h) continue;
-          const score=r.w*r.h-w*h;
-          if(!best || score<best.score) best={sheet,r,i,w,h,score};
-        }
+</main><footer class="calc-footer"><div class="container"><p>BoardfootIndex.com · Free buyer tools and supplier listings.</p><a href="/resources/">Buyer resources</a></div></footer><script type="module">
+import {
+  optimizeCutlist,
+  parseTicks,
+  formatInches,
+  formatAreaSqIn,
+  formatPercent,
+  MODES,
+  TICKS_PER_INCH,
+  MAX_PIECES,
+} from './engine.mjs';
+
+const byId = (id) => document.getElementById(id);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+let selectedMode = 'best_yield';
+let lastOptimization = null;
+let selectedComparisonIndex = 0;
+let lastPlanSpec = null;
+
+let lastTrackedPlanKey = '';
+let lastTrackedMode = 'best_yield';
+let lastTrackedCompareKey = '';
+let lastTrackedSelectionKey = '';
+let cutlistPrintPending = false;
+
+function trackCutlistEvent(ev, params) {
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', ev, {
+        calculator_page: '/calculators/cutlist-optimizer/',
+        page_path: window.location.pathname,
+        ...params,
       });
     }
-    for(const sheet of sheets) consider(sheet);
-    if(!best && sheets.length<limit){
-      const sheet={free:[{x:trim,y:trim,w:width,h:height}],placed:[]};
-      consider(sheet);
-      if(best) sheets.push(sheet);
-    }
-    if(!best){left.push(p);continue;}
-    const {sheet,r,i,w,h}=best;
-    sheet.free.splice(i,1);
-    sheet.placed.push({...p,x:r.x,y:r.y,w,h});
-    // Split along a full straight cut first. Kerf consumes only the offcut.
-    const dw=r.w-w-kerf, dh=r.h-h-kerf;
-    const rightFull=dw*r.h >= dh*r.w;
-    if(dw>0) sheet.free.push({x:r.x+w+kerf,y:r.y,w:dw,h:rightFull?r.h:h});
-    if(dh>0) sheet.free.push({x:r.x,y:r.y+h+kerf,w:rightFull?w:r.w,h:dh});
+  } catch {
+    /* analytics must never interrupt layout or printing */
   }
-  return {sheets,left};
 }
 
-function pack(parts,W,H,trim,kerf,limit) {
-  const byArea=(a,b)=>b.w*b.h-a.w*a.h;
-  const byLength=(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||byArea(a,b);
-  let best;
-  for(const compare of [byArea,byLength]){
-    const ordered=[...parts].sort(compare);
-    for(const turnedFirst of [false,true]){
-      const plan=packOrdered(ordered,W,H,trim,kerf,limit,turnedFirst);
-      if(!best || plan.left.length<best.left.length ||
-         (plan.left.length===best.left.length && plan.sheets.length<best.sheets.length)) best=plan;
-      if(!best.left.length && best.sheets.length===1) return best;
-    }
+function pieceLetter(index) {
+  let code = '';
+  for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26)) {
+    code = String.fromCharCode(65 + ((n - 1) % 26)) + code;
   }
-  return best;
-}
-const byId=id=>document.getElementById(id);
-function pieceLetter(index){
-  let code='';
-  for(let n=index+1;n>0;n=Math.floor((n-1)/26)) code=String.fromCharCode(65+(n-1)%26)+code;
   return code;
 }
-function pieceColor(index){return 'hsl('+((index*137.508+32)%360)+' 60% 76%)'}
-function row(label='',width='',height='',qty=1){
-  const group=document.createElement('fieldset');
-  group.innerHTML='<legend>Part</legend><label>Name<input class="name" maxlength="64"></label><label>Width (in)<input class="w" required></label><label>Length (in)<input class="h" required></label><label>Quantity<input class="q" type="number" min="1" max="500" required></label><label><input type="checkbox" class="rot" checked> Allow rotation</label><button class="calc-btn secondary" type="button">Remove</button>';
-  for(const [key,value] of Object.entries({name:label,w:width,h:height,q:qty})) group.querySelector('.'+key).value=value;
-  group.querySelector('button').onclick=()=>{group.remove();clearResults()};
+
+function pieceColor(index) {
+  return 'hsl(' + ((index * 137.508 + 32) % 360) + ' 58% 78%)';
+}
+
+function el(tag, txt, parent) {
+  const e = document.createElement(tag);
+  if (txt !== undefined && txt !== null) e.textContent = txt;
+  if (parent) parent.append(e);
+  return e;
+}
+
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, String(v));
+  if (parent) parent.append(e);
+  return e;
+}
+
+function count(n) {
+  if (!Number.isInteger(n) || n < 1 || n > MAX_PIECES) {
+    throw new Error('Enter whole quantities from 1 to ' + MAX_PIECES + '.');
+  }
+  return n;
+}
+
+function clearResults() {
+  byId('results').hidden = true;
+  byId('error').textContent = '';
+}
+
+function updateModeButtons(modeId) {
+  selectedMode = MODES[modeId] ? modeId : 'best_yield';
+  for (const btn of document.querySelectorAll('#mode-selector button')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.mode === selectedMode));
+  }
+  byId('mode-explainer').textContent = MODES[selectedMode].description;
+}
+
+function row(label = '', width = '', height = '', qty = 1, allowRotate = true) {
+  const group = document.createElement('fieldset');
+  group.innerHTML =
+    '<legend>Part</legend>' +
+    '<label>Name<input class="name" maxlength="64"></label>' +
+    '<label>Width (in)<input class="w" required></label>' +
+    '<label>Length (in)<input class="h" required></label>' +
+    '<label>Quantity<input class="q" type="number" min="1" max="500" required></label>' +
+    '<label><input type="checkbox" class="rot"> Allow rotation</label>' +
+    '<button class="calc-btn secondary" type="button">Remove</button>';
+  group.querySelector('.name').value = label;
+  group.querySelector('.w').value = width;
+  group.querySelector('.h').value = height;
+  group.querySelector('.q').value = qty;
+  group.querySelector('.rot').checked = Boolean(allowRotate);
+  group.querySelector('button').onclick = () => {
+    group.remove();
+    clearResults();
+  };
   byId('parts').append(group);
 }
-function clearResults(){byId('results').hidden=true;byId('error').textContent=''}
-function el(tag,txt,parent){const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
-function count(n){if(!Number.isInteger(n)||n<1||n>500)throw Error('Enter whole quantities from 1 to 500.');return n}
-let lastTrackedPlanKey='';
-let cutlistPrintPending=false;
-function trackCutlistEvent(eventName,params){
-  try{
-    if(typeof window.gtag==='function'){
-      window.gtag('event',eventName,{calculator_page:'/calculators/cutlist-optimizer/',page_path:window.location.pathname,...params});
-    }
-  }catch{/* analytics must never interrupt layout or printing */}
+
+function buildPlanMetricsPayload(plan, modeId) {
+  const m = plan.metrics;
+  return {
+    optimization_mode: modeId,
+    sheet_count: m.sheetsUsed,
+    piece_count: m.placedCount,
+    utilization_percent: Number(m.utilizationOriginalPct.toFixed(1)),
+    total_cuts: m.productionCutCount,
+    longest_cut: Number((m.longestProductionCutTicks / TICKS_PER_INCH).toFixed(3)),
+    full_length_rips: m.fullLengthRipCount,
+  };
 }
-function run(userTriggered=false){
-  clearResults();
-  try{
-    const [W,H,trim,k]=['width','height','trim','kerf'].map(id=>ticks(byId(id).value));
-    const limit=byId('stock').value.trim()===''?Infinity:count(Number(byId('stock').value));
-    const parts=[];
-    const cutTypes=new Map();
-    for(const [i,g] of [...byId('parts').children].entries()){
-      const val=cls=>g.querySelector('.'+cls).value;
-      const w=ticks(val('w')),h=ticks(val('h')),q=count(Number(val('q')));
-      if(!w||!h)throw Error('Part dimensions must be at least 1/128 inch.');
-      if(q+parts.length>500)throw Error('Use up to 500 pieces per plan.');
-      const rotate=g.querySelector('.rot').checked;
-      const dimensions=rotate?[Math.min(w,h),Math.max(w,h)]:[w,h];
-      const key=JSON.stringify([rotate,...dimensions]);
-      if(!cutTypes.has(key)) cutTypes.set(key,cutTypes.size);
-      const type=cutTypes.get(key);
-      for(let j=0;j<q;j++)parts.push({letter:pieceLetter(type),color:pieceColor(type),id:i+1,name:val('name').trim()||'Part '+(i+1),w,h,rotate:g.querySelector('.rot').checked});
+
+function renderSheetSvg(sheet) {
+  const { W, H, trim, placements, remnants, productionCuts } = sheet;
+  const svg = svgEl('svg', {
+    class: 'sheet-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': `Sheet ${sheet.index} cutting diagram (${formatInches(W)} by ${formatInches(H)} inches)`,
+  });
+
+  // Subtle hatched pattern for reusable offcuts
+  const defs = svgEl('defs', {}, svg);
+  const patId = `bfi-offcut-pat-${sheet.index}`;
+  const pat = svgEl('pattern', {
+    id: patId,
+    width: Math.max(256, Math.round(W / 24)),
+    height: Math.max(256, Math.round(W / 24)),
+    patternUnits: 'userSpaceOnUse',
+    patternTransform: 'rotate(45)',
+  }, defs);
+  svgEl('rect', { width: '100%', height: '100%', fill: '#eaf4ec' }, pat);
+  svgEl('line', {
+    x1: 0, y1: 0, x2: 0, y2: Math.max(256, Math.round(W / 24)),
+    stroke: '#a7cbb2', 'stroke-width': Math.max(24, Math.round(W / 220)),
+  }, pat);
+
+  // Raw sheet background (shows edge trim margin if trim > 0)
+  svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: trim > 0 ? '#e3dccf' : '#faf7ef' }, svg);
+  if (trim > 0) {
+    svgEl('rect', {
+      x: trim, y: trim, width: W - 2 * trim, height: H - 2 * trim,
+      fill: '#faf7ef', stroke: '#707c76',
+      'stroke-width': Math.max(16, Math.round(Math.min(W, H) / 320)),
+      'stroke-dasharray': `${Math.round(Math.min(W, H) / 60)} ${Math.round(Math.min(W, H) / 90)}`,
+    }, svg);
+  }
+
+  const baseFont = Math.max(96, Math.round(Math.min(W, H) / 28));
+  const strokeThin = Math.max(18, Math.round(Math.min(W, H) / 260));
+  const strokeCut = Math.max(32, Math.round(Math.min(W, H) / 145));
+
+  // Draw remnants (reusable offcuts highlighted clearly vs scrap)
+  for (const r of remnants) {
+    svgEl('rect', {
+      x: r.x, y: r.y, width: r.w, height: r.h,
+      fill: r.reusable ? `url(#${patId})` : '#ede8de',
+      stroke: r.reusable ? '#245740' : '#c6bcae',
+      'stroke-width': strokeThin,
+      'stroke-dasharray': r.reusable ? `${strokeCut * 3} ${strokeCut * 2}` : 'none',
+    }, svg);
+    if (r.reusable && r.w > baseFont * 3.2 && r.h > baseFont * 2.2) {
+      const tx = r.x + r.w / 2;
+      const ty = r.y + r.h / 2;
+      const t1 = svgEl('text', {
+        x: tx, y: ty - baseFont * 0.25,
+        'text-anchor': 'middle', 'dominant-baseline': 'middle',
+        fill: '#1b4331', 'font-size': Math.round(baseFont * 0.78),
+        'font-weight': '700', 'font-family': 'system-ui, sans-serif',
+      }, svg);
+      t1.textContent = 'Offcut';
+      const t2 = svgEl('text', {
+        x: tx, y: ty + baseFont * 0.75,
+        'text-anchor': 'middle', 'dominant-baseline': 'middle',
+        fill: '#245740', 'font-size': Math.round(baseFont * 0.68),
+        'font-family': 'system-ui, sans-serif',
+      }, svg);
+      t2.textContent = `${formatInches(r.w)}×${formatInches(r.h)}"`;
     }
-    if(!parts.length)throw Error('Add at least one part.');
-    const {sheets,left}=pack(parts,W,H,trim,k,limit);
-    const fmt=n=>(n/16384).toLocaleString('en-US',{maximumFractionDigits:3});
-    const requested=parts.reduce((n,p)=>n+p.w*p.h,0),available=(limit===Infinity?sheets.length:limit)*(W-2*trim)*(H-2*trim);
-    byId('summary').textContent=(limit===Infinity?'Auto stock':'Fixed stock')+' · '+sheets.length+(sheets.length===1?' sheet':' sheets')+' used · '+(parts.length-left.length)+' of '+parts.length+' pieces placed. Requested: '+fmt(requested)+' sq in. Usable stock: '+fmt(available)+' sq in.';
-    const missing=byId('missing');missing.replaceChildren();
-    if(left.length){el('h3','Pieces unable to fit',missing);const counts=new Map();for(const p of left)counts.set(p.id,(counts.get(p.id)||0)+1);for(const [id,q] of counts){const p=left.find(v=>v.id===id);el('p',q+' × '+p.name+' ('+p.w/128+' × '+p.h/128+' in)',missing)}}
-    const layouts=byId('layouts');layouts.replaceChildren();
-    sheets.forEach((s,i)=>{
-      const card=el('section','',layouts);card.className='sheet';el('h3','Sheet '+(i+1)+' · '+W/128+' × '+H/128+' in',card);
-      const diagram=el('div','',card);diagram.className='diagram';diagram.style.aspectRatio=W+'/'+H;
-      for(const p of s.placed){
-        const box=el('span','',diagram);
-        box.style.backgroundColor=p.color;
-        box.title=p.letter+' · '+p.name+' · '+p.w/128+' × '+p.h/128+' in';
-        const badge=el('b',p.letter,box);
-        badge.className='piece-id';
-        Object.assign(box.style,{left:100*p.x/W+'%',top:100*p.y/H+'%',width:100*p.w/W+'%',height:100*p.h/H+'%'});
+  }
+
+  // Draw placed parts
+  for (const p of placements) {
+    const g = svgEl('g', {}, svg);
+    svgEl('rect', {
+      x: p.x, y: p.y, width: p.w, height: p.h,
+      fill: p.color, stroke: '#2c4234', 'stroke-width': strokeThin,
+    }, g);
+    const title = svgEl('title', {}, g);
+    title.textContent = `${p.letter} · ${p.name} · ${formatInches(p.w)} × ${formatInches(p.h)} in${p.rotated ? ' (rotated)' : ''}`;
+
+    const cx = p.x + p.w / 2;
+    const cy = p.y + p.h / 2;
+    const fitFont = Math.min(baseFont * 1.05, p.w * 0.34, p.h * 0.34);
+
+    if (fitFont >= 50) {
+      // Letter pill
+      const pillW = fitFont * (p.letter.length > 1 ? 1.85 : 1.45);
+      const pillH = fitFont * 1.3;
+      const hasRoomForDims = p.w > fitFont * 3.5 && p.h > fitFont * 2.8;
+      const letterY = hasRoomForDims ? cy - fitFont * 0.55 : cy;
+      svgEl('rect', {
+        x: cx - pillW / 2, y: letterY - pillH / 2,
+        width: pillW, height: pillH, rx: fitFont * 0.25,
+        fill: '#fffffff0', stroke: '#2c4234', 'stroke-width': Math.max(10, strokeThin * 0.6),
+      }, g);
+      const txt = svgEl('text', {
+        x: cx, y: letterY,
+        'text-anchor': 'middle', 'dominant-baseline': 'central',
+        fill: '#15211c', 'font-size': Math.round(fitFont * 0.9),
+        'font-weight': '700', 'font-family': 'system-ui, sans-serif',
+      }, g);
+      txt.textContent = p.letter;
+
+      if (hasRoomForDims) {
+        const dimTxt = svgEl('text', {
+          x: cx, y: cy + fitFont * 0.85,
+          'text-anchor': 'middle', 'dominant-baseline': 'central',
+          fill: '#15211c', 'font-size': Math.round(fitFont * 0.68),
+          'font-weight': '600', 'font-family': 'system-ui, sans-serif',
+        }, g);
+        dimTxt.textContent = `${formatInches(p.w)}×${formatInches(p.h)}"`;
       }
-      const list=el('ol','',card);
-      for(const p of s.placed){const item=el('li',p.name+' — '+p.w/128+' × '+p.h/128+' in at ('+p.x/128+', '+p.y/128+')',list);const key=el('b',p.letter,item);key.className='key';key.style.backgroundColor=p.color;item.prepend(key)}
-    });
-    byId('results').hidden=false;
-    if(userTriggered){
-      const planKey=JSON.stringify([W,H,trim,k,limit===Infinity?'auto':limit,sheets.length,parts.length-left.length,parts.length,parts.map(p=>[p.w,p.h,p.rotate?1:0])]);
-      if(planKey!==lastTrackedPlanKey){
-        lastTrackedPlanKey=planKey;
-        trackCutlistEvent('cutlist_plan_generated',{
-          stock_mode:limit===Infinity?'auto':'fixed',
-          sheets_used:sheets.length,
-          pieces_placed:parts.length-left.length,
-          pieces_total:parts.length
+    }
+  }
+
+  // Draw numbered production cut lines with non-overlapping badge placement
+  const cutGroup = svgEl('g', { class: 'svg-cuts' }, svg);
+  const badgeR = Math.max(105, Math.round(Math.min(W, H) / 36));
+  const placedBadges = [];
+
+  for (const c of productionCuts) {
+    const isRip = c.axis === 'rip';
+    const x1 = isRip ? c.coord + c.kerf / 2 : c.start;
+    const y1 = isRip ? c.start : c.coord + c.kerf / 2;
+    const x2 = isRip ? c.coord + c.kerf / 2 : c.end;
+    const y2 = isRip ? c.end : c.coord + c.kerf / 2;
+
+    const cg = svgEl('g', { 'data-cut-step': c.step }, cutGroup);
+    svgEl('line', {
+      x1, y1, x2, y2,
+      stroke: isRip ? '#c2410c' : '#1b4331',
+      'stroke-width': strokeCut,
+      'stroke-dasharray': isRip ? 'none' : `${strokeCut * 3.2} ${strokeCut * 1.6}`,
+      'stroke-linecap': 'round',
+    }, cg);
+
+    // Choose badge position along cut line avoiding previous badges
+    const fracs = [0.5, 0.28, 0.72, 0.16, 0.84, 0.38, 0.62];
+    let bx = (x1 + x2) / 2;
+    let by = (y1 + y2) / 2;
+    for (const f of fracs) {
+      const tx = x1 + (x2 - x1) * f;
+      const ty = y1 + (y2 - y1) * f;
+      const collides = placedBadges.some(
+        (b) => Math.hypot(b.x - tx, b.y - ty) < badgeR * 2.25
+      );
+      if (!collides) {
+        bx = tx;
+        by = ty;
+        break;
+      }
+    }
+    placedBadges.push({ x: bx, y: by });
+
+    svgEl('circle', {
+      cx: bx, cy: by, r: badgeR,
+      fill: isRip ? '#c2410c' : '#1e5b43',
+      stroke: '#ffffff', 'stroke-width': Math.max(18, Math.round(badgeR * 0.2)),
+    }, cg);
+    const num = svgEl('text', {
+      x: bx, y: by,
+      'text-anchor': 'middle', 'dominant-baseline': 'central',
+      fill: '#ffffff', 'font-size': Math.round(badgeR * 1.15),
+      'font-weight': '700', 'font-family': 'system-ui, sans-serif',
+    }, cg);
+    num.textContent = String(c.step);
+  }
+
+  return svg;
+}
+
+function renderActivePlan(plan, modeLabel, modeDescription, spec) {
+  const m = plan.metrics;
+  const stockLabel = spec.limit === Infinity ? 'Auto stock' : 'Fixed stock';
+  byId('summary').textContent =
+    `${modeLabel} · ${stockLabel} · ${m.sheetsUsed} ${m.sheetsUsed === 1 ? 'sheet' : 'sheets'} · ${m.placedCount} of ${m.requestedCount} pieces placed · ${formatPercent(m.placedAreaSqTicks, m.rawAreaSqTicks)} sheet yield`;
+
+  byId('active-mode-note').textContent =
+    `${modeLabel}: ${modeDescription} (Reusable offcut threshold: ≥ 6 × 6 in and ≥ 72 sq in.)`;
+
+  // Metrics cards
+  const metricsEl = byId('metrics');
+  metricsEl.replaceChildren();
+  const addMetric = (label, val, sub, orange = false) => {
+    const card = el('div', '', metricsEl);
+    card.className = 'metric-card' + (orange ? ' accent-orange' : '');
+    el('div', label, card).className = 'metric-label';
+    el('div', val, card).className = 'metric-val';
+    el('div', sub, card).className = 'metric-sub';
+  };
+
+  addMetric(
+    'Material utilization',
+    formatPercent(m.placedAreaSqTicks, m.rawAreaSqTicks),
+    spec.trim > 0
+      ? `${formatAreaSqIn(m.placedAreaSqTicks)} sq in parts · ${formatPercent(m.placedAreaSqTicks, m.usableAreaSqTicks)} of ${formatInches(spec.W - 2 * spec.trim)}×${formatInches(spec.H - 2 * spec.trim)}" usable`
+      : `${formatAreaSqIn(m.placedAreaSqTicks)} sq in parts of ${formatAreaSqIn(m.rawAreaSqTicks)} sq in stock`
+  );
+
+  addMetric(
+    'Production cuts',
+    `${m.productionCutCount} cuts`,
+    `${m.ripCutCount} rips (${m.fullLengthRipCount} full-length) · ${m.crosscutCount} crosscuts` +
+      (m.trimCutCount > 0 ? ` · +${m.trimCutCount} edge trims` : ''),
+    m.fullLengthRipCount > 0
+  );
+
+  addMetric(
+    'Longest & total cut',
+    `${formatInches(m.longestProductionCutTicks)} in`,
+    spec.trim > 0
+      ? `Longest overall (incl. trim): ${formatInches(m.longestOverallCutTicks)} in · Prod. distance: ${formatInches(m.productionCutDistanceTicks)} in`
+      : `Total cutting distance: ${formatInches(m.productionCutDistanceTicks)} in`
+  );
+
+  addMetric(
+    'Reusable offcuts',
+    `${formatAreaSqIn(m.reusableOffcutAreaSqTicks)} sq in`,
+    m.largestReusableAreaSqTicks > 0
+      ? `Largest offcut: ${formatAreaSqIn(m.largestReusableAreaSqTicks)} sq in · Irrecoverable loss: ${formatAreaSqIn(m.irrecoverableLossSqTicks)} sq in`
+      : `No offcuts ≥ 6×6 in · Irrecoverable loss: ${formatAreaSqIn(m.irrecoverableLossSqTicks)} sq in`
+  );
+
+  // Unplaced pieces (never claim "unable to fit")
+  const missing = byId('missing');
+  missing.replaceChildren();
+  if (plan.unplaced.length) {
+    const box = el('div', '', missing);
+    box.className = 'opt-notice';
+    el('strong', 'Pieces not placed by this layout: ', box);
+    const counts = new Map();
+    for (const p of plan.unplaced) counts.set(p.id, (counts.get(p.id) || 0) + 1);
+    const items = [];
+    for (const [id, q] of counts) {
+      const p = plan.unplaced.find((v) => v.id === id);
+      items.push(`${q} × ${p.name} (${formatInches(p.w)} × ${formatInches(p.h)} in)`);
+    }
+    el('span', items.join('; '), box);
+  }
+
+  // Sheets
+  const layouts = byId('layouts');
+  layouts.replaceChildren();
+
+  for (const sheet of plan.sheets) {
+    const card = el('section', '', layouts);
+    card.className = 'sheet';
+
+    const header = el('div', '', card);
+    header.className = 'sheet-header';
+    el(
+      'h3',
+      `Sheet ${sheet.index} · ${formatInches(sheet.W)} × ${formatInches(sheet.H)} in`,
+      header
+    );
+    el(
+      'span',
+      `${sheet.placements.length} pieces · ${sheet.metrics.productionCutCount} production cuts (${sheet.metrics.fullLengthRipCount} full-length rips) · ${formatPercent(sheet.metrics.placedAreaSqTicks, sheet.metrics.rawAreaSqTicks)} yield`,
+      header
+    ).className = 'sheet-meta';
+
+    const body = el('div', '', card);
+    body.className = 'sheet-body';
+
+    // Left: SVG diagram + legend
+    const diagWrap = el('div', '', body);
+    diagWrap.className = 'diagram-wrap';
+    const svg = renderSheetSvg(sheet);
+    diagWrap.append(svg);
+
+    const legend = el('div', '', diagWrap);
+    legend.className = 'diagram-legend';
+    legend.innerHTML =
+      '<span class="legend-item"><span class="legend-swatch" style="background:#c2410c;border-color:#c2410c"></span>Rip (parallel to grain ↕)</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:#1e5b43;border-color:#1e5b43"></span>Crosscut (across grain ↔)</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:#eaf4ec;border:1px dashed #245740"></span>Reusable offcut</span>';
+
+    // Right: Ordered cutting sequence + part key + reusable offcuts
+    const seqWrap = el('div', '', body);
+    seqWrap.className = 'cut-sections';
+
+    // 1. Edge-Trim Passes (separated from production cuts)
+    if (sheet.trimCuts.length > 0) {
+      el('h4', `1. Initial Edge-Trim Passes (${sheet.trimCuts.length})`, seqWrap);
+      el(
+        'p',
+        `Square raw ${formatInches(sheet.W)} × ${formatInches(sheet.H)} in sheet to usable ${formatInches(sheet.usableW)} × ${formatInches(sheet.usableH)} in (${formatInches(sheet.trim)} in per edge, kerf included).`,
+        seqWrap
+      );
+      const trimList = el('ol', '', seqWrap);
+      trimList.className = 'cut-list';
+      for (const tc of sheet.trimCuts) {
+        const li = el('li', '', trimList);
+        li.className = 'cut-step-item';
+        el('span', `T${tc.step}`, li).className = 'cut-num trim';
+        const txt = el('div', '', li);
+        el('span', 'Trim', txt).className = 'cut-tag cut-tag-trim';
+        el('span', tc.axis === 'rip' ? 'Rip ↕' : 'Crosscut ↔', txt).className =
+          'cut-tag ' + (tc.axis === 'rip' ? 'cut-tag-rip' : 'cut-tag-cross');
+        el(
+          'span',
+          `Trim ${tc.edge} edge (${formatInches(sheet.trim)} in off) — ${formatInches(tc.length)} in pass.`,
+          txt
+        );
+      }
+    }
+
+    // 2. Production Cuts
+    el(
+      'h4',
+      `${sheet.trimCuts.length > 0 ? '2. ' : ''}Production Cut Sequence (${sheet.productionCuts.length})`,
+      seqWrap
+    );
+    const prodList = el('ol', '', seqWrap);
+    prodList.className = 'cut-list';
+
+    if (!sheet.productionCuts.length) {
+      el('p', 'No interior production cuts required (part matches exact usable sheet).', seqWrap);
+    }
+
+    for (const c of sheet.productionCuts) {
+      const li = el('li', '', prodList);
+      li.className = 'cut-step-item';
+      const isRip = c.axis === 'rip';
+      el('span', String(c.step), li).className = 'cut-num ' + (isRip ? 'rip' : 'cross');
+      const txt = el('div', '', li);
+      el('span', isRip ? 'Rip ↕' : 'Crosscut ↔', txt).className =
+        'cut-tag ' + (isRip ? 'cut-tag-rip' : 'cut-tag-cross');
+      if (c.isFullLengthRip) {
+        el('span', 'Full-length rip', txt).className = 'cut-tag cut-tag-fullrip';
+      }
+      const dirVerb = isRip ? 'Rip to width' : 'Crosscut to length';
+      el(
+        'span',
+        `${dirVerb} ${formatInches(c.offset)} in (cut length ${formatInches(c.length)} in on ${formatInches(c.parentRect.w)} × ${formatInches(c.parentRect.h)} in panel).`,
+        txt
+      );
+
+      // Highlight matching SVG cut on hover/click
+      const highlight = (active) => {
+        li.classList.toggle('is-active', active);
+        const target = svg.querySelector(`[data-cut-step="${c.step}"] line`);
+        if (target) target.setAttribute('stroke-width', active ? String(Math.max(52, Math.round(Math.min(sheet.W, sheet.H) / 90))) : String(Math.max(32, Math.round(Math.min(sheet.W, sheet.H) / 145))));
+      };
+      li.addEventListener('mouseenter', () => highlight(true));
+      li.addEventListener('mouseleave', () => highlight(false));
+    }
+
+    // 3. Part Key
+    el('h4', `Placed Parts (${sheet.placements.length})`, seqWrap);
+    const keyList = el('ul', '', seqWrap);
+    keyList.className = 'part-key-list';
+    for (const p of sheet.placements) {
+      const li = el('li', '', keyList);
+      const badge = el('b', p.letter, li);
+      badge.className = 'key';
+      badge.style.backgroundColor = p.color;
+      el(
+        'span',
+        `${p.name} — ${formatInches(p.w)} × ${formatInches(p.h)} in${p.rotated ? ' (rotated 90°)' : ' (grain ↕)'} at (${formatInches(p.x)}, ${formatInches(p.y)})`,
+        li
+      );
+    }
+
+    // 4. Reusable Offcuts
+    const reusable = sheet.remnants.filter((r) => r.reusable);
+    el('h4', `Reusable Offcuts (${reusable.length})`, seqWrap);
+    if (reusable.length) {
+      const wrap = el('div', '', seqWrap);
+      wrap.className = 'offcut-list';
+      for (const r of reusable) {
+        el(
+          'span',
+          `${formatInches(r.w)} × ${formatInches(r.h)} in (${formatAreaSqIn(r.areaSqTicks)} sq in)`,
+          wrap
+        ).className = 'offcut-pill';
+      }
+    } else {
+      el('p', 'No reusable offcuts meeting the ≥ 6 × 6 in & ≥ 72 sq in threshold on this sheet.', seqWrap);
+    }
+  }
+}
+
+function renderComparisons(result, spec) {
+  const grid = byId('compare-grid');
+  grid.replaceChildren();
+
+  result.comparisons.forEach((comp, idx) => {
+    const m = comp.plan.metrics;
+    const isSel = idx === selectedComparisonIndex;
+    const card = el('article', '', grid);
+    card.className = 'compare-card' + (isSel ? ' is-selected' : '');
+
+    const head = el('div', '', card);
+    head.className = 'compare-card-head';
+    el('h4', comp.label, head);
+    const badge = el('span', isSel ? 'Active plan' : (comp.recommendedFor.length > 1 ? 'Multi-mode best' : 'Verified'), head);
+    badge.className = 'compare-badge' + (isSel ? ' active' : '');
+
+    const dl = el('dl', '', card);
+    dl.className = 'compare-stats';
+    const addStat = (k, v) => {
+      el('dt', k, dl);
+      el('dd', v, dl);
+    };
+    addStat('Sheets / Placed', `${m.sheetsUsed} · ${m.placedCount}/${m.requestedCount}`);
+    addStat('Yield (orig)', formatPercent(m.placedAreaSqTicks, m.rawAreaSqTicks));
+    addStat('Prod. cuts', `${m.productionCutCount} (${m.ripCutCount}R / ${m.crosscutCount}C)`);
+    addStat('Full-length rips', String(m.fullLengthRipCount));
+    addStat('Longest prod. cut', `${formatInches(m.longestProductionCutTicks)} in`);
+    addStat('Cut distance', `${formatInches(m.productionCutDistanceTicks)} in`);
+
+    el('p', comp.tradeoffSummary, card).className = 'compare-tradeoff';
+
+    const btn = el('button', isSel ? 'Selected for inspection & print' : 'Inspect & select this plan', card);
+    btn.type = 'button';
+    btn.className = isSel ? 'calc-btn' : 'calc-btn secondary';
+    btn.disabled = isSel;
+    btn.onclick = () => {
+      selectedComparisonIndex = idx;
+      const modeInfo = MODES[comp.modeId] || {
+        label: comp.label,
+        description: comp.tradeoffSummary,
+      };
+      renderActivePlan(comp.plan, comp.label, modeInfo.description, spec);
+      renderComparisons(result, spec);
+      const selKey = `${comp.modeId}:${comp.plan.strategyId}:${m.sheetsUsed}:${m.placedCount}`;
+      if (selKey !== lastTrackedSelectionKey) {
+        lastTrackedSelectionKey = selKey;
+        trackCutlistEvent('cutlist_layout_selected', buildPlanMetricsPayload(comp.plan, comp.modeId));
+      }
+    };
+  });
+}
+
+function run(userTriggered = false) {
+  clearResults();
+  try {
+    const roundingNotes = [];
+    const readDim = (id, label, allowZero = false) => {
+      const parsed = parseTicks(byId(id).value, label, { allowZero });
+      if (parsed.rounded) {
+        roundingNotes.push(`${label} (${parsed.rawInput}") rounded to ${formatInches(parsed.ticks)}" (nearest 1/128 in)`);
+      }
+      return parsed.ticks;
+    };
+
+    const W = readDim('width', 'Sheet width', false);
+    const H = readDim('height', 'Sheet length', false);
+    const trim = readDim('trim', 'Trim per edge', true);
+    const kerf = readDim('kerf', 'Saw kerf', true);
+    const stockRaw = byId('stock').value.trim();
+    const limit = stockRaw === '' ? Infinity : count(Number(stockRaw));
+
+    const parts = [];
+    const cutTypes = new Map();
+    for (const [i, g] of [...byId('parts').children].entries()) {
+      const val = (cls) => g.querySelector('.' + cls).value;
+      const partLabel = val('name').trim() || 'Part ' + (i + 1);
+      const pw = parseTicks(val('w'), `${partLabel} width`, { allowZero: false });
+      const ph = parseTicks(val('h'), `${partLabel} length`, { allowZero: false });
+      if (pw.rounded) roundingNotes.push(`${partLabel} width (${pw.rawInput}") rounded to ${formatInches(pw.ticks)}"`);
+      if (ph.rounded) roundingNotes.push(`${partLabel} length (${ph.rawInput}") rounded to ${formatInches(ph.ticks)}"`);
+      const q = count(Number(val('q')));
+      if (q + parts.length > MAX_PIECES) {
+        throw new Error('Use up to ' + MAX_PIECES + ' pieces per plan.');
+      }
+      const rotate = g.querySelector('.rot').checked;
+      const dims = rotate ? [Math.min(pw.ticks, ph.ticks), Math.max(pw.ticks, ph.ticks)] : [pw.ticks, ph.ticks];
+      const key = JSON.stringify([rotate, ...dims]);
+      if (!cutTypes.has(key)) cutTypes.set(key, cutTypes.size);
+      const type = cutTypes.get(key);
+      for (let j = 0; j < q; j++) {
+        parts.push({
+          letter: pieceLetter(type),
+          color: pieceColor(type),
+          id: i + 1,
+          name: partLabel,
+          w: pw.ticks,
+          h: ph.ticks,
+          rotate,
         });
       }
     }
-  }catch(e){byId('error').textContent=e.message}
-}
-const kerfInput=byId('kerf');
-const kerfButtons=document.querySelectorAll('#kerf-presets button');
-function markKerf(){
-  let value;
-  try { value=ticks(kerfInput.value); } catch { value=null; }
-  for(const button of kerfButtons) button.setAttribute('aria-pressed',String(value===ticks(button.dataset.kerf)));
-}
-for(const button of kerfButtons){
-  button.onclick=()=>{
-    kerfInput.value=button.dataset.kerf;
-    kerfInput.dispatchEvent(new Event('input',{bubbles:true}));
-  };
-}
-kerfInput.addEventListener('input',markKerf);
-markKerf();
-const presets=document.querySelectorAll('#presets button');
-function markPreset(){
-  for(const button of presets){
-    const selected=Number(byId('width').value)===Number(button.dataset.width)
-      && Number(byId('height').value)===Number(button.dataset.height);
-    button.setAttribute('aria-pressed',String(selected));
+    if (!parts.length) throw new Error('Add at least one part.');
+
+    const spec = { W, H, trim, kerf, limit, mode: selectedMode, parts };
+    const result = optimizeCutlist(spec);
+    lastOptimization = result;
+    lastPlanSpec = spec;
+
+    // Point selectedComparisonIndex at the card matching activePlan
+    const matchIdx = result.comparisons.findIndex(
+      (c) => c.plan.strategyId === result.activePlan.strategyId
+    );
+    selectedComparisonIndex = matchIdx >= 0 ? matchIdx : 0;
+
+    // Notices (rounding disclosure + bounded search notice)
+    const noticesEl = byId('notices');
+    noticesEl.replaceChildren();
+    if (roundingNotes.length) {
+      el('div', '1/128-inch grid rounding applied: ' + roundingNotes.join('; ') + '.', noticesEl).className =
+        'opt-notice opt-notice-info';
+    }
+    if (!result.searchMeta.searchComplete) {
+      el(
+        'div',
+        `Bounded search limit reached (${result.searchMeta.candidatesEvaluated} strategies, ${result.searchMeta.operationsCount.toLocaleString('en-US')} operations). Results reflect the best verified layout found within deterministic bounds.`,
+        noticesEl
+      ).className = 'opt-notice';
+    }
+
+    const activeModeMeta = MODES[result.activeMode];
+    renderActivePlan(result.activePlan, activeModeMeta.label, activeModeMeta.description, spec);
+    renderComparisons(result, spec);
+
+    byId('results').hidden = false;
+
+    if (userTriggered) {
+      const m = result.activePlan.metrics;
+      const planKey = JSON.stringify([
+        result.activeMode,
+        W,
+        H,
+        trim,
+        kerf,
+        limit === Infinity ? 'auto' : limit,
+        m.sheetsUsed,
+        m.placedCount,
+        m.requestedCount,
+        parts.map((p) => [p.w, p.h, p.rotate ? 1 : 0]),
+      ]);
+      if (planKey !== lastTrackedPlanKey) {
+        lastTrackedPlanKey = planKey;
+        trackCutlistEvent('cutlist_plan_generated', {
+          stock_mode: limit === Infinity ? 'auto' : 'fixed',
+          sheets_used: m.sheetsUsed,
+          pieces_placed: m.placedCount,
+          pieces_total: m.requestedCount,
+          ...buildPlanMetricsPayload(result.activePlan, result.activeMode),
+        });
+      }
+    }
+  } catch (e) {
+    byId('error').textContent = e.message;
   }
 }
-for(const button of presets){
-  button.onclick=()=>{
-    byId('width').value=button.dataset.width;
-    byId('height').value=button.dataset.height;
+
+// Mode selector wiring
+for (const btn of document.querySelectorAll('#mode-selector button')) {
+  btn.onclick = () => {
+    const nextMode = btn.dataset.mode;
+    updateModeButtons(nextMode);
+    if (nextMode !== lastTrackedMode) {
+      lastTrackedMode = nextMode;
+      trackCutlistEvent('cutlist_mode_selected', { optimization_mode: nextMode });
+    }
+    if (!byId('results').hidden) run(true);
+  };
+}
+updateModeButtons('best_yield');
+
+// Compare toggle wiring
+const compareBtn = byId('toggle-compare');
+const comparePanel = byId('compare-container');
+compareBtn.onclick = () => {
+  const willOpen = comparePanel.hidden;
+  comparePanel.hidden = !willOpen;
+  compareBtn.setAttribute('aria-expanded', String(willOpen));
+  compareBtn.textContent = willOpen ? 'Hide comparison' : 'Compare layouts';
+  if (willOpen && lastOptimization) {
+    const active = lastOptimization.comparisons[selectedComparisonIndex]?.plan || lastOptimization.activePlan;
+    const cmpKey = `${lastOptimization.activeMode}:${lastOptimization.comparisons.length}:${active.metrics.sheetsUsed}:${active.metrics.placedCount}`;
+    if (cmpKey !== lastTrackedCompareKey) {
+      lastTrackedCompareKey = cmpKey;
+      trackCutlistEvent('cutlist_layout_compared', {
+        optimization_mode: lastOptimization.activeMode,
+        layout_count: lastOptimization.comparisons.length,
+        sheet_count: active.metrics.sheetsUsed,
+        piece_count: active.metrics.placedCount,
+      });
+    }
+  }
+};
+
+// Kerf preset wiring
+const kerfInput = byId('kerf');
+const kerfButtons = document.querySelectorAll('#kerf-presets button');
+function markKerf() {
+  let value = null;
+  try {
+    value = parseTicks(kerfInput.value, 'kerf', { allowZero: true }).ticks;
+  } catch {
+    value = null;
+  }
+  for (const button of kerfButtons) {
+    const target = parseTicks(button.dataset.kerf, 'kerf', { allowZero: true }).ticks;
+    button.setAttribute('aria-pressed', String(value === target));
+  }
+}
+for (const button of kerfButtons) {
+  button.onclick = () => {
+    kerfInput.value = button.dataset.kerf;
+    kerfInput.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+}
+kerfInput.addEventListener('input', markKerf);
+markKerf();
+
+// Sheet preset wiring
+const presets = document.querySelectorAll('#presets button');
+function markPreset() {
+  for (const button of presets) {
+    const selected =
+      Number(byId('width').value) === Number(button.dataset.width) &&
+      Number(byId('height').value) === Number(button.dataset.height);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+}
+for (const button of presets) {
+  button.onclick = () => {
+    byId('width').value = button.dataset.width;
+    byId('height').value = button.dataset.height;
     markPreset();
     clearResults();
   };
 }
-byId('width').addEventListener('input',markPreset);
-byId('height').addEventListener('input',markPreset);
+byId('width').addEventListener('input', markPreset);
+byId('height').addEventListener('input', markPreset);
 markPreset();
-byId('add').onclick=()=>{row();clearResults()};
-byId('form').oninput=clearResults;
-byId('form').onsubmit=e=>{e.preventDefault();run(true)};
-window.addEventListener('afterprint',()=>{cutlistPrintPending=false});
-byId('print').onclick=()=>{
-  if(cutlistPrintPending) return;
-  cutlistPrintPending=true;
-  trackCutlistEvent('cutlist_print_requested',{sheets_used:byId('layouts').children.length});
-  setTimeout(()=>{cutlistPrintPending=false},1500);
+
+byId('add').onclick = () => {
+  row();
+  clearResults();
+};
+byId('form').oninput = clearResults;
+byId('form').onsubmit = (e) => {
+  e.preventDefault();
+  run(true);
+};
+
+window.addEventListener('afterprint', () => {
+  cutlistPrintPending = false;
+});
+byId('print').onclick = () => {
+  if (cutlistPrintPending) return;
+  cutlistPrintPending = true;
+  const activeComp = lastOptimization?.comparisons?.[selectedComparisonIndex];
+  const activePlan = activeComp?.plan || lastOptimization?.activePlan;
+  trackCutlistEvent('cutlist_print_requested', {
+    sheets_used: activePlan ? activePlan.metrics.sheetsUsed : byId('layouts').children.length,
+    optimization_mode: activeComp ? activeComp.modeId : selectedMode,
+  });
+  setTimeout(() => {
+    cutlistPrintPending = false;
+  }, 1500);
   window.print();
 };
-row('Panel',23,26,2);row('Strip',37,1);run(false);
+
+// Initial example render (non-user-triggered; must not emit GA4 plan event)
+row('Panel', 23, 26, 2, true);
+row('Strip', 37, 1, 1, true);
+run(false);
 </script></body></html>
