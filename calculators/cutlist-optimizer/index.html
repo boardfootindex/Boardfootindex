@@ -897,6 +897,22 @@ fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;pa
   .sheet-svg{max-height:none;width:3.2in}
   .cut-step-item{padding:3pt 5pt;font-size:9pt;border-color:#ccc}
   .part-key-list li{font-size:9pt}
+  /* Allow the result container to span pages, keeping each cut step intact. */
+  #results, #layouts, #results .sheet { break-inside:auto; }
+  #results .sheet + .sheet { break-before:page; }
+  main.calc-main h1, #results .results-toolbar h2, #active-mode-note { display:none; }
+  #results .results-toolbar { display:block; margin:0; }
+  #results .results-toolbar::before { content:'BoardfootIndex.com  —  Sheet cut plan'; font:bold 16pt Georgia,serif; color:#15211c; }
+  #summary { font-size:10pt; }
+  #results .sheet-header, #results .cut-sections h4 { break-after:avoid; }
+  #results .diagram-wrap, .cut-step-item, .part-key-list li, .offcut-pill { break-inside:avoid; }
+  #results .sheet-body { grid-template-columns:3in minmax(0,1fr); gap:12pt; align-items:start; }
+  #results .sheet-svg { width:100%; max-height:6in; }
+  #results .sheet-header { margin-bottom:6pt; padding-bottom:4pt; }
+  #results .cut-list, #results .part-key-list { gap:2pt; margin-bottom:6pt; }
+  #results .cut-step-item { padding:2pt 4pt; line-height:1.25; }
+  #results .metric-card { padding:4pt; }
+  #results .metric-sub { font-size:8.5pt; line-height:1.25; }
 }</style><meta name="description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."><link rel="canonical" href="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta property="og:title" content="2D Sheet Cutlist Optimizer | BoardfootIndex"><meta property="og:description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."><meta property="og:url" content="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta property="og:type" content="website"><link rel="icon" href="/logo-icon.png"><!-- Google tag (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
