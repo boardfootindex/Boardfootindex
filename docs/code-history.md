@@ -1,5 +1,25 @@
 # BoardfootIndex.com — Code History & Scoped Change Log
 
+## 2026-12-30 — BFI-OPT-002 Cutlist Optimizer Small Shop Mode, Guillotine Engine & Layout Comparison
+
+### Scope
+- **In-Scope:**
+  - [calculators/cutlist-optimizer/engine.mjs](../calculators/cutlist-optimizer/engine.mjs) (new deterministic 128-tick guillotine cutting engine, independent cut-tree replay verifier, optimization modes, and layout comparison).
+  - [calculators/cutlist-optimizer/index.html](../calculators/cutlist-optimizer/index.html) (scoped UI enhancements: optimization mode selector, side-by-side comparison cards, numbered SVG cut diagram, ordered trim vs. production cut sequence, print CSS, and deduplicated non-PII GA4 events with production-host guard).
+  - [tests/cutlist-optimizer.test.mjs](../tests/cutlist-optimizer.test.mjs) (automated acceptance, regression, replay-verifier, benchmark, and GA4 guardrail tests).
+  - [docs/code-history.md](./code-history.md).
+- **Branch:** `bfi-opt-002-small-shop-mode` (branched from `main` at `12b1e43`; feature branch PR only — no merge or production deployment).
+
+### What Changed & Why
+1. **Deterministic Guillotine Engine & Replay Verifier (`engine.mjs`):** Preserved 128 integer ticks/inch grid with rounding disclosure, added rip-first column strips, crosscut-first row/shelf breakdown with mixed-height sub-panel optimization, and expanded guillotine free-rect split orders under bounded candidate/operation limits (`MAX_CANDIDATES=56`, `MAX_OPERATIONS=250000`). Added `verifyAndMeasurePlan()` to independently replay every trim and production cut on live parent rectangles, enforcing bounds, kerf, non-overlap, rotation/grain lock, and exact squared-tick area conservation.
+2. **Optimization Modes & Regression Fix:** Implemented `Best Material Yield` (default; reusable offcut threshold `>= 6 × 6 in` and `>= 72 sq in`), `Small Shop Mode` (minimizes full-length rips, then longest production pass, then cut count and distance), and `Fewest Cuts`. Fixed the known 48×48 packing regression (4 pieces now fit on 1 sheet in both fixed and auto stock modes) and verified the Six-Cubby Cabinet acceptance test (1 sheet, 9/9 placed, 81.4% original / 82.7% usable yield, 0 full-length rips and 47.5 in longest production cut in Small Shop Mode).
+3. **Scoped UI, SVG Diagram, Print View & GA4:** Replaced percentage spans with a responsive SVG diagram showing numbered cut lines, grain/rip/crosscut color coding, trim margins, and highlighted reusable offcuts, paired with an interactive side-by-side layout comparison and clean `@media print` sheet layout. Added deduplicated non-PII `cutlist_mode_selected`, `cutlist_layout_compared`, and `cutlist_layout_selected` events alongside existing `cutlist_plan_generated` and `cutlist_print_requested`, guarded to production `boardfootindex.com` hostnames.
+
+### What Stayed Untouched (Do-Not-Touch Boundaries)
+- All other calculator routes, homepage, Georgia directory, species pages, product pages, SEO metadata/canonical/JSON-LD/related-links blocks, sitemap, Supabase schemas, `scripts/update-prices.mjs`, `.github/workflows/update-prices.yml`, and `boardfootindex/boardfootindex-cbkr`.
+
+---
+
 ## 2026-12-20 — BFI-WEB-002 Branding, Navigation, Calculator & Supplier Directory Redesign (`ED-015` / `ED-016`)
 
 ### Scope
