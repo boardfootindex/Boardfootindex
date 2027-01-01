@@ -1208,13 +1208,13 @@
               <div class="field-group med">
                 <label for="ga-bf-species">Species / Benchmark</label>
                 <select id="ga-bf-species" onchange="syncGaBfRate()">
-                  <option value="White Oak" selected>White Oak (4/4 $9.33 &middot; 8/4 $14.28/BF)</option>
-                  <option value="Black Walnut">Black Walnut (4/4 $14.63 &middot; 8/4 $16.08/BF)</option>
-                  <option value="Red Oak">Red Oak (4/4 $4.93 &middot; 8/4 $6.60/BF)</option>
-                  <option value="Yellow Poplar">Yellow Poplar (4/4 $4.28 &middot; 8/4 $4.63/BF)</option>
-                  <option value="Hard Maple">Hard Maple (4/4 $6.83 &middot; 8/4 $8.10/BF)</option>
-                  <option value="Cherry">Cherry (4/4 $6.75 &middot; 8/4 $8.70/BF)</option>
-                  <option value="Hickory">Hickory (4/4 $4.70 &middot; 8/4 $8.08/BF)</option>
+                  <option value="White Oak" selected>White Oak (4/4 $9.13 &middot; 8/4 $13.60/BF)</option>
+                  <option value="Black Walnut">Black Walnut (4/4 $14.75 &middot; 8/4 $16.23/BF)</option>
+                  <option value="Red Oak">Red Oak (4/4 $4.80 &middot; 8/4 $6.53/BF)</option>
+                  <option value="Yellow Poplar">Yellow Poplar (4/4 $4.18 &middot; 8/4 $4.60/BF)</option>
+                  <option value="Hard Maple">Hard Maple (4/4 $7.18 &middot; 8/4 $8.60/BF)</option>
+                  <option value="Cherry">Cherry (4/4 $5.55 &middot; 8/4 $7.35/BF)</option>
+                  <option value="Hickory">Hickory (4/4 $5.08 &middot; 8/4 $8.68/BF)</option>
                   <option value="Cypress">Cypress (Call for Quote / Enter $/BF)</option>
                   <option value="Generic / Custom Lumber">Generic Lumber (Enter Optional $/BF)</option>
                 </select>
@@ -1243,7 +1243,7 @@
               </div>
               <div class="field-group small">
                 <label for="ga-bf-rate">Rate ($/BF)</label>
-                <input type="number" id="ga-bf-rate" min="0" step="0.05" value="9.33" placeholder="Optional" oninput="updateGaBfCalc()" />
+                <input type="number" id="ga-bf-rate" min="0" step="0.05" value="9.13" placeholder="Optional" oninput="updateGaBfCalc()" />
               </div>
             </div>
 
@@ -1491,13 +1491,13 @@
     }
 
     const GA_BENCHMARK_RATES = {
-      "White Oak": { "1": 9.33, "2": 14.28 },
-      "Black Walnut": { "1": 14.63, "2": 16.08 },
-      "Red Oak": { "1": 4.93, "2": 6.60 },
-      "Yellow Poplar": { "1": 4.28, "2": 4.63 },
-      "Hard Maple": { "1": 6.83, "2": 8.10 },
-      "Cherry": { "1": 6.75, "2": 8.70 },
-      "Hickory": { "1": 4.70, "2": 8.08 },
+      "White Oak": { "1": 9.13, "2": 13.60 },
+      "Black Walnut": { "1": 14.75, "2": 16.23 },
+      "Red Oak": { "1": 4.80, "2": 6.53 },
+      "Yellow Poplar": { "1": 4.18, "2": 4.60 },
+      "Hard Maple": { "1": 7.18, "2": 8.60 },
+      "Cherry": { "1": 5.55, "2": 7.35 },
+      "Hickory": { "1": 5.08, "2": 8.68 },
       "Cypress": {}
     };
 

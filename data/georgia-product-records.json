@@ -9,8 +9,8 @@
       "plywood": "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">The Wood Yard — Concord, GA</h3>\n                <span class=\"badge badge-region\">Pike County</span>\n                <span class=\"badge badge-verified\">Price List · Dec 2026</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.thewoodyard.com/current-pricing-list/\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'The Wood Yard Plywood', 'Pike County')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path><polyline points=\"15 3 21 3 21 9\"></polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"></line></svg><span>Price Sheet ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 28%;\">Panel / Species</th>\n                  <th style=\"width: 44%;\">Thicknesses</th>\n                  <th style=\"width: 28%;\">Price / Sheet</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>Bendable</strong></td><td>3/8\" (9mm)</td><td class=\"price-cell\"><span class=\"price-live\">$75.00</span></td></tr>\n                <tr><td><strong>Baltic</strong></td><td>1/8\" (3mm) / 1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$40 / $58 / $79 / $98</span></td></tr>\n                <tr><td><strong>Birch</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$38.00 / $69.00 / $95.00</span></td></tr>\n                <tr><td><strong>Birch (Prefinished)</strong></td><td>1/4\" / 1/2\" / 3/4\" (prefinished)</td><td class=\"price-cell\"><span class=\"price-live\">$44 / $103 / $105</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>1/4\" (6mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$89.00 / $169.00</span></td></tr>\n                <tr><td><strong>MDF</strong></td><td>1/8\" (3mm) / 1/4\" (6mm)</td><td class=\"price-cell\"><span class=\"price-live\">$28.00 / $45.00</span></td></tr>\n                <tr><td><strong>Mahogany</strong></td><td>1/4\" (6mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$88.00 / $179.00</span></td></tr>\n                <tr><td><strong>Maple</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$75.00 / $88.00 / $167.00</span></td></tr>\n                <tr><td><strong>Marine Grade</strong></td><td>1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$90.00 / $160.00</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$79.00 / $134.00 / $159.00</span></td></tr>\n                <tr><td><strong>White Oak</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$133.00 / $189.00 / $220.00</span></td></tr>\n                <tr><td><strong>Walnut</strong></td><td>1/4\" (6mm) / 1/2\" (12mm) / 3/4\" (18mm)</td><td class=\"price-cell\"><span class=\"price-live\">$150.00 / $180.00 / $255.00</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Updated <strong>December 2026</strong> · Checked Dec 4, 2026.</span>\n          </div>\n        </article>"
     },
     "mill-peach-state-lumber-kennesaw": {
-      "directory": "<article class=\"mill-card bfi-sup-3a\" id=\"mill-peach-state-lumber-kennesaw\" data-region=\"Metro Atlanta\" data-county=\"Cobb County\" data-species=\"White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\">Peach State Lumber Products Inc.</h3>\n                <span class=\"badge badge-region\">Metro Atlanta</span>\n                <span class=\"badge badge-region\">Cobb County</span>\n                <span class=\"badge badge-verified\">Verified Price Sheet · Sep 9, 2026</span>\n              </div>\n              \n            </div>\n            <div class=\"mill-services\">\n              <span class=\"service-tag\">Walk-In Hardwood Retail</span>\n              <span class=\"service-tag\">Kiln-Dried Domestic &amp; Exotics</span>\n              <span class=\"service-tag\">Live Edge Slabs &amp; Plywood</span>\n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Peach+State+Lumber+4000+Moon+Station+Rd+NW+Kennesaw+GA+30144\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'Peach State Lumber Products Inc.', 'Cobb County')\" aria-label=\"Directions to Peach State Lumber Products Inc., 4000 Moon Station Rd NW, Kennesaw, GA 30144\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>4000 Moon Station Rd NW, Kennesaw, GA 30144 ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"tel:+17704283622\" onclick=\"trackMillClick('mill_phone_click', 'Peach State Lumber Products Inc.', 'Cobb County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>(770) 428-3622</span></a>\n            <a class=\"bfi-contact-pill\" href=\"https://www.peachstatelumber.com/pricing-info\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'Peach State Lumber Products Inc.', 'Cobb County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg><span>Lumber &amp; Plywood Sheets ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 28%;\">Species</th>\n                  <th style=\"width: 32%;\">Grade / Milling</th>\n                  <th class=\"num\" style=\"width: 20%;\">4/4 ($/BF)</th>\n                  <th class=\"num\" style=\"width: 20%;\">8/4 ($/BF)</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>White Oak</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$8.65</span></td><td class=\"price-cell num\"><span class=\"price-live\">$13.55</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$3.75</span></td><td class=\"price-cell num\"><span class=\"price-live\">$5.75</span></td></tr>\n                <tr><td><strong>Yellow Poplar</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$3.20</span></td><td class=\"price-cell num\"><span class=\"price-live\">$3.55</span></td></tr>\n                <tr><td><strong>Black Walnut</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$12.75</span></td><td class=\"price-cell num\"><span class=\"price-live\">$15.15</span></td></tr>\n                <tr><td><strong>Hickory</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$3.40</span></td><td class=\"price-cell num\"><span class=\"price-live\">$6.40</span></td></tr>\n                <tr><td><strong>Hard Maple</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$5.30</span></td><td class=\"price-cell num\"><span class=\"price-live\">$7.00</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-pending\">See Sheet</span></td><td class=\"price-cell num\"><span class=\"price-pending\">See Sheet</span></td></tr>\n                <tr><td><strong>Cypress</strong></td><td>Not Indexed on Public Sheet</td><td class=\"price-cell num\" colspan=\"2\"><span class=\"price-pending\">Availability &amp; Price Unverified — Call Yard</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Lumber sheet dated <strong>9/9/2026</strong> · Plywood sheet dated <strong>6/3/2026</strong> · Checked by BoardfootIndex Dec 4, 2026. Confirm live stock, grade, and milling state before hauling.</span>\n            <span><a href=\"#plywood-sheets\">See Peach State Plywood Card ↓</a></span>\n          </div>\n        </article>",
-      "plywood": "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">Peach State Lumber Products Inc. — Kennesaw, GA</h3>\n                <span class=\"badge badge-region\">Cobb County</span>\n                <span class=\"badge badge-verified\">Sheet Goods · Updated 6/3/2026</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.peachstatelumber.com/pricing-info\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_plywood_sheet_click', 'Peach State Lumber Plywood', 'Cobb County')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path><polyline points=\"15 3 21 3 21 9\"></polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"></line></svg><span>Plywood Sheet ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 30%;\">Panel / Species</th>\n                  <th style=\"width: 42%;\">Common Sizes &amp; Grades</th>\n                  <th style=\"width: 28%;\">Price / Sheet</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>White Birch VC (Import)</strong></td><td>3/4\" · 1/2\" · 1/4\" (4×8, C-2 &amp; PF)</td><td class=\"price-cell\"><span class=\"price-pending\">Call for Price</span></td></tr>\n                <tr><td><strong>Baltic Birch</strong></td><td>1\" (4×8) · 1/2\" (4×8) · 1/4\" (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$165.00 / $80.25 / $49.00</span></td></tr>\n                <tr><td><strong>Baltic Birch (5×5)</strong></td><td>1/2\" (12mm) · 3/8\" (9mm) · 1/4\" (6mm)</td><td class=\"price-cell\"><span class=\"price-live\">$54.00 / $44.00 / $33.00</span></td></tr>\n                <tr><td><strong>White Oak (P/S)</strong></td><td>3/4\" FC · 3/4\" VC · 1/2\" VC · 1/4\" FC (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$133 / $127 / $89.75 / $93.25</span></td></tr>\n                <tr><td><strong>Rift White Oak</strong></td><td>3/4\" (4×10 FC) · 3/4\" (4×8 VC/FC) · 1/4\" FC</td><td class=\"price-cell\"><span class=\"price-live\">$230.50 / $173.50 / $108.00</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>3/4\" VC · 1/2\" VC · 1/4\" FC (4×8, B-2)</td><td class=\"price-cell\"><span class=\"price-live\">$111.00 / $111.00 / $95.00</span></td></tr>\n                <tr><td><strong>Maple (Domestic)</strong></td><td>3/4\" FC · 3/4\" B-2 VC · 1/2\" VC · 1/4\" FC (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$145.50 / $110 / $81 / $63.25</span></td></tr>\n                <tr><td><strong>Maple (Shop &amp; Prefinished)</strong></td><td>3/4\" D-3 VC · 3/4\" PF 1-Side / 2-Sides (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$63.25 / $86.00 / $92.00</span></td></tr>\n                <tr><td><strong>Walnut</strong></td><td>3/4\" (4×10 FC / 4×8 FC / 4×8 VC) · 1/4\" FC</td><td class=\"price-cell\"><span class=\"price-live\">$249.25 / $194 / $203 / $101.25</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>3/4\" (4×10 FC / 4×8 FC / 4×8 VC) · 1/2\" · 1/4\"</td><td class=\"price-cell\"><span class=\"price-live\">$204 / $154.25 / $118 / $102 / $80.25</span></td></tr>\n                <tr><td><strong>Hickory</strong></td><td>3/4\" VC · 1/4\" FC (4×8, B-2)</td><td class=\"price-cell\"><span class=\"price-live\">$125.00 / $68.50</span></td></tr>\n                <tr><td><strong>MDF &amp; HDF</strong></td><td>3/4\" Elite / 3/4\" A-Grade / 1/2\" A-Grade / 3/4\" HDF</td><td class=\"price-cell\"><span class=\"price-live\">$41 / $35 / $28.25 / $55</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Peach State Sheet Goods sheet (Last Updated <strong>6/3/2026</strong>) · 3/4\" &amp; 5/8\" 18mm/15mm Baltic Birch &amp; Meranti listed as N/A.</span>\n          </div>\n        </article>"
+      "directory": "<article class=\"mill-card bfi-sup-3a\" id=\"mill-peach-state-lumber-kennesaw\" data-region=\"Metro Atlanta\" data-county=\"Cobb County\" data-species=\"White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\">Peach State Lumber Products Inc.</h3>\n                <span class=\"badge badge-region\">Metro Atlanta</span>\n                <span class=\"badge badge-region\">Cobb County</span>\n                <span class=\"badge badge-verified\">Verified Price Sheet · Dec 21, 2026</span>\n              </div>\n              \n            </div>\n            <div class=\"mill-services\">\n              <span class=\"service-tag\">Walk-In Hardwood Retail</span>\n              <span class=\"service-tag\">Kiln-Dried Domestic &amp; Exotics</span>\n              <span class=\"service-tag\">Live Edge Slabs &amp; Plywood</span>\n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Peach+State+Lumber+4000+Moon+Station+Rd+NW+Kennesaw+GA+30144\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'Peach State Lumber Products Inc.', 'Cobb County')\" aria-label=\"Directions to Peach State Lumber Products Inc., 4000 Moon Station Rd NW, Kennesaw, GA 30144\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>4000 Moon Station Rd NW, Kennesaw, GA 30144 ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"tel:+17704283622\" onclick=\"trackMillClick('mill_phone_click', 'Peach State Lumber Products Inc.', 'Cobb County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>(770) 428-3622</span></a>\n            <a class=\"bfi-contact-pill\" href=\"https://www.peachstatelumber.com/pricing-info\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_website_click', 'Peach State Lumber Products Inc.', 'Cobb County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg><span>Lumber &amp; Plywood Sheets ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 28%;\">Species</th>\n                  <th style=\"width: 32%;\">Grade / Milling</th>\n                  <th class=\"num\" style=\"width: 20%;\">4/4 ($/BF)</th>\n                  <th class=\"num\" style=\"width: 20%;\">8/4 ($/BF)</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>White Oak</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$8.25</span></td><td class=\"price-cell num\"><span class=\"price-live\">$12.20</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$3.50</span></td><td class=\"price-cell num\"><span class=\"price-live\">$5.60</span></td></tr>\n                <tr><td><strong>Yellow Poplar</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$3.00</span></td><td class=\"price-cell num\"><span class=\"price-live\">$3.50</span></td></tr>\n                <tr><td><strong>Black Walnut</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$13.00</span></td><td class=\"price-cell num\"><span class=\"price-live\">$15.45</span></td></tr>\n                <tr><td><strong>Hickory</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$4.15</span></td><td class=\"price-cell num\"><span class=\"price-live\">$7.60</span></td></tr>\n                <tr><td><strong>Hard Maple</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$6.00</span></td><td class=\"price-cell num\"><span class=\"price-live\">$8.00</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>FAS Kiln-Dried</td><td class=\"price-cell num\"><span class=\"price-live\">$4.35</span></td><td class=\"price-cell num\"><span class=\"price-live\">$6.00</span></td></tr>\n                <tr><td><strong>Cypress</strong></td><td>Not Indexed on Public Sheet</td><td class=\"price-cell num\" colspan=\"2\"><span class=\"price-pending\">Availability &amp; Price Unverified — Call Yard</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Lumber sheet dated <strong>12/21/2026</strong> · Plywood sheet dated <strong>6/3/2026</strong> · Hardwood rates reviewed Dec 31, 2026. June panel prices are historical. Confirm live stock, grade, and milling state before hauling.</span>\n            <span><a href=\"#plywood-sheets\">See Peach State Plywood Card ↓</a></span>\n          </div>\n        </article>",
+      "plywood": "<article class=\"mill-card bfi-sup-3a\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\" style=\"font-size: 19px;\">Peach State Lumber Products Inc. — Kennesaw, GA</h3>\n                <span class=\"badge badge-region\">Cobb County</span>\n                <span class=\"badge badge-verified\">Sheet Goods · Historical prices (June 2026) · Baltic Birch updated Dec 2026</span>\n              </div>\n              \n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.peachstatelumber.com/pricing-info\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_plywood_sheet_click', 'Peach State Lumber Plywood', 'Cobb County')\"><svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path><polyline points=\"15 3 21 3 21 9\"></polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"></line></svg><span>Plywood Sheet ↗</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 30%;\">Panel / Species</th>\n                  <th style=\"width: 42%;\">Common Sizes &amp; Grades</th>\n                  <th style=\"width: 28%;\">Price / Sheet</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>White Birch VC (Import)</strong></td><td>3/4\" · 1/2\" · 1/4\" (4×8, C-2 &amp; PF)</td><td class=\"price-cell\"><span class=\"price-pending\">Call for Price</span></td></tr>\n                <tr><td><strong>Baltic Birch</strong></td><td>1\" (4×8) · 1/2\" (4×8) · 1/4\" (4×8)</td><td class=\"price-cell\"><span class=\"price-pending\">N/A — call for current pricing</span></td></tr>\n                <tr><td><strong>Baltic Birch (5×5)</strong></td><td>1/2\" (12mm) · 3/8\" (9mm) · 1/4\" (6mm)</td><td class=\"price-cell\"><span class=\"price-pending\">N/A — call for current pricing</span></td></tr>\n                <tr><td><strong>White Oak (P/S)</strong></td><td>3/4\" FC · 3/4\" VC · 1/2\" VC · 1/4\" FC (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$133 / $127 / $89.75 / $93.25</span></td></tr>\n                <tr><td><strong>Rift White Oak</strong></td><td>3/4\" (4×10 FC) · 3/4\" (4×8 VC/FC) · 1/4\" FC</td><td class=\"price-cell\"><span class=\"price-live\">$230.50 / $173.50 / $108.00</span></td></tr>\n                <tr><td><strong>Red Oak</strong></td><td>3/4\" VC · 1/2\" VC · 1/4\" FC (4×8, B-2)</td><td class=\"price-cell\"><span class=\"price-live\">$111.00 / $111.00 / $95.00</span></td></tr>\n                <tr><td><strong>Maple (Domestic)</strong></td><td>3/4\" FC · 3/4\" B-2 VC · 1/2\" VC · 1/4\" FC (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$145.50 / $110 / $81 / $63.25</span></td></tr>\n                <tr><td><strong>Maple (Shop &amp; Prefinished)</strong></td><td>3/4\" D-3 VC · 3/4\" PF 1-Side / 2-Sides (4×8)</td><td class=\"price-cell\"><span class=\"price-live\">$63.25 / $86.00 / $92.00</span></td></tr>\n                <tr><td><strong>Walnut</strong></td><td>3/4\" (4×10 FC / 4×8 FC / 4×8 VC) · 1/4\" FC</td><td class=\"price-cell\"><span class=\"price-live\">$249.25 / $194 / $203 / $101.25</span></td></tr>\n                <tr><td><strong>Cherry</strong></td><td>3/4\" (4×10 FC / 4×8 FC / 4×8 VC) · 1/2\" · 1/4\"</td><td class=\"price-cell\"><span class=\"price-live\">$204 / $154.25 / $118 / $102 / $80.25</span></td></tr>\n                <tr><td><strong>Hickory</strong></td><td>3/4\" VC · 1/4\" FC (4×8, B-2)</td><td class=\"price-cell\"><span class=\"price-live\">$125.00 / $68.50</span></td></tr>\n                <tr><td><strong>MDF &amp; HDF</strong></td><td>3/4\" Elite / 3/4\" A-Grade / 1/2\" A-Grade / 3/4\" HDF</td><td class=\"price-cell\"><span class=\"price-live\">$41 / $35 / $28.25 / $55</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Source Note:</strong> Peach State price sheets — Baltic Birch (December 2026), other panels (historical, June 3, 2026) · Baltic Birch is listed as N/A. Call to confirm stock and pricing.</span>\n          </div>\n        </article>"
     },
     "mill-jasper-county-lumber": {
       "directory": "<article class=\"mill-card bfi-sup-3a\" id=\"mill-jasper-county-lumber\" data-region=\"Middle Georgia\" data-county=\"Jasper County\" data-species=\"Southern Yellow Pine,White Oak,Red Oak,Yellow Poplar,Black Walnut,Hickory,Hard Maple,Cherry,Cypress\">\n          <div class=\"mill-card-header\">\n            <div>\n              <div class=\"mill-title-row\">\n                <h3 class=\"mill-name\">Jasper County Lumber Company</h3>\n                <span class=\"badge badge-region\">Middle Georgia</span>\n                <span class=\"badge badge-region\">Jasper County</span>\n                <span class=\"badge badge-quote\">Call to Confirm Stock &amp; Quote</span>\n              </div>\n              \n            </div>\n            <div class=\"mill-services\">\n              <span class=\"service-tag\">Local Lumber &amp; Building Materials Yard</span>\n              <span class=\"service-tag\">Dimensional Lumber &amp; Hardware</span>\n            </div>\n          </div>\n          \n          <div class=\"bfi-contact-bar\">\n            <a class=\"bfi-contact-pill\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Jasper+County+Lumber+Company+262+Southern+Ave+Monticello+GA+31064\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"trackMillClick('mill_directions_click', 'Jasper County Lumber Company', 'Jasper County')\" aria-label=\"Directions to Jasper County Lumber Company, 262 Southern Ave, Monticello, GA 31064\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span>262 Southern Ave, Monticello, GA 31064 ↗</span></a>\n            <a class=\"bfi-contact-pill\" href=\"tel:+17064686444\" onclick=\"trackMillClick('mill_phone_click', 'Jasper County Lumber Company', 'Jasper County')\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>(706) 468-6444</span></a>\n          </div>\n          <div class=\"wood-table-wrap\">\n            <table class=\"wood-table\">\n              <thead>\n                <tr>\n                  <th style=\"width: 30%;\">Inventory Scope</th>\n                  <th style=\"width: 22%;\">Thickness / Milling</th>\n                  <th style=\"width: 26%;\">Verification Note</th>\n                  <th style=\"width: 22%;\">Pricing Status</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr><td><strong>Dimensional Lumber &amp; Building Materials</strong></td><td>Call to Confirm</td><td>Local Lumber &amp; Building Materials Yard</td><td class=\"price-cell\"><span class=\"price-pending\">No Public Price Sheet — Call Yard</span></td></tr>\n                <tr><td><strong>Hardwood / Specialty Species</strong></td><td>Call to Confirm</td><td>Species Stock Unverified</td><td class=\"price-cell\"><span class=\"price-pending\">Stock &amp; Price Unverified — Call Yard</span></td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mill-card-footer\">\n            <span><strong>Verification Note:</strong> Contact details verified Dec 2026; no public $/BF price sheet published. Call ahead to confirm live stock, grade, and moisture/milling state before hauling.</span>\n          </div>\n        </article>"
@@ -190,129 +190,129 @@
   "estimatorCatalog": {
     "benchmark": [
       {
-        "label": "White Oak (4/4) — $9.33 / BF",
+        "label": "White Oak (4/4) — $9.13 / BF",
         "name": "White Oak 4/4 (GA Avg)",
         "thicknessLabel": "4/4 (1\")",
         "thicknessIn": 1,
-        "rateDisplay": "$9.33 / BF",
-        "rate": 9.33,
+        "rateDisplay": "$9.13 / BF",
+        "rate": 9.13,
         "unitType": "bf"
       },
       {
-        "label": "White Oak (8/4) — $14.28 / BF",
+        "label": "White Oak (8/4) — $13.60 / BF",
         "name": "White Oak 8/4 (GA Avg)",
         "thicknessLabel": "8/4 (2\")",
         "thicknessIn": 2,
-        "rateDisplay": "$14.28 / BF",
-        "rate": 14.28,
+        "rateDisplay": "$13.60 / BF",
+        "rate": 13.6,
         "unitType": "bf"
       },
       {
-        "label": "Red Oak (4/4) — $4.93 / BF",
+        "label": "Red Oak (4/4) — $4.80 / BF",
         "name": "Red Oak 4/4 (GA Avg)",
         "thicknessLabel": "4/4 (1\")",
         "thicknessIn": 1,
-        "rateDisplay": "$4.93 / BF",
-        "rate": 4.93,
+        "rateDisplay": "$4.80 / BF",
+        "rate": 4.8,
         "unitType": "bf"
       },
       {
-        "label": "Red Oak (8/4) — $6.60 / BF",
+        "label": "Red Oak (8/4) — $6.53 / BF",
         "name": "Red Oak 8/4 (GA Avg)",
         "thicknessLabel": "8/4 (2\")",
         "thicknessIn": 2,
-        "rateDisplay": "$6.60 / BF",
-        "rate": 6.6,
+        "rateDisplay": "$6.53 / BF",
+        "rate": 6.53,
         "unitType": "bf"
       },
       {
-        "label": "Yellow Poplar (4/4) — $4.28 / BF",
+        "label": "Yellow Poplar (4/4) — $4.18 / BF",
         "name": "Yellow Poplar 4/4 (GA Avg)",
         "thicknessLabel": "4/4 (1\")",
         "thicknessIn": 1,
-        "rateDisplay": "$4.28 / BF",
-        "rate": 4.28,
+        "rateDisplay": "$4.18 / BF",
+        "rate": 4.18,
         "unitType": "bf"
       },
       {
-        "label": "Yellow Poplar (8/4) — $4.63 / BF",
+        "label": "Yellow Poplar (8/4) — $4.60 / BF",
         "name": "Yellow Poplar 8/4 (GA Avg)",
         "thicknessLabel": "8/4 (2\")",
         "thicknessIn": 2,
-        "rateDisplay": "$4.63 / BF",
-        "rate": 4.63,
+        "rateDisplay": "$4.60 / BF",
+        "rate": 4.6,
         "unitType": "bf"
       },
       {
-        "label": "Black Walnut (4/4) — $14.63 / BF",
+        "label": "Black Walnut (4/4) — $14.75 / BF",
         "name": "Black Walnut 4/4 (GA Avg)",
         "thicknessLabel": "4/4 (1\")",
         "thicknessIn": 1,
-        "rateDisplay": "$14.63 / BF",
-        "rate": 14.63,
+        "rateDisplay": "$14.75 / BF",
+        "rate": 14.75,
         "unitType": "bf"
       },
       {
-        "label": "Black Walnut (8/4) — $16.08 / BF",
+        "label": "Black Walnut (8/4) — $16.23 / BF",
         "name": "Black Walnut 8/4 (GA Avg)",
         "thicknessLabel": "8/4 (2\")",
         "thicknessIn": 2,
-        "rateDisplay": "$16.08 / BF",
-        "rate": 16.08,
+        "rateDisplay": "$16.23 / BF",
+        "rate": 16.23,
         "unitType": "bf"
       },
       {
-        "label": "Hickory (4/4) — $4.70 / BF",
+        "label": "Hickory (4/4) — $5.08 / BF",
         "name": "Hickory 4/4 (GA Avg)",
         "thicknessLabel": "4/4 (1\")",
         "thicknessIn": 1,
-        "rateDisplay": "$4.70 / BF",
-        "rate": 4.7,
+        "rateDisplay": "$5.08 / BF",
+        "rate": 5.08,
         "unitType": "bf"
       },
       {
-        "label": "Hickory (8/4) — $8.08 / BF",
+        "label": "Hickory (8/4) — $8.68 / BF",
         "name": "Hickory 8/4 (GA Avg)",
         "thicknessLabel": "8/4 (2\")",
         "thicknessIn": 2,
-        "rateDisplay": "$8.08 / BF",
-        "rate": 8.08,
+        "rateDisplay": "$8.68 / BF",
+        "rate": 8.68,
         "unitType": "bf"
       },
       {
-        "label": "Hard Maple (4/4) — $6.83 / BF",
+        "label": "Hard Maple (4/4) — $7.18 / BF",
         "name": "Hard Maple 4/4 (GA Avg)",
         "thicknessLabel": "4/4 (1\")",
         "thicknessIn": 1,
-        "rateDisplay": "$6.83 / BF",
-        "rate": 6.83,
+        "rateDisplay": "$7.18 / BF",
+        "rate": 7.18,
         "unitType": "bf"
       },
       {
-        "label": "Hard Maple (8/4) — $8.10 / BF",
+        "label": "Hard Maple (8/4) — $8.60 / BF",
         "name": "Hard Maple 8/4 (GA Avg)",
         "thicknessLabel": "8/4 (2\")",
         "thicknessIn": 2,
-        "rateDisplay": "$8.10 / BF",
-        "rate": 8.1,
+        "rateDisplay": "$8.60 / BF",
+        "rate": 8.6,
         "unitType": "bf"
       },
       {
-        "label": "Cherry (4/4) — $6.75 / BF",
+        "label": "Cherry (4/4) — $5.55 / BF",
         "name": "Cherry 4/4 (GA Avg)",
         "thicknessLabel": "4/4 (1\")",
         "thicknessIn": 1,
-        "rateDisplay": "$6.75 / BF",
-        "rate": 6.75,
+        "rateDisplay": "$5.55 / BF",
+        "rate": 5.55,
         "unitType": "bf"
       },
       {
-        "label": "Cherry (8/4) — $8.70 / BF",
+        "label": "Cherry (8/4) — $7.35 / BF",
         "name": "Cherry 8/4 (GA Avg)",
         "thicknessLabel": "8/4 (2\")",
         "thicknessIn": 2,
-        "rateDisplay": "$8.70 / BF",
-        "rate": 8.7,
+        "rateDisplay": "$7.35 / BF",
+        "rate": 7.35,
         "unitType": "bf"
       },
       {
@@ -819,45 +819,31 @@
         }
       },
       {
-        "label": "Plywood: Baltic Birch 1\" (4x8) — {{rate}} / sheet",
-        "name": "Baltic Birch Plywood 1\" (4x8) — Peach State Lumber",
-        "thicknessLabel": "1\" 4x8",
+        "label": "Cherry (4/4) — {{rate}} / BF",
+        "name": "Cherry 4/4 — Peach State Lumber",
+        "thicknessLabel": "4/4 (1\")",
         "thicknessIn": 1,
-        "unitType": "sheet",
+        "unitType": "bf",
         "priceRef": {
           "supplier": "mill-peach-state-lumber-kennesaw",
-          "view": "plywood",
-          "row": 1,
+          "view": "directory",
+          "row": 6,
           "column": 2,
           "index": 0
         }
       },
       {
-        "label": "Plywood: Baltic Birch 1/2\" (4x8) — {{rate}} / sheet",
-        "name": "Baltic Birch Plywood 1/2\" (4x8) — Peach State Lumber",
-        "thicknessLabel": "1/2\" 4x8",
-        "thicknessIn": 0.5,
-        "unitType": "sheet",
+        "label": "Cherry (8/4) — {{rate}} / BF",
+        "name": "Cherry 8/4 — Peach State Lumber",
+        "thicknessLabel": "8/4 (2\")",
+        "thicknessIn": 2,
+        "unitType": "bf",
         "priceRef": {
           "supplier": "mill-peach-state-lumber-kennesaw",
-          "view": "plywood",
-          "row": 1,
-          "column": 2,
-          "index": 1
-        }
-      },
-      {
-        "label": "Plywood: Baltic Birch 1/4\" (4x8) — {{rate}} / sheet",
-        "name": "Baltic Birch Plywood 1/4\" (4x8) — Peach State Lumber",
-        "thicknessLabel": "1/4\" 4x8",
-        "thicknessIn": 0.25,
-        "unitType": "sheet",
-        "priceRef": {
-          "supplier": "mill-peach-state-lumber-kennesaw",
-          "view": "plywood",
-          "row": 1,
-          "column": 2,
-          "index": 2
+          "view": "directory",
+          "row": 6,
+          "column": 3,
+          "index": 0
         }
       },
       {

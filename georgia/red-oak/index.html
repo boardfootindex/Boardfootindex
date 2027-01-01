@@ -81,7 +81,7 @@
         "@type": "Dataset",
         "@id": "https://boardfootindex.com/georgia/red-oak/#dataset",
         "name": "Georgia Red Oak Lumber Price Index (USD per Board Foot)",
-        "description": "Verified Georgia Red Oak 4/4 and 8/4 board-foot pricing benchmarks ($4.93/BF 4/4 statewide average) across Georgia sawmills and hardwood yards including Peach State Lumber Products Inc. and The Wood Yard.",
+        "description": "Verified Georgia Red Oak 4/4 and 8/4 board-foot pricing benchmarks ($4.80/BF 4/4 two-yard average) across Georgia sawmills and hardwood yards including Peach State Lumber Products Inc. and The Wood Yard.",
         "url": "https://boardfootindex.com/georgia/red-oak/",
         "isPartOf": {
           "@id": "https://boardfootindex.com/georgia/#dataset"
@@ -1062,17 +1062,17 @@
             <tbody>
               <tr>
                 <td><strong>BoardfootIndex Georgia Benchmark</strong></td>
-                <td>Statewide GA</td>
+                <td>Kennesaw &amp; Concord</td>
                 <td>4/4 (1&quot;)</td>
-                <td>4/4 Statewide Average</td>
-                <td class="price-cell"><span class="price-benchmark">$4.93 / BF</span></td>
+                <td>4/4 average of Peach State Lumber and The Wood Yard base prices, before volume discounts</td>
+                <td class="price-cell"><span class="price-benchmark">$4.80 / BF</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-peach-state-lumber-kennesaw">Peach State Lumber Products Inc.</a></td>
                 <td>Kennesaw, GA</td>
                 <td>4/4 &amp; 8/4</td>
-                <td>FAS Kiln-Dried (Sheet 9/9/2026)</td>
-                <td class="price-cell"><span class="price-live">$3.75 / $5.75</span></td>
+                <td>FAS Kiln-Dried (Sheet 12/21/2026)</td>
+                <td class="price-cell"><span class="price-live">$3.50 / $5.60</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-the-wood-yard-concord">The Wood Yard</a></td>
@@ -1170,7 +1170,7 @@
             <div>
             <h2>Georgia Red Oak Board-Foot Takeoff Calculator</h2>
             <p>
-              Pre-set to Red Oak ($4.93/BF Georgia 4/4 benchmark) — switch to Peach State Lumber or The Wood Yard rates or enter custom board dimensions.
+              Pre-set to Red Oak ($4.80/BF Georgia 4/4 benchmark) — switch to Peach State Lumber or The Wood Yard rates or enter custom board dimensions.
             </p>
           </div>
           </div>
@@ -1181,10 +1181,10 @@
           <div class="field-group grow">
             <label for="ro-source-select">Red Oak Source / Rate</label>
             <select id="ro-source-select" onchange="syncRoRate()">
-              <option value="Red Oak 4/4 (GA Benchmark)|4.93" selected>Red Oak 4/4 — $4.93 / BF (GA Benchmark)</option>
-              <option value="Red Oak 8/4 (GA Benchmark)|6.60">Red Oak 8/4 — $6.60 / BF (GA Benchmark)</option>
-              <option value="Red Oak 4/4 — Peach State Lumber|3.75">Red Oak 4/4 — $3.75 / BF (Peach State Lumber)</option>
-              <option value="Red Oak 8/4 — Peach State Lumber|5.75">Red Oak 8/4 — $5.75 / BF (Peach State Lumber)</option>
+              <option value="Red Oak 4/4 (GA Benchmark)|4.80" selected>Red Oak 4/4 — $4.80 / BF (GA Benchmark)</option>
+              <option value="Red Oak 8/4 (GA Benchmark)|6.53">Red Oak 8/4 — $6.53 / BF (GA Benchmark)</option>
+              <option value="Red Oak 4/4 — Peach State Lumber|3.50">Red Oak 4/4 — $3.50 / BF (Peach State Lumber)</option>
+              <option value="Red Oak 8/4 — Peach State Lumber|5.60">Red Oak 8/4 — $5.60 / BF (Peach State Lumber)</option>
               <option value="Red Oak 4/4 — The Wood Yard|6.10">Red Oak 4/4 — $6.10 / BF (The Wood Yard)</option>
               <option value="Red Oak 8/4 — The Wood Yard|7.45">Red Oak 8/4 — $7.45 / BF (The Wood Yard)</option>
             </select>
@@ -1212,7 +1212,7 @@
           </div>
           <div class="field-group small">
             <label for="ro-rate">Rate ($/BF)</label>
-            <input type="number" id="ro-rate" min="0" step="0.05" value="4.93" placeholder="Enter quote" oninput="updateRoCalc()" />
+            <input type="number" id="ro-rate" min="0" step="0.05" value="4.80" placeholder="Enter quote" oninput="updateRoCalc()" />
           </div>
         </div>
 
@@ -1249,7 +1249,7 @@
             </div>
           </div>
           <div class="yard-rate-row">
-            <span><strong>4/4 &amp; 8/4:</strong> <span class="price-cell price-live">$3.75 / $5.75</span></span>
+            <span><strong>4/4 &amp; 8/4:</strong> <span class="price-cell price-live">$3.50 / $5.60</span></span>
             <a href="/georgia/#mill-peach-state-lumber-kennesaw">View Yard Card →</a>
           </div>
         </article>

@@ -81,7 +81,7 @@
         "@type": "Dataset",
         "@id": "https://boardfootindex.com/georgia/hickory/#dataset",
         "name": "Georgia Hickory Lumber Price Index (USD per Board Foot)",
-        "description": "Verified Georgia Hickory 4/4 and 8/4 board-foot pricing benchmarks ($4.70/BF 4/4 statewide average) across Georgia sawmills and hardwood yards including Peach State Lumber Products Inc. and The Wood Yard.",
+        "description": "Verified Georgia Hickory 4/4 and 8/4 board-foot pricing benchmarks ($5.08/BF 4/4 two-yard average) across Georgia sawmills and hardwood yards including Peach State Lumber Products Inc. and The Wood Yard.",
         "url": "https://boardfootindex.com/georgia/hickory/",
         "isPartOf": {
           "@id": "https://boardfootindex.com/georgia/#dataset"
@@ -1077,17 +1077,17 @@
             <tbody>
               <tr>
                 <td><strong>BoardfootIndex Georgia Benchmark</strong></td>
-                <td>Statewide GA</td>
+                <td>Kennesaw &amp; Concord</td>
                 <td>4/4 (1&quot;)</td>
-                <td>4/4 Statewide Average</td>
-                <td class="price-cell"><span class="price-benchmark">$4.70 / BF</span></td>
+                <td>4/4 average of Peach State Lumber and The Wood Yard base prices, before volume discounts</td>
+                <td class="price-cell"><span class="price-benchmark">$5.08 / BF</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-peach-state-lumber-kennesaw" onclick="trackMillClick('species_mill_card_click', 'Peach State Lumber Products Inc.', 'Hickory')">Peach State Lumber Products Inc.</a></td>
                 <td>Kennesaw, GA</td>
                 <td>4/4 &amp; 8/4</td>
-                <td>FAS Kiln-Dried (Sheet 9/9/2026)</td>
-                <td class="price-cell"><span class="price-live">$3.40 / $6.40</span></td>
+                <td>FAS Kiln-Dried (Sheet 12/21/2026)</td>
+                <td class="price-cell"><span class="price-live">$4.15 / $7.60</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-the-wood-yard-concord" onclick="trackMillClick('species_mill_card_click', 'The Wood Yard', 'Hickory')">The Wood Yard</a></td>
@@ -1183,7 +1183,7 @@
             <div>
             <h2>Georgia Hickory Board-Foot Takeoff Calculator</h2>
             <p>
-              Pre-set to Hickory ($4.70/BF Georgia 4/4 benchmark) — switch to Peach State Lumber or The Wood Yard rates or enter custom board dimensions.
+              Pre-set to Hickory ($5.08/BF Georgia 4/4 benchmark) — switch to Peach State Lumber or The Wood Yard rates or enter custom board dimensions.
             </p>
           </div>
           </div>
@@ -1194,10 +1194,10 @@
           <div class="field-group grow">
             <label for="hi-source-select">Hickory Source / Rate</label>
             <select id="hi-source-select" onchange="syncHiRate()">
-              <option value="Hickory 4/4 (GA Benchmark)|4.70" selected>Hickory 4/4 — $4.70 / BF (GA Benchmark)</option>
-              <option value="Hickory 8/4 (GA Benchmark)|8.08">Hickory 8/4 — $8.08 / BF (GA Benchmark)</option>
-              <option value="Hickory 4/4 — Peach State Lumber|3.40">Hickory 4/4 — $3.40 / BF (Peach State Lumber)</option>
-              <option value="Hickory 8/4 — Peach State Lumber|6.40">Hickory 8/4 — $6.40 / BF (Peach State Lumber)</option>
+              <option value="Hickory 4/4 (GA Benchmark)|5.08" selected>Hickory 4/4 — $5.08 / BF (GA Benchmark)</option>
+              <option value="Hickory 8/4 (GA Benchmark)|8.68">Hickory 8/4 — $8.68 / BF (GA Benchmark)</option>
+              <option value="Hickory 4/4 — Peach State Lumber|4.15">Hickory 4/4 — $4.15 / BF (Peach State Lumber)</option>
+              <option value="Hickory 8/4 — Peach State Lumber|7.60">Hickory 8/4 — $7.60 / BF (Peach State Lumber)</option>
               <option value="Hickory 4/4 — The Wood Yard|6.00">Hickory 4/4 — $6.00 / BF (The Wood Yard)</option>
               <option value="Hickory 8/4 — The Wood Yard|9.75">Hickory 8/4 — $9.75 / BF (The Wood Yard)</option>
             </select>
@@ -1225,7 +1225,7 @@
           </div>
           <div class="field-group small">
             <label for="hi-rate">Rate ($/BF)</label>
-            <input type="number" id="hi-rate" min="0" step="0.05" value="4.70" placeholder="Enter quote" oninput="updateHiCalc()" />
+            <input type="number" id="hi-rate" min="0" step="0.05" value="5.08" placeholder="Enter quote" oninput="updateHiCalc()" />
           </div>
         </div>
 
@@ -1261,7 +1261,7 @@
             </div>
           </div>
           <div class="yard-rate-row">
-            <span><strong>4/4 &amp; 8/4:</strong> <span class="price-cell price-live">$3.40 / $6.40</span></span>
+            <span><strong>4/4 &amp; 8/4:</strong> <span class="price-cell price-live">$4.15 / $7.60</span></span>
             <a href="/georgia/#mill-peach-state-lumber-kennesaw" onclick="trackMillClick('species_yard_view_click', 'Peach State Lumber Products Inc.', 'Hickory')">View Yard Card →</a>
           </div>
         </article>

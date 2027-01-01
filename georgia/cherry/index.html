@@ -81,7 +81,7 @@
         "@type": "Dataset",
         "@id": "https://boardfootindex.com/georgia/cherry/#dataset",
         "name": "Georgia Cherry Lumber Price Index (USD per Board Foot)",
-        "description": "Verified Georgia American Cherry 4/4 and 8/4 board-foot pricing benchmarks ($6.75/BF 4/4 benchmark led by The Wood Yard, with Peach State Lumber Products Inc. sheet reference and additional Georgia mill sheets pending).",
+        "description": "Verified Georgia American Cherry 4/4 and 8/4 board-foot pricing benchmarks ($5.55/BF 4/4 benchmark based on The Wood Yard and Peach State Lumber Products Inc.).",
         "url": "https://boardfootindex.com/georgia/cherry/",
         "isPartOf": {
           "@id": "https://boardfootindex.com/georgia/#dataset"
@@ -1062,10 +1062,10 @@
             <tbody>
               <tr>
                 <td><strong>BoardfootIndex Georgia Benchmark</strong></td>
-                <td>Statewide GA</td>
+                <td>Kennesaw &amp; Concord</td>
                 <td>4/4 (1&quot;)</td>
-                <td>4/4 Statewide Average</td>
-                <td class="price-cell"><span class="price-benchmark">$6.75 / BF</span></td>
+                <td>4/4 average of Peach State Lumber and The Wood Yard base prices, before volume discounts</td>
+                <td class="price-cell"><span class="price-benchmark">$5.55 / BF</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-the-wood-yard-concord">The Wood Yard</a></td>
@@ -1078,8 +1078,8 @@
                 <td><a href="/georgia/#mill-peach-state-lumber-kennesaw">Peach State Lumber Products Inc.</a></td>
                 <td>Kennesaw, GA</td>
                 <td>4/4 &amp; 8/4</td>
-                <td>FAS Kiln-Dried (Sheet 9/9/2026)</td>
-                <td class="price-cell"><span class="price-pending">See Price Sheet</span></td>
+                <td>FAS Kiln-Dried (Sheet 12/21/2026)</td>
+                <td class="price-cell"><span class="price-live">$4.35 / $6.00</span></td>
               </tr>
               <!-- BFI:BEGIN hamsley -->
 <tr><td><a href="/georgia/#mill-hamsley-hardwood-hawkinsville">Hamsley Hardwood</a></td><td>Hawkinsville, GA</td><td>4/4 / 8/4</td><td>Kiln-dried · S2S (March 2026)</td><td class="price-cell"><span class="price-live">$8.50 / $11.00</span></td></tr>
@@ -1170,7 +1170,7 @@
             <div>
             <h2>Georgia Cherry Board-Foot Takeoff Calculator</h2>
             <p>
-              Pre-set to Cherry ($6.75/BF Georgia 4/4 benchmark) — switch to The Wood Yard 4/4 or 8/4 rates or enter custom board dimensions.
+              Pre-set to Cherry ($5.55/BF Georgia 4/4 benchmark) — switch to Peach State Lumber or The Wood Yard 4/4 or 8/4 rates or enter custom board dimensions.
             </p>
           </div>
           </div>
@@ -1181,9 +1181,11 @@
           <div class="field-group grow">
             <label for="ch-source-select">Cherry Source / Rate</label>
             <select id="ch-source-select" onchange="syncChRate()">
-              <option value="Cherry 4/4 (GA Benchmark)|6.75" selected>Cherry 4/4 — $6.75 / BF (GA Benchmark)</option>
-              <option value="Cherry 8/4 (GA Benchmark)|8.70">Cherry 8/4 — $8.70 / BF (GA Benchmark)</option>
+              <option value="Cherry 4/4 (GA Benchmark)|5.55" selected>Cherry 4/4 — $5.55 / BF (GA Benchmark)</option>
+              <option value="Cherry 8/4 (GA Benchmark)|7.35">Cherry 8/4 — $7.35 / BF (GA Benchmark)</option>
+              <option value="Cherry 4/4 — Peach State Lumber|4.35">Cherry 4/4 — $4.35 / BF (Peach State Lumber)</option>
               <option value="Cherry 4/4 — The Wood Yard|6.75">Cherry 4/4 — $6.75 / BF (The Wood Yard)</option>
+              <option value="Cherry 8/4 — Peach State Lumber|6.00">Cherry 8/4 — $6.00 / BF (Peach State Lumber)</option>
               <option value="Cherry 8/4 — The Wood Yard|8.70">Cherry 8/4 — $8.70 / BF (The Wood Yard)</option>
             </select>
           </div>
@@ -1210,7 +1212,7 @@
           </div>
           <div class="field-group small">
             <label for="ch-rate">Rate ($/BF)</label>
-            <input type="number" id="ch-rate" min="0" step="0.05" value="6.75" placeholder="Enter quote" oninput="updateChCalc()" />
+            <input type="number" id="ch-rate" min="0" step="0.05" value="5.55" placeholder="Enter quote" oninput="updateChCalc()" />
           </div>
         </div>
 
@@ -1264,7 +1266,7 @@
             </div>
           </div>
           <div class="yard-rate-row">
-            <span class="price-pending">See Price Sheet</span>
+            <span class="price-live">$4.35 / $6.00</span>
             <a href="/georgia/#mill-peach-state-lumber-kennesaw">View Yard Card →</a>
           </div>
         </article>

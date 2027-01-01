@@ -81,7 +81,7 @@
         "@type": "Dataset",
         "@id": "https://boardfootindex.com/georgia/yellow-poplar/#dataset",
         "name": "Georgia Yellow Poplar Lumber Price Index (USD per Board Foot)",
-        "description": "Verified Georgia Yellow Poplar 4/4 and 8/4 board-foot pricing benchmarks ($4.28/BF 4/4 statewide average) across Georgia sawmills and hardwood yards including Peach State Lumber Products Inc. and The Wood Yard.",
+        "description": "Verified Georgia Yellow Poplar 4/4 and 8/4 board-foot pricing benchmarks ($4.18/BF 4/4 two-yard average) across Georgia sawmills and hardwood yards including Peach State Lumber Products Inc. and The Wood Yard.",
         "url": "https://boardfootindex.com/georgia/yellow-poplar/",
         "isPartOf": {
           "@id": "https://boardfootindex.com/georgia/#dataset"
@@ -1063,17 +1063,17 @@
             <tbody>
               <tr>
                 <td><strong>BoardfootIndex Georgia Benchmark</strong></td>
-                <td>Statewide GA</td>
+                <td>Kennesaw &amp; Concord</td>
                 <td>4/4 (1&quot;)</td>
-                <td>4/4 Statewide Average</td>
-                <td class="price-cell"><span class="price-benchmark">$4.28 / BF</span></td>
+                <td>4/4 average of Peach State Lumber and The Wood Yard base prices, before volume discounts</td>
+                <td class="price-cell"><span class="price-benchmark">$4.18 / BF</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-peach-state-lumber-kennesaw">Peach State Lumber Products Inc.</a></td>
                 <td>Kennesaw, GA</td>
                 <td>4/4 &amp; 8/4</td>
-                <td>FAS Kiln-Dried (Sheet 9/9/2026)</td>
-                <td class="price-cell"><span class="price-live">$3.20 / $3.55</span></td>
+                <td>FAS Kiln-Dried (Sheet 12/21/2026)</td>
+                <td class="price-cell"><span class="price-live">$3.00 / $3.50</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-the-wood-yard-concord">The Wood Yard</a></td>
@@ -1168,7 +1168,7 @@
             <div>
             <h2>Georgia Yellow Poplar Board-Foot Takeoff Calculator</h2>
             <p>
-              Pre-set to Yellow Poplar ($4.28/BF Georgia 4/4 benchmark) — switch to The Wood Yard or Peach State Lumber rates or enter custom board dimensions.
+              Pre-set to Yellow Poplar ($4.18/BF Georgia 4/4 benchmark) — switch to The Wood Yard or Peach State Lumber rates or enter custom board dimensions.
             </p>
           </div>
           </div>
@@ -1179,10 +1179,10 @@
           <div class="field-group grow">
             <label for="yp-source-select">Yellow Poplar Source / Rate</label>
             <select id="yp-source-select" onchange="syncYpRate()">
-              <option value="Yellow Poplar 4/4 (GA Benchmark)|4.28" selected>Yellow Poplar 4/4 — $4.28 / BF (GA Benchmark)</option>
-              <option value="Yellow Poplar 8/4 (GA Benchmark)|4.63">Yellow Poplar 8/4 — $4.63 / BF (GA Benchmark)</option>
-              <option value="Yellow Poplar 4/4 — Peach State Lumber|3.20">Yellow Poplar 4/4 — $3.20 / BF (Peach State Lumber)</option>
-              <option value="Yellow Poplar 8/4 — Peach State Lumber|3.55">Yellow Poplar 8/4 — $3.55 / BF (Peach State Lumber)</option>
+              <option value="Yellow Poplar 4/4 (GA Benchmark)|4.18" selected>Yellow Poplar 4/4 — $4.18 / BF (GA Benchmark)</option>
+              <option value="Yellow Poplar 8/4 (GA Benchmark)|4.60">Yellow Poplar 8/4 — $4.60 / BF (GA Benchmark)</option>
+              <option value="Yellow Poplar 4/4 — Peach State Lumber|3.00">Yellow Poplar 4/4 — $3.00 / BF (Peach State Lumber)</option>
+              <option value="Yellow Poplar 8/4 — Peach State Lumber|3.50">Yellow Poplar 8/4 — $3.50 / BF (Peach State Lumber)</option>
               <option value="Yellow Poplar 4/4 — The Wood Yard|5.35">Yellow Poplar 4/4 — $5.35 / BF (The Wood Yard)</option>
               <option value="Yellow Poplar 8/4 — The Wood Yard|5.70">Yellow Poplar 8/4 — $5.70 / BF (The Wood Yard)</option>
             </select>
@@ -1210,7 +1210,7 @@
           </div>
           <div class="field-group small">
             <label for="yp-rate">Rate ($/BF)</label>
-            <input type="number" id="yp-rate" min="0" step="0.05" value="4.28" placeholder="Enter quote" oninput="updateYpCalc()" />
+            <input type="number" id="yp-rate" min="0" step="0.05" value="4.18" placeholder="Enter quote" oninput="updateYpCalc()" />
           </div>
         </div>
 
@@ -1247,7 +1247,7 @@
             </div>
           </div>
           <div class="yard-rate-row">
-            <span><strong>4/4 &amp; 8/4:</strong> <span class="price-cell price-live">$3.20 / $3.55</span></span>
+            <span><strong>4/4 &amp; 8/4:</strong> <span class="price-cell price-live">$3.00 / $3.50</span></span>
             <a href="/georgia/#mill-peach-state-lumber-kennesaw">View Yard Card →</a>
           </div>
         </article>
