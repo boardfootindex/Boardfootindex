@@ -915,9 +915,9 @@ fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;pa
   #results .metric-sub { font-size:8.5pt; line-height:1.25; }
 }</style><meta name="description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."><link rel="canonical" href="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta property="og:title" content="2D Sheet Cutlist Optimizer | BoardfootIndex"><meta property="og:description" content="Plan sheet goods cuts with blade kerf, grain direction, sheet counts and printable layouts."><meta property="og:url" content="https://boardfootindex.com/calculators/cutlist-optimizer/"><meta property="og:type" content="website"><link rel="icon" href="/logo-icon.png"><!-- Google tag (gtag.js) -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
     if (/^(?:www\.)?boardfootindex\.com$/i.test(window.location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-B761GN92RN';
@@ -933,7 +933,13 @@ fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;pa
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://boardfootindex.com/assets/boardfootindex-share-v1.png" />
   <meta name="twitter:image:alt" content="BoardfootIndex.com — Lumber prices, suppliers and free woodworking calculators" />
-</head><body><header class="bfi-site-header" id="top">
+<style>
+#quick-start{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#quick-start p{flex-basis:100%;margin:0;line-height:1.45}
+#quick-start button{flex:1 1 170px;min-height:46px}
+#stock-return[hidden],#quick-start[hidden]{display:none}
+@media print{#stock-return,#quick-start,#edit-plan{display:none}}
+</style></head><body><header class="bfi-site-header" id="top">
     <div class="bfi-brand-stage">
       <div class="container bfi-brand-stage-inner">
         <a href="/" class="bfi-logo-link" title="BoardfootIndex.com Home">
@@ -954,7 +960,12 @@ fieldset{min-width:0;border:1px solid #c4cdc7;border-radius:8px;margin:12px 0;pa
         </nav>
       </div>
     </div>
-  </header><main class="container calc-main"><p class="crumb"><a href="/">Home</a> › <a href="/calculators/">Calculators</a> › <span aria-current="page">Cutlist Optimizer</span></p><h1>2D Sheet Cutlist Optimizer</h1><p class="intro">Plan straight-cut sheet goods layouts in inches (fractions or decimals, 1/128-inch precision). Sheet length is the default grain axis; uncheck rotation to preserve grain direction.</p><form id="form"><section class="calc-panel"><h2>Stock sheets &amp; cutting preference</h2><p>Choose the sheet you’re starting with, or enter its measured dimensions below.</p><div id="presets" class="preset-grid" role="group" aria-label="Stock sheet size"><button type="button" data-width="48" data-height="96" aria-pressed="false"><strong>Full</strong><small>48 × 96 in</small></button><button type="button" data-width="48" data-height="48" aria-pressed="false"><strong>Half</strong><small>48 × 48 in</small></button><button type="button" data-width="24" data-height="48" aria-pressed="false"><strong>Quarter</strong><small>24 × 48 in</small></button></div><div class="calc-fields"><div class="calc-field"><label for="width">Sheet width (in)</label><input id="width" value="46"></div><div class="calc-field"><label for="height">Sheet length / grain axis (in)</label><input id="height" value="26"></div><div class="calc-field"><label for="stock">Stock quantity (blank = auto)</label><input id="stock" value="1"></div><div class="calc-field"><label for="trim">Trim per edge (in)</label><input id="trim" value="0"></div></div><small>Edge trim is the total material removed per side, including the trim cut.</small><h3>Saw kerf</h3><div class="preset-grid" id="kerf-presets" role="group" aria-label="Saw kerf"><button type="button" data-kerf="0" aria-pressed="false"><strong>Zero</strong><small>0 in</small></button><button type="button" data-kerf="3/32" aria-pressed="false"><strong>Thin</strong><small>3/32 in</small></button><button type="button" data-kerf="1/8" aria-pressed="false"><strong>Full</strong><small>1/8 in</small></button></div><div class="calc-field"><label for="kerf">Cut width (in)</label><input id="kerf" value="0"><small>Choose a preset or enter your blade’s measured cut width.</small></div><h3>Optimization mode</h3><div class="mode-grid" id="mode-selector" role="group" aria-label="Optimization mode"><button type="button" class="mode-btn" data-mode="best_yield" aria-pressed="true"><strong>Best Material Yield</strong><small>Minimizes irrecoverable scrap &amp; preserves large reusable offcuts.</small></button><button type="button" class="mode-btn" data-mode="small_shop" aria-pressed="false"><strong>Small Shop Mode</strong><small>Avoids full-length 96&quot; rips; prefers shorter crosscut-first breakdown.</small></button><button type="button" class="mode-btn" data-mode="fewest_cuts" aria-pressed="false"><strong>Fewest Cuts</strong><small>Minimizes total production saw passes and cut distance.</small></button></div><p class="mode-explainer" id="mode-explainer"></p></section><section class="calc-panel"><h2>Pieces to cut</h2><p>Enter the finished width × length and quantity of each piece. Uncheck “Allow rotation” to lock grain direction along the sheet length.</p><div id="parts"></div><div class="calc-actions"><button id="add" class="calc-btn secondary" type="button">Add another cut</button><button class="calc-btn" type="submit">Optimize layout</button></div><p id="error" role="alert" class="calc-error"></p></section></form><section class="calc-panel" id="results" hidden><div class="results-toolbar"><div><h2 style="margin:0">Optimized cut plan</h2><p aria-live="polite" id="summary" style="margin:4px 0 0"></p></div><div class="results-toolbar-actions"><button id="toggle-compare" class="calc-btn secondary" type="button" aria-expanded="false">Compare layouts</button><button id="print" class="calc-btn" type="button">Print cut plan</button></div></div><div id="notices"></div><div id="metrics" class="metrics-grid"></div><p class="mode-explainer" id="active-mode-note"></p><div id="compare-container" class="compare-panel" hidden><h3>Compare feasible layouts</h3><p>Side-by-side comparison of verified cutting plans for your exact parts and stock. Select any layout to inspect its numbered cut sequence and print it.</p><div id="compare-grid" class="compare-grid"></div></div><div id="missing"></div><p class="links"><a href="/calculators/board-foot/">Board-Foot Takeoff Calculator</a> · <a href="/georgia/">Georgia Supplier Directory</a></p><div id="layouts"></div></section><!-- BFI:SEO-LINKS:START -->
+  </header><main class="container calc-main"><p class="crumb"><a href="/">Home</a> › <a href="/calculators/">Calculators</a> › <span aria-current="page">Cutlist Optimizer</span></p><h1>2D Sheet Cutlist Optimizer</h1><div id="quick-start">
+<p>Start with one 48 × 96 in sheet and a 1/8 in saw kerf. You can change both.</p>
+<button class="calc-btn" type="button" id="own-plan">Start my cut list</button>
+<button class="calc-btn secondary" type="button" id="see-plan">See example</button>
+</div>
+<p class="intro">Plan straight-cut sheet goods layouts in inches (fractions or decimals, 1/128-inch precision). Sheet length is the default grain axis; uncheck rotation to preserve grain direction.</p><form id="form"><section class="calc-panel"><h2>Stock sheets &amp; cutting preference</h2><p>Choose the sheet you’re starting with, or enter its measured dimensions below.</p><div id="presets" class="preset-grid" role="group" aria-label="Stock sheet size"><button type="button" data-width="48" data-height="96" aria-pressed="false"><strong>Full</strong><small>48 × 96 in</small></button><button type="button" data-width="48" data-height="48" aria-pressed="false"><strong>Half</strong><small>48 × 48 in</small></button><button type="button" data-width="24" data-height="48" aria-pressed="false"><strong>Quarter</strong><small>24 × 48 in</small></button></div><div class="calc-fields"><div class="calc-field"><label for="width">Sheet width (in)</label><input id="width" value="48"></div><div class="calc-field"><label for="height">Sheet length / grain axis (in)</label><input id="height" value="96"></div><div class="calc-field"><label for="stock">Stock quantity (blank = auto)</label><input id="stock" value="1"></div><div class="calc-field"><label for="trim">Trim per edge (in)</label><input id="trim" value="0"></div></div><small>Edge trim is the total material removed per side, including the trim cut.</small><h3>Saw kerf</h3><div class="preset-grid" id="kerf-presets" role="group" aria-label="Saw kerf"><button type="button" data-kerf="0" aria-pressed="false"><strong>Zero</strong><small>0 in</small></button><button type="button" data-kerf="3/32" aria-pressed="false"><strong>Thin</strong><small>3/32 in</small></button><button type="button" data-kerf="1/8" aria-pressed="false"><strong>Full</strong><small>1/8 in</small></button></div><div class="calc-field"><label for="kerf">Cut width (in)</label><input id="kerf" value="1/8"><small>Choose a preset or enter your blade’s measured cut width.</small></div><h3>Optimization mode</h3><div class="mode-grid" id="mode-selector" role="group" aria-label="Optimization mode"><button type="button" class="mode-btn" data-mode="best_yield" aria-pressed="true"><strong>Best Material Yield</strong><small>Minimizes irrecoverable scrap &amp; preserves large reusable offcuts.</small></button><button type="button" class="mode-btn" data-mode="small_shop" aria-pressed="false"><strong>Small Shop Mode</strong><small>Avoids full-length 96&quot; rips; prefers shorter crosscut-first breakdown.</small></button><button type="button" class="mode-btn" data-mode="fewest_cuts" aria-pressed="false"><strong>Fewest Cuts</strong><small>Minimizes total production saw passes and cut distance.</small></button></div><p class="mode-explainer" id="mode-explainer"></p></section><section class="calc-panel"><h2 id="pieces-title">Pieces to cut</h2><button type="button" id="stock-return" class="calc-btn secondary" hidden>Change sheet or kerf</button><p>Enter the finished width × length and quantity of each piece. Uncheck “Allow rotation” to lock grain direction along the sheet length.</p><div id="parts"></div><div class="calc-actions"><button id="add" class="calc-btn secondary" type="button">Add another cut</button><button class="calc-btn" type="submit">Optimize layout</button></div><p id="error" role="alert" class="calc-error"></p></section></form><section class="calc-panel" id="results" hidden><div class="results-toolbar"><div><h2 style="margin:0">Optimized cut plan</h2><p aria-live="polite" id="summary" style="margin:4px 0 0"></p></div><div class="results-toolbar-actions"><button id="toggle-compare" class="calc-btn secondary" type="button" aria-expanded="false">Compare layouts</button><button id="print" class="calc-btn" type="button">Print cut plan</button></div></div><div id="notices"></div><div id="metrics" class="metrics-grid"></div><p class="mode-explainer" id="active-mode-note"></p><div id="compare-container" class="compare-panel" hidden><h3>Compare feasible layouts</h3><p>Side-by-side comparison of verified cutting plans for your exact parts and stock. Select any layout to inspect its numbered cut sequence and print it.</p><div id="compare-grid" class="compare-grid"></div></div><div id="missing"></div><p class="links"><a href="/calculators/board-foot/">Board-Foot Takeoff Calculator</a> · <a href="/georgia/">Georgia Supplier Directory</a></p><button id="edit-plan" type="button" class="calc-btn secondary">Back to inputs</button><div id="layouts"></div></section><!-- BFI:SEO-LINKS:START -->
 <section class="bfi-related-paths" id="related-resources" aria-labelledby="related-resources-heading">
   <h2 id="related-resources-heading">Compare sheet goods prices</h2>
   <p>Check Georgia plywood, OSB and panel prices before buying sheets for your cut plan.</p>
@@ -993,7 +1004,7 @@ let cutlistPrintPending = false;
 
 function trackCutlistEvent(ev, params) {
   try {
-    if (typeof window.gtag === 'function') {
+    if (['boardfootindex.com', 'www.boardfootindex.com'].includes(location.hostname) && typeof window.gtag === 'function') {
       window.gtag('event', ev, {
         calculator_page: '/calculators/cutlist-optimizer/',
         page_path: window.location.pathname,
@@ -1720,10 +1731,67 @@ byId('add').onclick = () => {
   row();
   clearResults();
 };
+const form = byId('form');
+let editing = false;
+function beginEdit() {
+  if (editing) return;
+  editing = true;
+  byId('quick-start').hidden = true;
+  trackCutlistEvent('cutlist_input_started', {});
+}
+function jumpTo(target) {
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start' });
+}
+form.addEventListener('input', beginEdit);
+form.addEventListener('click', e => {
+  if (e.target.closest('#presets button, #parts button, #add')) beginEdit();
+}, true);
+// Validate once per submission, even when several fields are invalid.
+form.noValidate = true;
+let sampleViewed = false;
+byId('own-plan').onclick = () => {
+  if (editing) return;
+  byId('width').value = '48';
+  byId('height').value = '96';
+  kerfInput.value = '1/8';
+  markPreset();
+  markKerf();
+  byId('parts').replaceChildren();
+  row();
+  clearResults();
+  byId('quick-start').hidden = true;
+  trackCutlistEvent('cutlist_custom_started', {});
+  const back = byId('stock-return');
+  back.hidden = false;
+  back.textContent = '48 × 96 in · 1/8 in kerf · Change settings';
+  back.onclick = () => jumpTo(form);
+  form.addEventListener('input', () => { back.textContent = 'Review sheet and kerf'; }, {once:true});
+  byId('presets').addEventListener('click', () => { back.textContent = 'Review sheet and kerf'; });
+  jumpTo(byId('pieces-title'));
+};
+byId('see-plan').onclick = () => {
+  if (!sampleViewed) trackCutlistEvent('cutlist_sample_viewed', {});
+  sampleViewed = true;
+  jumpTo(byId('layouts'));
+};
+byId('edit-plan').onclick = () => jumpTo(editing || byId('quick-start').hidden ? form : byId('quick-start'));
 byId('form').oninput = clearResults;
 byId('form').onsubmit = (e) => {
   e.preventDefault();
+  trackCutlistEvent('cutlist_submit_attempt', {edited: editing ? 1 : 0});
+  if (!form.reportValidity()) {
+    trackCutlistEvent('cutlist_validation_error', {stage:'field'});
+    return;
+  }
   run(true);
+  if (byId('error').textContent) {
+    trackCutlistEvent('cutlist_validation_error', {stage:'plan'});
+    jumpTo(byId('error'));
+  } else {
+    jumpTo(byId('results'));
+  }
 };
 
 window.addEventListener('afterprint', () => {
