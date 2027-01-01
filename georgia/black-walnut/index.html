@@ -81,7 +81,7 @@
         "@type": "Dataset",
         "@id": "https://boardfootindex.com/georgia/black-walnut/#dataset",
         "name": "Georgia Black Walnut Lumber Price Index (USD per Board Foot)",
-        "description": "Verified Georgia Black Walnut 4/4 and 8/4 board-foot pricing benchmarks ($14.63/BF 4/4 statewide average) across Georgia sawmills and hardwood yards including Peach State Lumber Products Inc. and The Wood Yard.",
+        "description": "Verified Georgia Black Walnut 4/4 and 8/4 board-foot pricing benchmarks ($14.75/BF 4/4 two-yard average) across Georgia sawmills and hardwood yards including Peach State Lumber Products Inc. and The Wood Yard.",
         "url": "https://boardfootindex.com/georgia/black-walnut/",
         "isPartOf": {
           "@id": "https://boardfootindex.com/georgia/#dataset"
@@ -1041,6 +1041,7 @@
       <div class="section-header">
         <div>
           <h2>Georgia Black Walnut Pricing Table</h2>
+          <p>Hamsley’s surfaced lumber is shown separately and excluded from the benchmark. The Wood Yard lists a $1.05/BF discount for eligible in-store purchases of 100 BF or more. Confirm eligibility with the yard.</p>
           <p>Verified public Georgia Black Walnut board-foot price sheets alongside regional directory yards requiring a call to confirm stock &amp; quote.</p>
         </div>
       </div>
@@ -1060,17 +1061,17 @@
             <tbody>
               <tr>
                 <td><strong>BoardfootIndex Georgia Benchmark</strong></td>
-                <td>Statewide GA</td>
+                <td>Kennesaw &amp; Concord</td>
                 <td>4/4 (1&quot;)</td>
-                <td>4/4 Statewide Average</td>
-                <td class="price-cell"><span class="price-benchmark">$14.63 / BF</span></td>
+                <td>4/4 average of Peach State Lumber and The Wood Yard base prices, before volume discounts</td>
+                <td class="price-cell"><span class="price-benchmark">$14.75 / BF</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-peach-state-lumber-kennesaw">Peach State Lumber Products Inc.</a></td>
                 <td>Kennesaw, GA</td>
                 <td>4/4 &amp; 8/4</td>
-                <td>FAS Kiln-Dried (Sheet 9/9/2026)</td>
-                <td class="price-cell"><span class="price-live">$12.75 / $15.15</span></td>
+                <td>FAS Kiln-Dried (Sheet 12/21/2026)</td>
+                <td class="price-cell"><span class="price-live">$13.00 / $15.45</span></td>
               </tr>
               <tr>
                 <td><a href="/georgia/#mill-the-wood-yard-concord">The Wood Yard</a></td>
@@ -1165,7 +1166,7 @@
             <div>
             <h2>Georgia Black Walnut Board-Foot Takeoff Calculator</h2>
             <p>
-              Pre-set to Black Walnut ($14.63/BF Georgia 4/4 benchmark) — switch to Peach State Lumber or The Wood Yard rates or enter custom board dimensions.
+              Pre-set to Black Walnut ($14.75/BF Georgia 4/4 benchmark) — switch to Peach State Lumber or The Wood Yard rates or enter custom board dimensions.
             </p>
           </div>
           </div>
@@ -1176,10 +1177,10 @@
           <div class="field-group grow">
             <label for="bw-source-select">Black Walnut Source / Rate</label>
             <select id="bw-source-select" onchange="syncBwRate()">
-              <option value="Black Walnut 4/4 (GA Benchmark)|14.63" selected>Black Walnut 4/4 — $14.63 / BF (GA Benchmark)</option>
-              <option value="Black Walnut 8/4 (GA Benchmark)|16.08">Black Walnut 8/4 — $16.08 / BF (GA Benchmark)</option>
-              <option value="Black Walnut 4/4 — Peach State Lumber|12.75">Black Walnut 4/4 — $12.75 / BF (Peach State Lumber)</option>
-              <option value="Black Walnut 8/4 — Peach State Lumber|15.15">Black Walnut 8/4 — $15.15 / BF (Peach State Lumber)</option>
+              <option value="Black Walnut 4/4 (GA Benchmark)|14.75" selected>Black Walnut 4/4 — $14.75 / BF (GA Benchmark)</option>
+              <option value="Black Walnut 8/4 (GA Benchmark)|16.23">Black Walnut 8/4 — $16.23 / BF (GA Benchmark)</option>
+              <option value="Black Walnut 4/4 — Peach State Lumber|13.00">Black Walnut 4/4 — $13.00 / BF (Peach State Lumber)</option>
+              <option value="Black Walnut 8/4 — Peach State Lumber|15.45">Black Walnut 8/4 — $15.45 / BF (Peach State Lumber)</option>
               <option value="Black Walnut 4/4 — The Wood Yard|16.50">Black Walnut 4/4 — $16.50 / BF (The Wood Yard)</option>
               <option value="Black Walnut 8/4 — The Wood Yard|17.00">Black Walnut 8/4 — $17.00 / BF (The Wood Yard)</option>
             </select>
@@ -1207,7 +1208,7 @@
           </div>
           <div class="field-group small">
             <label for="bw-rate">Rate ($/BF)</label>
-            <input type="number" id="bw-rate" min="0" step="0.05" value="14.63" placeholder="Enter quote" oninput="updateBwCalc()" />
+            <input type="number" id="bw-rate" min="0" step="0.05" value="14.75" placeholder="Enter quote" oninput="updateBwCalc()" />
           </div>
         </div>
 
@@ -1243,7 +1244,7 @@
             </div>
           </div>
           <div class="yard-rate-row">
-            <span><strong>4/4 &amp; 8/4:</strong> <span class="price-cell price-live">$12.75 / $15.15</span></span>
+            <span><strong>4/4 &amp; 8/4:</strong> <span class="price-cell price-live">$13.00 / $15.45</span></span>
             <a href="/georgia/#mill-peach-state-lumber-kennesaw">View Yard Card →</a>
           </div>
         </article>

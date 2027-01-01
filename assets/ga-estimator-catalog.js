@@ -2,129 +2,129 @@
 window.BFI_GA_MILL_WOODS = {
   "benchmark": [
     {
-      "label": "White Oak (4/4) — $9.33 / BF",
+      "label": "White Oak (4/4) — $9.13 / BF",
       "name": "White Oak 4/4 (GA Avg)",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
-      "rateDisplay": "$9.33 / BF",
-      "rate": 9.33,
+      "rateDisplay": "$9.13 / BF",
+      "rate": 9.13,
       "unitType": "bf"
     },
     {
-      "label": "White Oak (8/4) — $14.28 / BF",
+      "label": "White Oak (8/4) — $13.60 / BF",
       "name": "White Oak 8/4 (GA Avg)",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
-      "rateDisplay": "$14.28 / BF",
-      "rate": 14.28,
+      "rateDisplay": "$13.60 / BF",
+      "rate": 13.6,
       "unitType": "bf"
     },
     {
-      "label": "Red Oak (4/4) — $4.93 / BF",
+      "label": "Red Oak (4/4) — $4.80 / BF",
       "name": "Red Oak 4/4 (GA Avg)",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
-      "rateDisplay": "$4.93 / BF",
-      "rate": 4.93,
+      "rateDisplay": "$4.80 / BF",
+      "rate": 4.8,
       "unitType": "bf"
     },
     {
-      "label": "Red Oak (8/4) — $6.60 / BF",
+      "label": "Red Oak (8/4) — $6.53 / BF",
       "name": "Red Oak 8/4 (GA Avg)",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
-      "rateDisplay": "$6.60 / BF",
-      "rate": 6.6,
+      "rateDisplay": "$6.53 / BF",
+      "rate": 6.53,
       "unitType": "bf"
     },
     {
-      "label": "Yellow Poplar (4/4) — $4.28 / BF",
+      "label": "Yellow Poplar (4/4) — $4.18 / BF",
       "name": "Yellow Poplar 4/4 (GA Avg)",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
-      "rateDisplay": "$4.28 / BF",
-      "rate": 4.28,
+      "rateDisplay": "$4.18 / BF",
+      "rate": 4.18,
       "unitType": "bf"
     },
     {
-      "label": "Yellow Poplar (8/4) — $4.63 / BF",
+      "label": "Yellow Poplar (8/4) — $4.60 / BF",
       "name": "Yellow Poplar 8/4 (GA Avg)",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
-      "rateDisplay": "$4.63 / BF",
-      "rate": 4.63,
+      "rateDisplay": "$4.60 / BF",
+      "rate": 4.6,
       "unitType": "bf"
     },
     {
-      "label": "Black Walnut (4/4) — $14.63 / BF",
+      "label": "Black Walnut (4/4) — $14.75 / BF",
       "name": "Black Walnut 4/4 (GA Avg)",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
-      "rateDisplay": "$14.63 / BF",
-      "rate": 14.63,
+      "rateDisplay": "$14.75 / BF",
+      "rate": 14.75,
       "unitType": "bf"
     },
     {
-      "label": "Black Walnut (8/4) — $16.08 / BF",
+      "label": "Black Walnut (8/4) — $16.23 / BF",
       "name": "Black Walnut 8/4 (GA Avg)",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
-      "rateDisplay": "$16.08 / BF",
-      "rate": 16.08,
+      "rateDisplay": "$16.23 / BF",
+      "rate": 16.23,
       "unitType": "bf"
     },
     {
-      "label": "Hickory (4/4) — $4.70 / BF",
+      "label": "Hickory (4/4) — $5.08 / BF",
       "name": "Hickory 4/4 (GA Avg)",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
-      "rateDisplay": "$4.70 / BF",
-      "rate": 4.7,
+      "rateDisplay": "$5.08 / BF",
+      "rate": 5.08,
       "unitType": "bf"
     },
     {
-      "label": "Hickory (8/4) — $8.08 / BF",
+      "label": "Hickory (8/4) — $8.68 / BF",
       "name": "Hickory 8/4 (GA Avg)",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
-      "rateDisplay": "$8.08 / BF",
-      "rate": 8.08,
+      "rateDisplay": "$8.68 / BF",
+      "rate": 8.68,
       "unitType": "bf"
     },
     {
-      "label": "Hard Maple (4/4) — $6.83 / BF",
+      "label": "Hard Maple (4/4) — $7.18 / BF",
       "name": "Hard Maple 4/4 (GA Avg)",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
-      "rateDisplay": "$6.83 / BF",
-      "rate": 6.83,
+      "rateDisplay": "$7.18 / BF",
+      "rate": 7.18,
       "unitType": "bf"
     },
     {
-      "label": "Hard Maple (8/4) — $8.10 / BF",
+      "label": "Hard Maple (8/4) — $8.60 / BF",
       "name": "Hard Maple 8/4 (GA Avg)",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
-      "rateDisplay": "$8.10 / BF",
-      "rate": 8.1,
+      "rateDisplay": "$8.60 / BF",
+      "rate": 8.6,
       "unitType": "bf"
     },
     {
-      "label": "Cherry (4/4) — $6.75 / BF",
+      "label": "Cherry (4/4) — $5.55 / BF",
       "name": "Cherry 4/4 (GA Avg)",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
-      "rateDisplay": "$6.75 / BF",
-      "rate": 6.75,
+      "rateDisplay": "$5.55 / BF",
+      "rate": 5.55,
       "unitType": "bf"
     },
     {
-      "label": "Cherry (8/4) — $8.70 / BF",
+      "label": "Cherry (8/4) — $7.35 / BF",
       "name": "Cherry 8/4 (GA Avg)",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
-      "rateDisplay": "$8.70 / BF",
-      "rate": 8.7,
+      "rateDisplay": "$7.35 / BF",
+      "rate": 7.35,
       "unitType": "bf"
     },
     {
@@ -348,139 +348,130 @@ window.BFI_GA_MILL_WOODS = {
   ],
   "peach_state": [
     {
-      "label": "White Oak (4/4) — $8.65 / BF",
+      "label": "White Oak (4/4) — $8.25 / BF",
       "name": "White Oak 4/4 — Peach State Lumber",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
       "unitType": "bf",
-      "rateDisplay": "$8.65 / BF",
-      "rate": 8.65
+      "rateDisplay": "$8.25 / BF",
+      "rate": 8.25
     },
     {
-      "label": "White Oak (8/4) — $13.55 / BF",
+      "label": "White Oak (8/4) — $12.20 / BF",
       "name": "White Oak 8/4 — Peach State Lumber",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
       "unitType": "bf",
-      "rateDisplay": "$13.55 / BF",
-      "rate": 13.55
+      "rateDisplay": "$12.20 / BF",
+      "rate": 12.2
     },
     {
-      "label": "Red Oak (4/4) — $3.75 / BF",
+      "label": "Red Oak (4/4) — $3.50 / BF",
       "name": "Red Oak 4/4 — Peach State Lumber",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
       "unitType": "bf",
-      "rateDisplay": "$3.75 / BF",
-      "rate": 3.75
+      "rateDisplay": "$3.50 / BF",
+      "rate": 3.5
     },
     {
-      "label": "Red Oak (8/4) — $5.75 / BF",
+      "label": "Red Oak (8/4) — $5.60 / BF",
       "name": "Red Oak 8/4 — Peach State Lumber",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
       "unitType": "bf",
-      "rateDisplay": "$5.75 / BF",
-      "rate": 5.75
+      "rateDisplay": "$5.60 / BF",
+      "rate": 5.6
     },
     {
-      "label": "Yellow Poplar (4/4) — $3.20 / BF",
+      "label": "Yellow Poplar (4/4) — $3.00 / BF",
       "name": "Yellow Poplar 4/4 — Peach State Lumber",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
       "unitType": "bf",
-      "rateDisplay": "$3.20 / BF",
-      "rate": 3.2
+      "rateDisplay": "$3.00 / BF",
+      "rate": 3
     },
     {
-      "label": "Yellow Poplar (8/4) — $3.55 / BF",
+      "label": "Yellow Poplar (8/4) — $3.50 / BF",
       "name": "Yellow Poplar 8/4 — Peach State Lumber",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
       "unitType": "bf",
-      "rateDisplay": "$3.55 / BF",
-      "rate": 3.55
+      "rateDisplay": "$3.50 / BF",
+      "rate": 3.5
     },
     {
-      "label": "Black Walnut (4/4) — $12.75 / BF",
+      "label": "Black Walnut (4/4) — $13.00 / BF",
       "name": "Black Walnut 4/4 — Peach State Lumber",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
       "unitType": "bf",
-      "rateDisplay": "$12.75 / BF",
-      "rate": 12.75
+      "rateDisplay": "$13.00 / BF",
+      "rate": 13
     },
     {
-      "label": "Black Walnut (8/4) — $15.15 / BF",
+      "label": "Black Walnut (8/4) — $15.45 / BF",
       "name": "Black Walnut 8/4 — Peach State Lumber",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
       "unitType": "bf",
-      "rateDisplay": "$15.15 / BF",
-      "rate": 15.15
+      "rateDisplay": "$15.45 / BF",
+      "rate": 15.45
     },
     {
-      "label": "Hickory (4/4) — $3.40 / BF",
+      "label": "Hickory (4/4) — $4.15 / BF",
       "name": "Hickory 4/4 — Peach State Lumber",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
       "unitType": "bf",
-      "rateDisplay": "$3.40 / BF",
-      "rate": 3.4
+      "rateDisplay": "$4.15 / BF",
+      "rate": 4.15
     },
     {
-      "label": "Hickory (8/4) — $6.40 / BF",
+      "label": "Hickory (8/4) — $7.60 / BF",
       "name": "Hickory 8/4 — Peach State Lumber",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
       "unitType": "bf",
-      "rateDisplay": "$6.40 / BF",
-      "rate": 6.4
+      "rateDisplay": "$7.60 / BF",
+      "rate": 7.6
     },
     {
-      "label": "Hard Maple (4/4) — $5.30 / BF",
+      "label": "Hard Maple (4/4) — $6.00 / BF",
       "name": "Hard Maple 4/4 — Peach State Lumber",
       "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
       "unitType": "bf",
-      "rateDisplay": "$5.30 / BF",
-      "rate": 5.3
+      "rateDisplay": "$6.00 / BF",
+      "rate": 6
     },
     {
-      "label": "Hard Maple (8/4) — $7.00 / BF",
+      "label": "Hard Maple (8/4) — $8.00 / BF",
       "name": "Hard Maple 8/4 — Peach State Lumber",
       "thicknessLabel": "8/4 (2\")",
       "thicknessIn": 2,
       "unitType": "bf",
-      "rateDisplay": "$7.00 / BF",
-      "rate": 7
+      "rateDisplay": "$8.00 / BF",
+      "rate": 8
     },
     {
-      "label": "Plywood: Baltic Birch 1\" (4x8) — $165.00 / sheet",
-      "name": "Baltic Birch Plywood 1\" (4x8) — Peach State Lumber",
-      "thicknessLabel": "1\" 4x8",
+      "label": "Cherry (4/4) — $4.35 / BF",
+      "name": "Cherry 4/4 — Peach State Lumber",
+      "thicknessLabel": "4/4 (1\")",
       "thicknessIn": 1,
-      "unitType": "sheet",
-      "rateDisplay": "$165.00 / sheet",
-      "rate": 165
+      "unitType": "bf",
+      "rateDisplay": "$4.35 / BF",
+      "rate": 4.35
     },
     {
-      "label": "Plywood: Baltic Birch 1/2\" (4x8) — $80.25 / sheet",
-      "name": "Baltic Birch Plywood 1/2\" (4x8) — Peach State Lumber",
-      "thicknessLabel": "1/2\" 4x8",
-      "thicknessIn": 0.5,
-      "unitType": "sheet",
-      "rateDisplay": "$80.25 / sheet",
-      "rate": 80.25
-    },
-    {
-      "label": "Plywood: Baltic Birch 1/4\" (4x8) — $49.00 / sheet",
-      "name": "Baltic Birch Plywood 1/4\" (4x8) — Peach State Lumber",
-      "thicknessLabel": "1/4\" 4x8",
-      "thicknessIn": 0.25,
-      "unitType": "sheet",
-      "rateDisplay": "$49.00 / sheet",
-      "rate": 49
+      "label": "Cherry (8/4) — $6.00 / BF",
+      "name": "Cherry 8/4 — Peach State Lumber",
+      "thicknessLabel": "8/4 (2\")",
+      "thicknessIn": 2,
+      "unitType": "bf",
+      "rateDisplay": "$6.00 / BF",
+      "rate": 6
     },
     {
       "label": "Plywood: White Oak P/S 3/4\" FC (4x8) — $133.00 / sheet",

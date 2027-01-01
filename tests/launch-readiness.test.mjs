@@ -57,9 +57,9 @@ test('Georgia directory print CSS scopes cutlist-only hiding to body.bfi-printin
   assert.match(html, /function printYardReadyCutlist\(\)/);
   assert.match(html, /onclick="printYardReadyCutlist\(\)"/);
 
-  // Preserve all 24 published Georgia supplier cards
+  // Preserve all 26 published Georgia supplier cards
   const millCards = html.match(/class="mill-card(?:"|\s)/g) || [];
-  assert.equal(millCards.length, 24, 'expected 24 published Georgia supplier listings');
+  assert.equal(millCards.length, 26, 'expected 26 published Georgia supplier listings');
 });
 
 test('all 15 supplier submission pages enforce confirmed writes, submission_type separation, and zero company/city in GA4', () => {
