@@ -26,8 +26,8 @@
     }
   },
   "/georgia/": {
-    "title": "Georgia Lumber Prices & Sawmill Directory | BoardfootIndex",
-    "description": "Find Georgia sawmills and hardwood yards, compare published board-foot price sheets and quotes, and estimate lumber costs before contacting a supplier.",
+    "title": "Georgia Lumber Prices & Sawmills by Region | BoardfootIndex",
+    "description": "Find Georgia sawmills and hardwood yards by region or species. Compare published prices per board foot and estimate your project cost with the free calculator.",
     "related": {
       "heading": "Plan your lumber purchase",
       "copy": "Compare wood species by board-foot price or calculate the material cost of a supplier quote.",
@@ -202,12 +202,32 @@
     }
   },
   "/calculators/price-comparison/": {
-    "title": "Lumber Price Comparison Calculator | BoardfootIndex",
-    "description": "Compare two lumber quotes for matching board dimensions and quantities, including per-board, per-board-foot and per-linear-foot pricing.",
+    "title": "Lumber Price Calculator | Board Foot vs. Linear Foot | BoardfootIndex",
+    "description": "Compare two lumber quotes per board foot, linear foot or piece. Enter your board dimensions and quantity to see both totals and the cost per board foot.",
     "related": {
-      "heading": "Find comparable supplier quotes",
-      "copy": "Choose a matching specification and the quoted pricing unit; a lower price for a different grade or milling condition may not be comparable.",
+      "heading": "Georgia lumber prices for your comparison",
+      "copy": "Choose a species to find a starting price. Match the grade, thickness and milling before comparing quotes.",
       "links": [
+        {
+          "href": "/georgia/white-oak/",
+          "label": "White Oak prices"
+        },
+        {
+          "href": "/georgia/red-oak/",
+          "label": "Red Oak prices"
+        },
+        {
+          "href": "/georgia/southern-yellow-pine/",
+          "label": "Southern Yellow Pine prices"
+        },
+        {
+          "href": "/georgia/black-walnut/",
+          "label": "Black Walnut prices"
+        },
+        {
+          "href": "/georgia/hard-maple/",
+          "label": "Hard Maple prices"
+        },
         {
           "href": "/products/dimensional-lumber/",
           "label": "Dimensional lumber supplier prices"
@@ -334,8 +354,8 @@
     }
   },
   "/georgia/white-oak/": {
-    "title": "Georgia White Oak Lumber Prices & Suppliers | BoardfootIndex",
-    "description": "Compare Georgia White Oak board-foot price listings, hardwood yards and notes on milling and selecting stock. Estimate material cost for your project.",
+    "title": "White Oak Price per Board Foot in Georgia | 4/4 & 8/4 | BoardfootIndex",
+    "description": "Compare 4/4 and 8/4 white oak prices from Georgia hardwood yards. Check grades and milling options, then calculate board feet and project cost.",
     "related": {
       "heading": "Plan your project with White Oak",
       "copy": "Planning a project with White Oak? Calculate solid lumber by board foot or compare per-sheet pricing for related panel materials. Confirm species, grade and stock.",
@@ -356,8 +376,8 @@
     }
   },
   "/georgia/red-oak/": {
-    "title": "Georgia Red Oak Lumber Prices & Suppliers | BoardfootIndex",
-    "description": "Find Georgia Red Oak price sheets and board-foot benchmarks, hardwood yard listings and buying notes. Calculate lumber quantities and costs.",
+    "title": "Red Oak Price per Board Foot in Georgia | BoardfootIndex",
+    "description": "Compare 4/4 and 8/4 red oak prices at Georgia hardwood yards. Check surfaced lumber listings and estimate how much your boards will cost.",
     "related": {
       "heading": "Plan your project with Red Oak",
       "copy": "Planning a project with Red Oak? Calculate solid lumber by board foot or compare per-sheet pricing for related panel materials. Confirm species, grade and stock.",
@@ -488,8 +508,8 @@
     }
   },
   "/georgia/southern-yellow-pine/": {
-    "title": "Georgia Southern Yellow Pine Lumber Prices & Suppliers | BoardfootIndex",
-    "description": "Compare Southern Yellow Pine framing and pressure-treated price benchmarks in Georgia. Find regional lumber suppliers and estimate project costs.",
+    "title": "Southern Yellow Pine (SYP) Lumber Prices in Georgia | BoardfootIndex",
+    "description": "Check Georgia framing prices per stud and pressure-treated pine prices per board. Find local mills for custom SYP quotes and estimate board feet.",
     "related": {
       "heading": "Plan your project with Southern Yellow Pine",
       "copy": "Calculate solid lumber by board foot, or compare pine board lengths, grades and per-piece prices for a framing project.",
