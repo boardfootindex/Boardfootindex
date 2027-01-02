@@ -1535,10 +1535,10 @@ function renderComparisons(result, spec) {
 
 // Milestones count page loads, not unique people. Keep dimensions and labels local.
 const reached = new Set();
-function milestone(name) {
-  if (reached.has(name)) return;
-  reached.add(name);
-  trackCutlistEvent(name, {});
+function milestone(eventId) {
+  if (reached.has(eventId)) return;
+  reached.add(eventId);
+  trackCutlistEvent(eventId, {});
 }
 let blankStart = false;
 let samplePieces;
